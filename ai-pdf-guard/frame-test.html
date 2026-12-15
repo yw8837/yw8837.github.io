@@ -19,6 +19,12 @@
 <div class="device"><div class="cap">360 × 740</div><iframe id="f2" src="index.html"></iframe></div>
 <script>
   // ?run=demo|sample 로 결과 화면까지 확인
+  // 항상 최신 빌드를 보도록 캐시를 피한다
+  ['f1', 'f2'].forEach(function (id) {
+    var ifr = document.getElementById(id);
+    ifr.src = 'index.html?t=' + Date.now();
+  });
+
   var mode = new URLSearchParams(location.search).get('run');
   if (mode) {
     window.addEventListener('load', function () {
