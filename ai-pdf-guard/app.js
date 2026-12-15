@@ -601,7 +601,7 @@
       // "추천인 코드를 넣지 않았습니다" 같은 정상 문장이 걸리지 않게 하려는 것입니다.
       var lineHasLink = links.length > 0;
       var lineHasCode = /\b(?=[A-Z0-9-]{4,}\b)(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{4,}\b/.test(b.text);
-      if (lineHasLink || lineHasCode || b.hidden || b.tiny) {
+      if (!b.hidden && !b.tiny && (lineHasLink || lineHasCode)) {
         var refMatches = [];
         REFERRAL_PATTERNS.forEach(function (p) {
           var re = new RegExp(p.re.source, p.re.flags);
