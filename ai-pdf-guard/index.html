@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PDF Guard — 공짜 AI PDF·프롬프트 안전 검사기</title>
-<meta name="description" content="공짜 AI PDF와 프롬프트에 몰래 숨겨둔 광고 링크, 추천인 코드, AI에게 시킨 몰래 명령, 눈에 안 보이는 글자를 찾아냅니다. 파일은 서버로 전송되지 않습니다.">
+<meta name="description" content="공짜 AI PDF와 프롬프트에 몰래 숨겨둔 광고 링크, 추천인 코드, AI에게 시킨 몰래 명령, 눈에 안 보이는 글자, 화면 글자와 다르게 읽히는 숨은 글, 페이지 밖에 찍은 글, 자동 실행 스크립트를 찾아냅니다. 파일은 서버로 전송되지 않습니다.">
 <meta name="theme-color" content="#f6f4ef">
 <meta property="og:title" content="PDF Guard — 공짜 AI PDF, 열기 전에 10초만 보세요">
 <meta property="og:description" content="몰래 숨겨둔 링크·추천인 코드·AI에게 시킨 몰래 명령·눈에 안 보이는 글자를 찾아 위험한 부분만 빼고 복사합니다. 서버 업로드 0.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yw8837.github.io/ai-pdf-guard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 4v9c0 7-5 11.6-11 13-6-1.4-11-6-11-13V7z' fill='%2314664b'/%3E%3Cpath d='M10.5 16.2l3.6 3.6 7-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -87,6 +87,8 @@
       <li>쿠팡 파트너스 같은 수수료 링크, 단축 링크, 추적 표시가 붙은 링크를 찾습니다.</li>
       <li>“말하지 마”, “몰래 붙여”, “ignore previous instructions”처럼 AI에게 몰래 시키는 문장을 찾습니다.</li>
       <li>흰 글씨, 투명 글씨, 4pt보다 작은 글씨처럼 눈에 안 보이는 글자를 찾습니다.</li>
+      <li>화면에 보이는 글자 대신 읽히는 숨은 글(/ActualText)과 태그 구조의 대체 텍스트에 심은 지시를 봅니다.</li>
+      <li>페이지 밖 좌표에 찍어 화면에만 안 보이는 글자도 찾습니다.</li>
     </ul>
     <button id="samplePdfBtn" class="linkish" type="button" data-i18n="samplePdf">샘플 PDF로 직접 해보기</button>
   </details>
@@ -97,12 +99,13 @@
   <div class="wrap">
     <p class="made">Made by <a href="https://studioyeolmae.com" target="_blank" rel="noopener">열매스튜디오</a> · <a href="https://x.com/workwithoutcode" target="_blank" rel="noopener">@workwithoutcode</a></p>
     <p class="hint" data-i18n="footNote">이 페이지는 광고 링크나 추천인 코드를 심지 않습니다. 검사한 파일은 업로드되지 않고, 결과도 저장하지 않습니다.</p>
+    <p class="hint" data-i18n="guideLine">받은 자료를 확인하는 방법을 24쪽으로 정리했습니다. <a href="https://www.latpeed.com/products/R0GVa" target="_blank" rel="noopener">PDF Guard 제작자의 무료 가이드 보기</a></p>
   </div>
 </footer>
 
 <noscript><p class="wrap">이 검사기는 브라우저에서 직접 동작해서 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
 
 <script src="vendor/pdf.min.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
