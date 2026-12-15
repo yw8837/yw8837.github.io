@@ -471,6 +471,9 @@
       var v = dict[el.getAttribute('data-i18n')];
       if (v != null) el.innerHTML = v;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       var v = dict[el.getAttribute('data-i18n-ph')];
       if (v != null) el.setAttribute('placeholder', v);
