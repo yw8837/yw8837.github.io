@@ -42,7 +42,7 @@ b{font-weight:700}
 .logo{width:22px;height:22px;flex:0 0 auto}
 .bname{font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .btag{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;line-height:1.5}
-.lang{min-width:48px;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.lang{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
 .lang:active{background:#efeadf}
 
 /* hero */
@@ -96,7 +96,7 @@ textarea:focus,button:focus-visible,.drop:focus-visible,summary:focus-visible{ou
 .status:empty{display:none}
 
 /* results */
-.results{margin:16px 0 0}
+.results{margin:16px 0 0;scroll-margin-top:70px}
 .verdict{border-radius:var(--radius);padding:16px;border:1px solid var(--line);background:var(--card)}
 .verdict[data-level="danger"]{background:var(--danger-soft);border-color:#eec4bc}
 .verdict[data-level="caution"]{background:var(--warn-soft);border-color:#eeddae}
