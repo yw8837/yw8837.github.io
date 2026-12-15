@@ -77,6 +77,7 @@
       moreLines: '외 {n}줄 더',
 
       copyLabel: '위험한 부분 뺀 안전한 글만 복사하기',
+      copyLabelSafe: '이 PDF 글자 그대로 복사하기',
       copied: '복사했어요. 이제 필요한 곳에 붙여넣으면 됩니다.',
       copyFail: '자동 복사가 막혔어요. 아래 미리 보기를 길게 눌러 직접 복사해 주세요.',
       cleanNote: '숨긴 글자 {a}줄과 위험한 문구·링크 {b}개를 뺐어요.',
@@ -156,6 +157,7 @@
       moreLines: '+{n} more lines',
 
       copyLabel: 'Copy only the safe text',
+      copyLabelSafe: 'Copy the text as it is',
       copied: 'Copied. Paste it wherever you need it.',
       copyFail: 'Copying was blocked. Press and hold the preview below to copy it yourself.',
       cleanNote: 'Removed {a} hidden lines and {b} risky phrases or links.',
@@ -294,7 +296,7 @@
       if (v != null) el.setAttribute('placeholder', v);
     });
     els.langBtn.textContent = state.lang === 'ko' ? 'EN' : '한국어';
-    els.copyBtn.textContent = t('copyLabel');
+    els.copyBtn.textContent = (els.results.hidden || state.findings.length) ? t('copyLabel') : t('copyLabelSafe');
     if (!els.results.hidden && state.findings) renderResults();
   }
 
@@ -790,7 +792,7 @@
       }
     }
     els.cleanText.textContent = state.clean || t('cleanEmpty');
-    els.copyBtn.textContent = t('copyLabel');
+    els.copyBtn.textContent = findings.length ? t('copyLabel') : t('copyLabelSafe');
   }
 
   /* ------------------------------------------------------------------ */
@@ -935,7 +937,9 @@
     var done = function () {
       els.copyBtn.textContent = t('copied');
       els.copyNote.textContent = t('copied');
-      setTimeout(function () { els.copyBtn.textContent = t('copyLabel'); }, 2600);
+      setTimeout(function () {
+        els.copyBtn.textContent = state.findings.length ? t('copyLabel') : t('copyLabelSafe');
+      }, 2600);
     };
     var fail = function () {
       els.copyNote.textContent = t('copyFail');

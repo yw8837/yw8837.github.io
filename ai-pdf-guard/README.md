@@ -6,6 +6,10 @@
 
 **라이브: https://yw8837.github.io/ai-pdf-guard/**
 
+> A free, no-upload scanner for "free AI side-income PDFs": it finds hidden affiliate links,
+> referral codes, instructions slipped to your AI, and invisible text — all inside your browser.
+> PDF parsing runs on pdf.js; nothing is uploaded and nothing is stored. Korean UI by default, EN toggle.
+
 ## 무엇이 다른가
 
 - **서버가 없습니다.** PDF 파싱(pdf.js), 링크 꺼내기, 숨은 글씨 판별, 정리까지 전부 브라우저에서
@@ -44,6 +48,11 @@ samples/            테스트용 악성·정상 샘플 PDF + 생성 스크립트
 외부 CDN을 쓰지 않고 pdf.js를 저장소에 함께 두었습니다. 페이지가 열린 뒤에는 네트워크 요청이
 한 번도 나가지 않습니다.
 
+## 빠른 체험
+
+첫 화면의 `예시로 바로 테스트해보기`(붙여넣은 글 검사) 또는 아래 `이 검사기는 무엇을 보나요?` 안의
+`샘플 PDF로 직접 해보기`를 누르면 설치 없이 바로 결과를 볼 수 있습니다.
+
 ## 로컬에서 열기
 
 ```bash
@@ -64,6 +73,7 @@ python3 make_samples.py     # PyMuPDF 필요
 
 ## 한계
 
+- 휴대폰 우선으로 만들었습니다. 390px 폭에서도 가로 스크롤 없이 동작합니다(확인용 `frame-test.html`).
 - 암호가 걸린 PDF는 열 수 없습니다.
 - 스캔 이미지로만 된 PDF는 읽을 글자가 없어 검사할 수 없습니다.
 - 앞 40쪽까지 검사하고, 숨은 글씨 판별은 앞 12쪽까지 합니다(브라우저 성능 보호).
