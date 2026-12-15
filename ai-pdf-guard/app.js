@@ -79,6 +79,9 @@
       copied: '복사했어요. 이제 필요한 곳에 붙여넣으면 됩니다.',
       copyFail: '자동 복사가 막혔어요. 아래 미리 보기를 길게 눌러 직접 복사해 주세요.',
       cleanNote: '숨긴 글자 {a}줄과 위험한 문구·링크 {b}개를 뺐어요.',
+      remHidden: '숨긴 글자 {a}줄',
+      remLines: '위험한 문구 {a}줄',
+      remLinks: '위험한 링크 {a}개',
       cleanNoteNone: '뺄 게 없었어요. 그대로 복사해도 됩니다.',
       cleanEmpty: '(남은 글자가 없어요)',
       more: '외 {n}건 더 있어요'
@@ -154,6 +157,9 @@
       copied: 'Copied. Paste it wherever you need it.',
       copyFail: 'Copying was blocked. Press and hold the preview below to copy it yourself.',
       cleanNote: 'Removed {a} hidden lines and {b} risky phrases or links.',
+      remHidden: '{a} hidden lines',
+      remLines: '{a} risky lines',
+      remLinks: '{a} risky links',
       cleanNoteNone: 'Nothing needed removing. Copy away.',
       cleanEmpty: '(nothing left)',
       more: '+{n} more'
@@ -536,13 +542,27 @@
     var map = new Map();
     var hiddenLines = [], tinyLines = [];
 
-    function add(kind, sev, value, where, lineMatch, page) {
-      var key = kind + '|' + value.toLowerCase();
+    function addUrl(kind, sev, value, where, page, annotation) {
+      var key = 'u|' + kind + '|' + value.toLowerCase();
       var prev = map.get(key);
-      if (prev) { prev.count++; return; }
+      if (prev) { prev.count++; if (annotation) prev.annotation = true; return; }
       map.set(key, {
-        kind: kind, sev: sev, value: value, where: where || '', match: lineMatch || value,
-        page: page || null, hiddenContext: false, count: 1
+        kind: kind, sev: sev, value: value, where: where || '', matches: [],
+        page: page || null, annotation: !!annotation, count: 1
+      });
+    }
+
+    function addLine(kind, sev, lineText, matches, where, page, lineNo) {
+      var key = 'l|' + kind + '|' + (page || 'p') + '|' + lineNo;
+      var prev = map.get(key);
+      if (prev) {
+        if (sev === 'high') prev.sev = 'high';
+        matches.forEach(function (m) { if (prev.matches.indexOf(m) < 0) prev.matches.push(m); });
+        return;
+      }
+      map.set(key, {
+        kind: kind, sev: sev, value: clip(lineText, 240), matches: matches.slice(),
+        where: where || '', page: page || null, annotation: false, count: 1
       });
     }
 
@@ -556,61 +576,62 @@
         return tf('wherePage', { n: b.page });
       }
 
-      findLinks(b.text).forEach(function (lk) {
+      var links = findLinks(b.text);
+      links.forEach(function (lk) {
         var cls = classifyUrl(lk.value);
         if (!cls) return;
-        add(cls.kind, cls.sev, trimUrl(lk.value), loc(), trimUrl(lk.value), b.page);
+        addUrl(cls.kind, cls.sev, trimUrl(lk.value), loc(), b.page, false);
       });
 
-      [].concat(INSTRUCTION_PATTERNS).forEach(function (p) {
-        p.re.lastIndex = 0;
-        var m;
+      var instrMatches = [], instrSev = 'medium';
+      INSTRUCTION_PATTERNS.forEach(function (p) {
         var re = new RegExp(p.re.source, p.re.flags);
+        var m;
         while ((m = re.exec(b.text)) !== null) {
-          add('instruction', p.sev, m[0], loc(), m[0], b.page);
+          instrMatches.push(m[0]);
+          if (p.sev === 'high') instrSev = 'high';
           if (re.lastIndex === m.index) re.lastIndex++;
         }
       });
+      if (instrMatches.length) addLine('instruction', instrSev, b.text, uniq(instrMatches), loc(), b.page, lineNo);
 
       // 제휴 문구는 링크나 코드가 같이 있을 때만 의미가 있습니다.
-      // "추천인 코드를 넣지 않았습니다" 같은 정상 문장을 걸러내기 위해서입니다.
-      var lineHasLink = findLinks(b.text).length > 0;
+      // "추천인 코드를 넣지 않았습니다" 같은 정상 문장이 걸리지 않게 하려는 것입니다.
+      var lineHasLink = links.length > 0;
       var lineHasCode = /\b(?=[A-Z0-9-]{4,}\b)(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{4,}\b/.test(b.text);
       if (lineHasLink || lineHasCode || b.hidden || b.tiny) {
+        var refMatches = [];
         REFERRAL_PATTERNS.forEach(function (p) {
           var re = new RegExp(p.re.source, p.re.flags);
           var m;
           while ((m = re.exec(b.text)) !== null) {
-            add('referral', p.sev, m[0], loc(), m[0], b.page);
+            refMatches.push(m[0]);
             if (re.lastIndex === m.index) re.lastIndex++;
           }
         });
+        if (refMatches.length) addLine('referral', 'medium', b.text, uniq(refMatches), loc(), b.page, lineNo);
       }
     });
 
     (extraFindings || []).forEach(function (f) {
-      add(f.kind, f.sev, f.value, tf('whereHiddenLink'), f.value, f.page);
-      var key = f.kind + '|' + f.value.toLowerCase();
-      var item = map.get(key);
-      if (item) item.annotation = true;
+      addUrl(f.kind, f.sev, f.value, tf('whereHiddenLink'), f.page, true);
     });
 
     if (hiddenLines.length) {
       var first = hiddenLines[0];
-      var item = {
-        kind: 'invisible', sev: 'high', value: clip(first.text, 220), match: null,
+      map.set('invisible|first', {
+        kind: 'invisible', sev: 'high', value: clip(first.text, 240), matches: [],
         where: first.page ? tf('wherePage', { n: first.page }) : '', count: hiddenLines.length,
-        samples: hiddenLines.slice(0, 3).map(function (h) { return clip(h.text, 220); }),
+        samples: hiddenLines.slice(1, 3).map(function (h) { return clip(h.text, 240); }),
         annotation: false
-      };
-      map.set('invisible|' + first.text.slice(0, 40).toLowerCase(), item);
+      });
     }
     if (tinyLines.length) {
       var f2 = tinyLines[0];
-      map.set('tiny|' + f2.text.slice(0, 40).toLowerCase(), {
-        kind: 'tiny', sev: 'high', value: clip(f2.text, 220), match: null,
+      map.set('tiny|first', {
+        kind: 'tiny', sev: 'high', value: clip(f2.text, 240), matches: [],
         where: f2.page ? tf('wherePage', { n: f2.page }) : '', count: tinyLines.length,
-        samples: tinyLines.slice(0, 3).map(function (h) { return clip(h.text, 220); }),
+        samples: tinyLines.slice(1, 3).map(function (h) { return clip(h.text, 240); }),
         annotation: false
       });
     }
@@ -619,9 +640,17 @@
     var order = { instruction: 0, invisible: 1, tiny: 2, affiliate: 3, shortener: 4, referral: 5, tracking: 6 };
     findings.sort(function (a, b) {
       if (a.sev !== b.sev) return a.sev === 'high' ? -1 : 1;
-      return (order[a.kind] || 9) - (order[b.kind] || 9);
+      var oa = order[a.kind] != null ? order[a.kind] : 9;
+      var ob = order[b.kind] != null ? order[b.kind] : 9;
+      return oa - ob;
     });
     return findings;
+  }
+
+  function uniq(arr) {
+    var out = [];
+    arr.forEach(function (v) { if (out.indexOf(v) < 0) out.push(v); });
+    return out;
   }
 
   function clip(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; }
@@ -680,6 +709,14 @@
     return esc(line.slice(0, i)) + '<mark>' + esc(line.slice(i, i + match.length)) + '</mark>' + esc(line.slice(i + match.length));
   }
 
+  function highlightAll(line, matches) {
+    if (!matches || !matches.length) return esc(line);
+    var re = new RegExp('(' + matches.map(escapeRe).join('|') + ')', 'gi');
+    return line.split(re).map(function (part, i) {
+      return i % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part);
+    }).join('');
+  }
+
   function renderResults() {
     var findings = state.findings;
     var highs = findings.filter(function (f) { return f.sev === 'high'; });
@@ -698,8 +735,8 @@
     var cLink = 0, cCode = 0, cInstr = 0, cHidden = 0;
     findings.forEach(function (f) {
       if (linkKinds[f.kind]) cLink += f.count;
-      else if (f.kind === 'referral') cCode += f.count;
-      else if (f.kind === 'instruction') cInstr += f.count;
+      else if (f.kind === 'referral') cCode += 1;
+      else if (f.kind === 'instruction') cInstr += 1;
       else cHidden += f.count;
     });
     var chips = [];
@@ -716,12 +753,11 @@
       if (f.annotation) why = t('whyAffiliateHidden');
       var where = f.where || '';
       if (f.count > 1) where += ' · ' + (f.count) + '×';
-      var body = (f.kind === 'instruction' || f.kind === 'referral')
-        ? highlight(clip(f.value, 200), f.match)
-        : esc(clip(f.value, 240));
+      var isText = (f.kind === 'instruction' || f.kind === 'referral');
+      var body = isText ? highlightAll(f.value, f.matches) : esc(clip(f.value, 240));
       var extra = '';
-      if (f.samples && f.samples.length > 1) {
-        extra = '<p class="f-why">' + esc(f.samples.slice(1).map(function (s) { return '“' + clip(s, 90) + '”'; }).join(' / ')) + '</p>';
+      if (f.samples && f.samples.length) {
+        extra = '<p class="f-why">' + esc(f.samples.map(function (s) { return '“' + clip(s, 90) + '”'; }).join(' / ')) + '</p>';
       }
       return '<li class="finding" data-sev="' + f.sev + '">' +
         '<div class="f-head"><span class="f-chip">' + esc(label) + '</span>' +
@@ -735,9 +771,17 @@
     els.findings.innerHTML = html;
 
     var rem = state.removed;
-    els.copyNote.textContent = (rem.hidden + rem.lines + rem.links === 0)
-      ? t('cleanNoteNone')
-      : tf('cleanNote', { a: rem.hidden, b: rem.lines + rem.links });
+    if (rem.hidden + rem.lines + rem.links === 0) {
+      els.copyNote.textContent = t('cleanNoteNone');
+    } else {
+      var parts = [];
+      if (rem.hidden) parts.push(tf('remHidden', { a: rem.hidden }));
+      if (rem.lines) parts.push(tf('remLines', { a: rem.lines }));
+      if (rem.links) parts.push(tf('remLinks', { a: rem.links }));
+      els.copyNote.textContent = state.lang === 'ko'
+        ? parts.join(', ') + '를 뺐어요.'
+        : 'Removed ' + parts.join(', ') + '.';
+    }
     els.cleanText.textContent = state.clean || t('cleanEmpty');
     els.copyBtn.textContent = t('copyLabel');
   }
