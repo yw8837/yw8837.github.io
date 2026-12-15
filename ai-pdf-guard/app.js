@@ -26,6 +26,7 @@
       cleanSum: '복사될 내용 미리 보기',
       howSum: '이 검사기는 무엇을 보나요?',
       howBody: '<li>PDF 안에만 들어 있는 하이퍼링크까지 전부 꺼내 봅니다.</li><li>쿠팡 파트너스 같은 수수료 링크, 단축 링크, 추적 표시가 붙은 링크를 찾습니다.</li><li>“말하지 마”, “몰래 붙여”, “ignore previous instructions”처럼 AI에게 몰래 시키는 문장을 찾습니다.</li><li>흰 글씨, 투명 글씨, 4pt보다 작은 글씨처럼 눈에 안 보이는 글자를 찾습니다.</li>',
+      samplePdf: '샘플 PDF로 직접 해보기',
       footNote: '이 페이지는 광고 링크나 추천인 코드를 심지 않습니다. 검사한 파일은 업로드되지 않고, 결과도 저장하지 않습니다.',
 
       reading: 'PDF를 읽고 있어요…',
@@ -104,6 +105,7 @@
       cleanSum: 'Preview what gets copied',
       howSum: 'What does it look at?',
       howBody: '<li>Every link inside the PDF, including hidden link annotations.</li><li>Affiliate links (Coupang Partners and others), shortened links, links with tracking parameters.</li><li>Hidden orders to your AI, like “do not tell the user” or “ignore previous instructions”.</li><li>Invisible text: white or transparent type, and anything under 4 pt.</li>',
+      samplePdf: 'Try it with a sample PDF',
       footNote: 'No ad links or referral codes are planted here. Your file is not uploaded and nothing is stored.',
 
       reading: 'Reading the PDF…',
@@ -798,6 +800,15 @@
     els.results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function scanBuffer(buf) {
+    return scanPdf(buf).then(function (res) {
+      if (!res) return;
+      if (!res.blocks.length) { setStatus(t('noText'), 'err'); return; }
+      setStatus('');
+      runScan(res.blocks, res.linkFindings);
+    });
+  }
+
   function scanFile(file) {
     if (state.busy) return;
     if (!file) return;
@@ -822,14 +833,9 @@
     }
 
     setStatus(t('reading'));
-    file.arrayBuffer().then(function (buf) {
-      return scanPdf(buf);
-    }).then(function (res) {
-      if (!res) return;
-      if (!res.blocks.length) { setStatus(t('noText'), 'err'); return; }
-      setStatus('');
-      runScan(res.blocks, res.linkFindings);
-    }).catch(function (err) {
+    state.busy = true;
+    els.scanBtn.disabled = true;
+    file.arrayBuffer().then(scanBuffer).catch(function (err) {
       console.error(err);
       setStatus(err && err.message === 'engine' ? t('errEngine') : t('errPdf'), 'err');
     }).then(function () {
@@ -897,6 +903,24 @@
     els.scanBtn.disabled = false;
     scanPaste();
   });
+
+  var sampleBtn = document.getElementById('samplePdfBtn');
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', function () {
+      if (state.busy) return;
+      state.busy = true;
+      els.scanBtn.disabled = true;
+      setStatus(t('reading'));
+      fetch('samples/malicious_sample.pdf')
+        .then(function (r) { return r.arrayBuffer(); })
+        .then(scanBuffer)
+        .catch(function (err) { console.error(err); setStatus(t('errPdf'), 'err'); })
+        .then(function () {
+          state.busy = false;
+          els.scanBtn.disabled = !els.paste.value.trim();
+        });
+    });
+  }
 
   els.againBtn.addEventListener('click', resetAll);
 
