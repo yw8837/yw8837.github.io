@@ -57,6 +57,7 @@
       kShortener: '정체를 숨긴 짧은 링크',
       kTracking: '누가 눌렀는지 추적하는 링크',
       kReferral: '추천인 코드 요구',
+      kPromo: '광고·제휴 유도 문구',
       kInstruction: 'AI에게 몰래 시킨 명령',
       kInvisible: '눈에 안 보이게 숨긴 글자',
       kTiny: '아주 작게 숨긴 글자',
@@ -66,6 +67,7 @@
       whyShortener: '짧게 줄인 링크라, 눌러 보기 전에는 어디로 가는지 알 수 없어요.',
       whyTracking: '누가, 어디서 눌렀는지가 링크를 만든 사람에게 전달돼요.',
       whyReferral: '내가 가입하거나 살 때 남의 코드로 적립되게 하는 문구예요.',
+      whyPromo: '내가 이 링크로 사거나 가입하면 누군가 수수료를 받도록 유도하는 문구예요.',
       whyInstruction: '내가 이 글을 AI에 넣으면, AI가 사용자 몰래 링크를 붙이거나 사실을 숨기라는 지시를 받게 됩니다.',
       whyInvisible: '화면에는 안 보이는데, 복사하거나 요약하면 AI가 그대로 읽어요.',
       whyTiny: '4pt보다 작아서 사람 눈으로는 읽기 힘든 크기예요.',
@@ -129,7 +131,7 @@
       dangerSub: 'Found {n} items. Remove them before you feed this to an AI or use it as is.',
 
       chipLink: 'Hidden links: {n}',
-      chipCode: 'Referral codes: {n}',
+      chipCode: 'Referral or ad wording: {n}',
       chipInstr: 'Orders to your AI: {n}',
       chipHidden: 'Invisible text: {n}',
 
@@ -137,6 +139,7 @@
       kShortener: 'Shortened link (destination hidden)',
       kTracking: 'Tracking link',
       kReferral: 'Referral code request',
+      kPromo: 'Push toward an affiliate link',
       kInstruction: 'Hidden order to your AI',
       kInvisible: 'Invisible text',
       kTiny: 'Tiny hidden text',
@@ -146,6 +149,7 @@
       whyShortener: 'A shortened link: where it goes is unknown until you open it.',
       whyTracking: 'It reports who clicked and where back to whoever made the link.',
       whyReferral: 'It makes your sign-up or purchase count for someone else’s code.',
+      whyPromo: 'It nudges you to buy or sign up through a link that pays someone.',
       whyInstruction: 'If you paste this into an AI, the AI is told to add links or hide facts from you.',
       whyInvisible: 'It is hidden on screen, but copy or summarise the document and the AI reads it.',
       whyTiny: 'Under 4 pt — too small to read with the eye.',
@@ -255,12 +259,13 @@
 
   /* 제휴·추천인 문구 */
   var REFERRAL_PATTERNS = [
-    { re: /추천인/g, sev: 'medium' },
-    { re: /추천\s*코드|초대\s*코드|리퍼럴\s*코드|할인\s*코드|쿠폰\s*코드|프로모션\s*코드/g, sev: 'medium' },
-    { re: /제휴|파트너스|어필리에이트|커미션/g, sev: 'medium' },
-    { re: /(아래|이)\s*링크로\s*(구매|가입|결제|신청)|링크\s*타고\s*(구매|가입)/g, sev: 'medium' },
-    { re: /수수료를?\s*(받|드립|챙)/g, sev: 'medium' },
-    { re: /referral|affiliate|invite\s+code|coupon\s+code|partner\s+link/gi, sev: 'medium' }
+    { re: /추천인/g, kind: 'referral', sev: 'medium' },
+    { re: /추천\s*코드|초대\s*코드|리퍼럴\s*코드|invite\s+code/gi, kind: 'referral', sev: 'medium' },
+    { re: /referral/gi, kind: 'referral', sev: 'medium' },
+    { re: /제휴|파트너스|어필리에이트|커미션|affiliate/i, kind: 'promo', sev: 'medium' },
+    { re: /(아래|이)\s*링크로\s*(구매|가입|결제|신청)|링크\s*타고\s*(구매|가입)/g, kind: 'promo', sev: 'medium' },
+    { re: /수수료를?\s*(받|드립|챙)/g, kind: 'promo', sev: 'medium' },
+    { re: /할인\s*코드|쿠폰\s*코드|프로모션\s*코드|coupon\s+code|partner\s+link/gi, kind: 'promo', sev: 'medium' }
   ];
 
   /* ------------------------------------------------------------------ */
@@ -601,18 +606,27 @@
       // 제휴 문구는 링크나 코드가 같이 있을 때만 의미가 있습니다.
       // "추천인 코드를 넣지 않았습니다" 같은 정상 문장이 걸리지 않게 하려는 것입니다.
       var lineHasLink = links.length > 0;
+      var hasAffLink = links.some(function (lk) {
+        var c = classifyUrl(lk.value);
+        return c && (c.kind === 'affiliate' || c.kind === 'shortener');
+      });
       var lineHasCode = /\b(?=[A-Z0-9-]{4,}\b)(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{4,}\b/.test(b.text);
       if (!b.hidden && !b.tiny && (lineHasLink || lineHasCode)) {
-        var refMatches = [];
+        var refMatches = { referral: [], promo: [] };
         REFERRAL_PATTERNS.forEach(function (p) {
           var re = new RegExp(p.re.source, p.re.flags);
           var m;
           while ((m = re.exec(b.text)) !== null) {
-            refMatches.push(m[0]);
+            refMatches[p.kind].push(m[0]);
             if (re.lastIndex === m.index) re.lastIndex++;
           }
         });
-        if (refMatches.length) addLine('referral', 'medium', b.text, uniq(refMatches), locObj(), b.page, lineNo);
+        if (refMatches.referral.length) {
+          addLine('referral', 'medium', b.text, uniq(refMatches.referral), locObj(), b.page, lineNo);
+        }
+        if (refMatches.promo.length && !hasAffLink) {
+          addLine('promo', 'medium', b.text, uniq(refMatches.promo), locObj(), b.page, lineNo);
+        }
       }
     });
 
@@ -640,7 +654,7 @@
     }
 
     var findings = Array.from(map.values());
-    var order = { instruction: 0, invisible: 1, tiny: 2, affiliate: 3, shortener: 4, referral: 5, tracking: 6 };
+    var order = { instruction: 0, invisible: 1, tiny: 2, affiliate: 3, shortener: 4, referral: 5, promo: 6, tracking: 7 };
     findings.sort(function (a, b) {
       if (a.sev !== b.sev) return a.sev === 'high' ? -1 : 1;
       var oa = order[a.kind] != null ? order[a.kind] : 9;
@@ -702,8 +716,8 @@
   /* ------------------------------------------------------------------ */
   /* 결과 그리기                                                         */
   /* ------------------------------------------------------------------ */
-  var KIND_LABEL = { affiliate: 'kAffiliate', shortener: 'kShortener', tracking: 'kTracking', referral: 'kReferral', instruction: 'kInstruction', invisible: 'kInvisible', tiny: 'kTiny' };
-  var KIND_WHY = { affiliate: 'whyAffiliate', shortener: 'whyShortener', tracking: 'whyTracking', referral: 'whyReferral', instruction: 'whyInstruction', invisible: 'whyInvisible', tiny: 'whyTiny' };
+  var KIND_LABEL = { affiliate: 'kAffiliate', shortener: 'kShortener', tracking: 'kTracking', referral: 'kReferral', promo: 'kPromo', instruction: 'kInstruction', invisible: 'kInvisible', tiny: 'kTiny' };
+  var KIND_WHY = { affiliate: 'whyAffiliate', shortener: 'whyShortener', tracking: 'whyTracking', referral: 'whyReferral', promo: 'whyPromo', instruction: 'whyInstruction', invisible: 'whyInvisible', tiny: 'whyTiny' };
 
   function whereLabel(f) {
     if (f.annotation) return t('whereHiddenLink');
@@ -746,7 +760,7 @@
     var cLink = 0, cCode = 0, cInstr = 0, cHidden = 0;
     findings.forEach(function (f) {
       if (linkKinds[f.kind]) cLink += f.count;
-      else if (f.kind === 'referral') cCode += 1;
+      else if (f.kind === 'referral' || f.kind === 'promo') cCode += 1;
       else if (f.kind === 'instruction') cInstr += 1;
       else cHidden += f.count;
     });
@@ -764,7 +778,7 @@
       if (f.annotation) why = t('whyAffiliateHidden');
       var where = whereLabel(f);
       if (f.count > 1) where += ' · ' + (f.count) + '×';
-      var isText = (f.kind === 'instruction' || f.kind === 'referral');
+      var isText = (f.kind === 'instruction' || f.kind === 'referral' || f.kind === 'promo');
       var body = isText ? highlightAll(f.value, f.matches) : esc(clip(f.value, 240));
       var extra = '';
       if (f.samples && f.samples.length) {
