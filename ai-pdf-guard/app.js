@@ -780,9 +780,14 @@
       if (rem.hidden) parts.push(tf('remHidden', { a: rem.hidden }));
       if (rem.lines) parts.push(tf('remLines', { a: rem.lines }));
       if (rem.links) parts.push(tf('remLinks', { a: rem.links }));
-      els.copyNote.textContent = state.lang === 'ko'
-        ? parts.join(', ') + '를 뺐어요.'
-        : 'Removed ' + parts.join(', ') + '.';
+      if (state.lang === 'ko') {
+        var tail = parts[parts.length - 1].slice(-1);
+        var code = tail.charCodeAt(0) - 0xAC00;
+        var hasJong = code >= 0 && code < 11172 && (code % 28) > 0;
+        els.copyNote.textContent = parts.join(', ') + (hasJong ? '을' : '를') + ' 뺐어요.';
+      } else {
+        els.copyNote.textContent = 'Removed ' + parts.join(', ') + '.';
+      }
     }
     els.cleanText.textContent = state.clean || t('cleanEmpty');
     els.copyBtn.textContent = t('copyLabel');
