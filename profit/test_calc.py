@@ -160,7 +160,7 @@ def main():
         ow = pg.evaluate("document.documentElement.scrollWidth")
         if ow > 390 + 1:
             fails.append(("가로넘침 390", ow))
-        pg.screenshot(path=str(pathlib.Path(__file__).parent / "shot_390.png"), full_page=True)
+        pg.screenshot(path="/tmp/profit_shot_390.png", full_page=True)  # 저장소에는 남기지 않는다
 
         # 태블릿 폭
         pg.set_viewport_size({"width": 768, "height": 1000})
