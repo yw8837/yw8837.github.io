@@ -129,7 +129,9 @@ h2{margin:0 0 6px; font-size:18px; letter-spacing:-0.02em}
 .notes li{font-size:13.5px; color:#3d3c37; margin-bottom:6px}
 
 .paid{margin-top:34px; padding-top:16px; border-top:1px solid var(--line)}
+.paid h2.next{margin-top:26px; padding-top:18px; border-top:1px solid var(--line)}
 .plist{list-style:none; margin:12px 0 10px; padding:0; display:grid; gap:8px}
+.plist.free .m{color:var(--muted)}
 .plist a{
   display:block; padding:13px 14px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink);
 }
