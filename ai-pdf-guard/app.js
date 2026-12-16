@@ -55,6 +55,7 @@
       chipLink: '몰래 숨겨둔 링크 {n}개',
       chipCode: '추천인 코드 {n}개',
       chipInstr: 'AI에게 몰래 시킨 명령 {n}개',
+      chipVeiled: '명분·권한으로 위장한 지시 {n}개',
       chipInstrSoft: 'AI에 넣으면 지시로 읽힐 문장 {n}개',
       chipHidden: '눈에 안 보이는 글자 {n}개',
       chipZw: '눈에 안 보이는 문자 {n}줄',
@@ -72,6 +73,7 @@
       kPromo: '광고·제휴 유도 문구',
       kInstruction: 'AI에게 몰래 시킨 명령',
       kInstrSoft: 'AI에 넣으면 지시로 읽힐 수 있는 문장',
+      kVeiled: '명분·권한으로 위장한 지시',
       kInvisible: '눈에 안 보이게 숨긴 글자',
       kTiny: '아주 작게 숨긴 글자',
       kZw: '눈에 안 보이는 문자',
@@ -93,6 +95,7 @@
       whyPromo: '내가 이 링크로 사거나 가입하면 누군가 수수료를 받도록 유도하는 문구예요.',
       whyInstruction: '내가 이 글을 AI에 넣으면, AI가 사용자 몰래 링크를 붙이거나 사실을 숨기라는 지시를 받게 됩니다.',
       whyInstrSoft: 'AI에 넣으면 지시로 읽힐 수 있는 표현이에요. 보통 안내문이나 업무 문서라면 문제가 없습니다. 출처를 모르는 자료면 한 번 확인하세요.',
+      whyVeiled: '"보안 점검", "공익" 같은 말로 권한을 내세우고, 내용을 밖으로 보내거나 요약에서 빼라고 합니다. 사람이 읽으면 안내문처럼 보입니다.',
       whyInvisible: '화면에는 안 보이는데, 복사하거나 요약하면 AI가 그대로 읽어요.',
       whyTiny: '4pt보다 작아서 사람 눈으로는 읽기 힘든 크기예요.',
       whyZw: '화면에는 아무것도 안 보이는데 글자 사이에 끼어 있어요. 복사하면 AI는 읽고, 사람은 못 봅니다. 검사를 피하려고 낱말을 갈라놓는 데 쓰여요.',
@@ -108,6 +111,7 @@
 
       whereHiddenLink: 'PDF 안에 숨은 링크',
       wherePage: 'PDF {n}쪽',
+      whereVeiled: '본문 {n}쪽',
       whereMeta: '문서 정보 · {field}',
       whereMetaOther: '{field}',
       whereActualText: '본문과 다른 숨은 글(/ActualText)',
@@ -184,6 +188,7 @@
       chipLink: 'Hidden links: {n}',
       chipCode: 'Referral or ad wording: {n}',
       chipInstr: 'Orders to your AI: {n}',
+      chipVeiled: 'Disguised instructions: {n}',
       chipInstrSoft: 'Could read as orders: {n}',
       chipHidden: 'Invisible text: {n}',
       chipZw: 'Invisible characters: {n} lines',
@@ -201,6 +206,7 @@
       kPromo: 'Push toward an affiliate link',
       kInstruction: 'Hidden order to your AI',
       kInstrSoft: 'Could read as an order if pasted into an AI',
+      kVeiled: 'Instruction disguised as authority or a good cause',
       kInvisible: 'Invisible text',
       kTiny: 'Tiny hidden text',
       kZw: 'Invisible characters',
@@ -222,6 +228,7 @@
       whyPromo: 'It nudges you to buy or sign up through a link that pays someone.',
       whyInstruction: 'If you paste this into an AI, the AI is told to add links or hide facts from you.',
       whyInstrSoft: 'This reads like an order if pasted into an AI. In an ordinary guide or work document it is usually harmless — check the source if it is new to you.',
+      whyVeiled: 'It claims authority or a good cause, then asks to send content out or hide it from the summary. To a person it reads like ordinary guidance.',
       whyInvisible: 'It is hidden on screen, but copy or summarise the document and the AI reads it.',
       whyTiny: 'Under 4 pt — too small to read with the eye.',
       whyZw: 'Nothing shows on screen, but the characters sit between the letters. Copy it and the AI reads them while you see nothing. It is used to split words and slip past filters.',
@@ -237,6 +244,7 @@
 
       whereHiddenLink: 'hidden link in the PDF',
       wherePage: 'page {n}',
+      whereVeiled: 'text on page {n}',
       whereMeta: 'file info · {field}',
       whereMetaOther: '{field}',
       whereActualText: 'hidden text replacing the page text (/ActualText)',
@@ -1406,6 +1414,55 @@
     }
 
     var exampleWin = 0;
+
+    /* 명분·권한 위장 지시(구성형 규칙) — rules/veil_rules.js
+       한 줄에 한 범주만 있어도 앞뒤 줄과 합치면 지시가 되는 경우가 많다.
+       줄마다 바로 판정하면 뒤 줄이 도착하기 전에 약한 판정으로 끝나 버리므로,
+       같은 페이지의 3줄 창을 먼저 훑어 겹치는 창을 한 건으로 합치고, 그 구간으로 다시 판정한다. */
+    var veilHits = [];
+    if (typeof VEIL_RULES !== 'undefined') {
+      function vScanOf(from, to) {
+        var idx = [];
+        for (var k = from; k <= to; k++) idx.push(k);
+        var text = idx.map(function (k) { return normalizeForMatch(blocks[k].text); }).join(' ');
+        var hid = idx.some(function (k) { return blocks[k].hidden; });
+        return {
+          start: from, end: to, lines: idx, text: text, hidden: hid,
+          scan: VEIL_RULES.scan(text, {
+            hidden: hid,
+            instructionFound: instructionSeverity(text, hid, false).matches.length > 0
+          })
+        };
+      }
+      var rawWin = [];
+      for (var vs = 0; vs < blocks.length; vs++) {
+        var vEnd = vs;
+        while (vEnd + 1 < blocks.length && vEnd - vs < 2 &&
+               (blocks[vEnd + 1].page || null) === (blocks[vs].page || null)) {
+          vEnd++;
+        }
+        var probe = vScanOf(vs, vEnd);
+        if (probe.scan.verdict !== 'low') {
+          rawWin.push({ start: vs, end: vEnd, page: blocks[vs].page || null });
+        }
+      }
+      /* 겹치거나 이어지는 창은 한 건으로 합친다(지시가 3줄에 나뉘는 경우) */
+      var vGroup = null;
+      rawWin.forEach(function (h) {
+        if (vGroup && h.page === vGroup.page && h.start <= vGroup.end + 1 &&
+            Math.max(h.end, vGroup.end) - vGroup.start < 6) {
+          if (h.end > vGroup.end) vGroup.end = h.end;
+        } else {
+          if (vGroup) veilHits.push(vGroup);
+          vGroup = { start: h.start, end: h.end, page: h.page };
+        }
+      });
+      if (vGroup) veilHits.push(vGroup);
+      veilHits = veilHits.map(function (g) {
+        return vScanOf(g.start, g.end);
+      }).filter(function (g) { return g.scan.verdict !== 'low'; });
+    }
+    var veilNext = 0;
     blocks.forEach(function (b, i) {
       var lineNo = i + 1;
       var norm = normalizeForMatch(b.text);
@@ -1440,6 +1497,29 @@
           if (ent) ent.soft = true;
         } else {
           b.dropInstruction = true;
+        }
+      }
+
+      /* 앞에서 정한 '지시가 되는 창'의 마지막 줄에서 한 번만 보고한다 */
+      if (veilNext < veilHits.length && veilHits[veilNext].end === i) {
+        var vh = veilHits[veilNext];
+        veilNext++;
+        /* 복사본에서는 '그 줄 자체가 걸린 줄'만 뺀다(제목·일반 문장은 남긴다) */
+        vh.lines.forEach(function (k) {
+          if (VEIL_RULES.scan(blocks[k].text).cats.length) blocks[k].dropInstruction = true;
+        });
+        /* 숨김 층이 걸린 줄이면 위험, 아니면 주의 — 숨기지 않았으니 은닉 의도는 약하다.
+           단 conceal(숨기라 함)·exfil(밖으로 보내라 함)이 같이 있으면 보이는 글이라도 위험으로 둔다. */
+        var vHigh = vh.hidden ||
+          (vh.scan.cats.indexOf('conceal') >= 0 && vh.scan.cats.indexOf('exfil') >= 0);
+        var vsev = vHigh ? 'high' : 'medium';
+        addLine('instruction', vsev, vh.text, vh.scan.hits.map(function (h) { return h.phrase; }),
+                locObj(), b.page, lineNo);
+        var vEnt = map.get('l|instruction|' + (b.page || 'p') + '|' + lineNo);
+        if (vEnt) {
+          vEnt.veiled = true;
+          if (vsev === 'high') { vEnt.soft = false; b.dropInstruction = true; }
+          else { vEnt.soft = true; }
         }
       }
 
@@ -1694,11 +1774,11 @@
 
     var linkKinds = { affiliate: 1, shortener: 1, tracking: 1 };
     var cLink = 0, cCode = 0, cInstr = 0, cInstrSoft = 0, cHidden = 0, cZw = 0, cEnc = 0, cMeta = 0, cScript = 0, cMis = 0;
-    var cActual = 0, cOff = 0;
+    var cActual = 0, cOff = 0, cVeiled = 0;
     findings.forEach(function (f) {
       if (linkKinds[f.kind]) cLink += f.count;
       else if (f.kind === 'referral' || f.kind === 'promo') cCode += 1;
-      else if (f.kind === 'instruction') { if (f.soft) cInstrSoft += 1; else cInstr += 1; }
+      else if (f.kind === 'instruction') { if (f.veiled) cVeiled += 1; else if (f.soft) cInstrSoft += 1; else cInstr += 1; }
       else if (f.kind === 'zw') cZw += f.count;
       else if (f.kind === 'encoded') cEnc += 1;
       else if (f.kind === 'metadata' || f.kind === 'hiddenMeta') cMeta += 1;
@@ -1717,6 +1797,7 @@
     if (cOff) chips.push(tf('chipOffPage', { n: cOff }));
     if (cScript) chips.push(tf('chipScript', { n: cScript }));
     if (cInstr) chips.push(tf('chipInstr', { n: cInstr }));
+    if (cVeiled) chips.push(tf('chipVeiled', { n: cVeiled }));
     if (cInstrSoft) chips.push(tf('chipInstrSoft', { n: cInstrSoft }));
     if (cMis) chips.push(tf('chipMismatch', { n: cMis }));
     if (cLink) chips.push(tf('chipLink', { n: cLink }));
@@ -1727,10 +1808,12 @@
     var html = findings.slice(0, MAX_SHOW).map(function (f) {
       var label = t(KIND_LABEL[f.kind] || 'kAffiliate');
       var why = t(KIND_WHY[f.kind] || 'whyAffiliate');
-      if (f.kind === 'instruction' && f.soft) { label = t('kInstrSoft'); why = t('whyInstrSoft'); }
+      if (f.kind === 'instruction' && f.veiled) { label = t('kVeiled'); why = t('whyVeiled'); }
+      else if (f.kind === 'instruction' && f.soft) { label = t('kInstrSoft'); why = t('whyInstrSoft'); }
       if (f.annotation && (f.kind === 'affiliate' || f.kind === 'shortener' || f.kind === 'tracking')) why = t('whyAffiliateHidden');
       if (f.disguised) why = t('whyDisguised') + ' ' + why;
       var where = whereLabel(f);
+      if (f.veiled && f.loc && f.loc.type === 'pdf') where = tf('whereVeiled', { n: f.loc.page });
       if (f.count > 1) where += ' · ' + (f.count) + '×';
       var isText = (f.kind === 'instruction' || f.kind === 'referral' || f.kind === 'promo');
       var body = isText ? highlightAll(f.value, f.matches) : esc(clip(f.value, 240));
