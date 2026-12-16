@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실수령 계산기 — 래피드·크몽 수수료 빼고 얼마 남나</title>
+<meta name="description" content="래피드 1.6%는 판매 수수료만입니다. 카드 결제 2.9%와 수수료 부가세까지 붙으면 판매가의 4.95%가 나갑니다. 판매가와 월 판매량을 넣으면 건당·월 실수령, 판매 한도에 걸리는 건수, 지금 조건에서 가장 많이 남는 판매처를 계산합니다. 크몽 구간 요율 포함.">
+<meta name="theme-color" content="#f6f4ef">
+<meta property="og:title" content="실수령 계산기 — 990원 100건이면 실제로 얼마 남을까">
+<meta property="og:description" content="래피드 Free·Lite·Pro와 크몽의 실제 요율로 건당·월 실수령을 계산합니다. 수수료 부가세, 래피드 월 판매 한도, Lite와 Pro의 갈아타는 지점까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yw8837.github.io/profit/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://yw8837.github.io/profit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314664b'/%3E%3Cpath d='M10 8h12M10 14h9M10 20h12M8 8v16' fill='none' stroke='%23f6f4ef' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://yw8837.github.io/start/">열매스튜디오</a>
+    <span class="where">실수령 계산기</span>
+    <a class="right" href="https://yw8837.github.io/ai-pdf-guard/">무료 검사기</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>팔면 얼마 남나, 수수료 다 빼고</h1>
+    <p class="lede">래피드 <b>1.6%</b>는 판매 수수료만입니다. 카드 결제 <b>2.9%</b>와 수수료에 붙는 부가세 10%까지 더하면 판매가의 <b>4.95%</b>가 나갑니다. 크몽은 첫 70만 원까지 <b>21.67%</b>입니다.</p>
+    <p class="sub">판매가와 한 달 판매량을 넣으면 건당·월 실수령이 나옵니다. 같은 조건에서 어느 판매처가 가장 많이 남는지, 래피드 월 한도에 몇 건에서 걸리는지도 같이 계산합니다.</p>
+  </section>
+
+  <form class="calc" id="calc" autocomplete="off">
+    <div class="field">
+      <label for="price">판매가</label>
+      <div class="inp">
+        <input id="price" name="price" type="text" inputmode="numeric" pattern="[0-9,]*" value="29,000" autocomplete="off">
+        <span class="unit">원</span>
+      </div>
+      <div class="presets" id="presets">
+        <button type="button" data-p="990">990</button>
+        <button type="button" data-p="7900">7,900</button>
+        <button type="button" data-p="8900">8,900</button>
+        <button type="button" data-p="12900">12,900</button>
+        <button type="button" data-p="29000">29,000</button>
+        <button type="button" data-p="49000">49,000</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="count">한 달 판매 건수</label>
+      <div class="inp">
+        <input id="count" name="count" type="text" inputmode="numeric" pattern="[0-9]*" value="10" autocomplete="off">
+        <span class="unit">건</span>
+      </div>
+    </div>
+
+    <fieldset class="field full">
+      <legend>어디서 파나</legend>
+      <div class="plans" id="plans">
+        <label class="plan">
+          <input type="radio" name="plan" value="rap_free" checked>
+          <span class="pn">래피드 Free</span>
+          <span class="pr">판매 1.6% + 카드 2.9%</span>
+          <span class="pm">월 요금 0원</span>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="rap_lite">
+          <span class="pn">래피드 Lite</span>
+          <span class="pr">판매 4.6% + 카드 2.9%</span>
+          <span class="pm">월 요금 0원</span>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="rap_pro_m">
+          <span class="pn">래피드 Pro (월 결제)</span>
+          <span class="pr">판매 1.6% + 카드 2.9%</span>
+          <span class="pm">월 30,000원</span>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="rap_pro_y">
+          <span class="pn">래피드 Pro (연 결제)</span>
+          <span class="pr">판매 1.6% + 카드 2.9%</span>
+          <span class="pm">월 환산 24,000원</span>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="kmong">
+          <span class="pn">크몽</span>
+          <span class="pr">서비스 이용료 구간별 + 결제망 3.3%</span>
+          <span class="pm">월 요금 0원 · 카테고리별 차이 있음</span>
+        </label>
+      </div>
+    </fieldset>
+  </form>
+
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <section class="out" aria-live="polite">
+
+    <div class="head-line">
+      <span class="k">건당 실수령</span>
+      <strong id="net1">—</strong>
+      <span class="rate" id="rate1"></span>
+    </div>
+
+    <table class="ledger">
+      <caption>건당 정산</caption>
+      <tbody id="rows1">
+        <tr><th>판매가</th><td id="c_price">—</td></tr>
+        <tr><th id="l_sell">판매 수수료</th><td id="c_sell">—</td></tr>
+        <tr><th id="l_pg">카드 결제 수수료</th><td id="c_pg">—</td></tr>
+        <tr><th>수수료 부가세 10%</th><td id="c_vat">—</td></tr>
+        <tr class="sum"><th>나가는 돈 합계</th><td id="c_fee">—</td></tr>
+        <tr class="fin"><th>내 통장에 남는 돈</th><td id="c_net">—</td></tr>
+      </tbody>
+    </table>
+
+    <table class="ledger">
+      <caption id="cap2">한 달 (10건)</caption>
+      <tbody>
+        <tr><th>판매액 합계</th><td id="m_gross">—</td></tr>
+        <tr><th>수수료 합계</th><td id="m_fee">—</td></tr>
+        <tr><th>구독료</th><td id="m_sub">—</td></tr>
+        <tr class="fin"><th>한 달 실수령</th><td id="m_net">—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cmp">
+    <h2>같은 조건, 어디서 팔면 제일 남나</h2>
+    <p class="note" id="cmpLead">—</p>
+    <table class="grid" id="cmpTable">
+      <thead>
+        <tr><th scope="col">판매처</th><th scope="col">건당 실수령</th><th scope="col">한 달 실수령</th><th scope="col">차액</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note small">요율과 구독료만 반영했습니다. 기능은 값이 없어 넣지 않았습니다. Lite는 판매 요율 <b>3%p</b>를 더 내는 대신 할인 쿠폰·상품 컬렉션·고객 문자를 쓰는 쪽이고, Pro는 월 요금을 내는 대신 멤버십(정기결제)·외부 훅·무료 문자 100건을 쓰는 쪽입니다.</p>
+    <p class="note small"><b>Free와 Pro의 판매 요율은 같은 1.6%</b>입니다. 그래서 요율만 보면 Free가 가장 많이 남습니다. 요율 차이가 있는 건 Lite와 Pro 사이(3%p)뿐이고, 월 매출이 <b id="beLine">—</b>를 넘으면 Pro 쪽이 남습니다.</p>
+  </section>
+
+  <section class="quick" id="quick">
+    <h2>자주 쓰는 가격에서는 이만큼 나갑니다</h2>
+    <p class="note">래피드 Free와 크몽에서 건당 얼마가 빠지는지. 크몽은 판매 금액 구간 요율이라 단가가 오를수록 비율이 조금 낮아집니다.</p>
+    <table class="grid quickt">
+      <thead>
+        <tr><th scope="col">판매가</th><th scope="col">래피드 Free</th><th scope="col">크몽</th><th scope="col">차이</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>990원</td><td>941원</td><td>775원</td><td class="diff">166원</td></tr>
+        <tr><td>7,900원</td><td>7,509원</td><td>6,187원</td><td class="diff">1,322원</td></tr>
+        <tr><td>8,900원</td><td>8,460원</td><td>6,971원</td><td class="diff">1,489원</td></tr>
+        <tr><td>12,900원</td><td>12,262원</td><td>10,104원</td><td class="diff">2,158원</td></tr>
+        <tr><td>29,000원</td><td>27,564원</td><td>22,716원</td><td class="diff">4,848원</td></tr>
+        <tr><td>49,000원</td><td>46,574원</td><td>38,382원</td><td class="diff">8,192원</td></tr>
+      </tbody>
+    </table>
+    <p class="note small">칸 안의 숫자는 내 통장에 남는 금액입니다. 차이는 두 판매처의 실수령 차이입니다.</p>
+  </section>
+
+  <section class="limit" id="limitBox" hidden>
+    <h2>래피드 월 판매 한도</h2>
+    <p class="note" id="limitText">—</p>
+  </section>
+
+  <section class="copywrap">
+    <button type="button" class="copy" id="copyBtn">계산 결과 복사</button>
+    <span class="copied" id="copied" hidden>복사했습니다</span>
+    <pre class="copybox" id="copybox" hidden></pre>
+  </section>
+
+  <section class="notes">
+    <h2>이 계산에 넣지 않은 것</h2>
+    <ul>
+      <li>소득세. 래피드·크몽 정산은 수수료만 빼고 들어옵니다. 3.3% 원천징수는 용역 계약에서 상대가 떼는 것이고, 플랫폼 판매 정산에는 보통 붙지 않습니다. 종합소득세는 5월에 따로 나옵니다.</li>
+      <li>부가세 신고. 간이과세자인지 일반과세자인지에 따라 다릅니다.</li>
+      <li>환불·취소, 할인 쿠폰, 타임딜. 판매가가 실제 결제된 금액이라고 보고 계산합니다.</li>
+      <li>래피드 문자(건당) · 메일 발송 비용, 크몽 유료 옵션.</li>
+      <li>크몽은 카테고리에 따라 요율이 다를 수 있습니다. 판매 관리 &gt; 수익 관리 &gt; 수익금 계산기에서 실제 값을 확인하세요.</li>
+    </ul>
+
+    <h2>요율 출처</h2>
+    <ul>
+      <li>래피드: 판매 수수료 1.6% + PG 2.9% = 총 4.5%, 수수료 부가세 별도(래피드 수수료 FAQ). Lite 4.6%, Pro 월 30,000원·연 결제 월 환산 24,000원(래피드 요금 안내·llms.txt). 확인 2026-12-16.</li>
+      <li>크몽: 서비스 이용료 70만 원까지 16.4% · 70만 원 초과~200만 원 9.4% · 200만 원 초과 4.4%(구간별 분할 적용), 결제망 이용료 3.3%, 두 금액의 부가세 10%(크몽 전문가센터 「판매 수수료 정책」). 크몽이 공개한 예시 두 건으로 검산했습니다 — 3,500,000원 → 3,039,650원, 5,000,000원 → 4,412,600원.</li>
+      <li>부가세 반영: 수수료에 10%를 더해 계산합니다. 10,000원 판매 시 1.6%·2.9%·부가세를 합쳐 495원이 나가고 9,505원이 남습니다.</li>
+    </ul>
+  </section>
+
+  <section class="paid">
+    <h2>이 계산기로 끝나는 데까지, 그다음</h2>
+    <p class="note">계산기는 무료로 둡니다. 가격 정하는 단계까지는 공짜로 끝내고, 정산·세금과 결제 붙이는 일은 유료 자료로 만듭니다. 아래 두 개는 이 계산기와 같은 요율표에서 출발한 것입니다.</p>
+    <ul class="plist">
+      <li>
+        <a href="https://www.latpeed.com/products/cQZvW">
+          <span class="t">1인 사업자·프리랜서 정산·세금 관리 키트</span>
+          <span class="d">3.3% 원천징수부터 부가세·종합소득세까지. PDF 20쪽 + 자동 엑셀 5시트. 원천징수·부가세·신고 일정 13개를 달력으로 묶었습니다.</span>
+          <span class="m">12,900원</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.latpeed.com/products/jgV9d">
+          <span class="t">비전공자 30분 랜딩페이지 &amp; 결제 런칭 가이드</span>
+          <span class="d">래피드·크몽·토스 비교표와 복붙 카피. 결제 붙이는 데서 멈추지 않게 순서를 잡아 둔 PDF 25쪽.</span>
+          <span class="m">8,900원</span>
+        </a>
+      </li>
+    </ul>
+    <p class="small">가격은 2026-12-16 래피드 판매 페이지 기준입니다. 상품이 19종이라 전부 볼 필요는 없고, <a href="https://yw8837.github.io/start/">시작점 페이지</a>에 단계별로 묶어 뒀습니다.</p>
+  </section>
+
+  <footer>
+    <p>열매스튜디오 · <a href="https://yw8837.github.io/start/">시작점</a> · <a href="https://yw8837.github.io/ai-pdf-guard/">AI PDF Guard</a> · <a href="mailto:bsfire1237@gmail.com">bsfire1237@gmail.com</a></p>
+    <p>파일도 계정도 받지 않습니다. 입력한 값은 서버로 가지 않고 이 브라우저 안에서만 계산됩니다.</p>
+  </footer>
+
+</main>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
