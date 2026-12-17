@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호감패스 현장 체험 — 상주 호감 페스티벌</title>
+<meta name="description" content="상주 호감 페스티벌 호감패스 현장 체험 페이지. 현장 거점별 QR을 스캔했을 때만 해당 스탬프 한 칸이 열립니다. 웹 화면 셀프 체크 불가.">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:title" content="호감패스 현장 체험 — 상주 호감 페스티벌">
+<meta property="og:description" content="현장 거점 QR 스캔 전용 호감패스. 웹 화면 셀프 체크는 잠겨 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yw8837.github.io/sangju-hogam/pass.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F7F5F0'/%3E%3Ccircle cx='32' cy='37' r='19' fill='%23E4572E'/%3E%3Crect x='29' y='10' width='6' height='11' fill='%231A1A1A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --orange:#E4572E;
+    --paper:#F7F5F0;
+    --ink:#1A1A1A;
+    --line:rgba(26,26,26,.16);
+    --muted:rgba(26,26,26,.64);
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--sans);line-height:1.65;font-size:16px;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:inherit}
+  ::selection{background:var(--orange);color:var(--ink)}
+  .container{width:100%;max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* ── 헤더 ───────────────────────────────────── */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-mark{width:20px;height:20px;background:var(--orange);position:relative;flex:0 0 20px}
+  .brand-mark::after{content:"";position:absolute;left:8px;top:-5px;width:4px;height:6px;background:var(--ink)}
+  .brand small{font-weight:500;font-size:11.5px;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a{font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+  .nav a:hover,.nav a:focus-visible{border-bottom-color:var(--orange);outline:none}
+  .nav .nav-back{border:1px solid var(--ink);padding:8px 13px;border-radius:2px}
+  .nav .nav-back:hover,.nav .nav-back:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ── 공통 ───────────────────────────────────── */
+  .eyebrow{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.06em;margin:0 0 18px}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(36px,5.6vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0}
+  h1 .em{color:var(--orange)}
+  .lead{font-size:16.5px;color:var(--muted);margin:20px 0 0;max-width:680px}
+  h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.6vw,38px);line-height:1.2;letter-spacing:-.03em;margin:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none;
+    padding:12px 18px;border:1px solid var(--ink);border-radius:2px;
+    background:var(--ink);color:var(--paper);cursor:pointer;white-space:nowrap;
+  }
+  .btn.alt{background:transparent;color:var(--ink)}
+  .btn:hover,.btn:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--ink);outline:none}
+
+  /* ── 인트로 · 게이트 상태 ───────────────────── */
+  .pass-hero{padding:64px 0 46px;border-bottom:1px solid var(--ink)}
+  .gate{display:flex;align-items:flex-start;gap:14px;margin-top:32px;padding:18px 20px;border:1px solid var(--ink);background:rgba(26,26,26,.035)}
+  .gate.ok{border-color:var(--orange);border-left:4px solid var(--orange);background:rgba(228,87,46,.07)}
+  .gate.error{border-color:var(--orange);border-left:4px solid var(--orange);background:rgba(228,87,46,.12)}
+  .gate-icon{font-family:var(--serif);font-weight:800;font-size:18px;line-height:1.5;color:var(--orange);flex:0 0 auto}
+  .gate-text{flex:1;min-width:0}
+  .gate-text b{display:block;font-size:15px;line-height:1.45}
+  .gate-text p{font-size:13px;color:var(--muted);margin:3px 0 0}
+  .judge-jump{font-size:11.5px;color:var(--muted);text-decoration:underline;white-space:nowrap;align-self:center}
+  .judge-jump:hover,.judge-jump:focus-visible{color:var(--orange);outline:none}
+
+  /* ── 호감패스 앱 ────────────────────────────── */
+  .pass-section{padding:46px 0 64px;border-bottom:1px solid var(--ink)}
+  .pass-app{border:1px solid var(--ink);background:var(--paper);padding:24px;font-size:16px}
+  .pass-app.big{font-size:19px}
+  .pass-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:20px}
+  .pass-head h3{font-family:var(--serif);font-size:1.5em;line-height:1.2;letter-spacing:-.02em;margin:0}
+  .pass-head h3 span{color:var(--orange)}
+  .pass-head p{font-size:.78em;color:var(--muted);margin:6px 0 0;max-width:560px}
+  .pass-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .pass-col{min-width:0}
+  .progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .bar{flex:1;height:8px;background:rgba(26,26,26,.13);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .35s ease}
+  .pcount{font-size:.78em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .list-label{font-size:.7em;letter-spacing:.09em;color:var(--orange);font-weight:800;margin:0 0 8px}
+  .site{border:1px solid var(--line);margin-bottom:12px}
+  .site .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px 8px}
+  .site .name{font-weight:800;font-size:.95em;line-height:1.35}
+  .site .name small{display:block;font-weight:500;font-size:.76em;color:var(--muted);margin-top:2px}
+  .site .dist{font-size:.72em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stamps{display:flex;gap:8px;padding:0 14px 14px}
+  .stamp{
+    flex:1;min-width:0;height:112px;border:1px dashed rgba(26,26,26,.3);background:rgba(26,26,26,.025);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:.7em;line-height:1.25;color:var(--muted);position:relative;overflow:hidden;
+    text-align:center;padding:6px 4px;user-select:none;cursor:not-allowed;
+  }
+  .stamp .t{font-size:1.55em;line-height:1;font-family:var(--serif);font-weight:800;color:rgba(26,26,26,.3)}
+  .stamp .qrreq{font-size:.9em;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:1px 5px;margin-top:1px;white-space:nowrap}
+  .stamp.done{border:1px solid var(--ink);background:var(--orange);color:var(--ink);border-style:solid;cursor:default}
+  .stamp.done .t{font-size:1.65em;color:var(--ink)}
+  .stamp .pop{position:absolute;inset:0;background:var(--orange);opacity:0;pointer-events:none}
+  .stamp .pop.go{animation:pop .55s ease-out}
+  @keyframes pop{0%{opacity:.85;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+  .hint{font-size:.74em;color:var(--muted);margin:8px 0 0;min-height:1.2em}
+  .lock-note{font-size:.78em;font-weight:700;border-left:3px solid var(--orange);padding:4px 0 4px 10px;margin:12px 0 0;color:var(--ink)}
+  .reward{border:1px solid var(--orange);padding:16px;margin-bottom:14px;display:none}
+  .reward.on{display:block}
+  .reward h3{margin:0 0 4px;font-size:1.05em;color:var(--orange);font-family:var(--serif)}
+  .reward p{margin:0;font-size:.82em;color:var(--muted)}
+  .code{margin-top:10px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:12px 0;font-size:1.35em;letter-spacing:.16em;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+  .eff{display:flex;gap:12px;margin-top:10px;font-size:.72em;color:var(--muted)}
+  .eff b{display:block;font-size:1.35em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .card{border:1px solid var(--line);padding:16px;margin-bottom:14px}
+  .card h3{margin:0 0 4px;font-size:.98em;line-height:1.35}
+  .card p{margin:0;font-size:.8em;color:var(--muted)}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .pbtn{font:inherit;font-size:.8em;font-weight:700;padding:9px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px;line-height:1.3}
+  .pbtn.ghost{background:transparent;color:var(--ink)}
+  .pbtn.small{font-size:.72em;padding:6px 10px}
+  .pbtn:hover,.pbtn:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--ink);outline:none}
+  .pbtn.ghost:hover,.pbtn.ghost:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  details{border:1px solid var(--line);margin-bottom:10px}
+  summary{padding:12px 14px;font-size:.85em;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-weight:600}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 14px 14px;font-size:.8em;color:var(--muted)}
+  details .body p{margin:0 0 8px}
+  .pass-wide{margin-top:24px}
+  .live{display:flex;align-items:center;gap:6px;font-size:.72em;color:var(--orange);font-weight:800;margin-bottom:8px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.82em}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:.8em;color:var(--muted);font-weight:700;letter-spacing:.03em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:.85em;padding:1px 7px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+  .tag.warn{border-color:var(--orange);color:var(--orange)}
+  .demo-note{font-size:.74em;color:var(--muted);margin:10px 0 0}
+
+  /* ── 어뷰징 방지 원칙 ─────────────────────────── */
+  .how-section{padding:64px 0;border-bottom:1px solid var(--ink)}
+  .how-section .section-head{margin-bottom:38px}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .principle{border-top:2px solid var(--orange);padding-top:14px}
+  .principle .n{font-family:var(--serif);font-size:13px;font-weight:800;color:var(--orange);letter-spacing:.04em}
+  .principle h3{font-size:15px;line-height:1.4;margin:8px 0 6px;letter-spacing:-.01em}
+  .principle p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
+  .proto-note{font-size:12px;color:var(--muted);border-left:2px solid var(--ink);padding-left:12px;margin:34px 0 0;line-height:1.8}
+
+  /* ── 심사위원용 ─────────────────────────────── */
+  .judge-wrap{padding:44px 0 62px}
+  .judge-box{border:1px dashed rgba(26,26,26,.4);background:rgba(26,26,26,.025);margin:0}
+  .judge-box summary{font-size:13px;font-weight:700;padding:14px 18px}
+  .judge-box .body{padding:0 18px 18px;font-size:13px}
+  .judge-box .body p{margin:0 0 12px;line-height:1.75}
+  .judge-box .body b{color:var(--ink)}
+  .judge-links{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .judge-links a{display:block;border:1px solid var(--ink);background:var(--paper);padding:11px 14px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.45}
+  .judge-links a:hover,.judge-links a:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+  .judge-links small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .judge-links a:hover small,.judge-links a:focus-visible small{color:rgba(247,245,240,.72)}
+
+  /* ── 푸터 ───────────────────────────────────── */
+  footer{padding:40px 0 62px;font-size:12.5px;color:var(--muted)}
+  .foot-brand{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+  footer p{margin:4px 0;line-height:1.8}
+
+  /* ── 반응형 ──────────────────────────────────── */
+  @media (max-width:920px){
+    .pass-grid{grid-template-columns:1fr;gap:16px}
+    .principles{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .header-in{height:58px}
+    .nav a:not(.nav-back){display:none}
+    .brand small{display:none}
+  }
+  @media (max-width:560px){
+    .container{padding:0 18px}
+    .pass-hero{padding:48px 0 34px}
+    .gate{flex-wrap:wrap;padding:15px 14px;gap:10px 12px}
+    .gate-icon{display:none}
+    .gate-text{flex-basis:100%}
+    .judge-jump{align-self:flex-start}
+    .pass-section{padding:32px 0 48px}
+    .pass-app{padding:16px}
+    .pass-head{flex-direction:column}
+    .how-section{padding:48px 0}
+    .principles{grid-template-columns:1fr;gap:18px}
+    .judge-wrap{padding:32px 0 48px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="index.html" aria-label="상주 호감 페스티벌 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>호감패스</span><small>상주 호감 페스티벌</small>
+    </a>
+    <nav class="nav" aria-label="페이지 안내">
+      <a href="#how">인증 원칙</a>
+      <a class="nav-back" href="index.html">← 랜딩으로</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pass-hero" aria-labelledby="pass-title">
+    <div class="container">
+      <p class="eyebrow">제안 프로토타입 · 호감패스 현장 체험</p>
+      <h1 id="pass-title">현장 QR을 찍어야<br><span class="em">스탬프가 열립니다.</span></h1>
+      <p class="lead">
+        원도심 · 경천섬 · 함창, 거점마다 고유한 QR이 있습니다.
+        QR을 찍으면 그 거점의 한 칸만 열리고, 화면을 눌러서 찍는 셀프 체크인은 없습니다.
+      </p>
+
+      <div class="gate" id="gateBanner" role="status" aria-live="polite">
+        <span class="gate-icon" id="gateIcon" aria-hidden="true">▣</span>
+        <div class="gate-text">
+          <b id="gateTitle">일반 접속 — 스탬프 잠김</b>
+          <p id="gateDesc">현장 거점 QR 스캔 전용 · 웹 화면 셀프 체크 불가</p>
+        </div>
+        <a class="judge-jump" href="#judgeBox">심사위원용 테스트 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pass-section" aria-label="호감패스 6스탬프">
+    <div class="container">
+      <div class="pass-app" id="passApp">
+
+        <div class="pass-head">
+          <div>
+            <h3>호감패스 <span>6스탬프</span></h3>
+            <p>원도심 · 경천섬 · 함창, 각 거점 2칸. 현장 QR 한 개가 해당 1칸만 엽니다.</p>
+          </div>
+          <button type="button" class="pbtn ghost small" id="bigToggle" aria-pressed="false">글씨 크게</button>
+        </div>
+
+        <div class="pass-grid">
+          <div class="pass-col">
+            <div class="progress">
+              <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+              <div class="pcount" id="countLabel"><span id="cnt">0</span> / 6 스탬프</div>
+            </div>
+
+            <p class="list-label">1. 현장 QR을 찍는다</p>
+
+            <section class="site">
+              <div class="top">
+                <div class="name">원도심 · 덕장<small>감영공원 · 중앙시장</small></div>
+                <div class="dist">시청에서 0.4km</div>
+              </div>
+              <div class="stamps" data-site="원도심">
+                <div class="stamp locked" data-id="spot1" data-mark="덕" aria-label="원도심 천일의 방 — 현장 QR 인증 필요"><span class="t">덕</span><span>천일의 방</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+                <div class="stamp locked" data-id="spot2" data-mark="시" aria-label="원도심 야시장 — 현장 QR 인증 필요"><span class="t">시</span><span>야시장</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+              </div>
+            </section>
+
+            <section class="site">
+              <div class="top">
+                <div class="name">경천섬 · 정원<small>정원박람회장 연계</small></div>
+                <div class="dist">셔틀 28분</div>
+              </div>
+              <div class="stamps" data-site="경천섬">
+                <div class="stamp locked" data-id="spot3" data-mark="감" aria-label="경천섬 거대 감 — 현장 QR 인증 필요"><span class="t">감</span><span>거대 감</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+                <div class="stamp locked" data-id="spot4" data-mark="물" aria-label="경천섬 수변 산책 — 현장 QR 인증 필요"><span class="t">물</span><span>수변 산책</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+              </div>
+            </section>
+
+            <section class="site">
+              <div class="top">
+                <div class="name">함창 · 명주<small>명주테마파크</small></div>
+                <div class="dist">셔틀 36분</div>
+              </div>
+              <div class="stamps" data-site="함창">
+                <div class="stamp locked" data-id="spot5" data-mark="실" aria-label="함창 명주 직조 — 현장 QR 인증 필요"><span class="t">실</span><span>명주 직조</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+                <div class="stamp locked" data-id="spot6" data-mark="손" aria-label="함창 감물염색 — 현장 QR 인증 필요"><span class="t">손</span><span>감물염색</span><span class="qrreq">현장 QR</span><span class="pop"></span></div>
+              </div>
+            </section>
+
+            <p class="lock-note">현장 거점 QR 스캔 전용 — 웹 화면 셀프 체크 불가</p>
+            <p class="hint">스탬프 카드는 눌러도 찍히지 않습니다. 거점에 설치된 QR을 스캔하면 해당 한 칸만 잠금이 풀립니다.</p>
+          </div>
+
+          <div class="pass-col">
+            <div class="reward" id="reward" aria-live="polite">
+              <h3>완주했습니다</h3>
+              <p>세 곳을 다 걸었습니다. 상주사랑 지역화폐 5,000원으로 바꿔 드립니다.</p>
+              <div class="code" id="code">SJ-0000-0000</div>
+              <div class="eff">
+                <div>걸은 거리<b>6.8km</b></div>
+                <div>머문 시간<b>3시간 52분</b></div>
+                <div>들른 상점<b>2곳</b></div>
+              </div>
+              <div class="row"><button type="button" class="pbtn ghost" id="share">완주 카드 저장</button></div>
+            </div>
+
+            <p class="list-label">2. 듣는다 — 오디오 미션</p>
+            <div class="card">
+              <h3>45일의 소리 · 외남면 덕장</h3>
+              <p>감을 거는 사람의 하루. 1분 10초.</p>
+              <div class="row">
+                <button type="button" class="pbtn" data-audio="감을 걸 때는 바람 방향부터 봅니다. 남쪽에서 바람이 불면 뒤집어 겁니다. 사십오 일을 그렇게 뒤집고, 마지막 사흘은 손대지 않습니다. 손대면 상처가 나고, 상처 난 감은 팔 수가 없습니다.">재생</button>
+                <button type="button" class="pbtn ghost" data-audio="명주는 한 달에 한 자입니다. 실을 뽑고, 삶고, 다시 뽑습니다. 급하면 끊어집니다. 끊어진 실은 이어도 표가 납니다.">명주 장인</button>
+                <button type="button" class="pbtn ghost" data-audio="여기가 전국에서 자전거가 제일 많은 동네입니다. 십 집 중 일곱 집에 자전거가 있습니다. 1925년에 여기서 전국 자전거 대회를 열었습니다.">자전거 할아버지</button>
+              </div>
+              <p class="hint" id="audioState" aria-live="polite"></p>
+            </div>
+
+            <p class="list-label">3. 손으로 한다</p>
+            <div class="card">
+              <h3>1분 감 깎기</h3>
+              <p>껍질을 끊지 않고 가장 길게. 오늘 기록은 <b id="rec">4.2m</b>입니다.</p>
+              <div class="row"><button type="button" class="pbtn" id="playGame">기록 도전</button></div>
+              <p class="hint" id="gameState" aria-live="polite"></p>
+            </div>
+
+            <div style="margin-top:16px">
+              <p class="list-label">4. QR이 어려우면 — 고령층 대안 3종</p>
+
+              <details>
+                <summary>가족·동행과 함께 (한 기기 5명까지)</summary>
+                <div class="body">
+                  어르신 한 분과 가족 네 명이 한 기기로 참여할 수 있습니다. 스탬프는 한 사람씩 찍히고, 완주 리워드는 인원만큼 나갑니다.
+                  <div class="row"><button type="button" class="pbtn ghost" id="family">5명으로 등록</button></div>
+                  <p class="hint" id="familyState" aria-live="polite"></p>
+                </div>
+              </details>
+
+              <details>
+                <summary>안내소에서 대신 찍어 드립니다 (휴대폰이 없어도)</summary>
+                <div class="body">
+                  <p>원도심·경천섬·함창 안내소에 직원이 있습니다. 직원이 발급한 대리 코드는 <b>안내소 직원 화면에서만</b> 입력할 수 있으며, 참가자 화면에는 번호 입력칸이 없습니다. 일반 화면에서 번호를 넣어 스탬프를 찍는 셀프 체크는 막혀 있습니다.</p>
+                  <p>휴대폰이 없어도 안내소에서 참가 등록과 인증을 마칠 수 있습니다.</p>
+                </div>
+              </details>
+
+              <details>
+                <summary>글씨가 작으면 — 큰 글씨로 보기</summary>
+                <div class="body">
+                  화면의 글씨를 키워 드립니다. 위의 ‘글씨 크게’ 버튼과 같은 기능이며, 스탬프·버튼도 함께 커집니다.
+                  <div class="row"><button type="button" class="pbtn ghost" id="bigToggle2">글씨 크게</button></div>
+                </div>
+              </details>
+
+              <details>
+                <summary>이 화면의 개인정보 처리</summary>
+                <div class="body">
+                  프로토타입은 전화번호·위치를 받지 않으며, 인증한 스탬프 상태만 이 브라우저 탭에 임시로 저장합니다. 실제 운영에서는 ①전화번호는 선택 ②위치는 QR을 찍은 그 순간만 ③보관 90일 ④미동의 시 익명 참여를 적용합니다.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-wide">
+          <p class="list-label">5. 운영자가 보는 화면</p>
+          <div class="card" style="margin-bottom:0">
+            <div class="live"><span class="dot" aria-hidden="true"></span>실시간 · 15:40 기준 (데모 예시)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>거점</th><th>현재 인원</th><th>평균 체류</th><th>상태</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>원도심</td><td class="num">7,120</td><td class="num">1시간 24분</td><td><span class="tag warn">혼잡</span></td></tr>
+                  <tr><td>경천섬</td><td class="num">4,380</td><td class="num">1시간 46분</td><td><span class="tag">보통</span></td></tr>
+                  <tr><td>함창</td><td class="num">2,910</td><td class="num">2시간 02분</td><td><span class="tag">여유</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="demo-note">
+              이 숫자 하나로 셔틀을 재배차하고, 입장을 늦추고, 다음 해 프로그램을 고칩니다. 종이 스탬프에서는 남지 않던 값입니다.
+              표의 수치는 화면 구성을 위한 예시입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="demo-note" style="margin-top:14px">
+        실제 QR 검증·위치 인증·리워드 정산은 구현 전입니다. 화면 구성과 흐름 검증용 프로토타입이며, 완주 코드와 리워드는 데모입니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="how-section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">현장 인증 · 어뷰징 방지</p>
+        <h2 id="how-title">QR 한 장이 한 거점만 엽니다.</h2>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <span class="n">01</span>
+          <h3>거점별 고유 QR</h3>
+          <p>거점마다 주소가 다른 QR을 두고, 하나의 QR은 해당 1칸만 엽니다. 화면의 스탬프 카드는 눌러도 반응하지 않습니다.</p>
+        </div>
+        <div class="principle">
+          <span class="n">02</span>
+          <h3>회전 · 서명 토큰</h3>
+          <p>운영에서는 서버가 발급·검증하는 짧은 만료의 서명 토큰을 씁니다. QR 주소를 저장하거나 복사해도 시간이 지나면 무효가 됩니다.</p>
+        </div>
+        <div class="principle">
+          <span class="n">03</span>
+          <h3>이동시간 · 위치 검증</h3>
+          <p>거점 간 최소 이동시간과 QR을 찍은 순간의 GPS를 대조합니다. 짧은 시간에 떨어진 거점을 원격으로 완주할 수 없습니다.</p>
+        </div>
+        <div class="principle">
+          <span class="n">04</span>
+          <h3>안내소 대리 코드</h3>
+          <p>휴대폰이 없거나 QR이 어려우면 안내소 직원이 현장에서 대리 인증합니다. 참가자 화면에는 임의 번호를 넣는 입력칸을 두지 않습니다.</p>
+        </div>
+      </div>
+      <p class="proto-note">
+        이 페이지는 제안용 프로토타입입니다. 아래 심사위원용 링크는 화면 검증을 위한 고정 데모 토큰이며, 실제 운영에서는 서버 검증 · 회전 토큰 · 이동시간/GPS 검증으로 교체합니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="judge-wrap" aria-label="심사위원용 테스트">
+    <div class="container">
+      <details class="judge-box" id="judgeBox">
+        <summary>심사위원용 — 현장 QR 스캔 시뮬레이션 (테스트 전용)</summary>
+        <div class="body">
+          <p><b>일반 참가자 화면이 아닙니다.</b> 발표·심사에서 현장 QR을 찍은 것처럼 테스트하는 링크입니다. 아래 링크 하나를 누르면 해당 거점 1칸만 인증되고, 나머지는 잠긴 상태로 남습니다.</p>
+          <ul class="judge-links">
+            <li><a href="pass.html?qr=spot1_d66e223d" data-judge="spot1">① 원도심 · 천일의 방 QR 스캔 시뮬레이션<small>pass.html?qr=spot1_… · 원도심 1칸만 인증</small></a></li>
+            <li><a href="pass.html?qr=spot3_d46e1f17" data-judge="spot3">② 경천섬 · 거대 감 QR 스캔 시뮬레이션<small>pass.html?qr=spot3_… · 경천섬 1칸만 인증</small></a></li>
+          </ul>
+          <p class="hint">같은 브라우저 탭에서는 인증한 스탬프가 유지됩니다. 다시 잠긴 상태부터 보려면 아래 초기화를 누르세요.</p>
+          <button type="button" class="pbtn ghost small" id="resetPass">심사용 체험 초기화</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-brand">상주 호감 페스티벌 · 호감패스</div>
+    <p>상주시 대표축제 대국민 아이디어 공모전 출품 제안 프로토타입 · 열매스튜디오 · 2026. 12. 17.</p>
+    <p>상주시 공식 발표가 아닙니다. 실제 QR 검증·위치 인증·리워드 정산은 구현 전이며, 화면 구성과 흐름 검증용입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ───────────── 호감패스 — 현장 QR 전용 ───────────── */
+  var SPOTS = {
+    spot1:{mark:'덕', name:'원도심 · 천일의 방'},
+    spot2:{mark:'시', name:'원도심 · 야시장'},
+    spot3:{mark:'감', name:'경천섬 · 거대 감'},
+    spot4:{mark:'물', name:'경천섬 · 수변 산책'},
+    spot5:{mark:'실', name:'함창 · 명주 직조'},
+    spot6:{mark:'손', name:'함창 · 감물염색'}
+  };
+  var STORAGE_KEY = 'hogamPassStampsV2';
+  var total = 6;
+  var state = {};
+
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+    if(Array.isArray(saved)){
+      saved.forEach(function(id){ if(SPOTS[id]) state[id] = true; });
+    }
+  } catch (e) {}
+
+  function saveState(){
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.keys(state))); } catch (e) {}
+  }
+
+  /* 프로토타입용 고정 데모 서명. 실제 운영은 서버가 발급·검증하는 회전 토큰으로 교체한다. */
+  function demoSign(id){
+    var input = 'sangju-hogam-demo-v1:' + id;
+    var h = 2166136261;
+    for(var i = 0; i < input.length; i++){
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var hex = (h >>> 0).toString(16);
+    while(hex.length < 8) hex = '0' + hex;
+    return hex;
+  }
+
+  function verifyToken(qr){
+    if(typeof qr !== 'string') return null;
+    var parts = qr.split('_');
+    if(parts.length !== 2) return null;
+    var id = parts[0];
+    if(!SPOTS[id]) return null;
+    if(parts[1] !== demoSign(id)) return null;
+    return id;
+  }
+
+  var cnt = document.getElementById('cnt');
+  var bar = document.getElementById('bar');
+  var reward = document.getElementById('reward');
+  var codeEl = document.getElementById('code');
+  var passApp = document.getElementById('passApp');
+
+  function renderPass(animateId){
+    var done = 0;
+    Object.keys(SPOTS).forEach(function(id){
+      var el = document.querySelector('.stamp[data-id="' + id + '"]');
+      if(!el) return;
+      var req = el.querySelector('.qrreq');
+      var mark = el.querySelector('.t');
+      if(state[id]){
+        done++;
+        el.classList.add('done');
+        el.classList.remove('locked');
+        el.setAttribute('aria-label', SPOTS[id].name + ' — 인증 완료');
+        mark.textContent = '✓';
+        if(req) req.style.display = 'none';
+        if(animateId === id){
+          var pop = el.querySelector('.pop');
+          if(pop){
+            pop.classList.remove('go');
+            void pop.offsetWidth;
+            pop.classList.add('go');
+            setTimeout(function(){ pop.classList.remove('go'); }, 560);
+          }
+        }
+      } else {
+        el.classList.remove('done');
+        el.classList.add('locked');
+        el.setAttribute('aria-label', SPOTS[id].name + ' — 현장 QR 인증 필요');
+        mark.textContent = SPOTS[id].mark;
+        if(req) req.style.display = '';
+      }
+    });
+
+    cnt.textContent = done;
+    bar.style.width = (done / total * 100) + '%';
+    if(done >= total){
+      var n = Math.floor(1000 + Math.random() * 8999);
+      codeEl.textContent = 'SJ-' + String(n).slice(0, 4) + '-0721';
+      reward.classList.add('on');
+    } else {
+      reward.classList.remove('on');
+    }
+  }
+
+  var gate = document.getElementById('gateBanner');
+  var gateIcon = document.getElementById('gateIcon');
+  var gateTitle = document.getElementById('gateTitle');
+  var gateDesc = document.getElementById('gateDesc');
+
+  function setGate(kind, title, desc){
+    gate.classList.remove('ok', 'error');
+    if(kind === 'ok') gate.classList.add('ok');
+    if(kind === 'error') gate.classList.add('error');
+    gateIcon.textContent = kind === 'ok' ? '✓' : (kind === 'error' ? '!' : '▣');
+    gateTitle.textContent = title;
+    gateDesc.textContent = desc;
+  }
+
+  var query = '';
+  try { query = new URLSearchParams(window.location.search).get('qr'); } catch (e) {}
+
+  var animated = null;
+  if(query !== null){
+    var spotId = verifyToken(query);
+    if(!spotId){
+      setGate('error', 'QR 인증 실패', '유효하지 않거나 만료된 현장 QR입니다. 거점에 설치된 QR을 다시 스캔해 주세요.');
+    } else if(state[spotId]){
+      setGate('ok', '이미 인증된 거점입니다', SPOTS[spotId].name + ' — 이 거점의 스탬프는 이미 찍혀 있습니다. 다른 거점의 QR을 스캔해 주세요.');
+    } else {
+      state[spotId] = true;
+      saveState();
+      animated = spotId;
+      setGate('ok', '현장 인증 완료 — ' + SPOTS[spotId].name, '이 주소의 QR은 이 1개 거점만 엽니다. 다음 거점의 QR을 스캔해 주세요.');
+    }
+    try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) {}
+  } else {
+    var savedCount = Object.keys(state).length;
+    if(savedCount >= total){
+      setGate('ok', '완주 완료', '6개 거점을 모두 인증했습니다. 완주 코드를 확인해 주세요.');
+    } else if(savedCount > 0){
+      setGate('locked', '일반 접속 — 남은 스탬프 잠김', '이미 ' + savedCount + '개 인증됨 · 나머지는 현장 거점 QR로만 열립니다');
+    }
+  }
+  renderPass(animated);
+
+  /* 초기화 (심사용) */
+  document.getElementById('resetPass').addEventListener('click', function(){
+    state = {};
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) {}
+    renderPass(null);
+    setGate('locked', '일반 접속 — 스탬프 잠김', '현장 거점 QR 스캔 전용 · 웹 화면 셀프 체크 불가');
+  });
+
+  /* 오디오 미션 — 음성 합성으로 재생 (파일 없이 동작) */
+  var audioState = document.getElementById('audioState');
+  document.querySelectorAll('[data-audio]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-audio');
+      if(!('speechSynthesis' in window)){
+        audioState.textContent = '이 브라우저는 음성 재생을 지원하지 않습니다. 실제 운영은 오디오 파일로 재생합니다.';
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
+      audioState.textContent = '재생 중 — 실제 운영에서는 로컬 보이스 녹음(60~90초)이 재생됩니다.';
+      u.onend = function(){ audioState.textContent = '재생 완료.'; };
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  /* 1분 감 깎기 미니 게임 */
+  var rec = document.getElementById('rec'), gameState = document.getElementById('gameState');
+  document.getElementById('playGame').addEventListener('click', function(){
+    var v = (2 + Math.random() * 4.4);
+    var best = parseFloat(rec.textContent);
+    if(v > best){ rec.textContent = v.toFixed(1) + 'm'; gameState.textContent = '오늘 최고 기록을 세웠습니다. 인증서가 발급됩니다.'; }
+    else { gameState.textContent = '기록 ' + v.toFixed(1) + 'm — 오늘 최고는 ' + rec.textContent + '입니다.'; }
+  });
+
+  /* 가족 등록 */
+  document.getElementById('family').addEventListener('click', function(){
+    document.getElementById('familyState').textContent = '5명 등록됨(예시). 스탬프는 인원만큼 각각 찍힙니다.';
+  });
+
+  /* 완주 카드 저장 (데모) */
+  document.getElementById('share').addEventListener('click', function(){
+    var b = this;
+    b.textContent = '저장했습니다 (예시)';
+    setTimeout(function(){ b.textContent = '완주 카드 저장'; }, 1600);
+  });
+
+  /* 큰 글씨 토글 */
+  var big1 = document.getElementById('bigToggle');
+  var big2 = document.getElementById('bigToggle2');
+  function setBig(on){
+    passApp.classList.toggle('big', on);
+    [big1, big2].forEach(function(b){
+      if(!b) return;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '기본 글씨' : '글씨 크게';
+    });
+  }
+  if(big1) big1.addEventListener('click', function(){ setBig(!passApp.classList.contains('big')); });
+  if(big2) big2.addEventListener('click', function(){ setBig(!passApp.classList.contains('big')); });
+})();
+</script>
+</body>
+</html>
