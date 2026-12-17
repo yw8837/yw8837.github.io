@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상주 호감 페스티벌 — 호감패스 · 말리는 시간이 맛이 된다</title>
+<meta name="description" content="상주 호감 페스티벌(2027. 10. 29~31) 제안 프로토타입. 말리는 축제, 2+1 거점, 호감패스 QR 스탬프 체험, 시민·방문자 아이디어 건의.">
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:title" content="상주 호감 페스티벌 — 말리는 시간이 맛이 된다">
+<meta property="og:description" content="호감패스 QR 스탬프 체험과 시민·방문자 의견 건의. 상주시 대표축제 공모전 제안 프로토타입.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yw8837.github.io/sangju-hogam/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F7F5F0'/%3E%3Ccircle cx='32' cy='37' r='19' fill='%23E4572E'/%3E%3Crect x='29' y='10' width='6' height='11' fill='%231A1A1A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --orange:#E4572E;      /* 감물 주황 */
+    --paper:#F7F5F0;       /* 한지 · 순백 */
+    --ink:#1A1A1A;         /* 먹 */
+    --line:rgba(26,26,26,.16);
+    --muted:rgba(26,26,26,.66);
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--sans);line-height:1.62;font-size:16px;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:inherit}
+  svg{display:block;max-width:100%}
+  ::selection{background:var(--orange);color:var(--ink)}
+  .container{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ── 상단 안내 · 헤더 ───────────────────────── */
+  .notice{background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5;padding:8px 16px;text-align:center;letter-spacing:.01em}
+  .notice b{color:var(--orange);font-weight:700;margin-right:6px}
+  .site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-mark{width:20px;height:20px;background:var(--orange);position:relative;flex:0 0 20px}
+  .brand-mark::after{content:"";position:absolute;left:8px;top:-5px;width:4px;height:6px;background:var(--ink)}
+  .brand small{font-weight:500;font-size:11px;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .nav{display:flex;gap:22px}
+  .nav a{font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+  .nav a:hover,.nav a:focus-visible{border-bottom-color:var(--orange);outline:none}
+
+  /* ── 히어로 ──────────────────────────────────── */
+  .hero{padding:68px 0 46px;border-bottom:1px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:center}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.05em;margin:0 0 16px}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(42px,7.2vw,82px);line-height:1.03;letter-spacing:-.035em;margin:0}
+  h1 .em{color:var(--orange)}
+  .hero-en{font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--muted);margin-top:14px}
+  .hero-tag{font-family:var(--serif);font-size:clamp(22px,2.7vw,31px);font-weight:700;letter-spacing:-.02em;margin:26px 0 12px}
+  .hero-lead{font-size:16.5px;color:var(--muted);max-width:560px;margin:0}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;
+    padding:13px 20px;border:1px solid var(--ink);border-radius:2px;
+    background:var(--ink);color:var(--paper);cursor:pointer;white-space:nowrap;
+    transition:background .15s ease,color .15s ease;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--ink);outline:none}
+  .btn.alt{background:transparent;color:var(--ink)}
+  .btn.alt:hover,.btn.alt:focus-visible{background:var(--ink);color:var(--paper)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .hero-art{width:100%;max-width:430px;margin:0 auto}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:56px}
+  .stat{border-right:1px solid var(--line);padding:24px 22px 2px}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:var(--serif);font-weight:800;font-size:clamp(40px,5.6vw,68px);line-height:1;color:var(--orange);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat .num small{font-size:.4em;margin-left:3px;letter-spacing:0}
+  .stat .lbl{font-size:14px;font-weight:700;margin-top:10px}
+  .stat .src{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:keep-all}
+  .stats-note{font-size:11.5px;color:var(--muted);margin:14px 0 0}
+
+  /* ── 공통 섹션 ───────────────────────────────── */
+  section[id]{scroll-margin-top:72px}
+  .section{padding:90px 0;border-bottom:1px solid var(--ink)}
+  .section.dark{background:var(--ink);color:var(--paper)}
+  .section-head{max-width:780px;margin-bottom:44px}
+  h2{font-family:var(--serif);font-weight:800;font-size:clamp(28px,4.2vw,44px);line-height:1.16;letter-spacing:-.03em;margin:0}
+  .lead{font-size:16.5px;color:var(--muted);margin:18px 0 0;max-width:700px}
+  .dark .lead{color:rgba(247,245,240,.72)}
+  .section.dark .eyebrow{color:var(--orange)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+  .grid3 .cell{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px 22px 28px}
+  .cell .k{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:.06em}
+  .cell h3{font-size:19px;margin:10px 0 8px;letter-spacing:-.02em;line-height:1.32}
+  .cell p{font-size:14.5px;color:var(--muted);margin:0}
+  .dark .grid3{border-color:rgba(247,245,240,.3)}
+  .dark .grid3 .cell{border-color:rgba(247,245,240,.3)}
+  .dark .cell p{color:rgba(247,245,240,.72)}
+
+  .linkbox{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;margin-top:36px;border:1px solid var(--ink);padding:26px}
+  .linkbox .badge{display:inline-block;font-size:12px;font-weight:800;background:var(--orange);color:var(--ink);padding:4px 9px;white-space:nowrap;letter-spacing:.02em}
+  .linkbox h3{font-family:var(--serif);font-size:24px;letter-spacing:-.02em;line-height:1.3;margin:0 0 8px}
+  .linkbox p{margin:0;color:var(--muted);font-size:15px}
+
+  /* ── 왜 QR인가 (다크) ─────────────────────────── */
+  .compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(247,245,240,.32)}
+  .compare > div{padding:28px 26px}
+  .compare > div + div{border-left:1px solid rgba(247,245,240,.32)}
+  .compare h3{font-size:12.5px;letter-spacing:.09em;font-weight:800;margin:0 0 14px;color:rgba(247,245,240,.55)}
+  .compare .new h3{color:var(--orange)}
+  .compare ul{list-style:none;margin:0;padding:0}
+  .compare li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid rgba(247,245,240,.14);font-size:14.5px}
+  .compare li:last-child{border-bottom:0}
+  .compare .old li{color:rgba(247,245,240,.58)}
+  .compare .old li::before{content:"−";position:absolute;left:0;top:10px;color:rgba(247,245,240,.45)}
+  .compare .new li{color:var(--paper);font-weight:600}
+  .compare .new li::before{content:"+";position:absolute;left:0;top:10px;color:var(--orange);font-weight:800}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+  .principle{border-top:2px solid var(--orange);padding-top:12px}
+  .principle b{display:block;font-size:14px}
+  .principle span{font-size:12.5px;color:rgba(247,245,240,.66)}
+
+  /* ── 거점 · 프로그램 ─────────────────────────── */
+  .places{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .place{border:1px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column}
+  .place .topline{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--muted)}
+  .place .letter{font-family:var(--serif);color:var(--orange);font-size:15px;font-weight:800}
+  .place h3{font-family:var(--serif);font-size:25px;letter-spacing:-.02em;margin:14px 0 2px;line-height:1.2}
+  .place .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .place p{font-size:14px;color:var(--muted);margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .tagx{font-size:12px;border:1px solid var(--line);padding:3px 8px;color:var(--ink)}
+  .rhythm{margin-top:28px}
+
+  /* ── 호감패스 체험 ───────────────────────────── */
+  .pass-shell{margin-top:8px}
+  .pass-app{border:1px solid var(--ink);background:var(--paper);padding:22px;font-size:16px}
+  .pass-app.big{font-size:19px}
+  .pass-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+  .pass-head h3{font-family:var(--serif);font-size:1.5em;line-height:1.2;letter-spacing:-.02em;margin:0}
+  .pass-head p{font-size:.78em;color:var(--muted);margin:6px 0 0;max-width:520px}
+  .pass-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .pass-col{min-width:0}
+  .progress{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .bar{flex:1;height:8px;background:rgba(26,26,26,.13);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .35s ease}
+  .pcount{font-size:.78em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .list-label{font-size:.7em;letter-spacing:.09em;color:var(--orange);font-weight:800;margin:0 0 8px}
+  .site{border:1px solid var(--line);margin-bottom:12px}
+  .site .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px 8px}
+  .site .name{font-weight:800;font-size:.95em;line-height:1.35}
+  .site .name small{display:block;font-weight:500;font-size:.76em;color:var(--muted);margin-top:2px}
+  .site .dist{font-size:.72em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stamps{display:flex;gap:8px;padding:0 14px 14px}
+  .stamp{
+    flex:1;aspect-ratio:1/1;border:1px dashed rgba(26,26,26,.36);background:transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    font-size:.7em;line-height:1.25;color:var(--muted);cursor:pointer;position:relative;overflow:hidden;
+    text-align:center;padding:4px;user-select:none;
+    transition:transform .12s ease,border-color .2s ease;
+  }
+  .stamp:active{transform:scale(.97)}
+  .stamp .t{font-size:1.5em;line-height:1;font-family:var(--serif);font-weight:800;color:var(--ink)}
+  .stamp.done{border:1px solid var(--ink);background:var(--orange);color:var(--ink);border-style:solid}
+  .stamp.done .t{font-size:1.6em;color:var(--ink)}
+  .stamp .pop{position:absolute;inset:0;background:var(--orange);opacity:0;pointer-events:none}
+  .stamp .pop.go{animation:pop .5s ease-out}
+  @keyframes pop{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+  .hint{font-size:.74em;color:var(--muted);margin:8px 0 0;min-height:1.2em}
+  .reward{border:1px solid var(--orange);padding:16px;margin-bottom:14px;display:none}
+  .reward.on{display:block}
+  .reward h3{margin:0 0 4px;font-size:1.05em;color:var(--orange);font-family:var(--serif)}
+  .reward p{margin:0;font-size:.82em;color:var(--muted)}
+  .code{margin-top:10px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:12px 0;font-size:1.35em;letter-spacing:.16em;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+  .eff{display:flex;gap:12px;margin-top:10px;font-size:.72em;color:var(--muted)}
+  .eff b{display:block;font-size:1.35em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .card{border:1px solid var(--line);padding:16px;margin-bottom:14px}
+  .card h3{margin:0 0 4px;font-size:.98em;line-height:1.35}
+  .card p{margin:0;font-size:.8em;color:var(--muted)}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .pbtn{font:inherit;font-size:.8em;font-weight:700;padding:9px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px;line-height:1.3}
+  .pbtn.ghost{background:transparent;color:var(--ink)}
+  .pbtn.small{font-size:.72em;padding:6px 10px}
+  .pbtn:hover,.pbtn:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--ink);outline:none}
+  .pbtn.ghost:hover,.pbtn.ghost:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .pbtn[disabled]{opacity:.4;cursor:default}
+  details{border:1px solid var(--line);margin-bottom:10px}
+  summary{padding:12px 14px;font-size:.85em;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-weight:600}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 14px 14px;font-size:.8em;color:var(--muted)}
+  details .body p{margin:0}
+  .rep-input{font:inherit;font-size:1em;padding:9px;border:1px solid var(--ink);width:100%;background:transparent;letter-spacing:.24em;text-align:center;border-radius:0;color:var(--ink)}
+  .pass-wide{margin-top:24px}
+  .live{display:flex;align-items:center;gap:6px;font-size:.72em;color:var(--orange);font-weight:800;margin-bottom:8px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.82em}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:.8em;color:var(--muted);font-weight:700;letter-spacing:.03em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:.85em;padding:1px 7px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+  .tag.warn{border-color:var(--orange);color:var(--orange)}
+  .demo-note{font-size:.72em;color:var(--muted);margin:10px 0 0}
+
+  /* ── 의견 건의 ───────────────────────────────── */
+  .voice-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:40px;align-items:start}
+  .voice-side h3{font-family:var(--serif);font-size:21px;margin:0 0 10px;letter-spacing:-.02em}
+  .voice-side p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+  .voice-list{list-style:none;padding:0;margin:0 0 20px}
+  .voice-list li{font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .voice-list li b{display:inline-block;min-width:26px;color:var(--orange);font-family:var(--serif)}
+  .voice-meta{font-size:12.5px;color:var(--muted);border-top:1px solid var(--ink);padding-top:12px;line-height:1.7}
+  .voice-meta a{color:var(--ink);font-weight:600}
+  .voice-form{border:1px solid var(--ink);padding:28px;background:var(--paper)}
+  .fgroup{border:0;padding:0;margin:0 0 24px;min-width:0}
+  .legend{font-size:15px;font-weight:800;display:block;padding:0;margin-bottom:4px;line-height:1.45}
+  .req{color:var(--orange);margin-left:4px}
+  .fdesc{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;display:inline-flex}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .opt span{display:inline-block;padding:9px 13px;border:1px solid var(--ink);font-size:13.5px;font-weight:600;line-height:1.35;cursor:pointer;background:transparent;border-radius:2px}
+  .opt span small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .opt input:checked + span{background:var(--ink);color:var(--paper)}
+  .opt input:checked + span small{color:rgba(247,245,240,.72)}
+  .opt input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
+  .opt.wide{display:flex}
+  .opt.wide span{flex:1}
+  textarea,.txt{font:inherit;font-size:15px;width:100%;padding:11px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
+  textarea{min-height:122px;line-height:1.6;resize:vertical}
+  textarea::placeholder,.txt::placeholder{color:rgba(26,26,26,.42)}
+  textarea:focus,.txt:focus{outline:2px solid var(--orange);outline-offset:1px}
+  .form-err{border-left:3px solid var(--orange);padding:2px 0 2px 10px;font-size:13px;font-weight:700;min-height:0;margin:0 0 14px;display:none}
+  .form-err.on{display:block}
+  .form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .form-actions .btn{flex:1;min-width:180px}
+  .form-privacy{font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.65}
+  .form-status{display:none;border:1px solid var(--ink);border-left:4px solid var(--orange);padding:20px;margin-top:16px}
+  .form-status.on{display:block}
+  .form-status h3{font-family:var(--serif);font-size:21px;margin:0 0 6px}
+  .form-status p{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .gform-sink{display:none;width:0;height:0;border:0}
+
+  /* ── 푸터 ────────────────────────────────────── */
+  footer{padding:44px 0 60px;font-size:12.5px;color:var(--muted)}
+  .foot-brand{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+  footer p{margin:4px 0;line-height:1.75}
+
+  /* ── 반응형 ──────────────────────────────────── */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-art{max-width:380px}
+    .grid3,.places{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .compare > div + div{border-left:0;border-top:1px solid rgba(247,245,240,.32)}
+    .principles{grid-template-columns:repeat(2,1fr)}
+    .pass-grid{grid-template-columns:1fr;gap:16px}
+    .voice-grid{grid-template-columns:1fr;gap:26px}
+  }
+  @media (max-width:720px){
+    .nav{gap:14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{font-size:12.5px}
+    .brand small{display:none}
+  }
+  @media (max-width:560px){
+    .container{padding:0 18px}
+    .hero{padding:46px 0 34px}
+    .section{padding:64px 0}
+    .stats{margin-top:40px}
+    .stat{padding:16px 10px 2px}
+    .stat .num{font-size:36px}
+    .stat .lbl{font-size:12px;margin-top:8px}
+    .stat .src{display:none}
+    .linkbox{grid-template-columns:1fr;gap:12px;padding:20px}
+    .pass-app{padding:16px}
+    .pass-head{flex-direction:column}
+    .voice-form{padding:20px 16px}
+    .foot-brand{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="notice"><b>제안 프로토타입</b> 상주시 대표축제 대국민 아이디어 공모전 출품 제안용입니다 · 상주시 공식 발표가 아닙니다</div>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="#top" aria-label="상주 호감 페스티벌 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>호감패스</span><small>상주 호감 페스티벌</small>
+    </a>
+    <nav class="nav" aria-label="페이지 안내">
+      <a href="#festival">축제 소개</a>
+      <a href="#data">왜 QR</a>
+      <a href="#places">거점·프로그램</a>
+      <a href="#pass">호감패스 체험</a>
+      <a href="#voice">의견 건의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 히어로 ───────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">상주 호감 페스티벌 · 2027. 10. 29. 금 – 10. 31. 일 · 3일</p>
+          <h1 id="hero-title">상주 <span class="em">호감</span><br>페스티벌</h1>
+          <p class="hero-en">SANGJU HOGAM FESTIVAL · THE ART OF WAITING</p>
+          <p class="hero-tag">말리는 시간이 맛이 된다.</p>
+          <p class="hero-lead">
+            상주에 곶감 말고 없습니다. 그런데 그 곶감이 전국의 60%입니다.
+            던지는 축제 대신, 45일 동안 감을 말리는 시간을 축제의 단위로 옮깁니다.
+            750년 된 감나무가 지금도 서 있는 도시, 상주 호감 페스티벌.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#pass">호감패스 체험하기</a>
+            <a class="btn alt" href="#voice">이 축제에 의견 남기기</a>
+          </div>
+        </div>
+        <div>
+          <svg class="hero-art" viewBox="0 0 460 360" role="img" aria-label="덕장에 줄지어 매달린 감 네 개">
+            <line x1="16" y1="54" x2="444" y2="54" stroke="#1A1A1A" stroke-width="2.5"/>
+            <g stroke="#1A1A1A" stroke-width="2">
+              <line x1="86" y1="54" x2="86" y2="118"/>
+              <line x1="186" y1="54" x2="186" y2="146"/>
+              <line x1="286" y1="54" x2="286" y2="104"/>
+              <line x1="382" y1="54" x2="382" y2="138"/>
+            </g>
+            <circle cx="86" cy="158" r="42" fill="#E4572E"/>
+            <circle cx="186" cy="190" r="46" fill="#E4572E"/>
+            <circle cx="286" cy="146" r="40" fill="#E4572E"/>
+            <circle cx="382" cy="180" r="44" fill="#E4572E"/>
+            <g fill="#1A1A1A">
+              <rect x="81" y="112" width="10" height="8"/>
+              <rect x="180" y="140" width="12" height="9"/>
+              <rect x="281" y="102" width="10" height="8"/>
+              <rect x="376" y="132" width="12" height="9"/>
+              <ellipse cx="103" cy="126" rx="12" ry="4" transform="rotate(-28 103 126)"/>
+              <ellipse cx="165" cy="152" rx="13" ry="4" transform="rotate(26 165 152)"/>
+              <ellipse cx="301" cy="114" rx="12" ry="4" transform="rotate(-24 301 114)"/>
+              <ellipse cx="362" cy="146" rx="13" ry="4" transform="rotate(28 362 146)"/>
+            </g>
+            <line x1="16" y1="322" x2="444" y2="322" stroke="#1A1A1A" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats" role="list" aria-label="상주 3대 핵심 숫자">
+        <div class="stat" role="listitem">
+          <div class="num">60<small>%</small></div>
+          <div class="lbl">전국 곶감 생산 비중</div>
+          <div class="src">상주시 농업기술센터 · 곶감특구 안내</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num">750<small>년</small></div>
+          <div class="lbl">상주에서 가장 오래된 감나무</div>
+          <div class="src">한국일보 2022. 1. 10.</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num">45<small>일</small></div>
+          <div class="lbl">반건시 천일건조 기간 (건시 60일)</div>
+          <div class="src">한겨레 2019. 11. 18.</div>
+        </div>
+      </div>
+      <p class="stats-note">출처를 함께 적었습니다. 60%는 “이상”, 45일은 반건시 기준이며 건시는 60일입니다.</p>
+    </div>
+  </section>
+
+  <!-- ── 01 축제 소개 ─────────────────────────── -->
+  <section class="section" id="festival" aria-labelledby="festival-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">01 — 축제 소개</p>
+        <h2 id="festival-title">축제가 파는 것은 감이 아니라,<br>기다리는 시간입니다</h2>
+        <p class="lead">
+          “말리는 축제”는 곶감의 천일건조 공정을 축제의 축으로 삼습니다.
+          상주 곳곳의 덕장과 명주 마을, 강변 정원이 3일 동안 무대가 됩니다.
+          빠르게 지나가는 놀이 대신, 손으로 하고 기다리는 일을 콘텐츠로 만듭니다.
+        </p>
+      </div>
+
+      <div class="grid3">
+        <div class="cell">
+          <div class="k">말리는 축제</div>
+          <h3>45일의 공정을 무대로</h3>
+          <p>
+            감을 거는 일은 손이 가고, 기다리는 일은 시간이 갑니다.
+            덕장에 불이 들어오는 <b>천일의 방</b>, 감 거는 사람의 하루를 담은 <b>45일의 소리</b>,
+            껍질을 끊지 않고 길게 깎는 <b>1분 감 깎기</b> — 모두 상주의 공정에서 나온 콘텐츠입니다.
+          </p>
+        </div>
+        <div class="cell">
+          <div class="k">낮 · 밤 · 365일</div>
+          <h3>3일이 끝나도 남는 축제</h3>
+          <p>
+            낮에는 덕장과 체험, 밤에는 야시장과 도심 술래잡기, 축제가 끝난 뒤에도
+            상설 캐릭터 스토어와 곶감·명주 판매가 이어집니다.
+            축제 기간을 3일로 두되, 지역 상권과 농가에 닿는 기간은 일 년 내내 둡니다.
+          </p>
+        </div>
+        <div class="cell">
+          <div class="k">2+1 거점 · 순환 셔틀</div>
+          <h3>넓은 상주를 3일로 좁히는 장치</h3>
+          <p>
+            원도심·경천섬·함창 세 곳을 한 장의 <b>호감패스</b>로 잇습니다.
+            시청에서 0.4km의 원도심, 셔틀로 28분 거리 경천섬, 36분 거리 함창까지
+            순환 셔틀이 오갑니다. 면적 1,254.8㎢, 인구 88,464명(2026. 11. 주민등록)의 도시에서
+            거점을 나누고 셔틀로 묶는 것이 이 축제의 동선 전략입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="linkbox">
+        <span class="badge">2027 연계</span>
+        <div>
+          <h3>정원박람회가 끝난 다음 주, 같은 경천섬에서</h3>
+          <p>
+            2027년 10월, 경천섬 일원에서 ‘2027 대한민국 상주 정원박람회 — 삼백, 정원이 되다’가 열립니다.
+            대표축제는 박람회 폐막 직후 3일을 잡아, 박람회 시설과 조명을 그대로 이어받습니다.
+            새로 짓는 시설을 줄이고, 이미 온 사람이 남는 구조입니다.
+            정원박람회 확정 일정에 맞춰 개막일과 폐막 접합을 조정합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 왜 QR인가 ──────────────────────────── -->
+  <section class="section dark" id="data" aria-labelledby="data-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">02 — 왜 QR인가</p>
+        <h2 id="data-title">종이 스탬프는 찍고 끝나지만,<br>QR은 데이터를 남깁니다</h2>
+        <p class="lead">
+          상주시는 이미 포토존 인증샷과 해시태그 이벤트를 운영합니다.
+          호감패스는 그 이벤트를 데이터로 바꾸는 일입니다.
+          설치할 앱도, 가입할 계정도 없습니다. QR을 찍으면 열리는 한 장의 웹입니다.
+        </p>
+      </div>
+
+      <div class="compare">
+        <div class="old">
+          <h3>종이 스탬프</h3>
+          <ul>
+            <li>접수 건수만 남습니다</li>
+            <li>사람이 어디서 어디로 움직였는지 모릅니다</li>
+            <li>어느 거점이 언제 붐비는지 모릅니다</li>
+            <li>다음 해 프로그램을 고칠 근거가 없습니다</li>
+            <li>리플렛·인쇄물이 해마다 쌓입니다</li>
+          </ul>
+        </div>
+        <div class="new">
+          <h3>호감패스 (무설치 QR)</h3>
+          <ul>
+            <li>거점·시각·체류 시간이 함께 쌓입니다</li>
+            <li>원도심 → 경천섬 → 함창 동선이 보입니다</li>
+            <li>15:40 원도심 혼잡을 실시간으로 봅니다</li>
+            <li>셔틀 재배차·입장 조절·다음 해 설계의 근거가 됩니다</li>
+            <li>종이 리플렛 4,000매 상당을 줄입니다</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid3" style="margin-top:36px">
+        <div class="cell">
+          <div class="k">현장 운영 ①</div>
+          <h3>셔틀 재배차</h3>
+          <p>원도심이 붐비는 시각을 알면, 그때 경천섬·함창 순환 셔틀을 늘립니다. 배차 간격을 감이 아니라 숫자로 정합니다.</p>
+        </div>
+        <div class="cell">
+          <div class="k">현장 운영 ②</div>
+          <h3>체류 시간</h3>
+          <p>원도심 1시간 24분, 함창 2시간 02분. 어느 거점에 야간 콘텐츠를 두고 입장을 늦출지가 숫자로 정해집니다.</p>
+        </div>
+        <div class="cell">
+          <div class="k">다음 해 설계</div>
+          <h3>3일이 연차 데이터가 됩니다</h3>
+          <p>3일 동안의 동선·체류·소비가 2027 시범 → 2028 확장 → 2029 국제의 기초 데이터가 됩니다. 해마다 같은 축제를 더 잘 만듭니다.</p>
+        </div>
+      </div>
+
+      <div class="principles" aria-label="개인정보 원칙">
+        <div class="principle"><b>전화번호는 선택</b><span>남기지 않아도 참여됩니다</span></div>
+        <div class="principle"><b>위치는 QR을 찍은 순간만</b><span>상시 위치 추적 없음</span></div>
+        <div class="principle"><b>보관 90일</b><span>이후 통계만 남기고 파기</span></div>
+        <div class="principle"><b>동의하지 않아도 익명 참여</b><span>참여 기회는 그대로</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 거점·프로그램 ──────────────────────── -->
+  <section class="section" id="places" aria-labelledby="places-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">03 — 거점과 프로그램</p>
+        <h2 id="places-title">세 거점을 한 장의 패스로 걷습니다</h2>
+        <p class="lead">
+          원도심의 덕장, 경천섬의 정원, 함창의 명주. 세 곳을 각각 다른 결의 축제로 채우고,
+          순환 셔틀과 호감패스로 한 줄로 묶습니다.
+        </p>
+      </div>
+
+      <div class="places">
+        <article class="place">
+          <div class="topline"><span class="letter">A</span><span>시청에서 0.4km</span></div>
+          <h3>원도심 · 덕장</h3>
+          <p class="sub">감영공원 · 중앙시장</p>
+          <p>덕장에 해질녘 불이 들어오고, 관람객 이름표를 단 감이 45일 뒤 ‘느린 배송’으로 집에 도착합니다. 저녁에는 중앙시장 야시장과 도심 술래잡기가 이어집니다.</p>
+          <div class="tags"><span class="tagx">천일의 방</span><span class="tagx">야시장</span><span class="tagx">도심 술래잡기</span></div>
+        </article>
+
+        <article class="place">
+          <div class="topline"><span class="letter">B</span><span>셔틀 28분</span></div>
+          <h3>경천섬 · 정원</h3>
+          <p class="sub">정원박람회장 연계 · 수변 무대</p>
+          <p>2027 정원박람회 시설을 이어받아, 강변에 세운 거대 감과 수변 산책로가 야간까지 이어집니다. 피크닉 존과 수변 안전 데크를 함께 둡니다.</p>
+          <div class="tags"><span class="tagx">거대 감</span><span class="tagx">수변 산책</span><span class="tagx">피크닉</span></div>
+        </article>
+
+        <article class="place">
+          <div class="topline"><span class="letter">C</span><span>셔틀 36분</span></div>
+          <h3>함창 · 명주</h3>
+          <p class="sub">명주테마파크 · 명주마을</p>
+          <p>2026년 12월 11일, 함창 명주마을이 UN Tourism ‘2026 최우수 관광마을’에 선정됐습니다(경북 최초). 명주 직조와 감물염색을 손으로 만지는 거점입니다.</p>
+          <div class="tags"><span class="tagx">명주 직조</span><span class="tagx">감물염색</span><span class="tagx">UN 최우수 관광마을</span></div>
+        </article>
+      </div>
+
+      <div class="grid3 rhythm" aria-label="낮·밤·365일 구성">
+        <div class="cell">
+          <div class="k">낮</div>
+          <h3>손으로 하는 체험</h3>
+          <p>천일의 방 덕장 걷기, 감물염색, 명주 직조, 1분 감 깎기, 오디오 미션 ‘45일의 소리’.</p>
+        </div>
+        <div class="cell">
+          <div class="k">밤</div>
+          <h3>덕장에 불이 들어오면</h3>
+          <p>중앙시장 야시장, 도심 술래잡기, 경천섬 거대 감 야간 점등, 덕장 사운드스케이프.</p>
+        </div>
+        <div class="cell">
+          <div class="k">365일</div>
+          <h3>축제 뒤의 상주</h3>
+          <p>상설 캐릭터 스토어, 곶감·명주 판매, 상주사랑앱 환급 연동, 호감패스 연차 데이터.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 호감패스 체험 ──────────────────────── -->
+  <section class="section" id="pass" aria-labelledby="pass-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">04 — 호감패스 체험</p>
+        <h2 id="pass-title">지금, 호감패스를 걸어 보세요</h2>
+        <p class="lead">
+          무설치 웹, 설치·로그인 없음. 현장 QR을 찍으면 해당 칸이 찍히고, 여기서는 칸을 눌러 체험할 수 있습니다.
+          6칸을 다 채우면 완주 코드와 리워드 화면이 열립니다.
+        </p>
+      </div>
+
+      <div class="pass-shell">
+        <div class="pass-app" id="passApp">
+
+          <div class="pass-head">
+            <div>
+              <h3>호감패스 <span style="color:var(--orange)">6스탬프</span></h3>
+              <p>원도심 · 경천섬 · 함창, 각 거점 2칸. 현장 QR은 이 화면의 스탬프 한 칸을 엽니다.</p>
+            </div>
+            <button type="button" class="pbtn ghost small" id="bigToggle" aria-pressed="false">글씨 크게</button>
+          </div>
+
+          <div class="pass-grid">
+            <div class="pass-col">
+              <div class="progress">
+                <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+                <div class="pcount" id="countLabel"><span id="cnt">0</span> / 6 스탬프</div>
+              </div>
+
+              <p class="list-label">1. 세 곳을 걷는다</p>
+
+              <section class="site">
+                <div class="top">
+                  <div class="name">원도심 · 덕장<small>감영공원 · 중앙시장</small></div>
+                  <div class="dist">시청에서 0.4km</div>
+                </div>
+                <div class="stamps" data-site="원도심">
+                  <div class="stamp" data-id="a1" role="button" tabindex="0" aria-label="원도심 천일의 방 스탬프 찍기"><span class="t">덕</span><span>천일의 방</span><span class="pop"></span></div>
+                  <div class="stamp" data-id="a2" role="button" tabindex="0" aria-label="원도심 야시장 스탬프 찍기"><span class="t">시</span><span>야시장</span><span class="pop"></span></div>
+                </div>
+              </section>
+
+              <section class="site">
+                <div class="top">
+                  <div class="name">경천섬 · 정원<small>정원박람회장 연계</small></div>
+                  <div class="dist">셔틀 28분</div>
+                </div>
+                <div class="stamps" data-site="경천섬">
+                  <div class="stamp" data-id="b1" role="button" tabindex="0" aria-label="경천섬 거대 감 스탬프 찍기"><span class="t">감</span><span>거대 감</span><span class="pop"></span></div>
+                  <div class="stamp" data-id="b2" role="button" tabindex="0" aria-label="경천섬 수변 산책 스탬프 찍기"><span class="t">물</span><span>수변 산책</span><span class="pop"></span></div>
+                </div>
+              </section>
+
+              <section class="site">
+                <div class="top">
+                  <div class="name">함창 · 명주<small>명주테마파크</small></div>
+                  <div class="dist">셔틀 36분</div>
+                </div>
+                <div class="stamps" data-site="함창">
+                  <div class="stamp" data-id="c1" role="button" tabindex="0" aria-label="함창 명주 직조 스탬프 찍기"><span class="t">실</span><span>명주 직조</span><span class="pop"></span></div>
+                  <div class="stamp" data-id="c2" role="button" tabindex="0" aria-label="함창 감물염색 스탬프 찍기"><span class="t">손</span><span>감물염색</span><span class="pop"></span></div>
+                </div>
+              </section>
+
+              <p class="hint">현장 QR을 찍으면 해당 칸이 찍힙니다. (여기서는 칸을 눌러 체험)</p>
+            </div>
+
+            <div class="pass-col">
+              <div class="reward" id="reward" aria-live="polite">
+                <h3>완주했습니다</h3>
+                <p>세 곳을 다 걸었습니다. 상주사랑 지역화폐 5,000원으로 바꿔 드립니다.</p>
+                <div class="code" id="code">SJ-0000-0000</div>
+                <div class="eff">
+                  <div>걸은 거리<b>6.8km</b></div>
+                  <div>머문 시간<b>3시간 52분</b></div>
+                  <div>들른 상점<b>2곳</b></div>
+                </div>
+                <div class="row"><button type="button" class="pbtn ghost" id="share">완주 카드 저장</button></div>
+              </div>
+
+              <p class="list-label">2. 듣는다 — 오디오 미션</p>
+              <div class="card">
+                <h3>45일의 소리 · 외남면 덕장</h3>
+                <p>감을 거는 사람의 하루. 1분 10초.</p>
+                <div class="row">
+                  <button type="button" class="pbtn" data-audio="감을 걸 때는 바람 방향부터 봅니다. 남쪽에서 바람이 불면 뒤집어 겁니다. 사십오 일을 그렇게 뒤집고, 마지막 사흘은 손대지 않습니다. 손대면 상처가 나고, 상처 난 감은 팔 수가 없습니다.">재생</button>
+                  <button type="button" class="pbtn ghost" data-audio="명주는 한 달에 한 자입니다. 실을 뽑고, 삶고, 다시 뽑습니다. 급하면 끊어집니다. 끊어진 실은 이어도 표가 납니다.">명주 장인</button>
+                  <button type="button" class="pbtn ghost" data-audio="여기가 전국에서 자전거가 제일 많은 동네입니다. 십 집 중 일곱 집에 자전거가 있습니다. 1925년에 여기서 전국 자전거 대회를 열었습니다.">자전거 할아버지</button>
+                </div>
+                <p class="hint" id="audioState" aria-live="polite"></p>
+              </div>
+
+              <p class="list-label">3. 손으로 한다</p>
+              <div class="card">
+                <h3>1분 감 깎기</h3>
+                <p>껍질을 끊지 않고 가장 길게. 오늘 기록은 <b id="rec">4.2m</b>입니다.</p>
+                <div class="row"><button type="button" class="pbtn" id="playGame">기록 도전</button></div>
+                <p class="hint" id="gameState" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pass-wide">
+            <p class="list-label">4. QR이 어려우면 — 고령층 대안 3종</p>
+
+            <details>
+              <summary>가족·동행과 함께 (한 기기 5명까지)</summary>
+              <div class="body">
+                어르신 한 분과 가족 네 명이 한 기기로 참여할 수 있습니다. 스탬프는 한 사람씩 찍히고, 완주 리워드는 인원만큼 나갑니다.
+                <div class="row"><button type="button" class="pbtn ghost" id="family">5명으로 등록</button></div>
+                <p class="hint" id="familyState" aria-live="polite"></p>
+              </div>
+            </details>
+
+            <details>
+              <summary>안내소에서 대신 찍어 드립니다 (휴대폰이 없어도)</summary>
+              <div class="body">
+                원도심·경천섬·함창 안내소에 직원이 있습니다. 네 자리 번호를 불러 드리면 그것으로 참여가 끝납니다. 휴대폰이 없어도 됩니다.
+                <div style="margin-top:10px"><input type="text" class="rep-input" id="repcode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="안내소 대리 스탬프 네 자리 번호"></div>
+                <div class="row"><button type="button" class="pbtn ghost" id="repgo">번호 넣기</button></div>
+                <p class="hint" id="repState" aria-live="polite"></p>
+              </div>
+            </details>
+
+            <details>
+              <summary>글씨가 작으면 — 큰 글씨로 보기</summary>
+              <div class="body">
+                화면의 글씨를 키워 드립니다. 위의 ‘글씨 크게’ 버튼과 같은 기능이며, 스탬프·버튼도 함께 커집니다.
+                <div class="row"><button type="button" class="pbtn ghost" id="bigToggle2">글씨 크게</button></div>
+              </div>
+            </details>
+
+            <details>
+              <summary>이 화면의 개인정보 처리</summary>
+              <div class="body">
+                프로토타입은 전화번호·위치를 받지 않고, 입력한 값을 저장하지도 않습니다. 실제 운영에서는 ①전화번호는 선택 ②위치는 QR을 찍은 그 순간만 ③보관 90일 ④미동의 시 익명 참여를 적용합니다.
+              </div>
+            </details>
+          </div>
+
+          <div class="pass-wide">
+            <p class="list-label">5. 운영자가 보는 화면</p>
+            <div class="card" style="margin-bottom:0">
+              <div class="live"><span class="dot" aria-hidden="true"></span>실시간 · 15:40 기준 (데모 예시)</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>거점</th><th>현재 인원</th><th>평균 체류</th><th>상태</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>원도심</td><td class="num">7,120</td><td class="num">1시간 24분</td><td><span class="tag warn">혼잡</span></td></tr>
+                    <tr><td>경천섬</td><td class="num">4,380</td><td class="num">1시간 46분</td><td><span class="tag">보통</span></td></tr>
+                    <tr><td>함창</td><td class="num">2,910</td><td class="num">2시간 02분</td><td><span class="tag">여유</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="demo-note">
+                이 숫자 하나로 셔틀을 재배차하고, 입장을 늦추고, 다음 해 프로그램을 고칩니다. 종이 스탬프에서는 남지 않던 값입니다.
+                표의 수치는 화면 구성을 위한 예시입니다.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="demo-note" style="margin-top:14px">
+        실제 QR 검증·위치 인증·리워드 정산은 구현 전입니다. 화면 구성과 흐름 검증용 프로토타입이며, 완주 코드와 리워드는 데모입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 05 의견 건의 ──────────────────────────── -->
+  <section class="section" id="voice" aria-labelledby="voice-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">05 — 의견 건의</p>
+        <h2 id="voice-title">이 축제에 어떤 점이 더 필요할까요?</h2>
+        <p class="lead">
+          상주시민, 방문할 외지인, 상인·농가 모두의 의견을 받습니다.
+          편의·프로그램·먹거리·동선 무엇이든 좋습니다. 응답은 축제 기획과 프로그램 보완에만 씁니다.
+        </p>
+      </div>
+
+      <div class="voice-grid">
+        <aside class="voice-side">
+          <h3>이런 걸 묻습니다</h3>
+          <ol class="voice-list">
+            <li><b>1</b> 어떤 분이신가요 — 상주시민 / 외지인 / 상인·농가</li>
+            <li><b>2</b> 가장 기대되는 거점과 콘텐츠</li>
+            <li><b>3</b> 꼭 있었으면 하는 편의·프로그램·먹거리</li>
+          </ol>
+          <p>아이디어는 채택 여부를 떠나 다음 기획안과 운영 계획의 근거로 정리합니다. 구체적인 장소나 시간을 적어 주시면 더 좋습니다.</p>
+          <div class="voice-meta">
+            응답은 Google Forms에 저장됩니다 · 누구나 1회 이상 참여할 수 있습니다 · 이름과 연락처는 선택입니다<br>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdaR7WKYbmU9ZmyAZYoy_QjdZxk34tmXUXNdQPyUbZ-aezi6Q/viewform" target="_blank" rel="noopener">구글 설문 원본으로 크게 열기 ↗</a>
+          </div>
+        </aside>
+
+        <form class="voice-form" id="voiceForm"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSdaR7WKYbmU9ZmyAZYoy_QjdZxk34tmXUXNdQPyUbZ-aezi6Q/formResponse"
+              method="POST" target="gformSink" accept-charset="UTF-8" novalidate>
+          <input type="hidden" name="fvv" value="1">
+          <input type="hidden" name="pageHistory" value="0">
+
+          <fieldset class="fgroup">
+            <legend class="legend">어떤 분이신가요?<span class="req" aria-hidden="true">*</span></legend>
+            <div class="opts" role="radiogroup" aria-label="방문 유형">
+              <label class="opt"><input type="radio" name="entry.901341238" value="상주시민"><span>상주시민</span></label>
+              <label class="opt"><input type="radio" name="entry.901341238" value="외지인(방문객)"><span>외지인 · 방문객</span></label>
+              <label class="opt"><input type="radio" name="entry.901341238" value="상인·농가"><span>상인 · 농가</span></label>
+              <label class="opt"><input type="radio" name="entry.901341238" value="기타"><span>기타</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="legend">가장 기대되는 거점은 어디인가요?<span class="req" aria-hidden="true">*</span></legend>
+            <p class="fdesc">여러 개 고를 수 있습니다.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="entry.786111385" value="원도심·덕장 (천일의 방·야시장)"><span>원도심 · 덕장<small>천일의 방 · 야시장</small></span></label>
+              <label class="opt"><input type="checkbox" name="entry.786111385" value="경천섬·정원 (거대 감·수변 산책·2027 정원박람회 연계)"><span>경천섬 · 정원<small>거대 감 · 수변 산책 · 정원박람회 연계</small></span></label>
+              <label class="opt"><input type="checkbox" name="entry.786111385" value="함창·명주 (명주 직조·감물염색)"><span>함창 · 명주<small>명주 직조 · 감물염색</small></span></label>
+              <label class="opt"><input type="checkbox" name="entry.786111385" value="아직 잘 모르겠어요"><span>아직 잘 모르겠어요</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="legend">가장 먼저 해 보고 싶은 콘텐츠는?<span class="req" aria-hidden="true">*</span></legend>
+            <p class="fdesc">여러 개 고를 수 있습니다.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="호감패스 QR 스탬프 완주"><span>호감패스 QR 스탬프 완주</span></label>
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="45일의 소리 (오디오 미션)"><span>45일의 소리 (오디오 미션)</span></label>
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="1분 감 깎기"><span>1분 감 깎기</span></label>
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="감물염색"><span>감물염색</span></label>
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="야시장"><span>야시장</span></label>
+              <label class="opt"><input type="checkbox" name="entry.111315524" value="도심 술래잡기"><span>도심 술래잡기</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="legend">어떤 종류의 의견인가요?<span style="font-weight:500;font-size:12px;color:var(--muted);margin-left:6px">선택</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="편의·교통·주차"><span>편의 · 교통 · 주차</span></label>
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="프로그램·체험"><span>프로그램 · 체험</span></label>
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="먹거리·상권"><span>먹거리 · 상권</span></label>
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="홍보·안내"><span>홍보 · 안내</span></label>
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="안전·환경"><span>안전 · 환경</span></label>
+              <label class="opt"><input type="checkbox" name="entry.311464445" value="기타"><span>기타</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="legend" for="freeText">꼭 있었으면 하는 것, 고쳤으면 하는 점을 자유롭게 적어 주세요<span class="req" aria-hidden="true">*</span></legend>
+            <p class="fdesc">편의시설, 프로그램, 먹거리, 동선·셔틀 등 무엇이든 좋습니다.</p>
+            <textarea id="freeText" name="entry.152706717" required placeholder="예: 셔틀 배차 간격, 유모차·휠체어 동선, 야시장 먹거리 가격, 아이와 함께할 체험…"></textarea>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="legend" for="contactText">닉네임 또는 연락처 <span style="font-weight:500;font-size:12px;color:var(--muted);margin-left:4px">선택</span></legend>
+            <p class="fdesc">답변 확인이나 추가 안내가 필요할 때만 사용합니다.</p>
+            <input type="text" class="txt" id="contactText" name="entry.910437623" autocomplete="off" placeholder="남기지 않아도 됩니다">
+          </fieldset>
+
+          <p class="form-err" id="voiceError" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" id="voiceSubmit">의견 보내기</button>
+          </div>
+          <p class="form-privacy">
+            * 표시는 꼭 필요한 항목입니다. 응답은 Google Forms에 저장되며, 이름·연락처를 남기지 않아도 제출됩니다.
+            응답 내용은 축제 기획·프로그램 보완 목적으로만 봅니다.
+          </p>
+        </form>
+      </div>
+
+      <div class="form-status" id="formStatus" role="status" aria-live="polite">
+        <h3>의견이 접수되었습니다.</h3>
+        <p>보내 주신 내용은 축제 기획과 프로그램 보완에 씁니다. 감사합니다.</p>
+        <button type="button" class="btn alt" id="voiceAgain">다른 의견 남기기</button>
+      </div>
+
+      <iframe class="gform-sink" name="gformSink" id="gformSink" title="의견 제출" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-brand">상주 호감 페스티벌 · 호감패스</div>
+    <p>상주시 대표축제 대국민 아이디어 공모전 출품 제안 프로토타입 · 열매스튜디오 · 2026. 12. 17.</p>
+    <p>상주시 공식 발표가 아닙니다. 실제 QR 검증·위치 인증·리워드 정산은 구현 전이며, 화면 구성과 흐름 검증용입니다.</p>
+    <p>의견 건의 응답은 Google Forms에 저장됩니다. 화면의 대시보드 수치와 완주 코드는 데모용 예시입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ───────────── 호감패스 프로토타입 ───────────── */
+  var total = 6, done = 0;
+  var cnt = document.getElementById('cnt'), bar = document.getElementById('bar');
+  var reward = document.getElementById('reward');
+  var passApp = document.getElementById('passApp');
+
+  function refresh(){
+    cnt.textContent = done;
+    bar.style.width = (done / total * 100) + '%';
+    if(done >= total){
+      var n = Math.floor(1000 + Math.random() * 8999);
+      document.getElementById('code').textContent = 'SJ-' + String(n).slice(0, 4) + '-0721';
+      reward.classList.add('on');
+    }
+  }
+
+  function stampEl(el){
+    if(el.classList.contains('done')) return;
+    el.classList.add('done');
+    var pop = el.querySelector('.pop');
+    pop.classList.add('go');
+    setTimeout(function(){ pop.classList.remove('go'); }, 520);
+    el.querySelector('.t').textContent = '✓';
+    done++;
+    refresh();
+  }
+
+  document.querySelectorAll('.stamp').forEach(function(el){
+    el.addEventListener('click', function(){ stampEl(el); });
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); stampEl(el); }
+    });
+  });
+
+  /* 오디오 미션 — 음성 합성으로 재생 (파일 없이 동작) */
+  var audioState = document.getElementById('audioState');
+  document.querySelectorAll('[data-audio]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-audio');
+      if(!('speechSynthesis' in window)){
+        audioState.textContent = '이 브라우저는 음성 재생을 지원하지 않습니다. 실제 운영은 오디오 파일로 재생합니다.';
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
+      audioState.textContent = '재생 중 — 실제 운영에서는 로컬 보이스 녹음(60~90초)이 재생됩니다.';
+      u.onend = function(){ audioState.textContent = '재생 완료.'; };
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  /* 1분 감 깎기 미니 게임 */
+  var rec = document.getElementById('rec'), gameState = document.getElementById('gameState');
+  document.getElementById('playGame').addEventListener('click', function(){
+    var v = (2 + Math.random() * 4.4);
+    var best = parseFloat(rec.textContent);
+    if(v > best){ rec.textContent = v.toFixed(1) + 'm'; gameState.textContent = '오늘 최고 기록을 세웠습니다. 인증서가 발급됩니다.'; }
+    else { gameState.textContent = '기록 ' + v.toFixed(1) + 'm — 오늘 최고는 ' + rec.textContent + '입니다.'; }
+  });
+
+  /* 가족 등록 */
+  document.getElementById('family').addEventListener('click', function(){
+    document.getElementById('familyState').textContent = '5명 등록됨(예시). 스탬프는 인원만큼 각각 찍힙니다.';
+  });
+
+  /* 안내소 대리 스탬프 */
+  document.getElementById('repgo').addEventListener('click', function(){
+    var v = document.getElementById('repcode').value.replace(/\D/g, '');
+    var s = document.getElementById('repState');
+    if(v.length !== 4){ s.textContent = '네 자리를 넣어 주세요.'; return; }
+    var empty = document.querySelector('.stamp:not(.done)');
+    if(!empty){ s.textContent = '이미 6개를 다 찍었습니다.'; return; }
+    stampEl(empty);
+    s.textContent = '안내소 확인 후 찍었습니다. (예시 번호 ' + v + ')';
+  });
+
+  document.getElementById('share').addEventListener('click', function(){
+    var b = this;
+    b.textContent = '저장했습니다 (예시)';
+    setTimeout(function(){ b.textContent = '완주 카드 저장'; }, 1600);
+  });
+
+  /* 큰 글씨 토글 */
+  var big1 = document.getElementById('bigToggle');
+  var big2 = document.getElementById('bigToggle2');
+  function setBig(on){
+    passApp.classList.toggle('big', on);
+    [big1, big2].forEach(function(b){
+      if(!b) return;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '기본 글씨' : '글씨 크게';
+    });
+  }
+  if(big1) big1.addEventListener('click', function(){ setBig(!passApp.classList.contains('big')); });
+  if(big2) big2.addEventListener('click', function(){ setBig(!passApp.classList.contains('big')); });
+
+  refresh();
+
+  /* ───────────── 의견 건의 폼 → Google Forms ───────────── */
+  var form = document.getElementById('voiceForm');
+  var iframe = document.getElementById('gformSink');
+  var status = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('voiceSubmit');
+  var errBox = document.getElementById('voiceError');
+  var againBtn = document.getElementById('voiceAgain');
+  var pending = false;
+  var fallbackTimer = null;
+
+  function missingFields(){
+    var out = [];
+    if(!form.querySelector('input[name="entry.901341238"]:checked')) out.push('어떤 분이신지');
+    if(!form.querySelectorAll('input[name="entry.786111385"]:checked').length) out.push('기대되는 거점');
+    if(!form.querySelectorAll('input[name="entry.111315524"]:checked').length) out.push('해 보고 싶은 콘텐츠');
+    var free = document.getElementById('freeText');
+    if(!free.value.trim()) out.push('자유 건의');
+    return out;
+  }
+
+  function finish(){
+    if(!pending) return;
+    pending = false;
+    clearTimeout(fallbackTimer);
+    submitBtn.disabled = false;
+    submitBtn.textContent = '의견 보내기';
+    form.style.display = 'none';
+    status.classList.add('on');
+    status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  iframe.addEventListener('load', function(){
+    if(pending) finish();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errBox.classList.remove('on');
+    errBox.textContent = '';
+    var missing = missingFields();
+    if(missing.length){
+      errBox.textContent = '꼭 채워 주세요 — ' + missing.join(' · ');
+      errBox.classList.add('on');
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중…';
+    pending = true;
+    fallbackTimer = setTimeout(finish, 4000);
+    form.submit(); /* 숨김 iframe으로 실제 Google Forms 전송 */
+  });
+
+  againBtn.addEventListener('click', function(){
+    form.reset();
+    form.style.display = '';
+    status.classList.remove('on');
+    errBox.classList.remove('on');
+    errBox.textContent = '';
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
