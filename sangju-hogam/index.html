@@ -958,6 +958,7 @@
 
   /* ───────────── 의견 건의 폼 → Google Forms ───────────── */
   var form = document.getElementById('voiceForm');
+  var voiceGrid = document.querySelector('.voice-grid');
   var iframe = document.getElementById('gformSink');
   var status = document.getElementById('formStatus');
   var submitBtn = document.getElementById('voiceSubmit');
@@ -982,7 +983,7 @@
     clearTimeout(fallbackTimer);
     submitBtn.disabled = false;
     submitBtn.textContent = '의견 보내기';
-    form.style.display = 'none';
+    if(voiceGrid) voiceGrid.style.display = 'none';
     status.classList.add('on');
     status.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -1010,7 +1011,7 @@
 
   againBtn.addEventListener('click', function(){
     form.reset();
-    form.style.display = '';
+    if(voiceGrid) voiceGrid.style.display = '';
     status.classList.remove('on');
     errBox.classList.remove('on');
     errBox.textContent = '';
