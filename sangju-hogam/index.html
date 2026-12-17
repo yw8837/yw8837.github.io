@@ -154,7 +154,7 @@
   .site .dist{font-size:.72em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .stamps{display:flex;gap:8px;padding:0 14px 14px}
   .stamp{
-    flex:1;aspect-ratio:1/1;border:1px dashed rgba(26,26,26,.36);background:transparent;
+    flex:1;height:104px;border:1px dashed rgba(26,26,26,.36);background:transparent;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     font-size:.7em;line-height:1.25;color:var(--muted);cursor:pointer;position:relative;overflow:hidden;
     text-align:center;padding:4px;user-select:none;
@@ -262,10 +262,12 @@
     .voice-grid{grid-template-columns:1fr;gap:26px}
   }
   @media (max-width:720px){
-    .nav{gap:14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-    .nav::-webkit-scrollbar{display:none}
-    .nav a{font-size:12.5px}
+    .header-in{height:auto;flex-wrap:wrap;padding:8px 0 0}
+    .brand{padding:4px 0 6px}
     .brand small{display:none}
+    .nav{width:100%;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0 9px}
+    .nav a{font-size:12px}
+    section[id]{scroll-margin-top:104px}
   }
   @media (max-width:560px){
     .container{padding:0 18px}
@@ -655,11 +657,9 @@
                 <div class="row"><button type="button" class="pbtn" id="playGame">기록 도전</button></div>
                 <p class="hint" id="gameState" aria-live="polite"></p>
               </div>
-            </div>
-          </div>
 
-          <div class="pass-wide">
-            <p class="list-label">4. QR이 어려우면 — 고령층 대안 3종</p>
+              <div style="margin-top:16px">
+                <p class="list-label">4. QR이 어려우면 — 고령층 대안 3종</p>
 
             <details>
               <summary>가족·동행과 함께 (한 기기 5명까지)</summary>
@@ -688,12 +688,14 @@
               </div>
             </details>
 
-            <details>
-              <summary>이 화면의 개인정보 처리</summary>
-              <div class="body">
-                프로토타입은 전화번호·위치를 받지 않고, 입력한 값을 저장하지도 않습니다. 실제 운영에서는 ①전화번호는 선택 ②위치는 QR을 찍은 그 순간만 ③보관 90일 ④미동의 시 익명 참여를 적용합니다.
+                <details>
+                  <summary>이 화면의 개인정보 처리</summary>
+                  <div class="body">
+                    프로토타입은 전화번호·위치를 받지 않고, 입력한 값을 저장하지도 않습니다. 실제 운영에서는 ①전화번호는 선택 ②위치는 QR을 찍은 그 순간만 ③보관 90일 ④미동의 시 익명 참여를 적용합니다.
+                  </div>
+                </details>
               </div>
-            </details>
+            </div>
           </div>
 
           <div class="pass-wide">
