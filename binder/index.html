@@ -237,5 +237,20 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var here = new URLSearchParams(window.location.search);
+  var pass = new URLSearchParams();
+  keys.forEach(function (k) { var v = here.get(k); if (v) pass.set(k, v); });
+  if (!pass.toString()) return;
+  document.querySelectorAll('a[href*="yeolmae0.gumroad.com"]').forEach(function (a) {
+    var u = new URL(a.href);
+    pass.forEach(function (v, k) { u.searchParams.set(k, v); });
+    a.setAttribute('href', u.toString());
+  });
+})();
+</script>
+
 </body>
 </html>
