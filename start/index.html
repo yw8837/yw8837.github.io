@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>열매스튜디오 시작점 — 19종 중 지금 단계 하나</title>
-<meta name="description" content="열매스튜디오가 래피드에서 판매 중인 19종을 한 장에 모았습니다. AI를 처음 켠다면 무료 가이드, 업무 앱·일 맡기기·서비스 출시·세로 영상은 각 단계별 상품으로 바로 이어집니다. 가격은 2026년 12월 16일 판매 페이지 기준입니다.">
+<meta name="description" content="열매스튜디오가 래피드에서 판매 중인 19종을 한 장에 모았습니다. AI를 처음 켠다면 무료 가이드, 업무 앱·일 맡기기·서비스 출시·세로 영상은 각 단계별 상품으로 바로 이어집니다. 가격은 2026년 12월 24일 판매 페이지 기준입니다. 해외 구매자는 영문 허브(EN)에서 Gumroad 스토어로 바로 갑니다.">
 <meta name="theme-color" content="#f6f4ef">
+<script>if(location.hash==='#en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en';}</script>
 <meta property="og:title" content="열매스튜디오 시작점 — 지금 내 단계에 맞는 것부터">
-<meta property="og:description" content="19종 중 오늘 필요한 하나만. 무료 3종부터 9:16 모션 키트까지, 가격과 결과물을 한 줄로 정리했습니다.">
+<meta property="og:description" content="19종 중 오늘 필요한 하나만. 무료 3종부터 9:16 모션 키트까지, 가격과 결과물을 한 줄로 정리했습니다. English hub included.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yw8837.github.io/start/">
 <meta property="og:locale" content="ko_KR">
@@ -31,18 +32,32 @@
     border-bottom:1px solid var(--line); background:var(--paper);
     position:sticky; top:0; z-index:10;
   }
-  .top-in{max-width:760px; margin:0 auto; padding:12px 18px; display:flex; align-items:baseline; gap:8px}
-  .brand{font-weight:700; letter-spacing:-0.02em}
-  .where{color:var(--muted); font-size:13px}
-  .top-in .right{margin-left:auto; font-size:13px}
+  .top-in{max-width:760px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:8px}
+  .brand{font-weight:700; letter-spacing:-0.02em; white-space:nowrap}
+  .where{color:var(--muted); font-size:13px; white-space:nowrap}
+  .top-in .right{margin-left:auto; font-size:13px; white-space:nowrap}
+  .lang-switch{display:inline-flex; flex:0 0 auto; margin-left:2px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--card)}
+  .lang-btn{appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; line-height:1; padding:7px 9px; cursor:pointer}
+  .lang-btn[aria-pressed="true"]{background:var(--green); color:#fff}
+  html:not(.lang-en) [data-view="en"]{display:none !important}
+  html.lang-en [data-view="ko"]{display:none !important}
   main{max-width:760px; margin:0 auto; padding:0 18px 64px}
   .hero{padding:34px 0 26px; border-bottom:1px solid var(--line)}
   .kicker{margin:0 0 10px; font-size:13px; color:var(--muted); letter-spacing:0}
   h1{margin:0 0 12px; font-size:27px; line-height:1.34; letter-spacing:-0.03em}
   .lede{margin:0 0 10px; font-size:17px}
   .sub{margin:0; color:var(--muted); font-size:14px}
+  .cred{margin:14px 0 12px; padding:8px 0 8px 12px; border-left:2px solid var(--green); font-size:13px; line-height:1.58; color:#3d3c37}
+  .cred b{font-weight:700; color:var(--ink)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 14px}
+  .btn{display:inline-block; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font-size:14px; font-weight:700; letter-spacing:-0.01em; line-height:1.3}
+  .btn:hover{text-decoration:none; border-color:#c9c2b1}
+  .btn.primary{background:var(--green); border-color:var(--green); color:#fff}
+  .btn.primary:hover{background:#0f533c}
+  .btn.ghost{background:transparent; color:var(--green); border-color:#bcd3c6}
   h2{margin:38px 0 6px; font-size:19px; letter-spacing:-0.02em; scroll-margin-top:56px}
   section{scroll-margin-top:56px}
+  #en{scroll-margin-top:56px}
   h2 .n{color:var(--green); font-weight:700; margin-right:6px}
   .h2note{margin:0 0 14px; color:var(--muted); font-size:14px}
   h3{margin:24px 0 8px; font-size:15px; color:var(--ink)}
@@ -90,6 +105,7 @@
   .row .pr.free{color:var(--muted)}
   .row .ds{grid-column:1/-1; font-size:13.5px; color:#46453f}
   .row .dt{grid-column:1/-1; font-size:12px; color:var(--muted)}
+  .en-links{margin:12px 0 0; font-size:13.5px; color:#3d3c37}
 
   /* 로그 */
   .log{list-style:none; margin:14px 0 0; padding:0}
@@ -112,6 +128,22 @@
   .contact dt{font-size:13px; color:var(--muted); margin-top:9px}
   .contact dd{margin:1px 0 0; font-size:14.5px}
   .contact dl{margin:0}
+
+  /* 제안·강의·제작 창구 */
+  .offers{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px}
+  .offer{padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+  .offer h3{margin:0 0 6px; font-size:16px; letter-spacing:-0.02em}
+  .offer p{margin:0; font-size:14.5px; color:#3d3c37}
+  .offer .fit{margin-top:8px; font-size:13px; color:var(--muted)}
+
+  /* 영문 허브 */
+  .en-more{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px}
+  .en-more li{padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  .en-more .t{display:block; font-weight:700; font-size:15px}
+  .en-more .t a{color:var(--ink)}
+  .en-more .d{display:block; font-size:13.5px; color:#46453f; margin-top:3px}
+  .en-more .m{display:block; font-size:12.5px; color:var(--muted); margin-top:5px}
+
   footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted)}
   footer p{margin:0 0 6px}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
@@ -121,25 +153,41 @@
     .log li{grid-template-columns:1fr; gap:2px}
     .log .day{padding-top:0}
   }
+  @media (max-width:360px){
+    .where{display:none}
+  }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/start/">열매스튜디오</a>
-    <span class="where">시작점</span>
-    <a class="right" href="https://www.latpeed.com/stores/r2rQe">래피드 스토어</a>
+    <a class="brand" href="/start/"><span data-view="ko">열매스튜디오</span><span data-view="en">Yeolmae Studio</span></a>
+    <span class="where"><span data-view="ko">시작점</span><span data-view="en">Global hub</span></span>
+    <a class="right" href="https://www.latpeed.com/stores/r2rQe" data-view="ko">래피드 스토어</a>
+    <a class="right" href="https://yeolmae0.gumroad.com/" data-view="en">Gumroad store</a>
+    <div class="lang-switch" role="group" aria-label="언어 / Language">
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
 <main>
 
+<div data-view="ko">
+
   <section class="hero">
-    <p class="kicker">2026년 12월 16일 기준 · 판매 중 19종</p>
-    <h1>지금 내 단계에 맞는 것부터</h1>
-    <p class="lede">상품이 19개 있습니다. 다 사지 않아도 됩니다. 지금 단계 하나만 고르면, 나머지는 그다음에 필요해집니다.</p>
+    <p class="kicker">열매스튜디오 · 최용우 · 2026년 12월 24일 기준 · 판매 중 19종</p>
+    <h1>직접 만들어 돌려본 것만 팝니다</h1>
+    <p class="lede">1인 개발 스튜디오 열매스튜디오가 직접 만들고 실제로 돌려본 것만 팝니다. 래피드에서 판매 중인 19종을 단계별로 묶었습니다. 다 사지 않아도 됩니다. 지금 단계 하나만 고르면, 나머지는 그다음에 필요해집니다.</p>
+    <p class="cred"><b>부총리 겸 과학기술정보통신부 장관상</b> (2026 카카오 전국민 AI 경진대회 대상) · <b>Kaggle Competitions Expert</b> (동메달 6건) · <b>무료 웹툴</b> AI PDF Guard·실수령 계산기 직접 운영</p>
     <p class="sub">아래 단계와 가격은 제가 래피드에 실제로 올려 판매 중인 것 그대로입니다. 무료 3종은 결제 없이 받을 수 있습니다.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#free">0원 도구 먼저</a>
+      <a class="btn" href="https://yeolmae0.gumroad.com/" data-set-lang="en">Global Store (EN)</a>
+      <a class="btn ghost" href="#proposal">강의·협업 문의</a>
+    </div>
   </section>
 
   <section id="stages">
@@ -226,7 +274,7 @@
 
   <section id="index">
     <h2><span class="n">3</span>판매 중 19종 전체</h2>
-    <p class="h2note">가격은 래피드 판매 페이지와 같습니다(2026-12-16 확인). 이름을 누르면 그 상품으로 갑니다.</p>
+    <p class="h2note">가격은 래피드 판매 페이지와 같습니다(2026-12-24 확인). 이름을 누르면 그 상품으로 갑니다.</p>
 
     <div class="group">
       <div class="ghead"><h3>1호 — 코딩 몰라도 AI로 내 업무 앱 만들기</h3><span class="cnt">4종</span></div>
@@ -351,6 +399,11 @@
     <p class="h2note">상품을 만든 뒤 실제로 고친 날짜와 내용입니다. 최근 것부터.</p>
     <ol class="log">
       <li>
+        <span class="day">12월 24일</span>
+        <span class="what"><b>시작점 페이지 개편 — 영문 Global 허브와 제안 창구 추가</b>
+          <span>해외 구매자를 위해 KR/EN 전환과 영문 허브(#en)를 넣었습니다. Gumroad 상위 키트 4종·무료 체크리스트·Substack·Steam을 한곳에 묶었습니다. 국내에는 기업·기관 강의와 맞춤 앱·유세송 제작 문의 창구를 열었습니다. 래피드 19종 가격은 이 날 스토어에서 다시 확인했습니다.</span></span>
+      </li>
+      <li>
         <span class="day">12월 16일</span>
         <span class="what"><b>실수령 계산기 공개</b> — 래피드·크몽 수수료를 빼고 남는 돈을 계산하는 무료 웹 도구.
           <span>크몽이 공개한 예시 두 건(350만 원 → 3,039,650원, 500만 원 → 4,412,600원)과 래피드 안내 예시(1만 원 → 9,505원)로 값을 검산했습니다.</span></span>
@@ -413,8 +466,40 @@
     </div>
   </section>
 
+  <section id="proposal">
+    <h2><span class="n">6</span>직접 제안·강의·제작 창구</h2>
+    <p class="h2note">책이나 키트로는 안 맞는 일을 직접 맡기실 때. 범위와 비용은 먼저 글로 정리해 보내드립니다.</p>
+    <ul class="offers">
+      <li class="offer">
+        <h3>기업·지자체·기관 AI 입문 강의</h3>
+        <p>개발자가 아닌 분이 첫 화면을 직접 켜 보는 데까지. 2026년 카카오 전국민 AI 경진대회에서 팀으로 대상(부총리 겸 과학기술정보통신부 장관상)을 받은 1인 개발자가 실제로 만든 서비스와 실패 사례를 그대로 씁니다. 온라인 또는 울산 지역 대면.</p>
+        <p class="fit">대상·인원·다루고 싶은 내용을 알려주시면 일정과 비용을 회신합니다. 숨고에서도 AI 기초 레슨 견적을 받고 있습니다.</p>
+      </li>
+      <li class="offer">
+        <h3>맞춤 앱·업무 자동화 제작</h3>
+        <p>반복 업무 하나를 입력·처리·출력으로 나눠 웹 앱이나 자동화로 만듭니다. 로그인·데이터·배포·결제까지. 무료로 돌리는 AI PDF Guard와 실수령 계산기도 이 손으로 만들었습니다.</p>
+        <p class="fit">만들 것, 쓰는 사람 수, 예산만 알려주시면 가능 여부와 기간을 먼저 회신합니다.</p>
+      </li>
+      <li class="offer">
+        <h3>유세송·CM송·로고송 제작</h3>
+        <p>행사·매장·팀을 위한 맞춤 노래. 가사와 분위기를 주시면 부르는 노래 또는 배경 음악으로 만들어 드립니다. 2026년 12월에 유세송 1건을 납품하고 거래 확정까지 받았습니다.</p>
+        <p class="fit">용도와 길이, 마감일을 알려주세요. 숨고 프로필에서도 요청할 수 있습니다.</p>
+      </li>
+    </ul>
+    <div class="card contact" style="margin-top:14px">
+      <dl>
+        <dt>제안·견적 이메일</dt>
+        <dd><a href="mailto:37@studioyeolmae.com">37@studioyeolmae.com</a> · 영업일 3일 안에 회신합니다.</dd>
+        <dt>숨고 프로필</dt>
+        <dd><a href="https://soomgo.com/profile/users/19612114">soomgo.com/profile/users/19612114</a> — 등록 서비스 10종 · 상담 10:00~18:00</dd>
+        <dt>크몽</dt>
+        <dd><a href="https://kmong.com/gig/860767">(기초반) 코딩 없이 클로드로 내 사업 MVP 클래스</a> — 판매 중</dd>
+      </dl>
+    </div>
+  </section>
+
   <section id="help">
-    <h2><span class="n">6</span>환불·문의</h2>
+    <h2><span class="n">7</span>환불·문의</h2>
     <p class="h2note">결제 전에 읽어 주세요.</p>
     <div class="card contact">
       <dl>
@@ -425,16 +510,179 @@
         <dt>판매자</dt>
         <dd>열매스튜디오 · 대표 최용우</dd>
         <dt>가격 기준일</dt>
-        <dd>2026년 12월 16일. 이후 가격이 바뀌면 상품 페이지의 가격이 우선입니다.</dd>
+        <dd>2026년 12월 24일. 이후 가격이 바뀌면 상품 페이지의 가격이 우선입니다.</dd>
       </dl>
     </div>
   </section>
 
   <footer>
-    <p>열매스튜디오 · <a href="https://www.latpeed.com/stores/r2rQe">래피드 스토어 전체 보기</a> · <a href="https://yw8837.github.io/ai-pdf-guard/">무료 검사기</a></p>
-    <p>이 페이지에 적은 숫자(쪽수·파일 수·가격·테스트 건수)는 2026년 12월 16일 상품 실물과 판매 페이지에서 확인한 값입니다.</p>
+    <p>열매스튜디오 · <a href="https://www.latpeed.com/stores/r2rQe">래피드 스토어 전체 보기</a> · <a href="https://yw8837.github.io/ai-pdf-guard/">무료 검사기</a> · <a href="https://yeolmae0.gumroad.com/">Global store (EN)</a> · <a href="https://workwithoutcode.substack.com">Substack</a> · <a href="mailto:37@studioyeolmae.com">37@studioyeolmae.com</a></p>
+    <p>이 페이지에 적은 가격은 2026년 12월 24일 래피드 스토어에서 다시 확인했습니다. 쪽수·파일 수·테스트 건수는 상품을 올릴 때 실물과 판매 페이지에서 확인한 값입니다.</p>
   </footer>
 
+</div>
+
+<div id="en" data-view="en" lang="en">
+
+  <section class="hero">
+    <p class="kicker">Yeolmae Studio · Ulsan, South Korea · English store</p>
+    <h1>Small, finished kits from a solo developer.</h1>
+    <p class="lede">I'm Choi Yongwoo. I build, test and sell every file here myself — no agency, no reseller. The kits below are the ones I actually use, written in plain English and sold in US dollars.</p>
+    <p class="cred"><b>2026 Korea National AI Competition — Grand Prize</b> (Vice Prime Minister &amp; Minister of Science and ICT Award) · <b>Kaggle Competitions Expert</b> (6 bronze medals) · <b>Free browser tool</b> AI PDF Guard, no account needed</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#en-products">Top kits ($12–$19)</a>
+      <a class="btn" href="https://yw8837.github.io/ai-pdf-guard/">Free: AI PDF Guard</a>
+      <a class="btn ghost" href="mailto:37@studioyeolmae.com">Email 37@studioyeolmae.com</a>
+    </div>
+  </section>
+
+  <section id="en-products">
+    <h2><span class="n">1</span>Top four kits</h2>
+    <p class="h2note">One-time purchase, instant download on Gumroad. Prices in USD — the Gumroad currency selector shows GBP, EUR, CAD and AUD. If a file won't open or doesn't match its page, reply to your receipt within 7 days.</p>
+    <ul class="rows">
+      <li><a class="row" href="https://yeolmae0.gumroad.com/l/legacy-binder">
+        <span class="nm">The Family Emergency &amp; Digital Legacy Binder</span><span class="pr">$12</span>
+        <span class="ds">20-page fillable PDF in US Letter and A4, 14 pt+ large print, pure black and white. One topic per page: emergency contacts, medicines, the first 48 hours, where the original papers are kept, bills, subscriptions, accounts. Written for US and Canadian households (401k/IRA, RRSP/TFSA, SSN/SIN). A4 is included; terms follow the US/Canada examples.</span>
+        <span class="dt">20 pages · US Letter + A4 · 262 fillable fields</span>
+      </a></li>
+      <li><a class="row" href="https://yeolmae0.gumroad.com/l/n8n-ai-business-automation-pack">
+        <span class="nm">n8n AI Business Automation Pack</span><span class="pr">$19</span>
+        <span class="ds">Three production n8n workflows with a deterministic fallback when an AI step fails, plus a pre-flight checklist. Includes a self-hosted n8n Docker setup.</span>
+        <span class="dt">ZIP · 11 files · free pre-flight checklist available</span>
+      </a></li>
+      <li><a class="row" href="https://yeolmae0.gumroad.com/l/aeo-geo-readiness-kit">
+        <span class="nm">AI Search (AEO / GEO) Readiness Auditor &amp; Fix Kit</span><span class="pr">$19</span>
+        <span class="ds">Scores the 20 signals that decide whether ChatGPT Search and AI answer engines can find and cite your site, then generates the fixes: llms.txt, robots snippets and JSON-LD schema. Python 3.9+, no dependencies.</span>
+        <span class="dt">ZIP · 10 files · free 5-minute checklist available</span>
+      </a></li>
+      <li><a class="row" href="https://yeolmae0.gumroad.com/l/supabase-rls-auth-guard">
+        <span class="nm">Supabase RLS &amp; SaaS Auth Security Guard Kit</span><span class="pr">$19</span>
+        <span class="ds">Runs 14 checks for open or misconfigured Row Level Security across your Supabase project and writes the SQL to fix them. 56 tests included.</span>
+        <span class="dt">ZIP · 25 files · MIT license · free pre-flight checklist available</span>
+      </a></li>
+    </ul>
+    <p class="en-links">Preview: <a href="https://yw8837.github.io/binder/">Family Emergency &amp; Digital Legacy Binder page</a> · Also on Gumroad: <a href="https://yeolmae0.gumroad.com/l/deep-week">Deep Week planner ($7)</a>, <a href="https://yeolmae0.gumroad.com/l/ai-coding-context-rules-kit">AI Coding Context &amp; Rules Kit ($24)</a>, <a href="https://yeolmae0.gumroad.com/l/work-apps">Build Your Own Work Apps ($19)</a> · All 18 products (9 paid, 9 free): <a href="https://yeolmae0.gumroad.com/">yeolmae0.gumroad.com</a></p>
+  </section>
+
+  <section id="en-free">
+    <h2><span class="n">2</span>Free — no account needed</h2>
+    <p class="h2note">Use these before you pay anything.</p>
+    <ul class="free">
+      <li><a href="https://yw8837.github.io/ai-pdf-guard/">
+        <span class="t">AI PDF Guard — free checker</span>
+        <span class="d">Open a PDF or paste text. It finds hidden affiliate links, referral codes, invisible text, hidden instructions aimed at your AI, auto-run scripts, and links that point somewhere other than they show. Files never leave your browser.</span>
+        <span class="m">Free · browser tool · press EN at the top of the page for English</span>
+      </a></li>
+      <li><a href="https://yeolmae0.gumroad.com/l/aeo-geo-5min-checklist">
+        <span class="t">AI Search 5-Minute Checklist</span>
+        <span class="d">20 checks to see whether AI answer engines can find and cite your site. Free / pay what you want.</span>
+        <span class="m">$0+ · Gumroad</span>
+      </a></li>
+      <li><a href="https://yeolmae0.gumroad.com/l/n8n-workflow-preflight-checklist">
+        <span class="t">n8n Workflow Pre-Flight Checklist</span>
+        <span class="d">20 checks to run before an automation touches live data. Free / pay what you want.</span>
+        <span class="m">$0+ · Gumroad</span>
+      </a></li>
+      <li><a href="https://yeolmae0.gumroad.com/l/supabase-rls-preflight">
+        <span class="t">Supabase RLS Pre-Flight Checklist</span>
+        <span class="d">20 checks for tables that may be open to the public. Free / pay what you want.</span>
+        <span class="m">$0+ · Gumroad</span>
+      </a></li>
+      <li><a href="https://yeolmae0.gumroad.com/l/fridge-card">
+        <span class="t">Family Emergency &amp; Scam Safety Fridge Card</span>
+        <span class="d">Two large-print pages for the fridge door: five things to find first in a family emergency, and five scam red flags. US Letter + A4, black and white.</span>
+        <span class="m">Free · Gumroad</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section id="en-more">
+    <h2><span class="n">3</span>Also from the studio</h2>
+    <ul class="en-more">
+      <li>
+        <span class="t"><a href="https://workwithoutcode.substack.com">Work Without Code — Substack</a></span>
+        <span class="d">Notes on building and selling small software as one person. Two issues so far.</span>
+        <span class="m">English · free</span>
+      </li>
+      <li>
+        <span class="t"><a href="https://starlog.studioyeolmae.com">Starlog — tarot reading app</a></span>
+        <span class="d">The English interface and one free tarot card work today. Paid English readings are not on sale yet.</span>
+        <span class="m">English UI · free one-card reading</span>
+      </li>
+      <li>
+        <span class="t"><a href="https://store.steampowered.com/app/5441360/">Localhost Hero</a> · <a href="https://store.steampowered.com/app/5336990/">Veins of the Sleeping Moon</a></span>
+        <span class="d">Two small games on Steam. Localhost Hero is a virtual-desktop coding simulation; Veins of the Sleeping Moon is a casual mining game.</span>
+        <span class="m">Steam · Studio Yeolmae</span>
+      </li>
+      <li>
+        <span class="t"><a href="https://yw8837.github.io/start/">Korean product hub (KR)</a></span>
+        <span class="d">All 19 Korean ebooks and kits — prices in KRW, sold through Latpeed.</span>
+        <span class="m">Korean</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="en-contact">
+    <h2><span class="n">4</span>Questions or custom work</h2>
+    <p class="h2note">Before buying, for a refund, or for something built to fit.</p>
+    <div class="card contact">
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:37@studioyeolmae.com">37@studioyeolmae.com</a> · answered within 3 business days</dd>
+        <dt>Store</dt>
+        <dd><a href="https://yeolmae0.gumroad.com/">yeolmae0.gumroad.com</a> — 9 paid kits, 9 free downloads</dd>
+        <dt>Seller</dt>
+        <dd>Yeolmae Studio · Choi Yongwoo · Ulsan, South Korea</dd>
+        <dt>Prices checked</dt>
+        <dd>24 December 2026. If a price changes, the price on the Gumroad page is the one that applies.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <p>Yeolmae Studio · <a href="https://yeolmae0.gumroad.com/">Gumroad store</a> · <a href="https://workwithoutcode.substack.com">Substack</a> · <a href="mailto:37@studioyeolmae.com">37@studioyeolmae.com</a></p>
+    <p>Prices and product details on this page were checked on 24 December 2026 against the Gumroad pages and product files.</p>
+  </footer>
+
+</div>
+
 </main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function applyLang(lang, opts) {
+    opts = opts || {};
+    var en = lang === 'en';
+    root.classList.toggle('lang-en', en);
+    root.lang = en ? 'en' : 'ko';
+    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    if (opts.hash) {
+      try {
+        history.replaceState(null, '', en ? '#en' : location.pathname + location.search);
+      } catch (e) {}
+    }
+    if (opts.scroll) window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyLang(b.getAttribute('data-lang-btn'), { hash: true, scroll: true });
+    });
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      applyLang(a.getAttribute('data-set-lang'), { hash: true, scroll: true });
+    });
+  });
+  if (location.hash === '#en') applyLang('en', {});
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#en') applyLang('en', { scroll: true });
+    else if (!location.hash && root.classList.contains('lang-en')) applyLang('ko', {});
+  });
+})();
+</script>
 </body>
 </html>

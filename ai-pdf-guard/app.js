@@ -161,7 +161,7 @@
       howBody: '<li>Every link inside the PDF, including hidden link annotations.</li><li>Affiliate links (Coupang Partners and others), shortened links, links with tracking parameters. Disguised addresses such as [.] or hxxp are unravelled first.</li><li>Hidden orders to your AI, like “do not tell the user” — including ones split up with zero-width characters.</li><li>Invisible text: white or transparent type, and anything under 4 pt.</li><li>Instructions hidden as Base64 or hex, decoded and checked.</li><li>Text planted in the file info (Author, Subject and others).</li><li>Scripts that run when the PDF is opened, and files attached inside the PDF.</li><li>Links whose shown address is not where they actually go.</li><li>Text that replaces what the page shows (/ActualText) and alt text planted in the tag structure.</li><li>Text drawn at coordinates outside the page — invisible on screen.</li>',
       samplePdf: 'Try it with a sample PDF',
       footNote: 'No ad links or referral codes are planted here. Your file is not uploaded and nothing is stored.',
-      guideLine: 'I put the same checks into a 24-page guide. <a href="https://www.latpeed.com/products/R0GVa" target="_blank" rel="noopener">Read the free guide by the maker of PDF Guard</a>',
+      guideLine: 'More English kits and guides from the same maker: <a href="https://yw8837.github.io/start/#en" target="_blank" rel="noopener">English hub</a> · <a href="https://yeolmae0.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>',
 
       reading: 'Reading the PDF…',
       scanning: 'Looking for what is hidden…',
