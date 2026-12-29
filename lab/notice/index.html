@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지하철 안내판 ③ 파이썬으로 최신 공지 찾기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/notice/">
+<meta name="description" content="오늘부터 2번 출구가 열렸는데 안내판은 어제 공지를 보여 줍니다. 검색을 어디서부터 고쳐야 할까요?">
+<meta property="og:title" content="지하철 안내판 ③ 파이썬으로 최신 공지 찾기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/notice/">
+<meta property="og:description" content="오늘부터 2번 출구가 열렸는데 안내판은 어제 공지를 보여 줍니다. 검색을 어디서부터 고쳐야 할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/notice.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/notice.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="지하철 안내판 ③ 파이썬으로 최신 공지 찾기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/notice.jpg"><meta name="twitter:title" content="지하철 안내판 ③ 파이썬으로 최신 공지 찾기 · 이어드림 노트"><meta name="twitter:description" content="오늘부터 2번 출구가 열렸는데 안내판은 어제 공지를 보여 줍니다. 검색을 어디서부터 고쳐야 할까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="notice">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 실습</div>
+<h1>지하철 안내판 ③ 파이썬으로 최신 공지 찾기</h1><p class="entry">오늘부터 2번 출구가 열렸는데 안내판은 어제 공지를 보여 줍니다. 검색을 어디서부터 고쳐야 할까요?</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#세-문장-중에서-하나-고르기">세 문장 중에서 하나 고르기</a></li>
+    <li><a href="#어제-답이-남아-있는-이유">어제 답이 남아 있는 이유</a></li>
+    <li><a href="#무엇을-테스트로-남길까요">무엇을 테스트로 남길까요?</a></li>
+    <li><a href="#더-다뤄-볼-문제">더 다뤄 볼 문제</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><p><a href="/lab/board/">안내판</a>에 공지를 한 줄 넣어 달라는 요청을 받았습니다. “가역 2번 출구로 나갈 수 있나요?”라는 질문을 어제와 오늘 두 번 받았습니다. 시각에 따라 답이 달라야 합니다.</p>
+<p>아래 역과 공지는 가상입니다. 검색 증강 생성에서 모델에 넘길 근거를 고르는 단계만 구현합니다. 모델을 호출하지 않아도 날짜가 뒤섞이는 실수를 찾을 수 있습니다.</p>
+<h2 id="세-문장-중에서-하나-고르기">세 문장 중에서 하나 고르기</h2>
+<p>표의 열은 공지 번호, 역, 주제, 적용 시작일, 공지 내용 순입니다. 여기서는 같은 역과 주제의 새 공지가 이전 공지를 대체한다고 정합니다. 날짜는 연도 네 자리, 월과 일은 두 자리로 맞춰 문자열 순서와 날짜 순서가 같습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>notices <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>    (<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;가역&#34;</span>, <span style="color:#a5d6ff">&#34;2번 출구&#34;</span>, <span style="color:#a5d6ff">&#34;2026-06-01&#34;</span>, <span style="color:#a5d6ff">&#34;공사로 폐쇄&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">&#34;가역&#34;</span>, <span style="color:#a5d6ff">&#34;2번 출구&#34;</span>, <span style="color:#a5d6ff">&#34;2026-06-08&#34;</span>, <span style="color:#a5d6ff">&#34;통행 가능&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">&#34;나역&#34;</span>, <span style="color:#a5d6ff">&#34;2번 출구&#34;</span>, <span style="color:#a5d6ff">&#34;2026-06-09&#34;</span>, <span style="color:#a5d6ff">&#34;우회 필요&#34;</span>),
+</span></span><span style="display:flex;"><span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">find</span>(station, topic, day):
+</span></span><span style="display:flex;"><span>    rows <span style="color:#ff7b72;font-weight:bold">=</span> [row <span style="color:#ff7b72">for</span> row <span style="color:#ff7b72;font-weight:bold">in</span> notices
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> row[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">==</span> station <span style="color:#ff7b72;font-weight:bold">and</span> row[<span style="color:#a5d6ff">2</span>] <span style="color:#ff7b72;font-weight:bold">==</span> topic
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72;font-weight:bold">and</span> row[<span style="color:#a5d6ff">3</span>] <span style="color:#ff7b72;font-weight:bold">&lt;=</span> day]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> rows:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;확인 가능한 공지 없음&#34;</span>
+</span></span><span style="display:flex;"><span>    item <span style="color:#ff7b72;font-weight:bold">=</span> max(rows, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> r: (r[<span style="color:#a5d6ff">3</span>], r[<span style="color:#a5d6ff">0</span>]))
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>item[<span style="color:#a5d6ff">4</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> (공지 </span><span style="color:#a5d6ff">{</span>item[<span style="color:#a5d6ff">0</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">)&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> day <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;2026-05-31&#34;</span>, <span style="color:#a5d6ff">&#34;2026-06-07&#34;</span>, <span style="color:#a5d6ff">&#34;2026-06-09&#34;</span>]:
+</span></span><span style="display:flex;"><span>    print(day, find(<span style="color:#a5d6ff">&#34;가역&#34;</span>, <span style="color:#a5d6ff">&#34;2번 출구&#34;</span>, day))
+</span></span></code></pre></div><p>5월 31일에는 근거가 없습니다. 6월 7일에는 1번, 6월 9일에는 2번이 맞습니다. 마지막 날짜에 가장 최근 공지는 3번이지만 나역 공지라서 뺍니다.</p>
+<p><strong>날짜 조건 한 줄만 지우고 다시 실행해 보세요.</strong> 목록을 닫는 대괄호는 남겨 둡니다. 5월 31일에 아직 나오지 않은 공지가 보이면 미래 정보가 섞인 것입니다.</p>
+<h2 id="어제-답이-남아-있는-이유">어제 답이 남아 있는 이유</h2>
+<p>한 번 찾은 답을 저장해 뒀다가 다음에 바로 꺼내 쓰는 방법을 캐시라고 합니다. 질문만 키로 쓰면 아래처럼 다른 날짜에 답을 잘못 재사용할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>cache <span style="color:#ff7b72;font-weight:bold">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">answer</span>(day, edition, text):
+</span></span><span style="display:flex;"><span>    key <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">&#34;가역&#34;</span>, <span style="color:#a5d6ff">&#34;2번 출구&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> cache<span style="color:#ff7b72;font-weight:bold">.</span>setdefault(key, text)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(answer(<span style="color:#a5d6ff">&#34;06-07&#34;</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;공사로 폐쇄&#34;</span>))
+</span></span><span style="display:flex;"><span>print(answer(<span style="color:#a5d6ff">&#34;06-08&#34;</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">&#34;통행 가능&#34;</span>))
+</span></span></code></pre></div><p>두 줄 모두 ‘공사로 폐쇄’가 나옵니다. setdefault는 같은 키가 있으면 먼저 저장한 값을 반환합니다. key를 아래 한 줄로 교체해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>    key = (&#34;가역&#34;, &#34;2번 출구&#34;, day, edition)
+</span></span></code></pre></div><p>이번에는 통행 가능으로 바뀝니다. 같은 날에도 정정 공지가 올라올 수 있어 자료의 판 번호인 edition을 포함했습니다. 실제 서비스에서는 대상 지역, 자료 접근 권한, 캐시 만료 시점도 함께 정해야 합니다.</p>
+<h2 id="무엇을-테스트로-남길까요">무엇을 테스트로 남길까요?</h2>
+<p><a href="/yd/station-kit.zip">예제 프로젝트</a>의 notices.py에는 공지 번호를 비교하는 테스트가 들어 있습니다. 압축을 풀고 해당 폴더에서 아래처럼 실행하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>python notices.py
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>입력</th>
+					<th>기대하는 근거</th>
+					<th>이 사례가 잡아내는 실수</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>가역, 6월 7일</td>
+					<td>1번</td>
+					<td>내일 공지를 미리 쓰는 오류</td>
+			</tr>
+			<tr>
+					<td>가역, 6월 8일</td>
+					<td>2번</td>
+					<td>시작일 당일을 빼는 오류</td>
+			</tr>
+			<tr>
+					<td>나역, 6월 9일</td>
+					<td>3번</td>
+					<td>역 이름을 무시하는 오류</td>
+			</tr>
+			<tr>
+					<td>가역 1번 출구</td>
+					<td>없음</td>
+					<td>비슷한 출구의 답을 대신 쓰는 오류</td>
+			</tr>
+			<tr>
+					<td>같은 날 정정 공지</td>
+					<td>새 번호</td>
+					<td>오래된 캐시를 유지하는 오류</td>
+			</tr>
+	</tbody>
+</table>
+<details><summary>2번 공지를 찾았는데도 답변이 폐쇄라면 어디를 확인할까요?</summary>먼저 실제 답변에 전달된 문장을 확인합니다. 2번 공지가 제대로 전달됐다면 답변을 만드는 단계와 저장된 답을 재사용하는 단계를 따로 점검하세요. 검색 순서만 바꾸면 원인을 놓칠 수 있습니다.</details>
+
+<h2 id="더-다뤄-볼-문제">더 다뤄 볼 문제</h2>
+<ul>
+<li><a href="/lab/rerank/">검색 결과의 첫 정답 순위 비교하기</a></li>
+<li><a href="/use/eval/">모델을 바꾸기 전 회귀 테스트 만들기</a></li>
+<li><a href="/lab/station/">① SQL로 집계한 표 다시 보기</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/board/">← 이전 글<strong>지하철 안내판 ② 자바스크립트로 시간대 바꾸기</strong></a><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-1/">다음 글 →<strong>도서 수집 1 · 상대 주소를 절대 주소로 바꾸기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#세-문장-중에서-하나-고르기">세 문장 중에서 하나 고르기</a></li>
+    <li><a href="#어제-답이-남아-있는-이유">어제 답이 남아 있는 이유</a></li>
+    <li><a href="#무엇을-테스트로-남길까요">무엇을 테스트로 남길까요?</a></li>
+    <li><a href="#더-다뤄-볼-문제">더 다뤄 볼 문제</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

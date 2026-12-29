@@ -8,22 +8,27 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/rerank.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="검색 후보를 다시 정렬하고 근거 평가하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/rerank.jpg"><meta name="twitter:title" content="검색 후보를 다시 정렬하고 근거 평가하기 · 이어드림 노트"><meta name="twitter:description" content="첫 검색에서 문서를 넓게 모으고 질문에 실제로 답하는 문서를 위에 올립니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="rerank">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
 <button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / AI 서비스 개발 / 심화</div>
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 심화</div>
 <h1>검색 후보를 다시 정렬하고 근거 평가하기</h1><p class="entry">첫 검색에서 문서를 넓게 모으고 질문에 실제로 답하는 문서를 위에 올립니다.</p>
-<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#후보에-있는지와-맨-위에-있는지-나누기">후보에 있는지와 맨 위에 있는지 나누기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#mrr이-1인데도-틀린-답이-나오는-이유">MRR이 1인데도 틀린 답이 나오는 이유</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
@@ -44,6 +49,35 @@
 <p>처음부터 B가 검색되지 않았다면요?</p>
 <details><summary>풀이 보기</summary>기존 후보만 재정렬해서는 B를 되살릴 수 없습니다. 문단 분할과 질의, 색인 누락을 먼저 확인하세요.</details>
 
+<h2 id="mrr이-1인데도-틀린-답이-나오는-이유">MRR이 1인데도 틀린 답이 나오는 이유</h2>
+<p><a href="/lab/rag/#evidence-lab">공지 검색 실습</a>에서 기준을 0.50으로 두면 여덟 질문 중 두 질문에 잘못 답합니다. 그런데 정답 문서가 있는 다섯 질문에서는 첫 후보가 전부 정답입니다. 이 다섯 질문으로만 계산한 MRR은 1입니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>살펴볼 대상</th>
+					<th>결과</th>
+					<th>이 숫자로는 알 수 없는 것</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>정답이 있는 질문의 첫 정답 순위</td>
+					<td>다섯 건 모두 1위</td>
+					<td>근거가 없을 때 멈추는가</td>
+			</tr>
+			<tr>
+					<td>근거가 없는 질문의 보류</td>
+					<td>세 건 중 한 건</td>
+					<td>근거가 있을 때 정확한 문서를 찾는가</td>
+			</tr>
+			<tr>
+					<td>실제로 답한 질문</td>
+					<td>일곱 건 중 다섯 건이 맞음</td>
+					<td>나머지 한 건을 왜 보류했는가</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="/yd/retrieval-lab.zip">실습 결과 파일</a>에서 report.csv의 ‘개발 / 기준 0.50’ 행에만 필터를 걸어 보세요. 정답이 ‘보류’인 행과 정답순위가 빈 행이 일치하는지 확인합니다. 다른 데이터에서는 정답 문서가 있는데 검색에 실패해도 순위가 비어 있을 수 있습니다.</p>
 <h2 id="참고자료">참고자료</h2>
 <p><a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval#_mean_reciprocal_rank">첫 정답의 순위로 MRR 계산하기 · Elastic</a></p>
 <h2 id="연관-노트">연관 노트</h2>
@@ -59,11 +93,15 @@
     <li><a href="#후보에-있는지와-맨-위에-있는지-나누기">후보에 있는지와 맨 위에 있는지 나누기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#mrr이-1인데도-틀린-답이-나오는-이유">MRR이 1인데도 틀린 답이 나오는 이유</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
-<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
 </body></html>

@@ -8,28 +8,34 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/wifi.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Team WiFi에서 상품과 공동구매를 분리한 이유 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/wifi.jpg"><meta name="twitter:title" content="Team WiFi에서 상품과 공동구매를 분리한 이유 · 이어드림 노트"><meta name="twitter:description" content="상품 하나에 판매 기간과 선택 옵션이 다른 공동구매가 두 개 열리면 화면에는 몇 개를 표시할까요?">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="wifi">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
 <button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 캐글과 프로젝트 / 프로젝트</div>
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step7">캐글과 프로젝트</a> / 프로젝트</div>
 <h1>Team WiFi에서 상품과 공동구매를 분리한 이유</h1><p class="entry">상품 하나에 판매 기간과 선택 옵션이 다른 공동구매가 두 개 열리면 화면에는 몇 개를 표시할까요?</p>
-<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#기획의-한-문장을-데이터-구조로-옮기기">기획의 한 문장을 데이터 구조로 옮기기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#구현-뒤에-남은-질문">구현 뒤에 남은 질문</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav></details>
 <div class="prose"><h2 id="기획의-한-문장을-데이터-구조로-옮기기">기획의 한 문장을 데이터 구조로 옮기기</h2>
-<p>이어드림 6기 산업 연계 파이널의 주제는 AI 기반 공동구매 커뮤니티였습니다. 맡은 범위는 서비스 구조 설계, 백엔드 API와 GEO 엔진 구현입니다. 팀의 분석 파이프라인과 개인의 담당 영역은 구분했습니다.</p>
+<p>이어드림스쿨 6기 산업 연계 프로젝트에서 세 명이 공동구매 커뮤니티를 만들었습니다. 저는 서비스 구조를 설계하고 화면과 서버가 데이터를 주고받는 API, 검색 엔진이 상품 정보를 읽을 수 있도록 정리하는 기능(GEO)을 구현했습니다. 다른 팀원들이 화면 설계와 거래 데이터 분석을 맡았습니다.</p>
+<p>예를 들어 흰색 의자의 판매는 12일에 끝나고, 갈색 의자의 판매는 14일에 끝납니다. 검색 결과에 흰색 의자 사진과 14일이라는 날짜가 함께 뜨면 어떻게 될까요? 사용자가 살 수 없는 물건을 보고 들어오게 됩니다.</p>
 <p>한 상품에 여러 판매 조건을 붙이는 상황을 생각해 봅시다. 상품 이름을 키로 한 사전 하나만 쓰면 뒤에 온 옵션이 첫 옵션을 덮습니다. 아래에서는 상품 하나에 판매 건을 목록으로 연결합니다. 비교 화면 개선안을 설명하기 위한 가상 예입니다.</p>
 <h2 id="직접-계산하기">직접 계산하기</h2>
 <p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
@@ -43,8 +49,11 @@
 </span></span></code></pre></div><p>상품은 한 건, 판매 조건은 두 건입니다. 실제 서비스에서는 상품 ID와 판매 건 ID를 분리하고 가격, 옵션, 마감일을 같은 판매 건 안에서 읽어야 합니다.</p>
 <h2 id="스스로-확인하기">스스로 확인하기</h2>
 <p>이 화면을 QA한다면 첫 번째 테스트는 무엇일까요?</p>
-<details><summary>풀이 보기</summary>한 판매 건만 마감시켜 보세요. 다른 판매 건이 사라지지 않는지, 선택한 색상에 맞는 가격과 링크가 남는지 확인합니다. 공개된 프로젝트 설명은 상용 출시나 결제 운영을 입증하지 않습니다.</details>
+<details><summary>풀이 보기</summary>한 판매 건만 마감시켜 보세요. 다른 판매 건이 사라지지 않는지, 선택한 색상에 맞는 가격과 링크가 남는지 확인합니다. 상품 상세 화면에서 본 마감일과 검색용으로 만든 데이터의 마감일도 대조해 보세요.</details>
 
+<h2 id="구현-뒤에-남은-질문">구현 뒤에 남은 질문</h2>
+<p>판매 조건을 저장하고 다시 읽을 수 있는지와, 검색에서 실제로 더 자주 노출됐는지는 따로 확인해야 합니다. 전자는 상품을 하나 등록해 응답을 비교하면 됩니다. 후자를 보려면 같은 검색어와 관측 기간을 정해 노출 횟수를 기록해야 합니다. 이 글에서 다룬 범위는 첫 번째까지입니다.</p>
+<p><a href="/lab/workcheck/">수정 요청 두 건이 같은 요청인지 구분하는 실습</a>에서도 어떤 값을 식별자로 정할지 생각해 보세요.</p>
 <h2 id="참고자료">참고자료</h2>
 <p><a href="https://github.com/yw8837/team_wifi">Team WiFi 프로젝트와 담당 범위</a></p>
 <h2 id="연관-노트">연관 노트</h2>
@@ -54,17 +63,21 @@
 </ul>
 </div>
 
-<div class="next"><a href="/lab/arc/">← 이전 글<strong>ARC Prize에서 행동의 결과를 기록하는 법</strong></a></div>
+<div class="next"><a href="/lab/arc/">← 이전 글<strong>ARC Prize에서 행동의 결과를 기록하는 법</strong></a><a href="/lab/clear/">다음 글 →<strong>클리어루트에서 ‘확인되지 않음’을 표시하는 법</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#기획의-한-문장을-데이터-구조로-옮기기">기획의 한 문장을 데이터 구조로 옮기기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#구현-뒤에-남은-질문">구현 뒤에 남은 질문</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
-<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
 </body></html>

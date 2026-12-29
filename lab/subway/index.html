@@ -1,35 +1,40 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/subway/">
-<meta name="description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?">
-<meta property="og:title" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까? · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/subway/">
+<meta name="description" content="같은 시간에 100명이 오간 두 역이 있습니다. 안내 인력을 어디에 먼저 보낼지 이 숫자만 보고 정할 수 있을까요?">
+<meta property="og:title" content="서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까? · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/subway/">
-<meta property="og:description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/subway.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta name="twitter:title" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트"><meta name="twitter:description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?">
+<meta property="og:description" content="같은 시간에 100명이 오간 두 역이 있습니다. 안내 인력을 어디에 먼저 보낼지 이 숫자만 보고 정할 수 있을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/subway.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까? · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta name="twitter:title" content="서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까? · 이어드림 노트"><meta name="twitter:description" content="같은 시간에 100명이 오간 두 역이 있습니다. 안내 인력을 어디에 먼저 보낼지 이 숫자만 보고 정할 수 있을까요?">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="subway">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
 <button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 캐글과 프로젝트 / 프로젝트</div>
-<h1>서울 지하철에서 안내 인력이 필요한 시간 찾기</h1><p class="entry">11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?</p>
-<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step7">캐글과 프로젝트</a> / 프로젝트</div>
+<h1>서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까?</h1><p class="entry">같은 시간에 100명이 오간 두 역이 있습니다. 안내 인력을 어디에 먼저 보낼지 이 숫자만 보고 정할 수 있을까요?</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#무엇을-다시-검증할까">무엇을 다시 검증할까</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav></details>
 <div class="prose"><h2 id="하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</h2>
-<p>서울 지하철 승하차 자료에서 한 역의 같은 시간대 승차와 하차를 더해 이동량을 비교했습니다. 공개 기록의 범위는 2015년 1월부터 2021년 6월입니다. 시간대 집계에서는 08<del>09시에 하차, 18</del>19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.</p>
+<p>11팀은 서울교통공사를 가상 의뢰인으로 두고 역별로 안내 인력이 필요한 시간을 찾았습니다. 2015년 1월부터 2021년 6월까지 서울 296개 역의 승하차 기록 45,338행을 분석했습니다. 역과 시간대별로 승차와 하차 건수를 더해 이동량을 비교했습니다. 시간대 집계에서는 08<del>09시에 하차, 18</del>19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.</p>
 <p>두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.</p>
 <h2 id="직접-계산하기">직접 계산하기</h2>
 <p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
@@ -39,7 +44,16 @@
 </span></span></code></pre></div><p><strong>실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>가역 100 0.2
 </span></span><span style="display:flex;"><span>나역 100 0.75
-</span></span></code></pre></div><p>가역은 출구 쪽, 나역은 승강장으로 가는 동선을 먼저 살펴볼 이유가 있습니다. 공개 프로젝트는 주간인구지수와 아침 승차 비율의 음의 상관도 보고했습니다. 연관성만으로 원인을 확정할 수는 없습니다.</p>
+</span></span></code></pre></div><p>가역은 출구 쪽, 나역은 승강장으로 가는 동선을 먼저 살펴볼 이유가 있습니다. 여기서 0.2는 승하차 100건 중 승차가 20건이라는 뜻입니다. 열차에 탄 사람이 정원의 20%라는 뜻으로 읽으면 안 됩니다.</p>
+<h2 id="무엇을-다시-검증할까">무엇을 다시 검증할까</h2>
+<p>시간과 방향을 나눠 보니 어느 쪽 동선을 먼저 살펴볼지 정할 수 있었습니다. 반면 승하차 건수로는 승강장에서 얼마나 오래 기다렸는지 알 수 없습니다. 이 과제에서는 실제 인력을 배치하거나 배치 전후의 대기 시간을 재지 않았습니다.</p>
+<p>팀 보고서에서 자치구의 주간인구지수와 아침 승차 비율 사이의 상관계수는 −0.67이었습니다. 낮에 머무는 인구가 많은 지역일수록 아침에 내리는 비중이 높았다는 관찰입니다. 같은 구에 속한 역들은 같은 인구지수를 공유합니다. 역마다 서로 다른 지역을 조사한 것처럼 해석하면 근거를 부풀리기 쉽습니다.</p>
+<p>다시 분석한다면 다음 세 가지를 기록하겠습니다.</p>
+<ol>
+<li>역마다 자료가 있는 날짜를 세고 하루 평균을 구합니다. 관측 기간이 긴 역이 합계만으로 앞서는지 확인합니다.</li>
+<li>2020년 전후의 순위를 따로 내고, 다음 달 자료로도 앞서 고른 역의 순위가 유지되는지 봅니다.</li>
+<li>현장 확인 후보로 좁힌 뒤에는 대기 줄 길이와 통과 시간을 같은 요일, 같은 시간에 잽니다. 그때야 인력 배치가 도움이 됐는지 비교할 수 있습니다.</li>
+</ol>
 <h2 id="스스로-확인하기">스스로 확인하기</h2>
 <p>승하차 건수가 같으면 승강장 밀집도도 같을까요?</p>
 <details><summary>풀이 보기</summary>승강장 면적, 배차 간격, 환승 동선이 다릅니다. 운영을 바꾸기 전에는 현장 관찰과 별도 지표로 가설을 확인해야 합니다.</details>
@@ -58,12 +72,16 @@
   <ul>
     <li><a href="#하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#무엇을-다시-검증할까">무엇을 다시 검증할까</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
-<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
 </body></html>

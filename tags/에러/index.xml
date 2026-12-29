@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>에러 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%97%90%EB%9F%AC/</link>
+		<description>Recent content in 에러 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%97%90%EB%9F%AC/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>파이썬이 멈췄을 때 오류 메시지 읽는 법</title>
+				<link>https://yw8837.github.io/errors/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/errors/</guid>
+				<description>&lt;h2 id=&#34;버그를-한-번-만들어-봅시다&#34;&gt;버그를 한 번 만들어 봅시다&lt;/h2&gt;&#xA;&lt;p&gt;역에서 승차한 20명과 하차한 32명을 더하려고 합니다. 두 숫자 중 하나에만 따옴표가 붙었습니다. 아래는 일부러 틀린 코드입니다. &lt;strong&gt;직접 실습&lt;/strong&gt;을 열고 실행해 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;on &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;20&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;off &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;32&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(on &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; off)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;마지막 줄에서 &lt;strong&gt;TypeError&lt;/strong&gt;를 찾으세요. 그 위의 &lt;strong&gt;line 3&lt;/strong&gt;은 세 번째 줄이라는 뜻입니다. 실행 환경마다 문장은 조금 다릅니다. 여기서는 문자와 정수를 그대로 더하려다가 멈췄습니다.&lt;/p&gt;&#xA;&lt;p&gt;처음부터 코드를 모두 바꾸면 어느 수정이 효과가 있었는지 알기 어렵습니다. 첫 줄의 따옴표 두 개만 지우고 다시 실행해 보세요. 52가 나오면 원인을 찾았습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

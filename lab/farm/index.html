@@ -8,22 +8,27 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/farm.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kaggriculture에서 같은 상대와 다시 겨룬 이유 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/farm.jpg"><meta name="twitter:title" content="Kaggriculture에서 같은 상대와 다시 겨룬 이유 · 이어드림 노트"><meta name="twitter:description" content="농장 경영 대회에서 전략을 바꾼 효과와 운이 좋았던 판을 구별해 봅니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="farm">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
 <button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 캐글과 프로젝트 / 프로젝트</div>
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step7">캐글과 프로젝트</a> / 프로젝트</div>
 <h1>Kaggriculture에서 같은 상대와 다시 겨룬 이유</h1><p class="entry">농장 경영 대회에서 전략을 바꾼 효과와 운이 좋았던 판을 구별해 봅니다.</p>
-<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#실험-후보의-조건-맞추기">실험 후보의 조건 맞추기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#대회-기록">대회 기록</a></li>
+    <li><a href="#다음-사람이-같은-경기를-돌리려면">다음 사람이 같은 경기를 돌리려면</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
@@ -42,7 +47,31 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[6, 10, -29, 15] 0.5
 </span></span></code></pre></div><p>네 판 중 세 번 앞서도 평균 이득은 0.5에 불과합니다. 세 번째 판에서 현금이 바닥났는지, 판매 시점을 놓쳤는지 로그를 보고 원인을 좁힙니다.</p>
 <h2 id="대회-기록">대회 기록</h2>
-<p>팀 공개 저장소 기준으로 10,148팀 중 557위로 동메달을 받았습니다. 순위를 전체 팀 수로 나누면 약 5.49%입니다. 최종 후보와 비교 후보를 같은 조건에서 확인한 방법을 저장소에서 읽을 수 있습니다.</p>
+<p>팀 공개 저장소 기준으로 10,148팀 중 557위로 동메달을 받았습니다. 순위를 전체 팀 수로 나누면 약 5.49%입니다. 저장소에는 마지막 제출본 c1200과 앞서 만든 후보 c1064의 파일 내용이 같았다고 적혀 있습니다. 이름이 바뀌었다고 전략도 바뀌었다고 볼 수 없는 이유입니다.</p>
+<h2 id="다음-사람이-같은-경기를-돌리려면">다음 사람이 같은 경기를 돌리려면</h2>
+<table>
+	<thead>
+			<tr>
+					<th>기록할 값</th>
+					<th>다시 돌릴 때의 쓰임</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>후보 코드 버전과 비교 대상</td>
+					<td>실제로 바꾼 한 가지를 확인합니다.</td>
+			</tr>
+			<tr>
+					<td>상대, 선후공, 난수의 시작값</td>
+					<td>두 후보가 같은 조건을 만났는지 봅니다.</td>
+			</tr>
+			<tr>
+					<td>각 경기의 점수 차와 실패 장면</td>
+					<td>평균에 가린 큰 손실을 다시 찾아냅니다.</td>
+			</tr>
+	</tbody>
+</table>
+<p>네 판의 연습 예제에서 세 번째 판만 빼면 평균 이득은 약 10.33이 됩니다. 유리한 경기만 남기면 결론이 얼마나 달라지는지 직접 계산해 보세요.</p>
 <h2 id="스스로-확인하기">스스로 확인하기</h2>
 <p>같은 상대만 계속 쓰면 어떤 한계가 생길까요?</p>
 <details><summary>풀이 보기</summary>평가 상대의 특정 습관에 맞춰질 수 있습니다. 전략을 고르는 상대와 마지막 확인에 쓸 상대를 구분하세요.</details>
@@ -62,12 +91,16 @@
     <li><a href="#실험-후보의-조건-맞추기">실험 후보의 조건 맞추기</a></li>
     <li><a href="#직접-계산하기">직접 계산하기</a></li>
     <li><a href="#대회-기록">대회 기록</a></li>
+    <li><a href="#다음-사람이-같은-경기를-돌리려면">다음 사람이 같은 경기를 돌리려면</a></li>
     <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
     <li><a href="#참고자료">참고자료</a></li>
     <li><a href="#연관-노트">연관 노트</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
-<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
 </body></html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/station/">
+<meta name="description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?">
+<meta property="og:title" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/station/">
+<meta property="og:description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/station.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/station.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/station.jpg"><meta name="twitter:title" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트"><meta name="twitter:description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="station">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 실습</div>
+<h1>지하철 안내판 ① SQL로 승하차 집계하기</h1><p class="entry">두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</a></li>
+    <li><a href="#어디로-얼마나-이동했는지-비교하기">어디로 얼마나 이동했는지 비교하기</a></li>
+    <li><a href="#기록이-없는-역까지-남기기">기록이 없는 역까지 남기기</a></li>
+    <li><a href="#다음-실습">다음 실습</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><p><a href="/first/">첫 실습</a>에서는 한 역의 승차와 하차를 더했습니다. 이번에는 역마다 두 시간대의 기록이 있습니다. 아침 출구 안내를 어디서 시작할지 정해 봅시다.</p>
+<p><strong>직접 실습</strong>을 누른 뒤 <strong>실행</strong>을 누르세요. 이 페이지의 SQL 예제마다 아래 <a href="/yd/stations.sql">연습용 표 두 개</a>를 새로 만듭니다. SQLite에서 조회문을 하나씩 실행할 수 있습니다. 역 이름과 숫자는 모두 가상입니다.</p>
+<h2 id="한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</h2>
+<p>stations에는 역 번호와 이름이 있고, trips에는 몇 시에 몇 명이 타고 내렸는지 적혀 있습니다. 한 줄은 <strong>한 역의 한 시간대</strong>입니다. 8은 오전 8시부터 9시 직전까지, 18은 오후 6시부터 7시 직전까지를 뜻합니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>역 번호</th>
+					<th>역</th>
+					<th style="text-align: right">8시 승차</th>
+					<th style="text-align: right">8시 하차</th>
+					<th style="text-align: right">18시 승차</th>
+					<th style="text-align: right">18시 하차</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>가역</td>
+					<td style="text-align: right">20</td>
+					<td style="text-align: right">80</td>
+					<td style="text-align: right">70</td>
+					<td style="text-align: right">30</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>나역</td>
+					<td style="text-align: right">75</td>
+					<td style="text-align: right">25</td>
+					<td style="text-align: right">15</td>
+					<td style="text-align: right">85</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>다역</td>
+					<td style="text-align: right">10</td>
+					<td style="text-align: right">40</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>라역</td>
+					<td style="text-align: right">기록 없음</td>
+					<td style="text-align: right">기록 없음</td>
+					<td style="text-align: right">기록 없음</td>
+					<td style="text-align: right">기록 없음</td>
+			</tr>
+	</tbody>
+</table>
+<p>아래 쿼리는 trips를 저장한 모양 그대로 읽습니다. 출력은 몇 줄일까요? ORDER BY는 먼저 역 번호를 보고, 역 번호가 같으면 시각을 비교합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>station,<span style="color:#6e7681"> </span>hour,<span style="color:#6e7681"> </span>board,<span style="color:#6e7681"> </span>alight<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>trips<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>station,<span style="color:#6e7681"> </span>hour;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>여섯 줄입니다. 라역은 역 이름만 등록돼 있고 승하차 기록이 한 줄도 없습니다. 다역에는 저녁에 아무도 타고 내리지 않았다는 기록이 한 줄 있습니다.</p>
+<h2 id="어디로-얼마나-이동했는지-비교하기">어디로 얼마나 이동했는지 비교하기</h2>
+<p>board는 승차, alight는 하차입니다. 역 번호가 같은 두 행을 JOIN으로 연결하면 역 이름과 하차 인원을 한 줄에 보여 줄 수 있습니다. 긴 표 이름을 반복하지 않도록 stations를 s, trips를 t로 줄여 씁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>s.name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">역</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>t.board<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span>t.alight<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">승하차</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>t.alight<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">하차</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>stations<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>s<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>trips<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.station<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>s.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t.hour<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">8</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">하차</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>s.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>가역과 나역의 승하차 합계는 100으로 같습니다. 하차는 가역 80명, 다역 40명, 나역 25명 순입니다. 한 역만 먼저 살펴본다면 가역 출구로 가겠습니다. 다만 환승객이 어디로 이동하는지까지는 이 표만으로 알 수 없습니다.</p>
+<p><strong>8을 18로 바꾸어 실행해 보세요.</strong> 첫 줄에 어느 역이 오나요?</p>
+<details><summary>저녁 결과 확인하기</summary>나역입니다. 85명이 내렸습니다. 아침과 저녁을 합치면 가역과 나역 모두 하루 두 시간 동안 110명씩 내렸습니다. 합계에서는 두 역의 혼잡 시간 차이가 사라집니다.</details>
+
+<h2 id="기록이-없는-역까지-남기기">기록이 없는 역까지 남기기</h2>
+<p>라역을 목록에 남기려면 왼쪽 표인 stations의 모든 행을 유지하는 LEFT JOIN을 씁니다. 저녁 기록만 연결하도록 시간 조건을 ON에 붙입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>s.name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">역</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(t.station)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">기록수</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(t.board<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span>t.alight)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">승하차</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>stations<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>s<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>trips<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>t<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>s.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.station<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>t.hour<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">18</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>s.id,<span style="color:#6e7681"> </span>s.name<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>s.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>결과에서 다역은 기록 1개에 승하차 0건이고, 라역은 기록 0개에 합계 NULL입니다. NULL은 합계를 구할 자료가 없다는 표시입니다. 화면에는 ‘기록 없음’으로 보여 주기로 합시다.</p>
+<details><summary>COUNT(t.station)을 COUNT(*)로 고치면 라역은 몇 건일까요?</summary>1건으로 표시됩니다. LEFT JOIN은 연결할 승하차 기록이 없어도 라역 이름이 담긴 행을 남깁니다. COUNT(*)는 그 행을 세고, COUNT(t.station)은 값이 비어 있는 칸을 건너뜁니다.</details>
+
+<h2 id="다음-실습">다음 실습</h2>
+<ul>
+<li><a href="/lab/board/">② 자바스크립트로 시간대 바꾸기</a>에서 결과를 읽는 화면을 만듭니다.</li>
+<li><a href="/lab/notice/">③ 파이썬으로 최신 공지 찾기</a>에서 답에 근거를 붙입니다.</li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">SQL 기초로 돌아가기</a> · <a href="/lab/subway/">11팀이 분석한 서울 지하철 자료</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>JOIN과 뷰를 파이썬에서 쓰기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">다음 글 →<strong>그룹 함수와 윈도우 함수</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</a></li>
+    <li><a href="#어디로-얼마나-이동했는지-비교하기">어디로 얼마나 이동했는지 비교하기</a></li>
+    <li><a href="#기록이-없는-역까지-남기기">기록이 없는 역까지 남기기</a></li>
+    <li><a href="#다음-실습">다음 실습</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

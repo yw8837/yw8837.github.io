@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 16:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/categories/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -49,11 +49,11 @@
 				<description>제목만 같아도 판본이 다를 수 있습니다. UPC가 있으면 이를 먼저 비교하고, 없으면 정규화한 상세 주소를 임시 키로 씁니다.</description>
 			</item>
 			<item>
-				<title>서울 지하철에서 안내 인력이 필요한 시간 찾기</title>
+				<title>서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까?</title>
 				<link>https://yw8837.github.io/lab/subway/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/subway/</guid>
-				<description>&lt;h2 id=&#34;하루-합계를-시간과-방향으로-나누기&#34;&gt;하루 합계를 시간과 방향으로 나누기&lt;/h2&gt;&#xA;&lt;p&gt;서울 지하철 승하차 자료에서 한 역의 같은 시간대 승차와 하차를 더해 이동량을 비교했습니다. 공개 기록의 범위는 2015년 1월부터 2021년 6월입니다. 시간대 집계에서는 08&lt;del&gt;09시에 하차, 18&lt;/del&gt;19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.&lt;/p&gt;&#xA;&lt;p&gt;두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;하루-합계를-시간과-방향으로-나누기&#34;&gt;하루 합계를 시간과 방향으로 나누기&lt;/h2&gt;&#xA;&lt;p&gt;11팀은 서울교통공사를 가상 의뢰인으로 두고 역별로 안내 인력이 필요한 시간을 찾았습니다. 2015년 1월부터 2021년 6월까지 서울 296개 역의 승하차 기록 45,338행을 분석했습니다. 역과 시간대별로 승차와 하차 건수를 더해 이동량을 비교했습니다. 시간대 집계에서는 08&lt;del&gt;09시에 하차, 18&lt;/del&gt;19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.&lt;/p&gt;&#xA;&lt;p&gt;두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>캐글 S6E7 예측 파일 두 개를 비교한 기록</title>
@@ -81,7 +81,42 @@
 				<link>https://yw8837.github.io/lab/wifi/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/wifi/</guid>
-				<description>&lt;h2 id=&#34;기획의-한-문장을-데이터-구조로-옮기기&#34;&gt;기획의 한 문장을 데이터 구조로 옮기기&lt;/h2&gt;&#xA;&lt;p&gt;이어드림 6기 산업 연계 파이널의 주제는 AI 기반 공동구매 커뮤니티였습니다. 맡은 범위는 서비스 구조 설계, 백엔드 API와 GEO 엔진 구현입니다. 팀의 분석 파이프라인과 개인의 담당 영역은 구분했습니다.&lt;/p&gt;&#xA;&lt;p&gt;한 상품에 여러 판매 조건을 붙이는 상황을 생각해 봅시다. 상품 이름을 키로 한 사전 하나만 쓰면 뒤에 온 옵션이 첫 옵션을 덮습니다. 아래에서는 상품 하나에 판매 건을 목록으로 연결합니다. 비교 화면 개선안을 설명하기 위한 가상 예입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;기획의-한-문장을-데이터-구조로-옮기기&#34;&gt;기획의 한 문장을 데이터 구조로 옮기기&lt;/h2&gt;&#xA;&lt;p&gt;이어드림스쿨 6기 산업 연계 프로젝트에서 세 명이 공동구매 커뮤니티를 만들었습니다. 저는 서비스 구조를 설계하고 화면과 서버가 데이터를 주고받는 API, 검색 엔진이 상품 정보를 읽을 수 있도록 정리하는 기능(GEO)을 구현했습니다. 다른 팀원들이 화면 설계와 거래 데이터 분석을 맡았습니다.&lt;/p&gt;&#xA;&lt;p&gt;예를 들어 흰색 의자의 판매는 12일에 끝나고, 갈색 의자의 판매는 14일에 끝납니다. 검색 결과에 흰색 의자 사진과 14일이라는 날짜가 함께 뜨면 어떻게 될까요? 사용자가 살 수 없는 물건을 보고 들어오게 됩니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>클리어루트에서 ‘확인되지 않음’을 표시하는 법</title>
+				<link>https://yw8837.github.io/lab/clear/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/clear/</guid>
+				<description>&lt;h2 id=&#34;세-가지-조건을-모두-고르면&#34;&gt;세 가지 조건을 모두 고르면&lt;/h2&gt;&#xA;&lt;p&gt;클리어루트는 이동할 때 필요한 시설을 미리 확인하는 여행 앱입니다. 경사로와 엘리베이터, 화장실을 모두 선택했다고 합시다. 세 가지가 모두 기록된 장소만 남기면 조사하지 않은 시설 하나 때문에 목록에서 빠지는 곳이 생깁니다.&lt;/p&gt;&#xA;&lt;p&gt;목록을 설계할 때는 확인된 시설이 많은 곳을 먼저 보여 주고, 확인한 수를 함께 표시하는 방법을 썼습니다. 공개 저장소에서도 접근성 확인 숙소와 일반 숙소를 구분합니다. &lt;a href=&#34;https://github.com/yw8837/clear-toss/commit/a3f129f1ec06e80c5c7e5ca066dffdb0a920d071&#34;&gt;정보 부족 안내와 출처 화면을 추가한 변경 기록&lt;/a&gt;에서 제가 수정한 범위를 볼 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>일감체크에서 수정 요청이 두 번 들어온다면</title>
+				<link>https://yw8837.github.io/lab/workcheck/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/workcheck/</guid>
+				<description>&lt;h2 id=&#34;수정-요청을-언제-한-건으로-셀까&#34;&gt;수정 요청을 언제 한 건으로 셀까&lt;/h2&gt;&#xA;&lt;p&gt;일감체크는 1인 사업자가 의뢰별로 마감일과 수정 횟수를 관리하는 웹 서비스입니다. 공개 저장소에는 작업 생성과 수정 이력, 고객 링크가 있습니다. 저장소에서 제가 병합한 &lt;a href=&#34;https://github.com/yw8837/saas-work_manager/pull/65&#34;&gt;착수 전 질문과 답변을 연결한 변경&lt;/a&gt;처럼, 고객이 누른 버튼이 어떤 기록으로 남는지 정할 일이 많습니다.&lt;/p&gt;&#xA;&lt;p&gt;여기서는 구현을 단순화해 같은 요청이 다시 도착했을 때 한 번만 처리하는 방법을 연습합니다. 요청이 여러 번 들어와도 한 번 처리했을 때와 결과가 같은 성질을 &lt;strong&gt;멱등성&lt;/strong&gt;이라고 부릅니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;문장이-같으면-같은-요청일까&#34;&gt;문장이 같으면 같은 요청일까&lt;/h2&gt;&#xA;&lt;p&gt;아래에서 A가 두 번 들어옵니다. B는 문구가 같아도 고객이 새로 보낸 별개 요청입니다. 글자 대신 요청 번호로 구분합니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>CODE:SHIFT에서 오답을 보여 주는 순서</title>
+				<link>https://yw8837.github.io/lab/codeshift/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/codeshift/</guid>
+				<description>&lt;h2 id=&#34;통과한-예시가-오히려-헷갈릴-때&#34;&gt;통과한 예시가 오히려 헷갈릴 때&lt;/h2&gt;&#xA;&lt;p&gt;CODE:SHIFT는 가상의 카페를 온라인에 여는 과정에서 코딩 문제를 푸는 프로젝트입니다. 저장소에 공개된 연습 방식 중 하나는 실패한 입력과 실제 출력을 함께 보여 주는 것입니다. 같은 문제를 다시 풀어도 보상은 처음 한 번만 주도록 설계했습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 이 원리를 보여 주려고 새로 만든 문제입니다. 주문 금액이 1만 원 &lt;strong&gt;이상&lt;/strong&gt;이면 배달비를 받지 않는다고 합시다. 동료가 ‘15,000원을 넣었더니 0원이 나왔어요’라고 했습니다. 이제 배포해도 될까요?&lt;/p&gt;&#xA;&lt;h2 id=&#34;실패하는-첫-입력-찾기&#34;&gt;실패하는 첫 입력 찾기&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;fee&lt;/span&gt;(total):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; total &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;10000&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2500&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tests &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;9999&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;2500&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;10000&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;10001&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;)]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; total, expected &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; tests:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    actual &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; fee(total)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; actual &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;!=&lt;/span&gt; expected:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print(total, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;기대&amp;#34;&lt;/span&gt;, expected, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;실제&amp;#34;&lt;/span&gt;, actual)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#ff7b72&#34;&gt;break&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;else&lt;/span&gt;:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;세 경우 모두 통과&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>열매스터디에서 복습할 단어를 고르는 순서</title>
+				<link>https://yw8837.github.io/lab/vocab/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/vocab/</guid>
+				<description>&lt;h2 id=&#34;창을-닫았다가-돌아온-사람&#34;&gt;창을 닫았다가 돌아온 사람&lt;/h2&gt;&#xA;&lt;p&gt;열매스터디는 한글과 영어, 일본어를 공부하는 웹앱입니다. 쓰던 답이 있으면 그 자리에서 이어 가고, 다시 볼 날이 된 책갈피와 이전에 배운 단어의 확인 문제를 순서에 따라 보여 줍니다. 책갈피는 학생이 고른 단어이고, 확인 문제는 이전에 본 단어를 다른 문장에서 다시 만나는 과제입니다.&lt;/p&gt;&#xA;&lt;p&gt;이 규칙을 화면 여기저기에서 따로 결정하면 두 버튼이 서로 다른 단어를 가리킬 수 있습니다. 다음에 무엇을 보여 줄지 고르는 부분만 작은 함수로 떼어 봅시다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;복습-순서-세-가지만-남기기&#34;&gt;복습 순서 세 가지만 남기기&lt;/h2&gt;&#xA;&lt;p&gt;서비스의 전체 로직에서 세 조건을 골라 파이썬으로 다시 썼습니다. days는 마지막으로 단어를 본 뒤 지난 일수입니다. 이 연습에서는 7일째부터 확인 문제를 보여 주기로 정했습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>아가톡에서 결과를 보여 주지 않는 조건</title>
+				<link>https://yw8837.github.io/lab/voice/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/voice/</guid>
+				<description>&lt;h2 id=&#34;문장을-만들기-전에-정한-규칙&#34;&gt;문장을 만들기 전에 정한 규칙&lt;/h2&gt;&#xA;&lt;p&gt;아가톡은 보호자가 기록한 짧은 소리와 장면을 바탕으로 상상한 말을 남기는 안드로이드 프로젝트입니다. 공개 설명에는 무음이거나 근거가 부족하거나 모델에 오류가 나면 문장을 만들지 않는다고 적혀 있습니다. &lt;a href=&#34;https://github.com/yw8837/jigeum/commit/f7887acf7284927946691d294ca3d23f7213e32f&#34;&gt;안내 화면과 권한 상태를 정리한 기록&lt;/a&gt;도 남아 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래 코드는 녹음도 분석도 하지 않습니다. 앱 화면에서 상태를 나누는 법을 익히려고 결과 이름만 가상으로 붙였습니다. 누군가의 상태나 의도를 판정하는 예제가 아닙니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;세-가지-이유에-세-가지-안내-쓰기&#34;&gt;세 가지 이유에 세 가지 안내 쓰기&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;message&lt;/span&gt;(status):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    notes &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;silent&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;소리가 없는 구간입니다.&amp;#34;&lt;/span&gt;,&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;unclear&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;다른 구간을 골라 보세요.&amp;#34;&lt;/span&gt;,&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;failed&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;분석을 마치지 못했습니다.&amp;#34;&lt;/span&gt;,&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;ready&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;기록할 문장을 검토하세요.&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; notes&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;get(status, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;확인할 수 없습니다.&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; value &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;silent&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;failed&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;ready&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;new&amp;#34;&lt;/span&gt;]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(message(value))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

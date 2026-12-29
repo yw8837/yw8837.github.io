@@ -1,0 +1,32 @@
+* {box-sizing:border-box}
+body {margin:0;color:#101d38;background:#fff;font:17px/1.6 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+main {max-width:690px;width:90%;margin:30px auto}
+a {display:inline-block;padding:10px 0;font-size:16px;text-decoration:none;color:#1941ce;font-weight:650}
+a:hover {text-decoration:underline}
+header {position:relative;margin:32px 0}
+header p {color:#1d48db;font-weight:bold;margin:0}
+h1 {margin:3px 0 0;font-size:clamp(24px,5vw,38px);line-height:1.28;letter-spacing:-.06em}
+header img {position:absolute;right:0;top:-9px;border-radius:10px;object-fit:cover}
+button {cursor:pointer;border:0;font:inherit;font-weight:bold;color:inherit;background:#edf3ff;border-radius:8px;min-height:49px}
+nav {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button[aria-pressed=true] {background:#1a48dd;color:white}
+h2 {font-size:19px;line-height:1.45;margin:30px 0 18px}
+ol {list-style:none;padding:0;margin:0}
+li {display:grid;grid-template-columns:3.2em 1fr 5em;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #d5dfed}
+strong {text-align:right;font-variant-numeric:tabular-nums}
+.bar {height:14px;background:#edf2f9;border-radius:3px}
+.bar i {display:block;background:#74a3f9;height:100%;border-radius:3px}
+li:first-child .bar i {background:#1a48dd}
+li[data-missing] .bar {background:transparent;height:1px;border-top:2px dashed #96a5b9}
+li[data-missing] strong {color:#51627b;font-size:15px}
+main>p,footer {font-size:15px;color:#51627b}
+details {margin:12px 0 25px}
+summary {cursor:pointer;padding:11px 0;font-weight:bold}
+table {width:100%;border-collapse:collapse;font-size:16px}
+td,th {border-bottom:1px solid #d5dfed;padding:8px 4px;text-align:center}
+thead {background:#eff5ff}
+footer {padding:20px 0;border-top:1px solid #d5dfed}
+:focus-visible {outline:3px solid #2453de;outline-offset:4px}
+@media(max-width:570px){header img{width:82px;height:56px;top:0}header{margin:20px 0}body{font-size:16px}}
+@media(max-width:380px){header img{width:60px;height:44px;top:8px}header h1{font-size:22px}}
+

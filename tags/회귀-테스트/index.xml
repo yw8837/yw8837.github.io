@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 15:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%ED%9A%8C%EA%B7%80-%ED%85%8C%EC%8A%A4%ED%8A%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>지하철 안내판 ③ 파이썬으로 최신 공지 찾기</title>
+				<link>https://yw8837.github.io/lab/notice/</link>
+				<pubDate>Tue, 29 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/notice/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/lab/board/&#34;&gt;안내판&lt;/a&gt;에 공지를 한 줄 넣어 달라는 요청을 받았습니다. “가역 2번 출구로 나갈 수 있나요?”라는 질문을 어제와 오늘 두 번 받았습니다. 시각에 따라 답이 달라야 합니다.&lt;/p&gt;&#xA;&lt;p&gt;아래 역과 공지는 가상입니다. 검색 증강 생성에서 모델에 넘길 근거를 고르는 단계만 구현합니다. 모델을 호출하지 않아도 날짜가 뒤섞이는 실수를 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;세-문장-중에서-하나-고르기&#34;&gt;세 문장 중에서 하나 고르기&lt;/h2&gt;&#xA;&lt;p&gt;표의 열은 공지 번호, 역, 주제, 적용 시작일, 공지 내용 순입니다. 여기서는 같은 역과 주제의 새 공지가 이전 공지를 대체한다고 정합니다. 날짜는 연도 네 자리, 월과 일은 두 자리로 맞춰 문자열 순서와 날짜 순서가 같습니다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>모델을 바꾸기 전에 회귀 테스트 만들기</title>
 				<link>https://yw8837.github.io/use/eval/</link>

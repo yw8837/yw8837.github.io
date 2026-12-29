@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Thu, 11 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 15:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/join/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -40,6 +40,13 @@
 				<pubDate>Thu, 11 Jun 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
 				<description>뷰에 쓴 SQL과 파이썬에서 가져온 결과의 행 수를 대조합니다.</description>
+			</item>
+			<item>
+				<title>지하철 안내판 ① SQL로 승하차 집계하기</title>
+				<link>https://yw8837.github.io/lab/station/</link>
+				<pubDate>Tue, 29 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/station/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/first/&#34;&gt;첫 실습&lt;/a&gt;에서는 한 역의 승차와 하차를 더했습니다. 이번에는 역마다 두 시간대의 기록이 있습니다. 아침 출구 안내를 어디서 시작할지 정해 봅시다.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;직접 실습&lt;/strong&gt;을 누른 뒤 &lt;strong&gt;실행&lt;/strong&gt;을 누르세요. 이 페이지의 SQL 예제마다 아래 &lt;a href=&#34;https://yw8837.github.io/yd/stations.sql&#34;&gt;연습용 표 두 개&lt;/a&gt;를 새로 만듭니다. SQLite에서 조회문을 하나씩 실행할 수 있습니다. 역 이름과 숫자는 모두 가상입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;한-줄이-무엇을-뜻하는지-살펴보기&#34;&gt;한 줄이 무엇을 뜻하는지 살펴보기&lt;/h2&gt;&#xA;&lt;p&gt;stations에는 역 번호와 이름이 있고, trips에는 몇 시에 몇 명이 타고 내렸는지 적혀 있습니다. 한 줄은 &lt;strong&gt;한 역의 한 시간대&lt;/strong&gt;입니다. 8은 오전 8시부터 9시 직전까지, 18은 오후 6시부터 7시 직전까지를 뜻합니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

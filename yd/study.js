@@ -46,62 +46,6 @@ choose('.filters button', kind => {
 });
 initMap();
 
-const modal = one('dialog');
-const input = one('dialog input');
-const hits = one('#hits');
-const statusLine = one('.status');
-const normalize = s => s.toLowerCase().normalize('NFC').replace(/[\s·_-]/g,'');
-let index;
-function showHits() {
-  if (!index) return;
-  const q = normalize(input.value);
-  const results = index.filter(d => d.search.includes(q)).sort((a,b) =>
-    Number(normalize(b.title).includes(q)) - Number(normalize(a.title).includes(q)));
-  statusLine.textContent = results.length ? results.length+'개 글' : '일치하는 글이 없습니다. 더 짧은 단어로 찾아보세요.';
-  hits.replaceChildren();
-  for (const item of results) {
-    const a = document.createElement('a');
-    a.className='row';
-    a.href = item.permalink;
-    a.append(text('span',item.group),text('strong',item.title));
-    hits.append(a);
-  }
-  modal.scrollTop=0;
-}
-async function openSearch() {
-  modal.showModal();
-  input.focus();
-  input.select();
-  if (!index) {
-    statusLine.textContent='글을 불러오는 중…';
-    try {
-      const res=await fetch('/index.json');
-      if (!res.ok) throw Error('search');
-      index=(await res.json()).map(d=>({...d,search:normalize([d.title,d.group,d.content,...(d.tags||[])].join(' '))}));
-    } catch {
-      statusLine.textContent='목록을 불러오지 못했습니다. 검색을 다시 열어 주세요.';
-      const link=text('a','전체 글로 이동 →');
-      link.href='/posts/';
-      hits.replaceChildren(link);
-      return;
-    }
-  }
-  showHits();
-}
-one('.search').addEventListener('click',openSearch);
-input.addEventListener('input',showHits);
-modal.addEventListener('click',e=>{ if (e.target.closest('a')) modal.close(); });
-input.addEventListener('keydown',e=>{
-  if (e.key==='Escape' && !e.isComposing) { e.preventDefault(); modal.close(); return; }
-  if (e.key==='Enter' && !e.isComposing) { e.preventDefault();hits.firstElementChild?.click(); }
-});
-document.addEventListener('keydown',e=>{
-  if (e.key==='/' && !modal.open && !e.ctrlKey && !e.altKey && !e.metaKey && !e.target.matches('input,textarea,[contenteditable]')) {
-    e.preventDefault();
-    openSearch();
-  }
-});
-
 const saved = key => {
   try { return localStorage.getItem('yd6:'+key)==='1'; } catch { return false; }
 };
@@ -148,6 +92,7 @@ all('.prose pre, .prose table').forEach(node=>{
     box.setAttribute('aria-label','가로로 읽는 표');
   }
   box.append(node);
+  if (node.tagName==="PRE") enablePlayground(box,node,box.querySelector("button"));
 });
 all('.exercise').forEach(box=>{
   const range=box.querySelector('input');
@@ -165,3 +110,157 @@ all('.exercise').forEach(box=>{
   calculate();
 });
 
+
+// The editor is limited to complete, self-contained examples. Other snippets
+// still have copy support, including notes that need external data or packages.
+function enablePlayground(box,node,copyButton) {
+  if (!('Worker' in window && 'MessageChannel' in window)) return;
+  const lang = node.querySelector('code')?.dataset.lang;
+  const names = {python:'Python',javascript:'JavaScript',sql:'SQL'};
+  if (!(lang in names)) return;
+  const card = document.body.dataset.key;
+  if (lang === 'sql' && card !== 'station') return;
+  if (!(card==='first' || card==='errors' || /^\/(lab|use)\//.test(location.pathname))) return;
+  const original = node.textContent;
+  const bar = text('div','');
+  bar.className = 'example-head';
+  const edit = text('button','직접 실습');
+  const badge = text('span',names[lang]);
+  bar.append(badge,copyButton,edit);
+  box.prepend(bar);
+  const pad = text('div','');
+  pad.className='editor';
+  const field = document.createElement('textarea');
+  field.setAttribute('aria-label',names[lang]+' 예제 코드 편집');
+  field.setAttribute('autocomplete','off');
+  field.setAttribute('autocorrect','off');
+  field.setAttribute('autocapitalize','off');
+  field.spellcheck=false;
+  field.wrap='soft';
+  field.maxLength=16000;
+  field.rows=Math.max(4,Math.min(15,original.trimEnd().split('\n').length+1));
+  field.value=original;
+  const actions=text('div','');
+  actions.className='run-actions';
+  const run=text('button','실행');
+  run.className='run';
+  const reset=text('button','원래 코드로');
+  actions.append(run,reset);
+  const hint=text('p',lang==='javascript' ? '코드를 바꿔 보세요. 이 예제는 브라우저에서 실행됩니다.' :
+    '첫 실행 때 약 13MB를 받습니다. 수정한 코드는 이 창에만 남습니다.');
+  hint.className='run-hint';
+  const result=text('output','');
+  result.setAttribute('aria-live','polite');
+  result.setAttribute('aria-label','실행 결과');
+  result.className='run-result';
+  result.hidden=true;
+  pad.append(field,actions,hint,result);
+  box.append(pad);
+  let cancel=null;
+  let busy=false;
+  let generation=0;
+  const stop=()=>{
+    generation++;
+    if (cancel) cancel();
+    else if (busy) render('stop','실행을 멈췄습니다.');
+    cancel=null;
+  };
+  function toggle(active) {
+    stop();
+    node.hidden=active;
+    pad.hidden=!active;
+    edit.textContent=active?'예제 보기':'직접 실습';
+    edit.setAttribute('aria-expanded',String(active));
+    box.classList.toggle('editing',active);
+  }
+  edit.onclick=()=>toggle(pad.hidden);
+  copyButton.onclick=()=>copy(copyButton, pad.hidden ? original : field.value);
+  function render(state,value) {
+    busy=state==='busy';
+    if (!busy) cancel=null;
+    run.textContent=busy?'중지':'실행';
+    run.classList.toggle('busy',busy);
+    field.readOnly=busy;
+    result.hidden=false;
+    result.dataset.state=state;
+    result.textContent=value;
+    hint.hidden=true;
+  }
+  function clearResult() {
+    if (busy) return;
+    result.hidden=true;
+    hint.hidden=false;
+  }
+  reset.onclick=()=>{
+    stop();
+    field.value=original;
+    field.scrollTop=field.scrollLeft=0;
+    clearResult();
+    field.focus({preventScroll:true});
+  };
+  field.addEventListener('input',clearResult);
+  run.onclick=async()=>{
+    if (busy) { stop();return; }
+    if (!field.value.trim()) { render('error','먼저 코드를 적어 주세요. 원래 코드로 돌아가도 됩니다.'); return; }
+    const token=++generation;
+    render('busy','실행을 준비하고 있습니다.');
+    try {
+      const {execute}=await import('/yd/run.mjs');
+      if (token===generation) cancel=execute(lang,field.value,render);
+    } catch { render('error','실행 도구를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.'); }
+  };
+  field.addEventListener('keydown',event=>{
+    if (event.key==='Enter' && (event.metaKey || event.ctrlKey) && !event.isComposing) {
+      event.preventDefault();
+      if (!busy) run.click();
+    }
+  });
+  toggle(card==='first' && box===one('.prose .codebox'));
+}
+
+
+const formulaList=all('.prose .katex');
+function enableFormulaScroll() {
+  for(const formula of formulaList){
+    if(formula.scrollWidth>formula.clientWidth+1){
+      formula.tabIndex=0;
+      formula.setAttribute('role','region');
+      formula.setAttribute('aria-label','가로로 읽는 수식');
+    }else{
+      formula.removeAttribute('tabindex');
+      formula.removeAttribute('role');
+      formula.removeAttribute('aria-label');
+    }
+  }
+}
+if (formulaList.length){
+  document.fonts.ready.then(enableFormulaScroll);
+  window.addEventListener('resize',enableFormulaScroll);
+}
+
+const evidence=document.querySelector('.evidence-run');
+if(evidence) {
+  const cutoff=one('#cutoff'), alias=one('#aliases');
+  const rows=all('.scores [data-before]');
+  function grade(){
+    const minimum=Number(cutoff.value)/100;
+    const labels=['맞힘','잘못 답함','적절한 보류','놓침'];
+    const counts=[0,0,0,0];
+    for (const row of rows) {
+      const gold=row.dataset.gold==='true';
+      const score=Number(alias.checked?row.dataset.after:row.dataset.before);
+      const index=score>=minimum?(gold?0:1):(gold?3:2);
+      counts[index]++;
+      row.children[1].textContent=score.toFixed(2);
+      row.children[2].textContent=labels[index];
+      row.dataset.grade=String(index);
+    }
+    one('#cut-num').textContent=minimum.toFixed(2);
+    cutoff.setAttribute('aria-valuetext',minimum.toFixed(2));
+    one('#evidence-stats').textContent=labels.map((name,i)=>name+' '+counts[i]).join(' · ');
+  }
+  cutoff.addEventListener('input',grade);
+  alias.addEventListener('change',grade);
+  window.addEventListener('pageshow',grade);
+  grade();
+}

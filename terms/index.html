@@ -8,19 +8,38 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/terms.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="처음 만나는 용어 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/terms.jpg"><meta name="twitter:title" content="처음 만나는 용어 · 이어드림 노트"><meta name="twitter:description" content="설명을 읽고 단어를 누르면 그 개념을 써 보는 글로 이동합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="terms">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
 <button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 안내</div>
 <h1>처음 만나는 용어</h1><p class="entry">설명을 읽고 단어를 누르면 그 개념을 써 보는 글로 이동합니다.</p>
-<div class="tools"><span>약 2분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#브라우저">브라우저</a></li>
+    <li><a href="#폴더와-경로">폴더와 경로</a></li>
+    <li><a href="#확장자">확장자</a></li>
+    <li><a href="#터미널">터미널</a></li>
+    <li><a href="#셀">셀</a></li>
+    <li><a href="#행과-열">행과 열</a></li>
+    <li><a href="#csv">CSV</a></li>
+    <li><a href="#단위와-분모">단위와 분모</a></li>
+    <li><a href="#오류-메시지">오류 메시지</a></li>
+    <li><a href="#디버깅">디버깅</a></li>
+    <li><a href="#테스트">테스트</a></li>
+    <li><a href="#리스트">리스트</a></li>
+    <li><a href="#딕셔너리">딕셔너리</a></li>
+    <li><a href="#조건문">조건문</a></li>
+    <li><a href="#반복문">반복문</a></li>
     <li><a href="#변수">변수</a></li>
     <li><a href="#문자열">문자열</a></li>
     <li><a href="#함수">함수</a></li>
@@ -43,9 +62,45 @@
     <li><a href="#임베딩">임베딩</a></li>
     <li><a href="#rag">RAG</a></li>
     <li><a href="#lora">LoRA</a></li>
+    <li><a href="#학습용검증용시험용-데이터">학습용·검증용·시험용 데이터</a></li>
+    <li><a href="#임곗값">임곗값</a></li>
+    <li><a href="#상관관계">상관관계</a></li>
+    <li><a href="#프롬프트">프롬프트</a></li>
+    <li><a href="#출처-확인">출처 확인</a></li>
+    <li><a href="#멱등성">멱등성</a></li>
   </ul>
 </nav></details>
-<div class="prose"><h2 id="변수"><a href="/first/">변수</a></h2>
+<div class="prose"><h2 id="브라우저"><a href="/begin/">브라우저</a></h2>
+<p>웹 주소를 열고 화면을 보여 주는 프로그램입니다. 지금 이 글을 읽고 있는 창을 떠올려 보세요.</p>
+<h2 id="폴더와-경로"><a href="/begin/">폴더와 경로</a></h2>
+<p>파일을 묶어 두는 곳이 폴더입니다. 경로는 어떤 폴더를 거쳐 파일에 닿는지 적은 주소입니다. 같은 이름으로 저장한 파일이 여럿이라면 경로부터 비교하세요.</p>
+<h2 id="확장자"><a href="/begin/">확장자</a></h2>
+<p>파일 이름 끝에서 점 뒤에 붙는 표시입니다. notes.txt와 notes.py는 이름이 비슷해도 보통 쓰는 프로그램이 다릅니다.</p>
+<h2 id="터미널"><a href="/begin/">터미널</a></h2>
+<p>컴퓨터에 글자로 명령을 내리는 창입니다. 명령을 내리기 전에 지금 어느 폴더에서 작업하는지 확인하세요.</p>
+<h2 id="셀"><a href="/first/">셀</a></h2>
+<p>주피터 노트북에서 설명이나 코드를 담는 한 칸입니다. 앞 칸에서 만든 값을 뒤 칸에서 쓴다면 실행 순서가 중요합니다.</p>
+<h2 id="행과-열"><a href="/read-data/">행과 열</a></h2>
+<p>표의 가로 한 줄이 행이고 세로 한 줄이 열입니다. 역별 승차 표라면 가역과 나역이 서로 다른 행에 있고 승차 건수는 같은 열에 있습니다.</p>
+<h2 id="csv"><a href="/lab/station/">CSV</a></h2>
+<p>주로 쉼표로 열을 구분하는 텍스트 파일입니다. 맨 위 줄에 열 이름이 있는지 살펴보고 숫자가 무엇을 세는지 확인하세요.</p>
+<h2 id="단위와-분모"><a href="/read-data/">단위와 분모</a></h2>
+<p>명과 건은 세는 대상이 다릅니다. 비율에서는 무엇을 전체로 놓았는지 봅니다. 승차 20건, 하차 80건이면 승차 비율의 분모는 100건입니다.</p>
+<h2 id="오류-메시지"><a href="/errors/">오류 메시지</a></h2>
+<p>프로그램이 어디서 왜 멈췄는지 알려 주는 글입니다. 파이썬에서는 보통 맨 아래의 오류 이름과 그 위의 줄 번호부터 읽습니다.</p>
+<h2 id="디버깅"><a href="/errors/">디버깅</a></h2>
+<p>예상과 결과가 달라지는 첫 지점을 좁혀 가며 원인을 찾아 고치는 일입니다. 같은 입력으로 다시 실행해 고쳐졌는지도 살핍니다.</p>
+<h2 id="테스트"><a href="/lab/codeshift/">테스트</a></h2>
+<p>미리 정해 둔 입력의 실제 결과와 기대한 결과를 비교하는 일입니다. 무료 배송 기준이 1만 원이라면 9,999원과 10,000원을 각각 넣어 봅니다.</p>
+<h2 id="리스트"><a href="/lab/clear/">리스트</a></h2>
+<p>여러 값을 순서대로 담습니다. 파이썬에서 세 값이 든 목록의 첫 번째 위치는 0, 마지막은 2입니다.</p>
+<h2 id="딕셔너리"><a href="/lab/wifi/">딕셔너리</a></h2>
+<p>열쇠 역할을 하는 키로 값을 찾는 구조입니다. 상품 이름으로 판매 조건 목록을 꺼내 볼 수 있습니다.</p>
+<h2 id="조건문"><a href="/lab/vocab/">조건문</a></h2>
+<p>어떤 조건이 맞는지에 따라 실행할 코드를 고릅니다. 쓰던 답이 있으면 새 문제보다 먼저 보여 주는 경우입니다.</p>
+<h2 id="반복문"><a href="/lab/farm/">반복문</a></h2>
+<p>여러 항목에 같은 작업을 차례로 합니다. 예를 들어 네 경기 각각에서 새 점수와 이전 점수의 차이를 구합니다.</p>
+<h2 id="변수"><a href="/first/">변수</a></h2>
 <p>값을 다시 부르기 위한 이름입니다. on에 20을 넣으면 on + 1은 21입니다.</p>
 <h2 id="문자열"><a href="/first/">문자열</a></h2>
 <p>따옴표로 감싼 글자입니다. &lsquo;02&rsquo;처럼 맨 앞 0을 남겨야 할 때 씁니다.</p>
@@ -89,11 +144,38 @@
 <p>관련 문서를 먼저 찾고 그 내용을 참고해 답을 쓰는 방식입니다.</p>
 <h2 id="lora"><a href="/lab/lora/">LoRA</a></h2>
 <p>기존 가중치를 고정하고 작은 행렬을 학습해 모델의 동작을 조절하는 방법입니다.</p>
+<h2 id="학습용검증용시험용-데이터"><a href="/lab/mlplan/">학습용·검증용·시험용 데이터</a></h2>
+<p>학습용으로 규칙을 익히고 검증용으로 후보를 비교합니다. 시험용은 마지막에 한 번 평가하려고 따로 둡니다.</p>
+<h2 id="임곗값"><a href="/lab/threshold/">임곗값</a></h2>
+<p>점수를 보고 결정을 바꾸는 경계입니다. 0.6 이상을 스팸으로 정했다면 0.59와 0.60은 다른 쪽으로 갑니다.</p>
+<h2 id="상관관계"><a href="/lab/subway/">상관관계</a></h2>
+<p>두 값이 함께 변하는 경향입니다. 한쪽이 다른 쪽의 원인인지는 관찰한 숫자만으로 알기 어렵습니다.</p>
+<h2 id="프롬프트"><a href="/ai/">프롬프트</a></h2>
+<p>AI에 보내는 요청입니다. 자료 한 문단과 “이 글에 적힌 날짜만 표로 뽑아 줘”라는 지시를 함께 줄 수도 있습니다.</p>
+<h2 id="출처-확인"><a href="/read-data/">출처 확인</a></h2>
+<p>어떤 주장의 근거가 된 원문을 찾아 숫자와 단위, 조사 기간이 일치하는지 확인하는 일입니다. 답변에 링크가 붙어 있어도 직접 열어 봅니다.</p>
+<h2 id="멱등성"><a href="/lab/workcheck/">멱등성</a></h2>
+<p>같은 요청을 다시 처리해도 한 번만 처리했을 때와 결과가 같은 성질입니다. 새로 보낸 요청인지, 통신 문제로 같은 요청이 두 번 왔는지 구분해야 합니다.</p>
 </div>
 
 
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#브라우저">브라우저</a></li>
+    <li><a href="#폴더와-경로">폴더와 경로</a></li>
+    <li><a href="#확장자">확장자</a></li>
+    <li><a href="#터미널">터미널</a></li>
+    <li><a href="#셀">셀</a></li>
+    <li><a href="#행과-열">행과 열</a></li>
+    <li><a href="#csv">CSV</a></li>
+    <li><a href="#단위와-분모">단위와 분모</a></li>
+    <li><a href="#오류-메시지">오류 메시지</a></li>
+    <li><a href="#디버깅">디버깅</a></li>
+    <li><a href="#테스트">테스트</a></li>
+    <li><a href="#리스트">리스트</a></li>
+    <li><a href="#딕셔너리">딕셔너리</a></li>
+    <li><a href="#조건문">조건문</a></li>
+    <li><a href="#반복문">반복문</a></li>
     <li><a href="#변수">변수</a></li>
     <li><a href="#문자열">문자열</a></li>
     <li><a href="#함수">함수</a></li>
@@ -116,9 +198,18 @@
     <li><a href="#임베딩">임베딩</a></li>
     <li><a href="#rag">RAG</a></li>
     <li><a href="#lora">LoRA</a></li>
+    <li><a href="#학습용검증용시험용-데이터">학습용·검증용·시험용 데이터</a></li>
+    <li><a href="#임곗값">임곗값</a></li>
+    <li><a href="#상관관계">상관관계</a></li>
+    <li><a href="#프롬프트">프롬프트</a></li>
+    <li><a href="#출처-확인">출처 확인</a></li>
+    <li><a href="#멱등성">멱등성</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
-<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
 </body></html>

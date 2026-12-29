@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지하철 안내판 ② 자바스크립트로 시간대 바꾸기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/board/">
+<meta name="description" content="퇴근 버튼을 눌렀는데 아침 숫자가 남아 있습니다. 어떤 값을 저장하고 어떤 값을 다시 계산하면 될까요?">
+<meta property="og:title" content="지하철 안내판 ② 자바스크립트로 시간대 바꾸기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/board/">
+<meta property="og:description" content="퇴근 버튼을 눌렀는데 아침 숫자가 남아 있습니다. 어떤 값을 저장하고 어떤 값을 다시 계산하면 될까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/board.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/board.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="지하철 안내판 ② 자바스크립트로 시간대 바꾸기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/board.jpg"><meta name="twitter:title" content="지하철 안내판 ② 자바스크립트로 시간대 바꾸기 · 이어드림 노트"><meta name="twitter:description" content="퇴근 버튼을 눌렀는데 아침 숫자가 남아 있습니다. 어떤 값을 저장하고 어떤 값을 다시 계산하면 될까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="board">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 실습</div>
+<h1>지하철 안내판 ② 자바스크립트로 시간대 바꾸기</h1><p class="entry">퇴근 버튼을 눌렀는데 아침 숫자가 남아 있습니다. 어떤 값을 저장하고 어떤 값을 다시 계산하면 될까요?</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#0명과-기록-없음은-다르게-보이게">0명과 기록 없음은 다르게 보이게</a></li>
+    <li><a href="#화면에-필요한-최소한의-값">화면에 필요한 최소한의 값</a></li>
+    <li><a href="#파일을-열고-실제로-바꿔-볼-곳">파일을 열고 실제로 바꿔 볼 곳</a></li>
+    <li><a href="#화면이-늦게-바뀐다면">화면이 늦게 바뀐다면</a></li>
+    <li><a href="#react로-옮겨-보기">React로 옮겨 보기</a></li>
+    <li><a href="#이어서-만들기">이어서 만들기</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><p><a href="/lab/station/">앞에서 만든 표</a>를 안내판으로 옮깁니다. 첫 화면은 아침 8시입니다. 저녁 6시를 누르면 역의 순서, 숫자, 설명이 함께 달라져야 합니다.</p>
+<p><a href="/yd/board/">완성된 안내판 보기</a> · <a href="/yd/station-kit.zip">지하철 안내판 프로젝트 내려받기</a> · 압축을 풀고 index.html을 여세요. 아래 코드는 파일을 받지 않아도 <strong>직접 실습</strong>에서 바꿀 수 있습니다.</p>
+<h2 id="0명과-기록-없음은-다르게-보이게">0명과 기록 없음은 다르게 보이게</h2>
+<p>각 역의 오른쪽에 시간별 하차 인원을 적었습니다. 라역은 빈 객체입니다. 다역은 저녁에 0명이 내렸습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> rows <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;가역&#39;</span>, out<span style="color:#ff7b72;font-weight:bold">:</span>{<span style="color:#a5d6ff">8</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">80</span>, <span style="color:#a5d6ff">18</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">30</span>}},
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;나역&#39;</span>, out<span style="color:#ff7b72;font-weight:bold">:</span>{<span style="color:#a5d6ff">8</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">18</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">85</span>}},
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;다역&#39;</span>, out<span style="color:#ff7b72;font-weight:bold">:</span>{<span style="color:#a5d6ff">8</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">40</span>, <span style="color:#a5d6ff">18</span><span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">0</span>}},
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;라역&#39;</span>, out<span style="color:#ff7b72;font-weight:bold">:</span>{}}
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> hour <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">18</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> labels <span style="color:#ff7b72;font-weight:bold">=</span> rows.map(row =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> n <span style="color:#ff7b72;font-weight:bold">=</span> row.out[hour];
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> row.name <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#39; &#39;</span> <span style="color:#ff7b72;font-weight:bold">+</span>
+</span></span><span style="display:flex;"><span>    (n <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#79c0ff">null</span> <span style="color:#ff7b72;font-weight:bold">?</span> <span style="color:#a5d6ff">&#39;기록 없음&#39;</span> <span style="color:#ff7b72;font-weight:bold">:</span> n <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#39;명&#39;</span>);
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>console.log(labels.join(<span style="color:#a5d6ff">&#39;, &#39;</span>));
+</span></span></code></pre></div><p>다역에는 ‘0명’이 찍히고 라역에는 ‘기록 없음’이 찍힙니다. 여기서 n == null은 null과 undefined를 함께 검사합니다. 조건을 !n으로 바꾸면 두 역 모두 ‘기록 없음’으로 바뀝니다. 자바스크립트가 조건식에서 숫자 0도 거짓으로 취급하기 때문입니다.</p>
+<h2 id="화면에-필요한-최소한의-값">화면에 필요한 최소한의 값</h2>
+<p>출근과 퇴근 버튼이 각각 목록을 따로 고치면 나중에 어떤 코드가 화면을 바꿨는지 찾기 어렵습니다. 선택한 시각을 한 곳에 저장하고 제목과 순위는 그때그때 계산해 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> counts <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>  [<span style="color:#a5d6ff">&#39;가역&#39;</span>, <span style="color:#a5d6ff">80</span>, <span style="color:#a5d6ff">30</span>],
+</span></span><span style="display:flex;"><span>  [<span style="color:#a5d6ff">&#39;나역&#39;</span>, <span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">85</span>],
+</span></span><span style="display:flex;"><span>  [<span style="color:#a5d6ff">&#39;다역&#39;</span>, <span style="color:#a5d6ff">40</span>, <span style="color:#a5d6ff">0</span>]
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">function</span> first(hour) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> column <span style="color:#ff7b72;font-weight:bold">=</span> hour <span style="color:#ff7b72;font-weight:bold">===</span> <span style="color:#a5d6ff">8</span> <span style="color:#ff7b72;font-weight:bold">?</span> <span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">2</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> sorted <span style="color:#ff7b72;font-weight:bold">=</span> [...counts].sort(
+</span></span><span style="display:flex;"><span>    (a,b) =&gt; b[column] <span style="color:#ff7b72;font-weight:bold">-</span> a[column]
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> sorted[<span style="color:#a5d6ff">0</span>][<span style="color:#a5d6ff">0</span>];
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> hour <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">8</span>,<span style="color:#a5d6ff">18</span>,<span style="color:#a5d6ff">8</span>]) {
+</span></span><span style="display:flex;"><span>  console.log(hour, first(hour));
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>console.log(<span style="color:#a5d6ff">&#39;원본 첫 역&#39;</span>, counts[<span style="color:#a5d6ff">0</span>][<span style="color:#a5d6ff">0</span>]);
+</span></span></code></pre></div><p>출력 순서는 가역, 나역, 가역입니다. 정렬하기 전에 배열을 복사했기 때문에 원본 첫 역은 계속 가역입니다. 복사한 배열의 첫 항목에서 값까지 바꿨다면 배열 복사만으로는 부족합니다. <a href="/lab/react/">얕은 복사 예제</a>에서 확인하세요.</p>
+<h2 id="파일을-열고-실제로-바꿔-볼-곳">파일을 열고 실제로 바꿔 볼 곳</h2>
+<ol>
+<li>index.html을 연 뒤 저녁 6시를 누릅니다. 나역이 85명으로 맨 앞에 나오는지 보세요.</li>
+<li>board.js에서 나역의 저녁 하차 인원을 85에서 15로 바꾸고 저장합니다. 새로 고침한 뒤 저녁을 다시 누르면 이제 가역이 맨 위입니다.</li>
+<li>원래 값으로 돌린 뒤 주소 뒤에 #18을 붙여 엽니다. 저녁 화면부터 시작합니다. 다른 시간대로 바꾼 뒤 브라우저의 뒤로 가기를 눌러 보세요.</li>
+</ol>
+<p>파일 안에서 한 번만 버튼을 연결하는 부분과 화면을 다시 그리는 부분을 찾아보세요. 화면을 다시 그릴 때마다 이벤트를 붙이면 한 번 눌렀는데 <a href="/lab/dom/">클릭이 두 번 처리될 수 있습니다</a>.</p>
+<h2 id="화면이-늦게-바뀐다면">화면이 늦게 바뀐다면</h2>
+<p>서버에 아침과 저녁을 차례로 요청했습니다. 저녁 응답이 먼저 도착하면 나중에 온 아침 응답은 버려야 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">let</span> latest <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">function</span> request(hour) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> id <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72;font-weight:bold">++</span>latest;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> () =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> (id <span style="color:#ff7b72;font-weight:bold">===</span> latest) console.log(hour <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#39;시&#39;</span>);
+</span></span><span style="display:flex;"><span>  };
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> morning <span style="color:#ff7b72;font-weight:bold">=</span> request(<span style="color:#a5d6ff">8</span>);
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> evening <span style="color:#ff7b72;font-weight:bold">=</span> request(<span style="color:#a5d6ff">18</span>);
+</span></span><span style="display:flex;"><span>evening();
+</span></span><span style="display:flex;"><span>morning();
+</span></span></code></pre></div><p>이 예제는 응답이 도착했을 때 실행할 함수를 두 개 만들어 순서만 뒤집은 것입니다. 함수가 만들어질 때의 id를 기억하는 성질을 클로저라고 합니다. 마지막 두 줄을 뒤집어도 선택한 시간이 저녁이므로 18시만 나와야 합니다.</p>
+<details><summary>동점이면 어느 역을 먼저 보여 줄까요?</summary>먼저 규칙을 정합니다. 프로젝트 파일은 하차 인원이 같으면 역 번호가 작은 쪽을 먼저 보여 줍니다. 0명은 기록이 없는 역보다 앞에 둡니다. 두 역의 값을 같게 바꾸고 테스트해 보세요.</details>
+
+<h2 id="react로-옮겨-보기">React로 옮겨 보기</h2>
+<p>내려받은 폴더에서 react/App.jsx를 엽니다. 주소의 #18을 읽는 부분과 역 하나를 그리는 StationRow를 찾으세요. 주소를 바꾸면 구독 중인 화면이 다시 그려집니다. 계산한 순위를 별도 상태로 저장할 필요는 없습니다.</p>
+<p>브라우저가 HTML을 받는 순간에는 서버가 주소의 #18을 모릅니다. 그래서 첫 화면은 8시로 맞춘 뒤 브라우저가 실제 주소를 읽도록 했습니다. 직접 저녁 주소를 열어도 화면이 저녁 순위로 바뀌는지 보세요. 실행 방법과 단원별 추가 과제는 내려받은 폴더의 README.md에 있습니다.</p>
+<h2 id="이어서-만들기">이어서 만들기</h2>
+<p><a href="/lab/notice/">③ 파이썬으로 최신 공지 찾기</a>에서 역별 공지를 연결합니다. 화면과 데이터가 따로 움직일 때는 <a href="/lab/async/">비동기 요청</a>도 참고하세요.</p>
+</div>
+
+<div class="next"><a href="/lab/git/">← 이전 글<strong>팀원의 작업을 지키는 GitHub 협업 순서</strong></a><a href="/lab/notice/">다음 글 →<strong>지하철 안내판 ③ 파이썬으로 최신 공지 찾기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#0명과-기록-없음은-다르게-보이게">0명과 기록 없음은 다르게 보이게</a></li>
+    <li><a href="#화면에-필요한-최소한의-값">화면에 필요한 최소한의 값</a></li>
+    <li><a href="#파일을-열고-실제로-바꿔-볼-곳">파일을 열고 실제로 바꿔 볼 곳</a></li>
+    <li><a href="#화면이-늦게-바뀐다면">화면이 늦게 바뀐다면</a></li>
+    <li><a href="#react로-옮겨-보기">React로 옮겨 보기</a></li>
+    <li><a href="#이어서-만들기">이어서 만들기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>
