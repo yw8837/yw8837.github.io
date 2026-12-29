@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>미세조정 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%AF%B8%EC%84%B8%EC%A1%B0%EC%A0%95/</link>
+		<description>Recent content in 미세조정 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%AF%B8%EC%84%B8%EC%A1%B0%EC%A0%95/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>LoRA와 QLoRA가 줄이는 비용 구분하기</title>
+				<link>https://yw8837.github.io/lab/lora/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/lora/</guid>
+				<description>&lt;h2 id=&#34;저장할-가중치와-학습할-가중치-구별하기&#34;&gt;저장할 가중치와 학습할 가중치 구별하기&lt;/h2&gt;&#xA;&lt;p&gt;100행 80열인 가중치에 더할 변화를 100행 4열과 4행 80열 두 행렬의 곱으로 표현합니다. LoRA에서는 원래 가중치를 고정하고 작은 행렬을 학습합니다. 4는 표현 가능한 변화의 폭을 제한하는 랭크입니다.&lt;/p&gt;&#xA;&lt;p&gt;QLoRA는 고정된 모델 가중치를 낮은 비트로 저장해 메모리를 더 줄입니다. 학습 중에는 활성값과 옵티마이저 상태 등도 공간을 쓰므로 숫자 개수의 비율이 곧 GPU 메모리 절감률은 아닙니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;m,n,r &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;100&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;80&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;full &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; m&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;n&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;adapter &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; m&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;r &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; r&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;n&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(full,adapter, adapter&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt;full)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

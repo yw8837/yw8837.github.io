@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>머신러닝을 시작하기 전에 질문 세 개 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/mlplan/">
+<meta name="description" content="내일 승객이 많을까요? 이 질문만으로는 데이터 한 행도 만들기 어렵습니다.">
+<meta property="og:title" content="머신러닝을 시작하기 전에 질문 세 개 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/mlplan/">
+<meta property="og:description" content="내일 승객이 많을까요? 이 질문만으로는 데이터 한 행도 만들기 어렵습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/mlplan.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/mlplan.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="머신러닝을 시작하기 전에 질문 세 개 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/mlplan.jpg"><meta name="twitter:title" content="머신러닝을 시작하기 전에 질문 세 개 · 이어드림 노트"><meta name="twitter:description" content="내일 승객이 많을까요? 이 질문만으로는 데이터 한 행도 만들기 어렵습니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="mlplan">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 머신러닝 / 강의</div>
+<h1>머신러닝을 시작하기 전에 질문 세 개</h1><p class="entry">내일 승객이 많을까요? 이 질문만으로는 데이터 한 행도 만들기 어렵습니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#예측할-시각을-먼저-고정하기">예측할 시각을 먼저 고정하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="예측할-시각을-먼저-고정하기">예측할 시각을 먼저 고정하기</h2>
+<p>월요일 저녁에 화요일 오전 8시의 하차 인원을 예상한다고 합시다. 한 행은 역 하나와 날짜 하나의 조합입니다. 정답 열은 다음 날 오전 8~9시 하차 건수입니다. 예측 시점에 얻을 수 있는 요일이나 지난주 같은 시간의 기록은 입력으로 쓸 수 있습니다.</p>
+<p>화요일 오전에 실제로 내린 비의 양을 쓰면 월요일에는 만들 수 없던 예측이 됩니다. 날씨가 필요하면 월요일에 발표된 예보를 사용하세요. 가장 단순한 비교 대상은 지난주 값입니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>last_week <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">82</span>, <span style="color:#a5d6ff">103</span>, <span style="color:#a5d6ff">91</span>]
+</span></span><span style="display:flex;"><span>actual <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">80</span>, <span style="color:#a5d6ff">100</span>, <span style="color:#a5d6ff">96</span>]
+</span></span><span style="display:flex;"><span>errors <span style="color:#ff7b72;font-weight:bold">=</span> [abs(a<span style="color:#ff7b72;font-weight:bold">-</span>b) <span style="color:#ff7b72">for</span> a,b <span style="color:#ff7b72;font-weight:bold">in</span> zip(last_week, actual)]
+</span></span><span style="display:flex;"><span>print(errors, sum(errors) <span style="color:#ff7b72;font-weight:bold">/</span> len(errors))
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[2, 3, 5] 3.3333333333333335
+</span></span></code></pre></div><p>평균적으로 약 3.33건 빗나갑니다. 새 모델의 오차가 4건이면 같은 평가 기간에는 단순한 방법이 더 좋습니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>내일 실제 하차 건수를 2로 나눈 값을 입력하면 안 되는 이유는?</p>
+<details><summary>풀이 보기</summary>정답을 변형했어도 내일이 지나야 알 수 있습니다. 이런 정보가 평가에 섞이는 일을 데이터 누수라고 합니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">모델 평가 지표</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
+<li><a href="/#step4">머신러닝 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>타이타닉 생존 분류 코드 따라가기</strong></a><a href="/lab/vector/">다음 글 →<strong>벡터와 행렬로 두 역의 이동량 계산하기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#예측할-시각을-먼저-고정하기">예측할 시각을 먼저 고정하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

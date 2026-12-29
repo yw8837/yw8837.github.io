@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/async/">
+<meta name="description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.">
+<meta property="og:title" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/async/">
+<meta property="og:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/async.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/async.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/async.jpg"><meta name="twitter:title" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="async">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / AI 서비스 개발 / 심화</div>
+<h1>비동기 요청에서 늦게 도착한 응답 다루기</h1><p class="entry">검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</h2>
+<p>사용자가 ‘강’을 입력하고 바로 ‘강남’을 입력했습니다. 첫 요청이 더 오래 걸리면 두 번째 결과를 화면에 그린 뒤 첫 결과가 도착합니다. 마지막으로 요청한 번호를 저장해 두면 오래된 응답을 걸러낼 수 있습니다.</p>
+<p>실제 fetch에서는 응답의 ok를 확인한 다음 JSON을 읽습니다. HTTP 404도 응답 객체가 반환될 수 있으므로 catch만으로는 부족합니다. 로딩 중, 빈 결과, 실패를 별도 화면으로 준비하세요.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>JavaScript · Node.js 또는 브라우저 콘솔</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> latest <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> arrived <span style="color:#ff7b72;font-weight:bold">=</span> [{id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">2</span>, q<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;강남&#39;</span>}, {id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">1</span>, q<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;강&#39;</span>}];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> reply <span style="color:#ff7b72">of</span> arrived) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (reply.id <span style="color:#ff7b72;font-weight:bold">===</span> latest) console.log(reply.q);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>강남
+</span></span></code></pre></div><p>먼저 도착한 응답의 번호가 최신 번호와 일치하므로 강남만 출력됩니다. 응답 순서를 바꾸어도 같은지 확인하세요.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>요청을 취소할 수 있으면 번호 확인도 필요할까요?</p>
+<details><summary>풀이 보기</summary>취소 전에 이미 처리가 끝났거나 후처리가 남을 수 있습니다. 화면을 바꾸기 직전 최신 요청인지 다시 확인하면 안전합니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch 사용법</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li>
+<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/dom/">← 이전 글<strong>클릭 한 번에 결과가 두 번 바뀌는 이유</strong></a><a href="/lab/react/">다음 글 →<strong>React 상태를 교체할 때 원본이 변하지 않게 하기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>코딩 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%BD%94%EB%94%A9/</link>
+		<description>Recent content in 코딩 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%BD%94%EB%94%A9/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>오류 질문에 코드 세 줄이면 충분할 때</title>
+				<link>https://yw8837.github.io/use/debug/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/debug/</guid>
+				<description>&lt;h2 id=&#34;실패를-재현하는-세-줄&#34;&gt;실패를 재현하는 세 줄&lt;/h2&gt;&#xA;&lt;p&gt;친구가 보내 준 파일에서는 돌아가는데 내 파일에서만 합계가 2032로 나옵니다. 파일 자체를 공유할 필요는 없습니다. 두 칸을 읽은 직후 자료형과 값을 확인하고, 같은 문제가 생기는 가짜 데이터를 만드세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Python 3에서 아래 출력은 2032이고 기대값은 52야.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a = &amp;#34;20&amp;#34;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;b = &amp;#34;32&amp;#34;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(a+b)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;원인을 한 문장으로 설명하고 최소 수정과 실패할 수 있는 입력 하나를 알려 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;int(a) + int(b)는 52를 돌려줍니다. 하지만 b가 빈 문자열이면 ValueError가 납니다. 빈칸을 0으로 볼지 오류로 알릴지는 데이터의 뜻을 아는 사람이 정해야 합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

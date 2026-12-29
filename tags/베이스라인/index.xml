@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>베이스라인 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B2%A0%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%9D%B8/</link>
+		<description>Recent content in 베이스라인 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B2%A0%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%9D%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>머신러닝을 시작하기 전에 질문 세 개</title>
+				<link>https://yw8837.github.io/lab/mlplan/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/mlplan/</guid>
+				<description>&lt;h2 id=&#34;예측할-시각을-먼저-고정하기&#34;&gt;예측할 시각을 먼저 고정하기&lt;/h2&gt;&#xA;&lt;p&gt;월요일 저녁에 화요일 오전 8시의 하차 인원을 예상한다고 합시다. 한 행은 역 하나와 날짜 하나의 조합입니다. 정답 열은 다음 날 오전 8~9시 하차 건수입니다. 예측 시점에 얻을 수 있는 요일이나 지난주 같은 시간의 기록은 입력으로 쓸 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;화요일 오전에 실제로 내린 비의 양을 쓰면 월요일에는 만들 수 없던 예측이 됩니다. 날씨가 필요하면 월요일에 발표된 예보를 사용하세요. 가장 단순한 비교 대상은 지난주 값입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

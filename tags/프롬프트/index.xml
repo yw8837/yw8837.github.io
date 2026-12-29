@@ -1,1 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>프롬프트 on AI_6스터디</title><link>https://yw8837.github.io/tags/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/</link><description>Recent content in 프롬프트 on AI_6스터디</description><generator>Hugo</generator><language>ko</language><lastBuildDate>Fri, 05 Jun 2026 09:00:00 +0900</lastBuildDate><atom:link href="https://yw8837.github.io/tags/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/index.xml" rel="self" type="application/rss+xml"/><item><title>6/5 생성형 AI 기초 — 도구 활용 워크플로 &amp; SCQA 작성 실습 노트</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link><pubDate>Fri, 05 Jun 2026 09:00:00 +0900</pubDate><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid><description>생성형 AI 기초 도구 활용 실습 노트. 심볼릭 AI(모델+지식) 워크플로, 프로젝트에 지식 업로드 후 일반 채팅과 비교하기, SCQA·피라미드·MECE로 컨설팅 리포트 쓰기, 자기회귀 시뮬레이션, 개인정보 비식별화, API 키 보안(.gitignore·환경변수)을 예제로 다룬다.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>프롬프트 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/</link>
+		<description>Recent content in 프롬프트 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>생성형 AI에 보낼 텍스트 정리하기</title>
+				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
+				<pubDate>Fri, 05 Jun 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
+				<description>가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다.</description>
+			</item>
+			<item>
+				<title>첫 질문에 무엇을 적어야 할까</title>
+				<link>https://yw8837.github.io/use/ask/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/ask/</guid>
+				<description>&lt;h2 id=&#34;모임-공지를-부탁할-때&#34;&gt;모임 공지를 부탁할 때&lt;/h2&gt;&#xA;&lt;p&gt;“내일 모임 공지 써 줘”에는 모이는 시간도, 누구에게 보낼지도 없습니다. 답에 ‘오후 7시’가 생겼다면 그럴듯하더라도 쓸 수 없습니다. 아래처럼 가지고 있는 사실과 모르는 사실을 나눠 주세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;스터디 참가자에게 보낼 문자 한 통을 두 문장으로 써 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;확정 사항은 금요일 오후 7시, 온라인 모임, 준비물은 실습 노트야.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;링크는 아직 없어. 링크를 임의로 만들지 말고 추후 안내한다고 적어 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;“금요일 오후 7시에 온라인으로 만나요. 실습 노트를 준비해 주세요. 접속 링크는 따로 안내할게요.” 사실은 맞지만 문장이 세 개입니다. “금요일 오후 7시 온라인 모임에 실습 노트를 준비해 주세요. 접속 링크는 따로 안내할게요.”로 고치면 두 조건을 모두 충족합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

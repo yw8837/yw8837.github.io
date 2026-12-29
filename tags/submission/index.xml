@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Submission on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/submission/</link>
+		<description>Recent content in Submission on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/submission/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>캐글 첫 제출 전 확인할 네 가지</title>
+				<link>https://yw8837.github.io/lab/kaggle/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/kaggle/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/kaggle-lab.zip&#34;&gt;캐글 연습 파일과 전체 코드 받기&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;압축을 풀고 Python 3에서 다음 명령을 실행하세요. 외부에 제출하지 않고 이 폴더에 CSV만 만듭니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;python baseline.py&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;예제의 검증 오차는 전체 평균 14.17건, 그룹 평균 7.5건입니다. ID가 12, 10, 13, 11 순서인지 확인하세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;샘플-파일을-기준으로-맞추기&#34;&gt;샘플 파일을 기준으로 맞추기&lt;/h2&gt;&#xA;&lt;p&gt;대회 Overview에서 목표와 평가 지표를 읽고 Rules에서 참가 조건, 외부 데이터, 팀 합류, 제출 횟수와 마감 시각을 확인합니다. Data에서 train, test, sample_submission의 역할을 구분하세요. 대회마다 파일 이름과 형식이 다릅니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

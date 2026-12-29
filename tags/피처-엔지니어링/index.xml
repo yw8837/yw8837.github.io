@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>피처 엔지니어링 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%94%BC%EC%B2%98-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81/</link>
+		<description>Recent content in 피처 엔지니어링 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%94%BC%EC%B2%98-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>양극 소재 분류에서 같은 시료를 나누지 않는 법</title>
+				<link>https://yw8837.github.io/lab/material/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/material/</guid>
+				<description>&lt;h2 id=&#34;실험-단위를-먼저-정하기&#34;&gt;실험 단위를 먼저 정하기&lt;/h2&gt;&#xA;&lt;p&gt;시료 A를 두 번 재고 B와 C를 한 번씩 쟀다고 합시다. 처음 보는 시료를 분류하려는데 A의 첫 측정이 학습에, 두 번째가 검증에 있으면 새 시료에 대한 성능이 부풀 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;시료 식별자를 묶음 키로 사용합니다. 비슷한 조성 계열로 일반화하는 것이 목적이라면 계열 전체를 같이 빼는 검증도 필요합니다. 이 예제의 문자는 분할을 설명하기 위한 가상 값입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

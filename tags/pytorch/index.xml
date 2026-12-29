@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>PyTorch on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/pytorch/</link>
+		<description>Recent content in PyTorch on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/pytorch/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>PyTorch 학습 루프를 손으로 한 번 돌리기</title>
+				<link>https://yw8837.github.io/lab/torch/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/torch/</guid>
+				<description>&lt;h2 id=&#34;가중치가-바뀌는-줄-찾기&#34;&gt;가중치가 바뀌는 줄 찾기&lt;/h2&gt;&#xA;&lt;p&gt;입력 x가 2, 정답이 6, 가중치 w가 1이라면 예측은 2입니다. 제곱 손실은 16이고 w에 대한 기울기는 2×(2−6)×2로 −16입니다.&lt;/p&gt;&#xA;&lt;p&gt;PyTorch의 backward는 기울기를 계산합니다. 보통 optimizer.step에서 파라미터를 갱신하고 다음 계산 전 zero_grad로 이전 기울기를 지웁니다. 아래는 순수 파이썬으로 같은 순서를 펼친 예제입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;x, y, w &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pred &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; x&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;w&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grad &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;(pred&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;y)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;x&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;w &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;.1&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;grad&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(grad, w, x&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;w)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;-16 2.6 5.2&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;새 예측 5.2는 처음 값 2보다 정답에 가깝습니다. Adam은 기울기 이력도 반영하므로 이 단순 SGD 계산과 갱신 폭이 다릅니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

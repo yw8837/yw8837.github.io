@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>군집 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B5%B0%EC%A7%91/</link>
+		<description>Recent content in 군집 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B5%B0%EC%A7%91/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>라벨 없이 역을 두 무리로 묶기</title>
+				<link>https://yw8837.github.io/lab/cluster/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/cluster/</guid>
+				<description>&lt;h2 id=&#34;가장-가까운-중심을-고르고-다시-평균-내기&#34;&gt;가장 가까운 중심을 고르고 다시 평균 내기&lt;/h2&gt;&#xA;&lt;p&gt;아침에 탄 비율이 10%, 20%, 75%, 85%인 가상 역 네 곳이 있습니다. 시작 중심을 0과 100으로 놓고 각각 가까운 쪽에 보냅니다.&lt;/p&gt;&#xA;&lt;p&gt;K-means는 배정된 좌표들의 평균으로 중심을 다시 정합니다. 아래 코드는 한 번의 갱신입니다. 실제로는 중심의 변화가 작아질 때까지 반복하며 처음 잡은 중심에 따라 결과가 달라질 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;statistics&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; mean&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;10&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;20&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;75&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;85&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;c &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;100&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;groups &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [[v &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; v &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; min(c,key&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;lambda&lt;/span&gt; a:abs(a&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;v))&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;==&lt;/span&gt;k] &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; k &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; c]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([mean(g) &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; g &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; groups])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

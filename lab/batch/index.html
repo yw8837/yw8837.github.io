@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TensorFlow 학습 로그의 epoch와 batch 읽기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/batch/">
+<meta name="description" content="샘플 열 개를 네 개씩 읽을 때 한 바퀴에 몇 번 업데이트할까요?">
+<meta property="og:title" content="TensorFlow 학습 로그의 epoch와 batch 읽기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/batch/">
+<meta property="og:description" content="샘플 열 개를 네 개씩 읽을 때 한 바퀴에 몇 번 업데이트할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/batch.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/batch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TensorFlow 학습 로그의 epoch와 batch 읽기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/batch.jpg"><meta name="twitter:title" content="TensorFlow 학습 로그의 epoch와 batch 읽기 · 이어드림 노트"><meta name="twitter:description" content="샘플 열 개를 네 개씩 읽을 때 한 바퀴에 몇 번 업데이트할까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="batch">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 딥러닝 / 심화</div>
+<h1>TensorFlow 학습 로그의 epoch와 batch 읽기</h1><p class="entry">샘플 열 개를 네 개씩 읽을 때 한 바퀴에 몇 번 업데이트할까요?</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#학습-단위부터-구분하기">학습 단위부터 구분하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="학습-단위부터-구분하기">학습 단위부터 구분하기</h2>
+<p>에포크는 전체 학습 자료를 한 번 보는 단위입니다. 배치는 그중 한 번에 처리할 묶음입니다. 마지막 묶음을 버리지 않고 배치마다 한 번 가중치를 갱신한다고 가정합니다.</p>
+<p>Keras에서 model.fit에 epochs=2, batch_size=4를 주었을 때 일어날 일을 목록으로 그려 봅니다. 실제로는 섞기 설정에 따라 매번 순서가 달라질 수 있습니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>data <span style="color:#ff7b72;font-weight:bold">=</span> list(range(<span style="color:#a5d6ff">10</span>))
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> epoch <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">2</span>):
+</span></span><span style="display:flex;"><span>    sizes <span style="color:#ff7b72;font-weight:bold">=</span> [len(data[i:i<span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#a5d6ff">4</span>]) <span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">0</span>,len(data),<span style="color:#a5d6ff">4</span>)]
+</span></span><span style="display:flex;"><span>    print(epoch<span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#a5d6ff">1</span>,sizes)
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1 [4, 4, 2]
+</span></span><span style="display:flex;"><span>2 [4, 4, 2]
+</span></span></code></pre></div><p>한 바퀴에 세 번, 두 바퀴에 여섯 번 갱신합니다. 검증 데이터는 이때 가중치 업데이트에 사용하지 않습니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>마지막 묶음을 버리면요?</p>
+<details><summary>풀이 보기</summary>바퀴마다 두 번만 갱신합니다. 순서를 섞지 않고 꼬리를 계속 버리면 마지막 두 예제는 한 번도 배우지 못합니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://keras.io/api/models/model_training_apis/">Keras 학습 설정</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/overfit/">학습 손실은 내려가는데 검증 손실은 오른다면</a></li>
+<li><a href="/#step5">딥러닝 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/relu/">← 이전 글<strong>신경망에 비선형 함수가 필요한 이유</strong></a><a href="/lab/overfit/">다음 글 →<strong>학습 손실은 내려가는데 검증 손실은 오른다면</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#학습-단위부터-구분하기">학습 단위부터 구분하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

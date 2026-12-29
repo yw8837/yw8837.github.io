@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/api/">
+<meta name="description" content="상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다.">
+<meta property="og:title" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/api/">
+<meta property="og:description" content="상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/api.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/api.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/api.jpg"><meta name="twitter:title" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트"><meta name="twitter:description" content="상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="api">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / AI 서비스 개발 / 심화</div>
+<h1>Express와 MongoDB 사이에서 응답 모양 정하기</h1><p class="entry">상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#요청-한-번을-끝까지-따라가기">요청 한 번을 끝까지 따라가기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="요청-한-번을-끝까지-따라가기">요청 한 번을 끝까지 따라가기</h2>
+<p>브라우저가 GET /products/7을 보내면 Node.js에서 Express가 경로를 선택합니다. 서버는 접근 권한과 입력 형식을 검사한 후 MongoDB에서 상품을 조회합니다. 결과가 없을 때의 상태 코드와 응답 모양도 합의합니다.</p>
+<p>DB 문서 전체를 그대로 돌려주면 새로 생긴 내부 열이 나중에 노출될 수 있습니다. 응답에 포함할 필드를 명시하고, 상품이 없는 경우와 서버 오류를 구별합니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>JavaScript · Node.js 또는 브라우저 콘솔</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> doc <span style="color:#ff7b72;font-weight:bold">=</span> {id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">7</span>, name<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;연필&#39;</span>, cost<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">300</span>, price<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">500</span>};
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> {id, name, price} <span style="color:#ff7b72;font-weight:bold">=</span> doc;
+</span></span><span style="display:flex;"><span>console.log(JSON.stringify({id,name,price}));
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>{&#34;id&#34;:7,&#34;name&#34;:&#34;연필&#34;,&#34;price&#34;:500}
+</span></span></code></pre></div><p>고객이 보는 판매가만 남고 내부 원가는 응답에서 빠집니다. 화면에서 숨겨도 네트워크 응답에는 남을 수 있으니 서버에서 제외합니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>상품이 하나도 없는 정상 목록도 404일까요?</p>
+<details><summary>풀이 보기</summary>목록 자체가 존재한다면 200과 빈 배열이 자연스럽습니다. 특정 상품을 찾지 못한 경우는 보통 404입니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://expressjs.com/en/guide/routing.html">Express 라우팅</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/docker/">Docker에서 내 컴퓨터와 서버의 차이 찾기</a></li>
+<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/react/">← 이전 글<strong>React 상태를 교체할 때 원본이 변하지 않게 하기</strong></a><a href="/lab/docker/">다음 글 →<strong>Docker에서 내 컴퓨터와 서버의 차이 찾기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#요청-한-번을-끝까지-따라가기">요청 한 번을 끝까지 따라가기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

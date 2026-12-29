@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오류 질문에 코드 세 줄이면 충분할 때 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/debug/">
+<meta name="description" content="전체 프로젝트를 붙이는 대신 실패하는 가장 작은 입력을 남겨 봅니다.">
+<meta property="og:title" content="오류 질문에 코드 세 줄이면 충분할 때 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/debug/">
+<meta property="og:description" content="전체 프로젝트를 붙이는 대신 실패하는 가장 작은 입력을 남겨 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-debug.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-debug.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="오류 질문에 코드 세 줄이면 충분할 때 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-debug.jpg"><meta name="twitter:title" content="오류 질문에 코드 세 줄이면 충분할 때 · 이어드림 노트"><meta name="twitter:description" content="전체 프로젝트를 붙이는 대신 실패하는 가장 작은 입력을 남겨 봅니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="use-debug">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/ai/">AI 활용 연습장</a> / 기초 / AI 활용</div>
+<h1>오류 질문에 코드 세 줄이면 충분할 때</h1><p class="entry">전체 프로젝트를 붙이는 대신 실패하는 가장 작은 입력을 남겨 봅니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#실패를-재현하는-세-줄">실패를 재현하는 세 줄</a></li>
+    <li><a href="#연습용-요청문">연습용 요청문</a></li>
+    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
+    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
+    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="실패를-재현하는-세-줄">실패를 재현하는 세 줄</h2>
+<p>친구가 보내 준 파일에서는 돌아가는데 내 파일에서만 합계가 2032로 나옵니다. 파일 자체를 공유할 필요는 없습니다. 두 칸을 읽은 직후 자료형과 값을 확인하고, 같은 문제가 생기는 가짜 데이터를 만드세요.</p>
+<h2 id="연습용-요청문">연습용 요청문</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Python 3에서 아래 출력은 2032이고 기대값은 52야.
+</span></span><span style="display:flex;"><span>a = &#34;20&#34;
+</span></span><span style="display:flex;"><span>b = &#34;32&#34;
+</span></span><span style="display:flex;"><span>print(a+b)
+</span></span><span style="display:flex;"><span>원인을 한 문장으로 설명하고 최소 수정과 실패할 수 있는 입력 하나를 알려 줘.
+</span></span></code></pre></div><h2 id="답에서-확인할-부분">답에서 확인할 부분</h2>
+<p>int(a) + int(b)는 52를 돌려줍니다. 하지만 b가 빈 문자열이면 ValueError가 납니다. 빈칸을 0으로 볼지 오류로 알릴지는 데이터의 뜻을 아는 사람이 정해야 합니다.</p>
+<h2 id="조건을-바꿔-보세요">조건을 바꿔 보세요</h2>
+<p><a href="/first/">첫 실습</a>에서 숫자 0, 음수, 공백을 넣어 보세요. 어떤 입력을 허용할지부터 정하고 AI가 제안한 수정을 시험하세요.</p>
+<h2 id="이어서-읽기">이어서 읽기</h2>
+<ul>
+<li><a href="/use/schema/">AI 답을 코드에 넘기기 전에 형식 검사하기</a></li>
+<li><a href="/ai/">AI 활용 전체 과정</a></li>
+</ul>
+</div>
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#실패를-재현하는-세-줄">실패를 재현하는 세 줄</a></li>
+    <li><a href="#연습용-요청문">연습용 요청문</a></li>
+    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
+    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
+    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

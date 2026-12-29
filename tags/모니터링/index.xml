@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>모니터링 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81/</link>
+		<description>Recent content in 모니터링 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>답변 한 건의 비용과 중단 기준 설계하기</title>
+				<link>https://yw8837.github.io/use/budget/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/budget/</guid>
+				<description>&lt;h2 id=&#34;한-번-더-시도할-수-있을까&#34;&gt;한 번 더 시도할 수 있을까&lt;/h2&gt;&#xA;&lt;p&gt;가상의 고객 문의 100건에 첫 호출 100번, 재시도 20번, 총 120번을 썼습니다. 호출당 2원이라고 가정하면 240원입니다. 사람의 수정 없이 해결한 건이 80건이면 자동 해결 한 건의 모델 비용은 3원입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;예산은 250원이고 지금까지 240원을 썼다. 호출은 한 번에 2원이다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;추가로 여섯 번 호출할 수 있을까? 요청 전에 남은 예산으로 가능한 횟수를 계산해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;다섯 번까지입니다. 실제 요금이 입력과 출력 길이에 따라 달라지면 요청 전 최대 비용을 예약하고 완료 뒤 실제 사용량으로 정산합니다. 검색 비용과 사람이 검수하는 시간도 따로 집계하세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>균형 정확도 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B7%A0%ED%98%95-%EC%A0%95%ED%99%95%EB%8F%84/</link>
+		<description>Recent content in 균형 정확도 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B7%A0%ED%98%95-%EC%A0%95%ED%99%95%EB%8F%84/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>캐글 S6E7 예측 파일 두 개를 비교한 기록</title>
+				<link>https://yw8837.github.io/lab/playground/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/playground/</guid>
+				<description>&lt;h2 id=&#34;파일-생성과-대회-제출을-구분하기&#34;&gt;파일 생성과 대회 제출을 구분하기&lt;/h2&gt;&#xA;&lt;p&gt;6기의 Playground 실험 폴더에는 Co_2와 Co_3 두 개의 결과 보고서가 남아 있습니다. 세 클래스의 순서는 at-risk, unhealthy, fit입니다. 각 보고서에서 합계는 같고 submitted 값은 false였습니다. 이 기록만으로는 대회 제출이나 점수를 입증할 수 없습니다.&lt;/p&gt;&#xA;&lt;p&gt;실험에서는 클래스별 재현율을 같은 비중으로 평균하는 균형 정확도를 봤습니다. 아래 계산은 예측 개수의 차이만 다룹니다. 점수를 계산하려면 정답이 있는 검증 자료가 필요합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

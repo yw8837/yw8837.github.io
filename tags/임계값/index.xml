@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>임계값 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%9E%84%EA%B3%84%EA%B0%92/</link>
+		<description>Recent content in 임계값 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%9E%84%EA%B3%84%EA%B0%92/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>분류 기준선을 움직여 정밀도와 재현율 보기</title>
+				<link>https://yw8837.github.io/lab/threshold/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/threshold/</guid>
+				<description>&lt;h2 id=&#34;놓친-대상과-헛수고를-따로-세기&#34;&gt;놓친 대상과 헛수고를 따로 세기&lt;/h2&gt;&#xA;&lt;p&gt;점수가 0.90, 0.70, 0.55, 0.30, 0.10인 다섯 건 중 실제 양성은 첫째와 셋째입니다. 기준 이상을 양성으로 판정합니다. 아래에서 기준을 직접 움직여 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;exercise&#34;&gt;&lt;label for=&#34;threshold&#34;&gt;양성으로 판정할 최소 점수&lt;/label&gt;&lt;input type=&#34;range&#34; id=&#34;threshold&#34; min=&#34;0&#34; max=&#34;100&#34; step=&#34;5&#34; value=&#34;50&#34;&gt;&lt;output for=&#34;threshold&#34;&gt;기준 0.50 · 양성 예측 3건 · 정밀도 67% · 재현율 100%&lt;/output&gt;&lt;/div&gt;&#xD;&#xA;&#xA;&lt;p&gt;정밀도는 양성이라고 고른 것 중 맞은 비율이고 재현율은 실제 양성 중 찾아낸 비율입니다. 기준을 0.80으로 올리면 첫째만 남아 정밀도는 100%지만 재현율은 50%입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

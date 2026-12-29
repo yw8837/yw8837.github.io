@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/subway/">
+<meta name="description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?">
+<meta property="og:title" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/subway/">
+<meta property="og:description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/subway.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/subway.jpg"><meta name="twitter:title" content="서울 지하철에서 안내 인력이 필요한 시간 찾기 · 이어드림 노트"><meta name="twitter:description" content="11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="subway">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 캐글과 프로젝트 / 프로젝트</div>
+<h1>서울 지하철에서 안내 인력이 필요한 시간 찾기</h1><p class="entry">11팀의 질문은 ‘가장 붐비는 역’보다 구체적이었습니다. 같은 역이라도 어느 시간, 어느 방향에 사람이 몰릴까요?</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</h2>
+<p>서울 지하철 승하차 자료에서 한 역의 같은 시간대 승차와 하차를 더해 이동량을 비교했습니다. 공개 기록의 범위는 2015년 1월부터 2021년 6월입니다. 시간대 집계에서는 08<del>09시에 하차, 18</del>19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.</p>
+<p>두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name,on,off <span style="color:#ff7b72;font-weight:bold">in</span> [(<span style="color:#a5d6ff">&#39;가역&#39;</span>,<span style="color:#a5d6ff">20</span>,<span style="color:#a5d6ff">80</span>),(<span style="color:#a5d6ff">&#39;나역&#39;</span>,<span style="color:#a5d6ff">75</span>,<span style="color:#a5d6ff">25</span>)]:
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> on<span style="color:#ff7b72;font-weight:bold">+</span>off
+</span></span><span style="display:flex;"><span>    print(name, total, round(on<span style="color:#ff7b72;font-weight:bold">/</span>total,<span style="color:#a5d6ff">2</span>) <span style="color:#ff7b72">if</span> total <span style="color:#ff7b72">else</span> <span style="color:#79c0ff">None</span>)
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>가역 100 0.2
+</span></span><span style="display:flex;"><span>나역 100 0.75
+</span></span></code></pre></div><p>가역은 출구 쪽, 나역은 승강장으로 가는 동선을 먼저 살펴볼 이유가 있습니다. 공개 프로젝트는 주간인구지수와 아침 승차 비율의 음의 상관도 보고했습니다. 연관성만으로 원인을 확정할 수는 없습니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>승하차 건수가 같으면 승강장 밀집도도 같을까요?</p>
+<details><summary>풀이 보기</summary>승강장 면적, 배차 간격, 환승 동선이 다릅니다. 운영을 바꾸기 전에는 현장 관찰과 별도 지표로 가설을 확인해야 합니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://github.com/yw8837/yearsubway_11team">11팀 분석 과정과 그래프</a> · <a href="https://data.seoul.go.kr/">서울 열린데이터광장</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/playground/">캐글 S6E7 예측 파일 두 개를 비교한 기록</a></li>
+<li><a href="/#step7">캐글과 프로젝트 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/blend/">← 이전 글<strong>앙상블을 하기 전에 두 모델의 오답 비교하기</strong></a><a href="/lab/playground/">다음 글 →<strong>캐글 S6E7 예측 파일 두 개를 비교한 기록</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#하루-합계를-시간과-방향으로-나누기">하루 합계를 시간과 방향으로 나누기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

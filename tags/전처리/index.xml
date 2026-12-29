@@ -1,1 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>전처리 on AI_6스터디</title><link>https://yw8837.github.io/tags/%EC%A0%84%EC%B2%98%EB%A6%AC/</link><description>Recent content in 전처리 on AI_6스터디</description><generator>Hugo</generator><language>ko</language><lastBuildDate>Mon, 29 Jun 2026 09:00:00 +0900</lastBuildDate><atom:link href="https://yw8837.github.io/tags/%EC%A0%84%EC%B2%98%EB%A6%AC/index.xml" rel="self" type="application/rss+xml"/><item><title>6/29 머신러닝 기초 — 로지스틱 회귀로 타이타닉 생존 예측 · 실습 코드 노트</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link><pubDate>Mon, 29 Jun 2026 09:00:00 +0900</pubDate><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid><description>6/29 로지스틱 회귀 타이타닉 생존 예측 실습 코드 노트. §00 임포트·[보강] 데이터 로드/전처리(titanic 로드·sex male0 female1 인코딩·age/fare 결측 median·df_model), §01 NumPy 재현성 시드+인덱스 셔플 80:20 분할·6특성(pclass·sex·age·sibsp·parch·fare)→survived 분리(노션 원문), §02 [보강] sm.add_constant+sm.Logit(y_train,X_train).fit()→result, §03 계수 해석 4단계 coef_df(params·bse·pvalues·np.exp 오즈비, 노션 원문), §04 [보강] 확률예측 result.predict→0.5 임계값 y_pred, §05 정확도 np.mean+혼동행렬 TP/TN/FP/FN 불리언 마스크 수동+정밀도 TP/(TP+FP)/재현율 TP/(TP+FN)/F1 조화평균(노션 원문), §06 계수 절댓값 argsort barh 특성 중요도 양=steelblue/음=salmon(노션 원문). 노션 라이브본 유일 소스라 로드·적합·예측은 복원 보강, 실행 수치 미확보로 [출력 없음] 표기. 노션 javascript 오태깅을 python으로 정정(코드 verbatim).</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>전처리 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%A0%84%EC%B2%98%EB%A6%AC/</link>
+		<description>Recent content in 전처리 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%A0%84%EC%B2%98%EB%A6%AC/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>타이타닉 생존 분류 코드 따라가기</title>
+				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
+				<pubDate>Mon, 29 Jun 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
+				<description>학습 표에서 구한 중앙값으로 검증 표의 빈칸까지 채웁니다. 분할 순서에 주목하세요.</description>
+			</item>
+			<item>
+				<title>결측값을 채우기 전에 표부터 나누기</title>
+				<link>https://yw8837.github.io/lab/clean/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/clean/</guid>
+				<description>&lt;h2 id=&#34;학습에서-정하고-검증에는-적용만-하기&#34;&gt;학습에서 정하고 검증에는 적용만 하기&lt;/h2&gt;&#xA;&lt;p&gt;학습 자료에는 20, 30과 빈칸 하나가 있습니다. 검증 자료에는 90과 빈칸 하나가 있습니다. 모두 합쳐 중앙값을 구하면 30이지만 학습 자료만으로는 25입니다.&lt;/p&gt;&#xA;&lt;p&gt;새 고객이 들어올 때마다 과거 모델의 기준이 바뀌면 평가를 재현할 수 없습니다. 평균, 표준편차, 범주 사전, PCA도 같은 원칙을 따릅니다. 교차 검증에서는 분할마다 다시 계산하세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;statistics&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; median&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;train &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;20&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;None&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;30&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;valid &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;90&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;None&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;fill &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; median(x &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; train &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;is&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;not&lt;/span&gt; &lt;span style=&#34;color:#79c0ff&#34;&gt;None&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([fill &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;is&lt;/span&gt; &lt;span style=&#34;color:#79c0ff&#34;&gt;None&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;else&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; valid])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

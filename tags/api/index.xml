@@ -1,1 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>API on AI_6스터디</title><link>https://yw8837.github.io/tags/api/</link><description>Recent content in API on AI_6스터디</description><generator>Hugo</generator><language>ko</language><lastBuildDate>Fri, 05 Jun 2026 09:00:00 +0900</lastBuildDate><atom:link href="https://yw8837.github.io/tags/api/index.xml" rel="self" type="application/rss+xml"/><item><title>6/5 생성형 AI 기초 — 개념을 코드로 체험하는 실습 노트</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link><pubDate>Fri, 05 Jun 2026 09:00:00 +0900</pubDate><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid><description>생성형 AI 기초 개념을 코드로 체험하는 실습 노트. 자기회귀(다음 단어 확률 선택) 시뮬레이션, OpenAI/Anthropic API 호출 패턴, 멀티모달 입력, 개인정보 비식별화 마스킹, API 키 보안(.gitignore·환경변수), Human in the Loop 패턴을 예제로 다룬다.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>API on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/api/</link>
+		<description>Recent content in API on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/api/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Express와 MongoDB 사이에서 응답 모양 정하기</title>
+				<link>https://yw8837.github.io/lab/api/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/api/</guid>
+				<description>&lt;h2 id=&#34;요청-한-번을-끝까지-따라가기&#34;&gt;요청 한 번을 끝까지 따라가기&lt;/h2&gt;&#xA;&lt;p&gt;브라우저가 GET /products/7을 보내면 Node.js에서 Express가 경로를 선택합니다. 서버는 접근 권한과 입력 형식을 검사한 후 MongoDB에서 상품을 조회합니다. 결과가 없을 때의 상태 코드와 응답 모양도 합의합니다.&lt;/p&gt;&#xA;&lt;p&gt;DB 문서 전체를 그대로 돌려주면 새로 생긴 내부 열이 나중에 노출될 수 있습니다. 응답에 포함할 필드를 명시하고, 상품이 없는 경우와 서버 오류를 구별합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;JavaScript · Node.js 또는 브라우저 콘솔&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; doc &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {id&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;7&lt;/span&gt;, name&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;연필&amp;#39;&lt;/span&gt;, cost&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;300&lt;/span&gt;, price&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;500&lt;/span&gt;};&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; {id, name, price} &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; doc;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(JSON.stringify({id,name,price}));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Team WiFi에서 상품과 공동구매를 분리한 이유</title>
+				<link>https://yw8837.github.io/lab/wifi/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/wifi/</guid>
+				<description>&lt;h2 id=&#34;기획의-한-문장을-데이터-구조로-옮기기&#34;&gt;기획의 한 문장을 데이터 구조로 옮기기&lt;/h2&gt;&#xA;&lt;p&gt;이어드림 6기 산업 연계 파이널의 주제는 AI 기반 공동구매 커뮤니티였습니다. 맡은 범위는 서비스 구조 설계, 백엔드 API와 GEO 엔진 구현입니다. 팀의 분석 파이프라인과 개인의 담당 영역은 구분했습니다.&lt;/p&gt;&#xA;&lt;p&gt;한 상품에 여러 판매 조건을 붙이는 상황을 생각해 봅시다. 상품 이름을 키로 한 사전 하나만 쓰면 뒤에 온 옵션이 첫 옵션을 덮습니다. 아래에서는 상품 하나에 판매 건을 목록으로 연결합니다. 비교 화면 개선안을 설명하기 위한 가상 예입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

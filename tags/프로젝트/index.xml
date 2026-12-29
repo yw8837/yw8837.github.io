@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>프로젝트 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/</link>
+		<description>Recent content in 프로젝트 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>서울 지하철에서 안내 인력이 필요한 시간 찾기</title>
+				<link>https://yw8837.github.io/lab/subway/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/subway/</guid>
+				<description>&lt;h2 id=&#34;하루-합계를-시간과-방향으로-나누기&#34;&gt;하루 합계를 시간과 방향으로 나누기&lt;/h2&gt;&#xA;&lt;p&gt;서울 지하철 승하차 자료에서 한 역의 같은 시간대 승차와 하차를 더해 이동량을 비교했습니다. 공개 기록의 범위는 2015년 1월부터 2021년 6월입니다. 시간대 집계에서는 08&lt;del&gt;09시에 하차, 18&lt;/del&gt;19시에 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.&lt;/p&gt;&#xA;&lt;p&gt;두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>캐글 S6E7 예측 파일 두 개를 비교한 기록</title>
+				<link>https://yw8837.github.io/lab/playground/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/playground/</guid>
+				<description>&lt;h2 id=&#34;파일-생성과-대회-제출을-구분하기&#34;&gt;파일 생성과 대회 제출을 구분하기&lt;/h2&gt;&#xA;&lt;p&gt;6기의 Playground 실험 폴더에는 Co_2와 Co_3 두 개의 결과 보고서가 남아 있습니다. 세 클래스의 순서는 at-risk, unhealthy, fit입니다. 각 보고서에서 합계는 같고 submitted 값은 false였습니다. 이 기록만으로는 대회 제출이나 점수를 입증할 수 없습니다.&lt;/p&gt;&#xA;&lt;p&gt;실험에서는 클래스별 재현율을 같은 비중으로 평균하는 균형 정확도를 봤습니다. 아래 계산은 예측 개수의 차이만 다룹니다. 점수를 계산하려면 정답이 있는 검증 자료가 필요합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Kaggriculture에서 같은 상대와 다시 겨룬 이유</title>
+				<link>https://yw8837.github.io/lab/farm/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/farm/</guid>
+				<description>&lt;h2 id=&#34;실험-후보의-조건-맞추기&#34;&gt;실험 후보의 조건 맞추기&lt;/h2&gt;&#xA;&lt;p&gt;Team Taeyang은 720턴 동안 농장 확장, 자원 비축, 시장 판매를 조절하는 에이전트를 만들었습니다. 초반에 전부 투자하면 뒤에 필요한 현금이 부족할 수 있습니다. 한 번에 규칙 하나만 바꾸고 상대와 시작 조건을 맞춰 재경기했습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 짝을 맞춘 비교를 보여 주는 가상 점수입니다. 각 경기에서 기존 전략을 뺀 차이를 먼저 적습니다. 평균 차이와 함께 가장 크게 잃은 경우를 확인합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ARC Prize에서 행동의 결과를 기록하는 법</title>
+				<link>https://yw8837.github.io/lab/arc/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/arc/</guid>
+				<description>&lt;h2 id=&#34;관찰과-가설을-다른-칸에-적기&#34;&gt;관찰과 가설을 다른 칸에 적기&lt;/h2&gt;&#xA;&lt;p&gt;ARC-AGI-3에서는 에이전트가 행동하고 바뀐 화면을 관찰하며 규칙을 추론합니다. ‘파란 칸이 오른쪽으로 갔다’는 관찰이고 ‘파란 칸이 내 캐릭터다’는 아직 검증해야 할 가설입니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 행동 전후에 달라진 위치를 찾는 독립 예제입니다. 일차원 배열로 단순화했으며 실제 대회 코드나 풀이가 아닙니다. 반복해서 같은 화면으로 돌아오면 행동 이력에서 순환을 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;before &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;after &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([i &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; i,(a,b) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; enumerate(zip(before,after)) &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; a&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;!=&lt;/span&gt;b])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Team WiFi에서 상품과 공동구매를 분리한 이유</title>
+				<link>https://yw8837.github.io/lab/wifi/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/wifi/</guid>
+				<description>&lt;h2 id=&#34;기획의-한-문장을-데이터-구조로-옮기기&#34;&gt;기획의 한 문장을 데이터 구조로 옮기기&lt;/h2&gt;&#xA;&lt;p&gt;이어드림 6기 산업 연계 파이널의 주제는 AI 기반 공동구매 커뮤니티였습니다. 맡은 범위는 서비스 구조 설계, 백엔드 API와 GEO 엔진 구현입니다. 팀의 분석 파이프라인과 개인의 담당 영역은 구분했습니다.&lt;/p&gt;&#xA;&lt;p&gt;한 상품에 여러 판매 조건을 붙이는 상황을 생각해 봅시다. 상품 이름을 키로 한 사전 하나만 쓰면 뒤에 온 옵션이 첫 옵션을 덮습니다. 아래에서는 상품 하나에 판매 건을 목록으로 연결합니다. 비교 화면 개선안을 설명하기 위한 가상 예입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

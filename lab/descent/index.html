@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/descent/">
+<meta name="description" content="숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다.">
+<meta property="og:title" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/descent/">
+<meta property="og:description" content="숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/descent.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/descent.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/descent.jpg"><meta name="twitter:title" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트"><meta name="twitter:description" content="숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="descent">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 머신러닝 / 강의</div>
+<h1>미분과 경사 하강법으로 오차 줄이기</h1><p class="entry">숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#틀린-방향과-움직일-거리를-나누기">틀린 방향과 움직일 거리를 나누기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="틀린-방향과-움직일-거리를-나누기">틀린 방향과 움직일 거리를 나누기</h2>
+<p>예측값 w가 2일 때 제곱 오차 (w−6)²은 16입니다. 이 식의 기울기는 2(w−6)이므로 지금 위치에서 −8입니다. 오른쪽으로 조금 움직이면 오차가 줄어든다는 뜻입니다.</p>
+<p>학습률은 기울기를 얼마나 반영할지 정하는 수입니다. 현재 값에서 학습률과 기울기의 곱을 빼면 다음 값이 됩니다. 여기서는 학습률을 0.25로 둡니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>w <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2.0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> _ <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">3</span>):
+</span></span><span style="display:flex;"><span>    w <span style="color:#ff7b72;font-weight:bold">-=</span> <span style="color:#a5d6ff">0.25</span> <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">*</span> (w <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">6</span>)
+</span></span><span style="display:flex;"><span>    print(w, (w<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">6</span>)<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>)
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>4.0 4.0
+</span></span><span style="display:flex;"><span>5.0 1.0
+</span></span><span style="display:flex;"><span>5.5 0.25
+</span></span></code></pre></div><p>매번 남은 거리가 절반으로 줄고 손실은 4분의 1이 됩니다. 이 비율은 예제의 식과 학습률에서만 나옵니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>학습률을 1로 바꾸면 어떻게 될까요?</p>
+<details><summary>풀이 보기</summary>2에서 10으로, 다시 2로 왕복합니다. 학습률이 지나치게 크면 손실이 줄지 않을 수 있습니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">경사 하강법</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li>
+<li><a href="/#step4">머신러닝 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/vector/">← 이전 글<strong>벡터와 행렬로 두 역의 이동량 계산하기</strong></a><a href="/lab/pca/">다음 글 →<strong>PCA로 두 열을 한 축에 비춰 보기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#틀린-방향과-움직일-거리를-나누기">틀린 방향과 움직일 거리를 나누기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

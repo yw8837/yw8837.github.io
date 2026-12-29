@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>ARC-AGI-3 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/arc-agi-3/</link>
+		<description>Recent content in ARC-AGI-3 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/arc-agi-3/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ARC Prize에서 행동의 결과를 기록하는 법</title>
+				<link>https://yw8837.github.io/lab/arc/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/arc/</guid>
+				<description>&lt;h2 id=&#34;관찰과-가설을-다른-칸에-적기&#34;&gt;관찰과 가설을 다른 칸에 적기&lt;/h2&gt;&#xA;&lt;p&gt;ARC-AGI-3에서는 에이전트가 행동하고 바뀐 화면을 관찰하며 규칙을 추론합니다. ‘파란 칸이 오른쪽으로 갔다’는 관찰이고 ‘파란 칸이 내 캐릭터다’는 아직 검증해야 할 가설입니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 행동 전후에 달라진 위치를 찾는 독립 예제입니다. 일차원 배열로 단순화했으며 실제 대회 코드나 풀이가 아닙니다. 반복해서 같은 화면으로 돌아오면 행동 이력에서 순환을 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;before &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;after &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([i &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; i,(a,b) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; enumerate(zip(before,after)) &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; a&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;!=&lt;/span&gt;b])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

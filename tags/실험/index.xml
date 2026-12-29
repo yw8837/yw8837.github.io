@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>실험 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%8B%A4%ED%97%98/</link>
+		<description>Recent content in 실험 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%8B%A4%ED%97%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>모델을 바꾸기 전에 회귀 테스트 만들기</title>
+				<link>https://yw8837.github.io/use/eval/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/eval/</guid>
+				<description>&lt;h2 id=&#34;후보-모델을-보류할-조건&#34;&gt;후보 모델을 보류할 조건&lt;/h2&gt;&#xA;&lt;p&gt;실제 실패 사례를 개인정보 없는 고정 입력으로 바꾸고 기대 행동을 적습니다. 날짜 추출이라면 정답이 있는 예시와 모르는 상태를 유지해야 하는 예시를 같이 둡니다. 개발에 쓰지 않은 평가 세트도 남겨 둡니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;네 입력의 기대값은 6월 1일, 미정, 미정, 6월 3일이다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;기존 출력은 6월 1일, 미정, 미정, 미정이다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;후보 출력은 6월 1일, 6월 2일, 미정, 6월 3일이다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;정답률과 미정인데 날짜를 만들어 낸 횟수를 각각 비교해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;둘 다 정답률은 75%입니다. 다만 후보는 잘못된 날짜를 하나 지어냈습니다. ‘없는 날짜 생성 0건’을 필수 조건으로 정했다면 후보를 보류합니다. 네 문장만으로 실제 서비스의 오류율까지 추정할 수는 없습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

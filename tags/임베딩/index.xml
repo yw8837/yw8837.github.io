@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>임베딩 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%9E%84%EB%B2%A0%EB%94%A9/</link>
+		<description>Recent content in 임베딩 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%9E%84%EB%B2%A0%EB%94%A9/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>RAG에서 검색 실패와 답변 실패 나누기</title>
+				<link>https://yw8837.github.io/lab/rag/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/rag/</guid>
+				<description>&lt;h2 id=&#34;질문에서-근거까지-추적하기&#34;&gt;질문에서 근거까지 추적하기&lt;/h2&gt;&#xA;&lt;p&gt;검색 증강 생성은 관련 문단을 찾고 그 문단을 근거로 답을 쓰는 방식입니다. 문서를 적당히 자르고 문단마다 출처와 버전을 남깁니다. 임베딩은 문장의 특징을 숫자 목록으로 바꿔 비슷한 문단을 찾는 데 씁니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 단어가 일치하는지만 세는 작은 검색기입니다. 실제 벡터 검색과 비교할 기준으로 사용하세요. 정답 문단이 없으면 검색 단계부터, 문단이 있는데도 답이 틀리면 생성 단계부터 살펴봅니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;docs &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;수업 시작 월요일&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;과제 마감 금요일&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;모임 장소 강남&amp;#39;&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;query &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; set(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;과제 마감&amp;#39;&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;split())&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(max(docs,key&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;lambda&lt;/span&gt; doc:len(query&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;intersection(doc&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;split()))))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

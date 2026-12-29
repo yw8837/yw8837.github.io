@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>JavaScript on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/javascript/</link>
+		<description>Recent content in JavaScript on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/javascript/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>클릭 한 번에 결과가 두 번 바뀌는 이유</title>
+				<link>https://yw8837.github.io/lab/dom/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/dom/</guid>
+				<description>&lt;h2 id=&#34;입력과-화면-그리기-분리하기&#34;&gt;입력과 화면 그리기 분리하기&lt;/h2&gt;&#xA;&lt;p&gt;DOM은 브라우저가 문서의 요소를 다루는 구조입니다. 버튼을 선택한 뒤 클릭 리스너를 한 번 등록하고, 리스너에서 상태를 바꾸고 화면을 갱신합니다.&lt;/p&gt;&#xA;&lt;p&gt;화면을 그릴 때마다 새 함수를 리스너로 등록하면 한 번의 클릭이 여러 함수를 호출할 수 있습니다. 아래 배열은 등록된 두 함수를 단순화한 모형입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;JavaScript · Node.js 또는 브라우저 콘솔&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;let&lt;/span&gt; count &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; handlers &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [() =&amp;gt; count&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;++&lt;/span&gt;, () =&amp;gt; count&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;++&lt;/span&gt;];&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;handlers.forEach(run =&amp;gt; run());&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(count);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;2&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;두 함수가 각각 한 번 실행됩니다. 배열에서 하나를 빼고 다시 실행해 보세요. 실제 DOM에서 같은 함수 객체를 같은 조건으로 중복 등록하면 하나만 등록됩니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

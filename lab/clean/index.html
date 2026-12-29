@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>결측값을 채우기 전에 표부터 나누기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/clean/">
+<meta name="description" content="나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다.">
+<meta property="og:title" content="결측값을 채우기 전에 표부터 나누기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/clean/">
+<meta property="og:description" content="나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/clean.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/clean.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="결측값을 채우기 전에 표부터 나누기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/clean.jpg"><meta name="twitter:title" content="결측값을 채우기 전에 표부터 나누기 · 이어드림 노트"><meta name="twitter:description" content="나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="clean">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 머신러닝 / 강의</div>
+<h1>결측값을 채우기 전에 표부터 나누기</h1><p class="entry">나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#학습에서-정하고-검증에는-적용만-하기">학습에서 정하고 검증에는 적용만 하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="학습에서-정하고-검증에는-적용만-하기">학습에서 정하고 검증에는 적용만 하기</h2>
+<p>학습 자료에는 20, 30과 빈칸 하나가 있습니다. 검증 자료에는 90과 빈칸 하나가 있습니다. 모두 합쳐 중앙값을 구하면 30이지만 학습 자료만으로는 25입니다.</p>
+<p>새 고객이 들어올 때마다 과거 모델의 기준이 바뀌면 평가를 재현할 수 없습니다. 평균, 표준편차, 범주 사전, PCA도 같은 원칙을 따릅니다. 교차 검증에서는 분할마다 다시 계산하세요.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> median
+</span></span><span style="display:flex;"><span>train <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">20</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">30</span>]
+</span></span><span style="display:flex;"><span>valid <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">90</span>, <span style="color:#79c0ff">None</span>]
+</span></span><span style="display:flex;"><span>fill <span style="color:#ff7b72;font-weight:bold">=</span> median(x <span style="color:#ff7b72">for</span> x <span style="color:#ff7b72;font-weight:bold">in</span> train <span style="color:#ff7b72">if</span> x <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#79c0ff">None</span>)
+</span></span><span style="display:flex;"><span>print([fill <span style="color:#ff7b72">if</span> x <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span> <span style="color:#ff7b72">else</span> x <span style="color:#ff7b72">for</span> x <span style="color:#ff7b72;font-weight:bold">in</span> valid])
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[90, 25.0]
+</span></span></code></pre></div><p>검증에 있는 90이 대치값 계산에 참여하지 않았습니다. 90을 900으로 바꾸어도 빈칸은 그대로입니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>빈칸이 있는 행을 무조건 지우면 안 될까요?</p>
+<details><summary>풀이 보기</summary>한 집단에서 유독 누락이 많다면 그 집단이 분석에서 사라질 수 있습니다. 누락 비율과 이유부터 비교하세요.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://scikit-learn.org/stable/common_pitfalls.html">전처리와 데이터 누수</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/series/">시계열에서 미래를 가리는 방법</a></li>
+<li><a href="/#step4">머신러닝 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/pca/">← 이전 글<strong>PCA로 두 열을 한 축에 비춰 보기</strong></a><a href="/lab/series/">다음 글 →<strong>시계열에서 미래를 가리는 방법</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#학습에서-정하고-검증에는-적용만-하기">학습에서 정하고 검증에는 적용만 하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

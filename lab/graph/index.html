@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LangGraph로 재검색에 끝을 정하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/graph/">
+<meta name="description" content="검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다.">
+<meta property="og:title" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/graph/">
+<meta property="og:description" content="검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/graph.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/graph.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/graph.jpg"><meta name="twitter:title" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트"><meta name="twitter:description" content="검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="graph">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / AI 서비스 개발 / 심화</div>
+<h1>LangGraph로 재검색에 끝을 정하기</h1><p class="entry">검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다.</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#화살표마다-이동-조건-붙이기">화살표마다 이동 조건 붙이기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="화살표마다-이동-조건-붙이기">화살표마다 이동 조건 붙이기</h2>
+<p>질문, 시도 횟수, 근거 유무를 상태에 둡니다. 검색 노드는 문서를 찾고 판정 노드는 근거가 충분한지 확인합니다. 충분하면 답변으로, 아니면 재검색이나 종료로 보냅니다.</p>
+<p>그래프를 그리기 전에 아래처럼 반복 횟수에 상한을 두세요. 각 노드를 함수로 생각하면 어떤 값이 다음 단계에 필요한지도 보입니다. 이 예제는 외부 모델이나 API 없이 흐름만 확인합니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>attempts <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> found <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#79c0ff">False</span>, <span style="color:#79c0ff">False</span>, <span style="color:#79c0ff">True</span>]:
+</span></span><span style="display:flex;"><span>    attempts <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> found <span style="color:#ff7b72;font-weight:bold">or</span> attempts <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">2</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
+</span></span><span style="display:flex;"><span>print(attempts, <span style="color:#a5d6ff">&#39;답변&#39;</span> <span style="color:#ff7b72">if</span> found <span style="color:#ff7b72">else</span> <span style="color:#a5d6ff">&#39;근거 부족&#39;</span>)
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>2 근거 부족
+</span></span></code></pre></div><p>세 번째에는 성공할 수 있었지만 정한 예산에서 멈췄습니다. 실패 이유와 다시 물을 방법을 사용자에게 알려야 합니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>재시도 때마다 완전히 같은 검색을 하면요?</p>
+<details><summary>풀이 보기</summary>결과가 결정적인 검색이라면 또 실패합니다. 질의를 바꾸거나 조건을 명확히 요청하고, 바꾼 내용도 기록합니다.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph 개요</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li>
+<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/rerank/">← 이전 글<strong>검색 후보를 다시 정렬하고 근거 평가하기</strong></a><a href="/lab/lora/">다음 글 →<strong>LoRA와 QLoRA가 줄이는 비용 구분하기</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#화살표마다-이동-조건-붙이기">화살표마다 이동 조건 붙이기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoRA와 QLoRA가 줄이는 비용 구분하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/lora/">
+<meta name="description" content="모델 전체를 바꾸는 대신 작은 두 표를 학습하면 바뀌는 숫자가 얼마나 줄어들까요?">
+<meta property="og:title" content="LoRA와 QLoRA가 줄이는 비용 구분하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/lora/">
+<meta property="og:description" content="모델 전체를 바꾸는 대신 작은 두 표를 학습하면 바뀌는 숫자가 얼마나 줄어들까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/lora.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/lora.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LoRA와 QLoRA가 줄이는 비용 구분하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/lora.jpg"><meta name="twitter:title" content="LoRA와 QLoRA가 줄이는 비용 구분하기 · 이어드림 노트"><meta name="twitter:description" content="모델 전체를 바꾸는 대신 작은 두 표를 학습하면 바뀌는 숫자가 얼마나 줄어들까요?">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="lora">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / AI 서비스 개발 / 심화</div>
+<h1>LoRA와 QLoRA가 줄이는 비용 구분하기</h1><p class="entry">모델 전체를 바꾸는 대신 작은 두 표를 학습하면 바뀌는 숫자가 얼마나 줄어들까요?</p>
+<div class="tools"><span>약 1분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#저장할-가중치와-학습할-가중치-구별하기">저장할 가중치와 학습할 가중치 구별하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="저장할-가중치와-학습할-가중치-구별하기">저장할 가중치와 학습할 가중치 구별하기</h2>
+<p>100행 80열인 가중치에 더할 변화를 100행 4열과 4행 80열 두 행렬의 곱으로 표현합니다. LoRA에서는 원래 가중치를 고정하고 작은 행렬을 학습합니다. 4는 표현 가능한 변화의 폭을 제한하는 랭크입니다.</p>
+<p>QLoRA는 고정된 모델 가중치를 낮은 비트로 저장해 메모리를 더 줄입니다. 학습 중에는 활성값과 옵티마이저 상태 등도 공간을 쓰므로 숫자 개수의 비율이 곧 GPU 메모리 절감률은 아닙니다.</p>
+<h2 id="직접-계산하기">직접 계산하기</h2>
+<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>m,n,r <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">100</span>,<span style="color:#a5d6ff">80</span>,<span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>full <span style="color:#ff7b72;font-weight:bold">=</span> m<span style="color:#ff7b72;font-weight:bold">*</span>n
+</span></span><span style="display:flex;"><span>adapter <span style="color:#ff7b72;font-weight:bold">=</span> m<span style="color:#ff7b72;font-weight:bold">*</span>r <span style="color:#ff7b72;font-weight:bold">+</span> r<span style="color:#ff7b72;font-weight:bold">*</span>n
+</span></span><span style="display:flex;"><span>print(full,adapter, adapter<span style="color:#ff7b72;font-weight:bold">/</span>full)
+</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>8000 720 0.09
+</span></span></code></pre></div><p>이 행렬 하나의 학습 대상은 원래의 9%입니다. 실제로 적용하는 층과 랭크에 따라 전체 모델 비율은 달라집니다.</p>
+<h2 id="스스로-확인하기">스스로 확인하기</h2>
+<p>수시로 바뀌는 수업 일정을 외우게 하려면 미세조정이 좋을까요?</p>
+<details><summary>풀이 보기</summary>바뀐 문서를 교체할 수 있는 검색 방식이 관리하기 쉽습니다. 미세조정은 일관된 표현이나 작업 방식을 익히는 용도로 검토하세요.</details>
+
+<h2 id="참고자료">참고자료</h2>
+<p><a href="https://arxiv.org/abs/2106.09685">LoRA 논문</a> · <a href="https://arxiv.org/abs/2305.14314">QLoRA 논문</a></p>
+<h2 id="연관-노트">연관 노트</h2>
+<ul>
+<li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
+</ul>
+</div>
+
+<div class="next"><a href="/lab/graph/">← 이전 글<strong>LangGraph로 재검색에 끝을 정하기</strong></a><a href="/lab/git/">다음 글 →<strong>팀원의 작업을 지키는 GitHub 협업 순서</strong></a></div>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#저장할-가중치와-학습할-가중치-구별하기">저장할 가중치와 학습할 가중치 구별하기</a></li>
+    <li><a href="#직접-계산하기">직접 계산하기</a></li>
+    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
+    <li><a href="#참고자료">참고자료</a></li>
+    <li><a href="#연관-노트">연관 노트</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

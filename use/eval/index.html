@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모델을 바꾸기 전에 회귀 테스트 만들기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/eval/">
+<meta name="description" content="더 짧고 빠른 새 모델이 날짜 없는 문장에 날짜를 붙이기 시작했습니다. 평균만 보면 놓치기 쉽습니다.">
+<meta property="og:title" content="모델을 바꾸기 전에 회귀 테스트 만들기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/eval/">
+<meta property="og:description" content="더 짧고 빠른 새 모델이 날짜 없는 문장에 날짜를 붙이기 시작했습니다. 평균만 보면 놓치기 쉽습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-eval.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-eval.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="모델을 바꾸기 전에 회귀 테스트 만들기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-eval.jpg"><meta name="twitter:title" content="모델을 바꾸기 전에 회귀 테스트 만들기 · 이어드림 노트"><meta name="twitter:description" content="더 짧고 빠른 새 모델이 날짜 없는 문장에 날짜를 붙이기 시작했습니다. 평균만 보면 놓치기 쉽습니다.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=7"><script defer src="/yd/study.js?v=7"></script>
+</head><body data-key="use-eval">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><a href="/ai/">AI 활용 연습장</a> / 최상급 / AI 활용</div>
+<h1>모델을 바꾸기 전에 회귀 테스트 만들기</h1><p class="entry">더 짧고 빠른 새 모델이 날짜 없는 문장에 날짜를 붙이기 시작했습니다. 평균만 보면 놓치기 쉽습니다.</p>
+<div class="tools"><span>약 2분</span><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#후보-모델을-보류할-조건">후보 모델을 보류할 조건</a></li>
+    <li><a href="#연습용-요청문">연습용 요청문</a></li>
+    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
+    <li><a href="#파이썬으로-확인하기">파이썬으로 확인하기</a></li>
+    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
+    <li><a href="#실전-과제--모델-교체를-보류하는-테스트">실전 과제 · 모델 교체를 보류하는 테스트</a></li>
+    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+  </ul>
+</nav></details>
+<div class="prose"><h2 id="후보-모델을-보류할-조건">후보 모델을 보류할 조건</h2>
+<p>실제 실패 사례를 개인정보 없는 고정 입력으로 바꾸고 기대 행동을 적습니다. 날짜 추출이라면 정답이 있는 예시와 모르는 상태를 유지해야 하는 예시를 같이 둡니다. 개발에 쓰지 않은 평가 세트도 남겨 둡니다.</p>
+<h2 id="연습용-요청문">연습용 요청문</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>네 입력의 기대값은 6월 1일, 미정, 미정, 6월 3일이다.
+</span></span><span style="display:flex;"><span>기존 출력은 6월 1일, 미정, 미정, 미정이다.
+</span></span><span style="display:flex;"><span>후보 출력은 6월 1일, 6월 2일, 미정, 6월 3일이다.
+</span></span><span style="display:flex;"><span>정답률과 미정인데 날짜를 만들어 낸 횟수를 각각 비교해 줘.
+</span></span></code></pre></div><h2 id="답에서-확인할-부분">답에서 확인할 부분</h2>
+<p>둘 다 정답률은 75%입니다. 다만 후보는 잘못된 날짜를 하나 지어냈습니다. ‘없는 날짜 생성 0건’을 필수 조건으로 정했다면 후보를 보류합니다. 네 문장만으로 실제 서비스의 오류율까지 추정할 수는 없습니다.</p>
+<h2 id="파이썬으로-확인하기">파이썬으로 확인하기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>expected <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#79c0ff">None</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">3</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> version <span style="color:#ff7b72;font-weight:bold">in</span> [[<span style="color:#a5d6ff">1</span>, <span style="color:#79c0ff">None</span>, <span style="color:#79c0ff">None</span>, <span style="color:#79c0ff">None</span>], [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">3</span>]]:
+</span></span><span style="display:flex;"><span>    pairs <span style="color:#ff7b72;font-weight:bold">=</span> list(zip(expected, version))
+</span></span><span style="display:flex;"><span>    correct <span style="color:#ff7b72;font-weight:bold">=</span> sum(a <span style="color:#ff7b72;font-weight:bold">==</span> b <span style="color:#ff7b72">for</span> a,b <span style="color:#ff7b72;font-weight:bold">in</span> pairs)
+</span></span><span style="display:flex;"><span>    invented <span style="color:#ff7b72;font-weight:bold">=</span> sum(a <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span> <span style="color:#ff7b72;font-weight:bold">and</span> b <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#79c0ff">None</span> <span style="color:#ff7b72">for</span> a,b <span style="color:#ff7b72;font-weight:bold">in</span> pairs)
+</span></span><span style="display:flex;"><span>    print(correct<span style="color:#ff7b72;font-weight:bold">/</span>len(expected), invented)
+</span></span></code></pre></div><p>실행 결과</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>0.75 0
+</span></span><span style="display:flex;"><span>0.75 1
+</span></span></code></pre></div><h2 id="조건을-바꿔-보세요">조건을 바꿔 보세요</h2>
+<p>같은 입력을 반복해 흔들림을 기록하고, 모델 버전과 프롬프트, 문서 버전 중 하나만 바꿔 보세요. <a href="/lab/cv/">캐글의 검증 설계</a>와 비교해도 좋습니다.</p>
+<h2 id="실전-과제--모델-교체를-보류하는-테스트">실전 과제 · 모델 교체를 보류하는 테스트</h2>
+<p><a href="/yd/eval-lab.zip">평가 코드와 테스트 4개 받기</a></p>
+<p>압축을 풀고 Python 3.10 이상에서 실행하세요. 인터넷 연결이나 API 키는 필요 없습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>python advanced.py
+</span></span><span style="display:flex;"><span>python -m unittest -v test_advanced
+</span></span></code></pre></div><p>각 후보에 같은 입력 네 건을 세 번씩 보냅니다. 실제 모델 대신 저장된 가상 응답을 돌려주므로 결과를 재현할 수 있습니다. 고정 응답을 세 번 반복해도 독립적인 사례가 열두 개가 되지는 않습니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>비교 항목</th>
+					<th>기존</th>
+					<th>후보</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>일치한 응답</td>
+					<td>9/12</td>
+					<td>9/12</td>
+			</tr>
+			<tr>
+					<td>없는 날짜를 지어낸 응답</td>
+					<td>0</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>가상 청구액</td>
+					<td>24원</td>
+					<td>24원</td>
+			</tr>
+	</tbody>
+</table>
+<p>results.jsonl에는 한 줄에 결과 하나가 남습니다. case가 1인 행에서 ‘6월 2일은 어떨까요?’를 후보가 확정된 날짜로 잘못 읽습니다. 둘 다 정답률은 같지만 후보는 도입을 보류합니다.</p>
+<p>실제 평가로 바꾸려면 먼저 다른 입력을 추가하고, 버전별 응답을 같은 순서로 준비하세요. replay 함수를 바꾸면 같은 채점기를 쓸 수 있습니다. 응답과 청구액을 함께 반환하고 시간 초과는 실패로 남깁니다. 요청 ID와 모델 버전, 문서 기준일도 기록하세요. 포함된 replay_ms는 로컬 재생 시간이며 외부 모델의 응답 속도가 아닙니다.</p>
+<h2 id="이어서-읽기">이어서 읽기</h2>
+<ul>
+<li><a href="/use/budget/">답변 한 건의 비용과 중단 기준 설계하기</a></li>
+<li><a href="/ai/">AI 활용 전체 과정</a></li>
+</ul>
+</div>
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#후보-모델을-보류할-조건">후보 모델을 보류할 조건</a></li>
+    <li><a href="#연습용-요청문">연습용 요청문</a></li>
+    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
+    <li><a href="#파이썬으로-확인하기">파이썬으로 확인하기</a></li>
+    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
+    <li><a href="#실전-과제--모델-교체를-보류하는-테스트">실전 과제 · 모델 교체를 보류하는 테스트</a></li>
+    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/guide/">7기 인수인계</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색"><form method="dialog"><input type="search" placeholder="파이썬, JOIN, 분류…" aria-label="검색어" autofocus><button>닫기</button></form><p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

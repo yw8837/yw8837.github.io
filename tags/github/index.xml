@@ -1,1 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>GitHub on AI_6스터디</title><link>https://yw8837.github.io/tags/github/</link><description>Recent content in GitHub on AI_6스터디</description><generator>Hugo</generator><language>ko</language><lastBuildDate>Mon, 01 Jun 2026 11:00:00 +0900</lastBuildDate><atom:link href="https://yw8837.github.io/tags/github/index.xml" rel="self" type="application/rss+xml"/><item><title>6/1 Git·GitHub 첫 실습 — 레포 만들고 push까지</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/</link><pubDate>Mon, 01 Jun 2026 11:00:00 +0900</pubDate><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/</guid><description>Git·GitHub 첫 실습 — 레포 생성부터 clone, git config, add/commit/push, uv 가상환경 실행과 trampoline 에러 해결까지 초보자 눈높이로 정리했습니다</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>GitHub on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/github/</link>
+		<description>Recent content in GitHub on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/github/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>반복문과 함수로 목록 다루기</title>
+				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/</link>
+				<pubDate>Mon, 01 Jun 2026 11:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/</guid>
+				<description>입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</description>
+			</item>
+			<item>
+				<title>팀원의 작업을 지키는 GitHub 협업 순서</title>
+				<link>https://yw8837.github.io/lab/git/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/git/</guid>
+				<description>&lt;h2 id=&#34;수정-의도와-결과를-같이-검토하기&#34;&gt;수정 의도와 결과를 같이 검토하기&lt;/h2&gt;&#xA;&lt;p&gt;작업 전 기준 브랜치의 최신 상태를 받고 별도 브랜치에서 한 가지 변경만 만듭니다. 커밋 전 git diff로 변경 줄을 확인하고, 스테이징한 뒤 git diff &amp;ndash;cached로 실제 커밋 내용을 확인합니다.&lt;/p&gt;&#xA;&lt;p&gt;Pull Request에는 수정 이유, 재현 순서, 변경 전후 화면을 적습니다. 충돌이 없어도 한 사람은 주소를 바꾸고 다른 사람은 옛 주소로 연결했을 수 있습니다. 합친 결과로 다시 테스트해야 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
