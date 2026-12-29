@@ -7,11 +7,11 @@
 <meta property="og:description" content="배송 기록이 비어 있는 팀을 포함해 세 팀을 비교합니다. 한 번이라도, 모두, 아무도 없다는 조건을 SQL로 옮깁니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/anyall.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/anyall.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="한 번이라도 늦은 팀과 매번 늦은 팀 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/anyall.jpg"><meta name="twitter:image:alt" content="한 번이라도 늦은 팀과 매번 늦은 팀 · 이어드림 노트"><meta name="twitter:title" content="한 번이라도 늦은 팀과 매번 늦은 팀 · 이어드림 노트"><meta name="twitter:description" content="배송 기록이 비어 있는 팀을 포함해 세 팀을 비교합니다. 한 번이라도, 모두, 아무도 없다는 조건을 SQL로 옮깁니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="anyall">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,7 @@
   <ul>
     <li><a href="#바깥에서-현재-팀을-고르고-안에서-찾기">바깥에서 현재 팀을 고르고 안에서 찾기</a></li>
     <li><a href="#다른-데이터베이스에서-any와-all을-만났다면">다른 데이터베이스에서 ANY와 ALL을 만났다면</a></li>
+    <li><a href="#비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</a></li>
   </ul>
 </nav></details>
 
@@ -96,6 +97,9 @@
 <details><summary>나 팀의 두 번째 시간을 0으로 고치면 어느 열이 달라질까요?</summary>한 번은 여전히 늦었습니다. 두 번째는 약속한 시각에 도착했으므로 매번 늦음만 1에서 0으로 바뀝니다.</details>
 
 <p>위의 기록은 모두 숫자라고 가정했습니다. 지연 시간이 누락된 행이 있다면 지금 작성한 CASE는 원하는 답을 주지 못할 수 있습니다. <code>gap IS NULL</code>을 별도로 세고, 누락 한 건을 어떻게 다룰지 정한 뒤 조건을 고치세요.</p>
+<h2 id="비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</h2>
+<p>여러 행을 돌려주는 안쪽 질의를 다중행 서브쿼리라고 합니다. 비교할 지연 시간이 2분과 8분이면 5분은 둘 중 하나보다 길고, 둘 모두보다 길지는 않습니다. <code>5 &gt; ANY (...)</code>와 <code>5 &gt; ALL (...)</code>의 차이를 이렇게 읽을 수 있습니다.</p>
+<p><code>ANY</code>와 <code>ALL</code>을 지원하는 <a href="https://www.postgresql.org/docs/current/functions-subquery.html">PostgreSQL의 비교 규칙</a>도 읽어 보세요. 여기서 쓰는 SQLite에서는 위의 <code>EXISTS</code>와 <code>NOT EXISTS</code>로 조건에 걸리는 행이 있는지 확인합니다.</p>
 </div>
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
@@ -105,6 +109,7 @@
   <ul>
     <li><a href="#바깥에서-현재-팀을-고르고-안에서-찾기">바깥에서 현재 팀을 고르고 안에서 찾기</a></li>
     <li><a href="#다른-데이터베이스에서-any와-all을-만났다면">다른 데이터베이스에서 ANY와 ALL을 만났다면</a></li>
+    <li><a href="#비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

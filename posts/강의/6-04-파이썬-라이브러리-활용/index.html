@@ -7,11 +7,11 @@
 <meta property="og:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note9.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="라이브러리 설치부터 배포까지 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta name="twitter:image:alt" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:title" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.">
-<meta property="article:published_time" content="2026-06-04T11:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-04T11:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note9">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,13 +30,15 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 강의</span><time datetime="2026-06-04"><span class="sr-only">기록일 </span>2026. 6. 4.</time></div>
 <h1>라이브러리 설치부터 배포까지</h1><p class="entry">설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#설치는-됐다는데-왜-못-찾을까">설치는 됐다는데 왜 못 찾을까</a></li>
     <li><a href="#설치-프로그램과-실행-프로그램을-짝지어-보기">설치 프로그램과 실행 프로그램을 짝지어 보기</a></li>
     <li><a href="#어떤-코드는-왜-설치하지-않아도-될까">어떤 코드는 왜 설치하지 않아도 될까</a></li>
     <li><a href="#다음-사람이-설치할-수-있게-남길-정보">다음 사람이 설치할 수 있게 남길 정보</a></li>
+    <li><a href="#다른-사람이-공개한-코드를-처음-열었을-때">다른 사람이 공개한 코드를 처음 열었을 때</a></li>
+    <li><a href="#빵값-계산기를-세-가지로-실행해-보기">빵값 계산기를 세 가지로 실행해 보기</a></li>
   </ul>
 </nav></details>
 
@@ -69,6 +71,17 @@
 <li>실행할 폴더, 첫 명령, 기대하는 출력 한 줄</li>
 </ul>
 <p>가상 환경 폴더 자체를 전달하면 그 안에 내 컴퓨터의 경로가 남아 있을 수 있습니다. 대신 새 환경에서 필요한 것만 설치해 같은 결과를 만들 수 있게 적습니다. <a href="https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/">가상 환경과 pip 사용법</a></p>
+<h2 id="다른-사람이-공개한-코드를-처음-열었을-때">다른 사람이 공개한 코드를 처음 열었을 때</h2>
+<p>오픈소스 프로젝트의 저장소를 열었다고 합시다. 첫 화면에서는 세 군데만 찾아봅니다.</p>
+<ol>
+<li><code>README</code>에서 무엇이 되는지, 가장 짧은 실행 예는 무엇인지 읽습니다.</li>
+<li><code>LICENSE</code>에서 코드를 가져다 쓸 때의 조건을 확인합니다. 조건을 찾지 못했다면 복사해서 공개하는 일은 보류합니다.</li>
+<li>예제가 돌아갔을 때의 버전이나 변경 기록을 찾습니다. 그때 쓰던 함수가 내 컴퓨터의 버전에도 있는지 비교합니다.</li>
+</ol>
+<p>어제 되던 코드가 왜 달라졌는지 궁금하다면 <a href="/lab/git/">두 시점의 차이를 보는 연습</a>으로 이어집니다.</p>
+<h2 id="빵값-계산기를-세-가지로-실행해-보기">빵값 계산기를 세 가지로 실행해 보기</h2>
+<p>프로그램 체험을 할 때 화면 모양보다 누가 계산을 시작하는지 보세요. 터미널에서는 내가 함수를 부릅니다. 웹에서는 주문 버튼을 누르면 웹 프레임워크가 요청에 맞는 함수를 찾아 호출합니다. 매일 저녁 자동으로 합계를 내는 프로그램은 정해 둔 시각에 작업을 시작합니다.</p>
+<p>세 경우 모두 가상의 주문 <code>[800, 1200]</code>으로 확인하면 기대하는 합계는 2,000원입니다. 화면을 띄우기 전부터 합계가 다르면 계산 함수부터 읽고, 계산이 맞는데 화면만 비면 함수에 전달한 값과 반환한 값을 비교합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>프로젝트에는 도구 2.1이 필요합니다. A 환경에는 2.1이 있고 B에는 도구가 없습니다. 편집기 실행 경로는 B를 가리킵니다. A에 한 번 더 설치하면 해결될까요?</p>
   <details><summary>결과와 풀이</summary><p>B가 실행하는 동안에는 A에 다시 설치해도 B의 상태는 달라지지 않습니다. 이 프로젝트가 쓸 환경을 한 곳으로 정하고 설치와 실행을 그 환경에 맞춥니다.</p>
@@ -90,6 +103,8 @@
     <li><a href="#설치-프로그램과-실행-프로그램을-짝지어-보기">설치 프로그램과 실행 프로그램을 짝지어 보기</a></li>
     <li><a href="#어떤-코드는-왜-설치하지-않아도-될까">어떤 코드는 왜 설치하지 않아도 될까</a></li>
     <li><a href="#다음-사람이-설치할-수-있게-남길-정보">다음 사람이 설치할 수 있게 남길 정보</a></li>
+    <li><a href="#다른-사람이-공개한-코드를-처음-열었을-때">다른 사람이 공개한 코드를 처음 열었을 때</a></li>
+    <li><a href="#빵값-계산기를-세-가지로-실행해-보기">빵값 계산기를 세 가지로 실행해 보기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

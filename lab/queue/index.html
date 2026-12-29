@@ -7,11 +7,11 @@
 <meta property="og:description" content="대기 목록에 이름을 넣고 부르는 순서에 따라 pop의 결과가 어떻게 달라지는지 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/queue.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/queue.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="첫 손님이 마지막에 불려 나온 이유 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/queue.jpg"><meta name="twitter:image:alt" content="첫 손님이 마지막에 불려 나온 이유 · 이어드림 노트"><meta name="twitter:title" content="첫 손님이 마지막에 불려 나온 이유 · 이어드림 노트"><meta name="twitter:description" content="대기 목록에 이름을 넣고 부르는 순서에 따라 pop의 결과가 어떻게 달라지는지 봅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="queue">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,8 @@
   <ul>
     <li><a href="#점-뒤에-붙은-함수-읽기">점 뒤에 붙은 함수 읽기</a></li>
     <li><a href="#쉼표로-적은-명단을-받아-보기">쉼표로 적은 명단을 받아 보기</a></li>
+    <li><a href="#이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</a></li>
+    <li><a href="#주문-취소와-다음-손님-부르기는-순서가-다르다">주문 취소와 다음 손님 부르기는 순서가 다르다</a></li>
   </ul>
 </nav></details>
 
@@ -66,6 +68,11 @@
 </span></span></code></pre></div><p><code>split</code>은 쉼표 자리에서 문자열을 자르고 <code>strip</code>은 양끝의 공백을 지웁니다. 이름이 비어 있으면 명단에 넣지 않습니다. <code>insert(1, &quot;유진&quot;)</code>은 1번 자리에 유진을 넣고 원래 그 자리에 있던 사람부터 한 칸씩 뒤로 보냅니다. <code>join</code>은 이름 사이에 화살표를 넣어 한 줄로 보여 줍니다.</p>
 <p>매번 <code>call_next(line)</code>을 부르면 사람이 한 명씩 줄어듭니다. 다섯 번째 결과는 ‘대기자 없음’입니다. 함수 안에서 목록을 바꾸면 밖에서 쓰던 목록도 바뀐다는 점을 기억하세요.</p>
 <p><strong class="compact">한 줄 바꿔 보기</strong>. <code>raw</code>를 <code>&quot;가영, 가영&quot;</code>으로 바꾸세요. 이름이 같다는 이유로 한 명을 지워도 되는지, 접수 번호가 필요한지 생각해 봅니다.</p>
+<h2 id="이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</h2>
+<details><summary>‘ 가영 ’을 받아 양쪽 공백을 뗀 이름을 돌려주려면?</summary><code>def clean(name):</code> 다음 줄을 들여쓰고 <code>return name.strip()</code>을 적습니다. <code>clean(&quot; 가영 &quot;)</code>은 ‘가영’을 돌려줍니다. 함수에서 <code>return</code>을 빼고 화면에만 출력하면 호출한 쪽은 이름 대신 <code>None</code>을 받습니다. 이름 안쪽의 띄어쓰기는 <code>strip()</code>을 거쳐도 남습니다.</details>
+
+<h2 id="주문-취소와-다음-손님-부르기는-순서가-다르다">주문 취소와 다음 손님 부르기는 순서가 다르다</h2>
+<p>장바구니에 사과, 우유, 식빵을 담고 ‘방금 담은 상품 취소’를 누르면 식빵을 빼야 합니다. 반대로 계산을 기다리는 손님을 부를 때는 제일 먼저 온 사람부터 부릅니다. 같은 목록을 써도 어느 쪽에서 꺼내야 할지는 버튼이 약속한 동작에 달려 있습니다.</p>
 <p><a href="/lab/loops/">함수에 전달된 값 추적하기</a> · <a href="/lab/slices/">한 번의 호출로 원래 목록이 바뀌는 경우</a></p>
 </div>
 
@@ -76,6 +83,8 @@
   <ul>
     <li><a href="#점-뒤에-붙은-함수-읽기">점 뒤에 붙은 함수 읽기</a></li>
     <li><a href="#쉼표로-적은-명단을-받아-보기">쉼표로 적은 명단을 받아 보기</a></li>
+    <li><a href="#이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</a></li>
+    <li><a href="#주문-취소와-다음-손님-부르기는-순서가-다르다">주문 취소와 다음 손님 부르기는 순서가 다르다</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

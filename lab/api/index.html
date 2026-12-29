@@ -7,11 +7,11 @@
 <meta property="og:description" content="상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/api.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/api.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/api.jpg"><meta name="twitter:image:alt" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트"><meta name="twitter:title" content="Express와 MongoDB 사이에서 응답 모양 정하기 · 이어드림 노트"><meta name="twitter:description" content="상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="api">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-server">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>Express와 MongoDB 사이에서 응답 모양 정하기</h1><p class="entry">상품 목록에 내부 필드가 노출되지 않도록 화면에서 필요한 값만 고릅니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#요청-한-번을-끝까지-따라가기">요청 한 번을 끝까지 따라가기</a></li>
     <li><a href="#연필의-원가도-화면에-그대로-보낼까">연필의 원가도 화면에 그대로 보낼까?</a></li>
+    <li><a href="#상품-21개를-열-개씩-보여-준다면">상품 21개를 열 개씩 보여 준다면</a></li>
+    <li><a href="#같은-조회-결과로-두-화면-만들기">같은 조회 결과로 두 화면 만들기</a></li>
   </ul>
 </nav></details>
 
@@ -51,6 +53,13 @@
 </span></span></code></pre></div><p>고객이 보는 판매가만 남고 내부 원가는 응답에서 빠집니다. 화면에서 숨겨도 네트워크 응답에는 남을 수 있으니 서버에서 제외합니다.</p>
 <details><summary>상품이 하나도 없는 정상 목록도 404일까요?</summary>목록 자체가 존재한다면 200과 빈 배열이 자연스럽습니다. 특정 상품을 찾지 못한 경우는 보통 404입니다.</details>
 
+<h2 id="상품-21개를-열-개씩-보여-준다면">상품 21개를 열 개씩 보여 준다면</h2>
+<p>기본 서버가 응답하기 시작하면 실제 서비스에서 필요한 일을 적어 봅니다. 상품 등록, 조회, 수정, 삭제를 묶어 CRUD라고 부릅니다. 이 중 목록 조회에서 한 번에 몇 개를 보여 줄지 나누는 일이 페이지 나누기(pagination)입니다. 번호 1부터 21까지의 상품을 오름차순으로 정렬한 뒤 세 번째 페이지를 요청하면 21번 한 건만 남습니다.</p>
+<p>관계형 데이터베이스를 쓰는 다른 프로젝트라면 <a href="https://sequelize.org/docs/v6/core-concepts/model-querying-basics/">Sequelize의 조회 예제</a>에서 <code>offset</code>과 <code>limit</code>을 찾아보세요. 여기서 각각 20개를 건너뛰고 최대 10개를 가져오면 됩니다. 앞의 MongoDB 코드와는 쓰는 도구가 다릅니다.</p>
+<details><summary>같은 번호의 상품이 두 페이지에 나타난다면</summary>먼저 정렬 기준을 봅니다. 가격이 같은 상품이 많다면 가격 뒤에 고유 번호도 붙여 순서를 정하세요. 그래도 두 요청 사이에 앞쪽 상품이 새로 들어오면 위치가 밀릴 수 있습니다.</details>
+
+<h2 id="같은-조회-결과로-두-화면-만들기">같은 조회 결과로 두 화면 만들기</h2>
+<p>서버에서 <code>async</code>로 선언한 함수 안에서 상품 조회를 기다린다고 합시다. 상품이 도착한 뒤 필요한 필드만 골라 JSON으로 보내면 브라우저 쪽 코드가 화면을 조립합니다. 서버에서 템플릿 엔진(template engine)으로 상품 이름과 가격을 HTML에 넣어 보낼 수도 있습니다. 어느 쪽을 써도 고객에게 보낼 필요가 없는 원가는 미리 빼 둡니다.</p>
 <hr>
 <p><a href="https://expressjs.com/en/guide/routing.html">Express 라우팅</a> · <a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
 </div>
@@ -62,6 +71,8 @@
   <ul>
     <li><a href="#요청-한-번을-끝까지-따라가기">요청 한 번을 끝까지 따라가기</a></li>
     <li><a href="#연필의-원가도-화면에-그대로-보낼까">연필의 원가도 화면에 그대로 보낼까?</a></li>
+    <li><a href="#상품-21개를-열-개씩-보여-준다면">상품 21개를 열 개씩 보여 준다면</a></li>
+    <li><a href="#같은-조회-결과로-두-화면-만들기">같은 조회 결과로 두 화면 만들기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

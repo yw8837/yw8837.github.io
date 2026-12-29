@@ -7,11 +7,11 @@
 <meta property="og:description" content="열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice18.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice18.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice18.jpg"><meta name="twitter:image:alt" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트"><meta name="twitter:title" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트"><meta name="twitter:description" content="열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.">
-<meta property="article:published_time" content="2026-06-18T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-18T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice18">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,14 +30,16 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 실습</span><time datetime="2026-06-18"><span class="sr-only">기록일 </span>2026. 6. 18.</time></div>
 <h1>pandas로 표를 읽고 시각화하기</h1><p class="entry">열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#열-이름을-감싸는-대괄호-한-쌍">열 이름을 감싸는 대괄호 한 쌍</a></li>
+    <li><a href="#표의-모양과-행-번호를-따로-확인하기">표의 모양과 행 번호를 따로 확인하기</a></li>
     <li><a href="#행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</a></li>
     <li><a href="#csv로-읽으면-왜-010이-10으로-바뀔까">CSV로 읽으면 왜 010이 10으로 바뀔까</a></li>
     <li><a href="#파이썬을-설치하지-않고-확인하기">파이썬을 설치하지 않고 확인하기</a></li>
     <li><a href="#다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</a></li>
+    <li><a href="#가격표의-10과-20-사이에-30이-있는-까닭">가격표의 10과 20 사이에 30이 있는 까닭</a></li>
   </ul>
 </nav></details>
 
@@ -55,6 +57,12 @@
 </span></span></code></pre></div><p>이 코드는 pandas가 설치된 환경에서 실행합니다. 첫 결과 <code>(3,)</code>은 값이 세 개인 1차원 <strong class="compact">시리즈</strong>입니다. 둘째는 <code>(3, 1)</code>입니다. 열 이름을 리스트로 주면 한 열짜리 표가 됩니다.</p>
 <p><code>loc[20, &quot;상품&quot;]</code>은 행 이름 20을 찾으므로 ‘물’입니다. <code>iloc[1, 1]</code>은 위에서 둘째 행, 왼쪽에서 둘째 열이라 ‘우유’입니다. 행 이름이 0, 1, 2인 표로만 연습하면 두 방식이 같아 보일 수 있습니다.</p>
 <details><summary>df[&#39;가격&#39;]과 df[[&#39;가격&#39;]]은 어떻게 다를까요?</summary>열 이름이 고유하면 전자는 1차원 Series, 후자는 열이 하나인 2차원 DataFrame입니다.</details>
+
+<h2 id="표의-모양과-행-번호를-따로-확인하기">표의 모양과 행 번호를 따로 확인하기</h2>
+<p>앞의 상품 표에는 행 번호가 10, 30, 20으로 붙어 있습니다. 줄을 하나도 지우지 않은 상태에서 답을 예상하세요.</p>
+<details><summary>상품이 세 개이고 열이 두 개면 어떤 숫자부터 찍힐까요?</summary><code>print(df.shape)</code>는 <code>(3, 2)</code>입니다. 앞은 행 수, 뒤는 열 수입니다. 맨 왼쪽의 10, 30, 20은 행을 찾을 때 쓰는 이름이라 열 수에 넣지 않습니다.</details>
+
+<details><summary>위에서 두 번째 상품의 이름을 두 가지 방법으로 찾아보세요.</summary><code>df.iloc[1, 1]</code>은 위에서 두 번째 행, 왼쪽에서 두 번째 열을 읽습니다. 같은 칸을 이름으로 찾으면 <code>df.loc[30, &quot;상품&quot;]</code>입니다. 둘 다 ‘우유’가 나옵니다. 표를 정렬해 순서가 바뀐다면 두 코드가 다른 상품을 가리킬 수도 있습니다.</details>
 
 <h2 id="행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
@@ -89,6 +97,11 @@
 </span></span></code></pre></div><p>두 방법의 결과가 다르면 어떤 열을 기준으로 걸렀는지와 행 순서를 확인합니다. 다른 표를 붙이는 경우에는 같은 상품 이름이 두 번 나오지 않는지도 먼저 봅니다.</p>
 <h2 id="다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</h2>
 <p>Colab에서 <code>drive.mount</code>를 사용했다면 그 경로는 실행 환경에 연결한 내 드라이브를 가리킵니다. 노트북을 공유해도 상대에게 파일이 저절로 생기지 않습니다. 연습용이라면 짧은 표를 코드 안에 넣고, 공유할 수 있는 CSV라면 파일 이름과 첫 행의 뜻, 저장할 폴더를 알려 주세요. <a href="/lab/pivot/">다섯 줄로 만든 날짜별 표</a>는 계정마다 달라지는 경로를 쓰지 않습니다.</p>
+<h2 id="가격표의-10과-20-사이에-30이-있는-까닭">가격표의 10과 20 사이에 30이 있는 까닭</h2>
+<p>첫 표의 행 이름은 순서대로 10, 30, 20입니다. <code>df.loc[10:20]</code>은 이름 10부터 20까지, 끝을 포함해 세 행을 추출합니다. <code>df.iloc[0:2]</code>는 위치 0과 1만 남깁니다. 인덱싱은 어떤 값을 가리킬지 고르는 일이고, 슬라이싱은 시작과 끝으로 구간을 고르는 방법입니다.</p>
+<details><summary>가격을 백 원 단위로 바꾼 뒤 합계를 구하면</summary><code>df[&quot;가격&quot;] / 100</code>은 8, 9, 5를 돌려줍니다. 단위를 바꿔도 세 행은 그대로입니다. 이 데이터 변환 뒤에 합계를 구하면 22라는 값 하나가 남습니다. 여러 값을 모아 데이터 요약을 만드는 이런 계산을 데이터 집계라고 합니다.</details>
+
+<p><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html">pandas에서 여러 행의 통계 구하기</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가격 열만 꺼냈는데 어떤 결과에는 열 수가 표시되고 어떤 결과에는 보이지 않습니다. 괄호가 하나 더 들어간 자리를 찾으세요.</p>
       <p>이 예제는 pandas가 설치된 파이썬에서 실행합니다. 지금은 출력될 값을 먼저 적어 보세요.</p>
@@ -113,10 +126,12 @@
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#열-이름을-감싸는-대괄호-한-쌍">열 이름을 감싸는 대괄호 한 쌍</a></li>
+    <li><a href="#표의-모양과-행-번호를-따로-확인하기">표의 모양과 행 번호를 따로 확인하기</a></li>
     <li><a href="#행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</a></li>
     <li><a href="#csv로-읽으면-왜-010이-10으로-바뀔까">CSV로 읽으면 왜 010이 10으로 바뀔까</a></li>
     <li><a href="#파이썬을-설치하지-않고-확인하기">파이썬을 설치하지 않고 확인하기</a></li>
     <li><a href="#다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</a></li>
+    <li><a href="#가격표의-10과-20-사이에-30이-있는-까닭">가격표의 10과 20 사이에 30이 있는 까닭</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

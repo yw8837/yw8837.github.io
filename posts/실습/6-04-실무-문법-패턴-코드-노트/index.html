@@ -7,11 +7,11 @@
 <meta property="og:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice7.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정렬과 컴프리헨션 연습 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta name="twitter:image:alt" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:title" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.">
-<meta property="article:published_time" content="2026-06-04T12:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-04T12:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice7">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,7 @@
   <ul>
     <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
     <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
+    <li><a href="#이름과-가격을-한-쌍으로-묶어-둔-이유">이름과 가격을 한 쌍으로 묶어 둔 이유</a></li>
   </ul>
 </nav></details>
 
@@ -57,6 +58,10 @@
 
 <h2 id="가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</h2>
 <p>마지막 예제의 <code>return (price, name)</code>을 <code>return (-price, name)</code>으로 바꿉니다. 이름은 그대로 두고 가격만 음수로 바꾸면 원래 더 비싼 빵이 먼저 옵니다. 정렬 전체에 <code>reverse=True</code>를 붙이는 경우와 두 800원짜리 빵의 순서가 어떻게 달라지는지 확인합니다.</p>
+<h2 id="이름과-가격을-한-쌍으로-묶어-둔-이유">이름과 가격을 한 쌍으로 묶어 둔 이유</h2>
+<p><code>(&quot;식빵&quot;, 800)</code>처럼 순서를 정해 여러 값을 한 묶음으로 둔 것이 튜플(tuple)입니다. <code>name, price = menu[0]</code>으로 풀면 <code>name</code>에는 ‘식빵’, <code>price</code>에는 800이 들어갑니다. 자리를 바꾸면 다른 뜻이 됩니다.</p>
+<details><summary>가격이 900원으로 올랐다면</summary>튜플 안의 두 번째 칸에 바로 대입할 수는 없습니다. 맨 위의 원래 목록에서 <code>menu[0] = (&quot;식빵&quot;, 900)</code>으로 쌍을 통째로 교체할 수 있습니다. 메뉴판은 수정할 수 있는 리스트이기 때문입니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>점수가 높은 순서로 정렬하되 동점이면 이름이 앞선 쪽을 먼저 보여 주세요. 정렬 기준의 음수 기호는 어느 값에만 붙을까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">9</span>), (<span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">7</span>), (<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">9</span>)]
@@ -79,6 +84,7 @@
   <ul>
     <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
     <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
+    <li><a href="#이름과-가격을-한-쌍으로-묶어-둔-이유">이름과 가격을 한 쌍으로 묶어 둔 이유</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

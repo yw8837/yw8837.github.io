@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="bubbles">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#클릭은-어디까지-올라갈까">클릭은 어디까지 올라갈까?</a></li>
     <li><a href="#실제-버튼에서-경로-보기">실제 버튼에서 경로 보기</a></li>
     <li><a href="#폼에서-엔터를-누를-때도-보기">폼에서 엔터를 누를 때도 보기</a></li>
+    <li><a href="#이메일-칸에서-엔터를-누르기-전에">이메일 칸에서 엔터를 누르기 전에</a></li>
   </ul>
 </nav></details>
 
@@ -72,6 +73,15 @@
 <p>품목을 추가하는 입력칸은 버튼만 눌러 쓰지 않습니다. 폼을 제출하는 동작에 처리를 하나 연결하면 엔터로도 실행할 수 있습니다. 새 페이지로 넘어가는 기본 동작을 막으려면 폼의 제출 이벤트에서 <code>preventDefault()</code>를 부릅니다.</p>
 <details><summary>기본 동작을 막으면 부모로 가는 클릭도 멈출까요?</summary>따로 움직입니다. 기본 동작을 막아도 전달은 계속될 수 있습니다. 전달을 멈추는 메서드는 <code>stopPropagation()</code>입니다. 여러 기능이 클릭을 함께 관찰한다면 처리 위치부터 정하는 것이 좋습니다.</details>
 
+<h2 id="이메일-칸에서-엔터를-누르기-전에">이메일 칸에서 엔터를 누르기 전에</h2>
+<p>위 연습 파일의 <code>&lt;script&gt;</code> 앞에 다음 네 줄을 넣고 저장하세요. 브라우저로 다시 열어 아무것도 적지 않은 상태, <code>hello</code>, <code>hello@example.org</code>를 차례로 시험합니다. 각 단계에서 ‘확인’을 눌러 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#7ee787">form</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#7ee787">label</span>&gt;이메일 &lt;<span style="color:#7ee787">input</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;email&#34;</span> required&gt;&lt;/<span style="color:#7ee787">label</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#7ee787">button</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;submit&#34;</span>&gt;확인&lt;/<span style="color:#7ee787">button</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#7ee787">form</span>&gt;
+</span></span></code></pre></div><p>첫 두 번은 브라우저가 입력을 다시 확인해 달라고 합니다. 마지막에는 같은 페이지가 다시 열립니다. 이 연습 파일은 메일을 보내지 않습니다.</p>
+<details><summary>형식 검사를 통과하면 메일을 받을 수 있다는 뜻일까요?</summary>주소 모양이 조건에 맞았다는 뜻입니다. 그 주소의 사서함이 존재하는지, 입력한 사람이 확인할 수 있는지까지는 모릅니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email">브라우저의 이메일 입력 검사</a>에서 구분하는 범위를 확인할 수 있습니다.</details>
+
 <p><a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/Event_bubbling">MDN의 이벤트 버블링 실험</a></p>
 </div>
 
@@ -83,6 +93,7 @@
     <li><a href="#클릭은-어디까지-올라갈까">클릭은 어디까지 올라갈까?</a></li>
     <li><a href="#실제-버튼에서-경로-보기">실제 버튼에서 경로 보기</a></li>
     <li><a href="#폼에서-엔터를-누를-때도-보기">폼에서 엔터를 누를 때도 보기</a></li>
+    <li><a href="#이메일-칸에서-엔터를-누르기-전에">이메일 칸에서 엔터를 누르기 전에</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/express.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/express.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/express.jpg"><meta name="twitter:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:title" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="express">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,8 @@
     <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
     <li><a href="#명령-창을-하나-더-열기">명령 창을 하나 더 열기</a></li>
     <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
+    <li><a href="#요청-본문에서-숫자-한-곳만-바꿔-보기">요청 본문에서 숫자 한 곳만 바꿔 보기</a></li>
+    <li><a href="#계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</a></li>
   </ul>
 </nav></details>
 
@@ -58,7 +60,14 @@
 </ol>
 <details><summary>화면에서 이미 수량을 검사했는데 두 번 검사할까요?</summary>방금 화면을 열지 않고도 요청을 보냈습니다. 화면의 검사는 사용자가 그 자리에서 실수를 고치기 위한 것이고 서버는 실제로 들어온 값을 확인해야 합니다.</details>
 
+<h2 id="요청-본문에서-숫자-한-곳만-바꿔-보기">요청 본문에서 숫자 한 곳만 바꿔 보기</h2>
+<details><summary>주문 수량을 24에서 25로 고쳤다면 첫 실패를 어디서 찾을까요?</summary><code>POST /estimate</code>에 <code>{&quot;count&quot;:24}</code>와 <code>{&quot;count&quot;:25}</code>를 차례로 보냅니다. 두 본문 모두 JSON으로 읽을 수 있지만 두 번째는 허용 범위를 벗어나 응답 코드 400이 옵니다. <code>GET /menu</code>로 메뉴가 여전히 보이는지도 확인해 보세요. 잘못된 주문 한 건과 서버가 꺼진 경우를 가릴 수 있습니다.</details>
+
 <p>서버가 열린 터미널에서 Ctrl+C를 눌러 끝냅니다. 이 예제는 가격만 계산합니다. 다음에는 <a href="/lab/documents/">저장할 주문의 모양</a>을 다룹니다.</p>
+<h2 id="계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</h2>
+<p>웹 프레임워크인 Express에서 메서드와 경로(path)를 보고 담당 함수를 찾는 일을 라우팅이라고 합니다. 여러 경로를 묶을 때 <code>Router</code>를 쓸 수 있습니다. 그 앞에서 요청 본문을 읽거나 형식을 확인하는 중간 단계가 미들웨어(middleware)입니다.</p>
+<details><summary>수량을 검사하고 나서 응답도 없고 다음 함수도 실행되지 않는다면</summary>미들웨어가 직접 답을 보냈는지부터 확인합니다. 답을 보내지 않았다면 다음 단계로 넘기는 <code>next()</code>가 그 분기에서 호출됐는지 따라가 보세요. <a href="https://expressjs.com/en/guide/using-middleware.html">Express 미들웨어 실행 순서</a></details>
+
 <p><a href="https://expressjs.com/en/guide/using-middleware.html">Express의 미들웨어 실행 순서</a></p>
 </div>
 
@@ -70,6 +79,8 @@
     <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
     <li><a href="#명령-창을-하나-더-열기">명령 창을 하나 더 열기</a></li>
     <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
+    <li><a href="#요청-본문에서-숫자-한-곳만-바꿔-보기">요청 본문에서 숫자 한 곳만 바꿔 보기</a></li>
+    <li><a href="#계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

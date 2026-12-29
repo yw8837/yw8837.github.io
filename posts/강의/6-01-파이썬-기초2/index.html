@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note5">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,13 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 강의</span><time datetime="2026-06-01"><span class="sr-only">기록일 </span>2026. 6. 1.</time></div>
 <h1>반복문과 함수로 중복 줄이기</h1><p class="entry">하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#하루치-기록에서-빠뜨린-마지막-시간">하루치 기록에서 빠뜨린 마지막 시간</a></li>
     <li><a href="#다음-날에도-쓰려면-입력에-이름을-붙인다">다음 날에도 쓰려면 입력에 이름을 붙인다</a></li>
     <li><a href="#for와-while-중-어느-쪽으로-쓸까">for와 while 중 어느 쪽으로 쓸까</a></li>
+    <li><a href="#마지막에-한-번-더-도는지-확인하기">마지막에 한 번 더 도는지 확인하기</a></li>
     <li><a href="#정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</a></li>
   </ul>
 </nav></details>
@@ -73,6 +74,13 @@
 </span></span><span style="display:flex;"><span>    trip <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>    print(trip, boarded, waiting)
 </span></span></code></pre></div><p>세 번째 줄의 조건을 다시 볼 때마다 남은 인원이 줄어듭니다. 맨 마지막 버스에는 3명이 탑니다. <code>waiting</code>이 줄어드는 줄이 없다면 반복을 끝낼 수 없습니다. 중간에 답을 찾아 반복 자체를 마칠 때는 <code>break</code>, 이번 항목만 건너뛸 때는 <code>continue</code>를 씁니다.</p>
+<h2 id="마지막에-한-번-더-도는지-확인하기">마지막에 한 번 더 도는지 확인하기</h2>
+<details><summary>‘주문’에서 한 글자씩 꺼내면 몇 번 돌까요?</summary><code>for letter in &quot;주문&quot;:</code> 아래에 들여쓰기로 <code>print(letter)</code>를 적어 보세요. ‘주’와 ‘문’이 한 줄씩 찍힙니다. <code>[&quot;주문&quot;]</code>으로 바꾸면 목록의 항목이 하나라서 ‘주문’이 한 번에 나옵니다.</details>
+
+<details><summary>한 묶음이 8개라면 한 묶음부터 세 묶음까지 몇 개씩일까요?</summary><code>for n in range(1, 4):</code> 안에서 <code>print(8 * n)</code>을 실행하면 8, 16, 24가 나옵니다. 마지막 수 4는 포함하지 않습니다. <code>range(1, 3)</code>으로 바꾸면 24가 빠집니다.</details>
+
+<details><summary>위 버스 예제의 대기 인원을 20명으로 바꾸면 세 번째 차도 출발하나요?</summary>두 번이면 0명이 남습니다. <code>while waiting &gt; 0</code>이 거짓이 되어 멈춥니다. 조건에 등호를 더하면 0명일 때도 반복하고, 매번 0명만 태워서 끝나지 않습니다. 이 경우는 종이에 값만 적어 보세요.</details>
+
 <h2 id="정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</h2>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>정거장마다 승차 수와 하차 수를 더합니다. 마지막 줄까지 계산하려면 함수가 무엇을 돌려줘야 할까요?</p>
@@ -98,6 +106,7 @@
     <li><a href="#하루치-기록에서-빠뜨린-마지막-시간">하루치 기록에서 빠뜨린 마지막 시간</a></li>
     <li><a href="#다음-날에도-쓰려면-입력에-이름을-붙인다">다음 날에도 쓰려면 입력에 이름을 붙인다</a></li>
     <li><a href="#for와-while-중-어느-쪽으로-쓸까">for와 while 중 어느 쪽으로 쓸까</a></li>
+    <li><a href="#마지막에-한-번-더-도는지-확인하기">마지막에 한 번 더 도는지 확인하기</a></li>
     <li><a href="#정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

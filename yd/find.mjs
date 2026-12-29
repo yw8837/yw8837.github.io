@@ -17,12 +17,19 @@ const spaces=/\s+/gu;
 const compact = s => s.normalize('NFC').toLowerCase().replace(spaces,'');
 const queryText = q => q.trim().normalize('NFC').slice(0,80);
 const keywords = q => Array.from(new Set(queryText(q).toLowerCase().split(spaces).filter(Boolean)));
-function spans(value, terms) {
+// A reader may omit the hyphen in an English term such as K-means.
+// Explicit punctuation and the code filter always use the literal operators.
+const joinedTerm = /([a-z])[-\u2010\u2011](?=[a-z]{2})/gi;
+const wordsOnly = text => text.replace(joinedTerm, '$1');
+const joinWords = (q,mode) => mode!=='code' && /[a-z]{3}/.test(q) && /^[a-z가-힣0-9]+$/.test(q);
+function spans(value, terms, mode) {
   const source=value.toLowerCase();
+  const blanks=joinWords(terms.join(''),mode)
+    ? new Set(Array.from(source.matchAll(joinedTerm),m=>m.index+1)) : null;
   let joined='';
   const at=[];
   for (let i=0;i<source.length;i++) {
-    if (/\s/u.test(source[i])) continue;
+    if (/\s/u.test(source[i]) || blanks?.has(i)) continue;
     joined+=source[i];
     at.push(i);
   }
@@ -41,7 +48,7 @@ function spans(value, terms) {
   return merged;
 }
 function emphasize(el,s,terms,short=false) {
-  const found=spans(s,terms);
+  const found=spans(s,terms,scope);
   const first=found[0]?.[0]||0;
   const start=short?Math.max(0,first-33):0;
   const end=short?Math.min(s.length,Math.max(start+116,(found[0]?.[1]||0)+35)):s.length;
@@ -62,9 +69,10 @@ function scopeTo(next) {
   scopes.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.scope===scope)));
 }
 function rank(item,terms,q) {
-  const title=item.normal.title;
-  const body=item.normal.body;
-  const section=scope==='all'?item.normal.all:item.normal[scope];
+  const useWords=joinWords(q,scope);
+  const index=useWords?item.words:item.normal;
+  const {title,body}=index;
+  const section=index[scope];
   const exact=section.includes(q);
   if (!exact && !terms.every(s=>section.includes(s))) return null;
   const titleMatch=title.includes(q);
@@ -145,7 +153,10 @@ function loadIndex(){
       const labels=[d.group,d.stage,...(d.tags||[])].filter(Boolean);
       const normal={title:compact(d.title),body:compact(d.content||''),code:compact(d.code||'')};
       normal.all=[normal.title,normal.body,...labels.map(compact)].join('\n');
-      return {...d,labels:labels.join(' · '),tax:labels.map(compact),normal};
+      const names=labels.map(compact);
+      const words={title:compact(wordsOnly(d.title)),body:compact(wordsOnly(d.content||''))};
+      words.all=[words.title,words.body,...labels.map(t=>compact(wordsOnly(t)))].join('\n');
+      return {...d,labels:labels.join(' · '),tax:names,normal,words};
     });
     if(modal.open) showResults();
   }).catch(()=>{
@@ -243,10 +254,11 @@ function paintFind(query,mode){
   if(!query){showNumber();return}
   const blocks=readBlocks(mode);
   const phrase=compact(query);
-  const terms=blocks.some(b=>compact(b.text).includes(phrase))?[phrase]:keywords(query);
+  const join=joinWords(phrase,mode);
+  const terms=blocks.some(b=>compact(join?wordsOnly(b.text):b.text).includes(phrase))?[phrase]:keywords(query);
   // Keep the original highlighting spans intact, including split identifiers.
   for(const block of blocks){
-    const ranges=spans(block.text,terms);
+    const ranges=spans(block.text,terms,mode);
     if(!ranges.length)continue;
     const changes=new Map();
     let cursor=0;

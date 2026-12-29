@@ -7,11 +7,11 @@
 <meta property="og:description" content="두 점을 지나는 선은 하나지만 두 점을 지나는 곡선은 많습니다. 세 번째 점을 가려 두고 어느 식이 더 가까운지 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/penalties.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/penalties.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="회귀식에 항을 더하면 언제 멈춰야 할까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/penalties.jpg"><meta name="twitter:image:alt" content="회귀식에 항을 더하면 언제 멈춰야 할까? · 이어드림 노트"><meta name="twitter:title" content="회귀식에 항을 더하면 언제 멈춰야 할까? · 이어드림 노트"><meta name="twitter:description" content="두 점을 지나는 선은 하나지만 두 점을 지나는 곡선은 많습니다. 세 번째 점을 가려 두고 어느 식이 더 가까운지 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="penalties">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -58,11 +58,11 @@
 </span></span><span style="display:flex;"><span>print(l1, l2sq, <span style="color:#a5d6ff">0.5</span><span style="color:#ff7b72;font-weight:bold">*</span>l1 <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">0.5</span><span style="color:#ff7b72;font-weight:bold">*</span>l2sq)
 </span></span></code></pre></div><p>절댓값의 합은 7, 제곱의 합은 25, 둘을 절반씩 섞은 예는 16입니다. 이 세 값은 벌점 모양을 보려는 계산입니다. 라이브러리별 계수나 오차 항의 비율은 직접 확인해야 합니다.</p>
 <ul>
-<li><strong class="compact">라쏘</strong>는 절댓값을 써서 일부 계수를 정확히 0으로 만들 수 있습니다.</li>
-<li><strong class="compact">릿지</strong>는 제곱을 써서 큰 값을 더 강하게 줄입니다.</li>
+<li><strong class="compact">라쏘</strong>(Lasso)는 절댓값을 써서 일부 계수를 정확히 0으로 만들 수 있습니다.</li>
+<li><strong class="compact">릿지</strong>(Ridge)는 제곱을 써서 큰 값을 더 강하게 줄입니다.</li>
 <li><strong class="compact">엘라스틱넷</strong>은 두 방식의 비율을 조절합니다.</li>
 </ul>
-<details><summary>거리 단위를 km에서 m로 바꾸면 벌점도 같을까요?</summary>같은 예측을 하려면 거리 계수를 1,000분의 1로 줄입니다. 그러면 계수에 주는 벌점도 바뀝니다. 각 검증 회차의 학습 자료에서 척도를 맞춘 뒤 벌점 강도를 비교하세요.</details>
+<details><summary>거리 단위를 km에서 m로 바꾸면 벌점도 같을까요?</summary>여기서 정규화(regularization)는 계수에 벌점을 더하는 방법입니다. 같은 예측을 하려면 거리 계수를 1,000분의 1로 줄입니다. 그러면 계수에 주는 벌점도 바뀝니다. 각 검증 회차의 학습 자료에서 척도를 맞춘 뒤 벌점 강도를 비교하세요.</details>
 
 <p><a href="/lab/cv/">교차 검증에서 같은 행으로 비교하기</a> · <a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn 선형 모델의 목적함수</a></p>
 </div>

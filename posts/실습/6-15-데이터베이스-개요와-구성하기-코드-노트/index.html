@@ -7,11 +7,11 @@
 <meta property="og:description" content="잘못된 참조 한 건을 넣어 표가 어떤 입력을 거부하는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice15.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice15.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="테이블과 제약 조건 만들기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice15.jpg"><meta name="twitter:image:alt" content="테이블과 제약 조건 만들기 · 이어드림 노트"><meta name="twitter:title" content="테이블과 제약 조건 만들기 · 이어드림 노트"><meta name="twitter:description" content="잘못된 참조 한 건을 넣어 표가 어떤 입력을 거부하는지 확인합니다.">
-<meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice15">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#고장-난-주문-세-개를-준비한다">고장 난 주문 세 개를 준비한다</a></li>
     <li><a href="#왜-연결-직후에-설정할까">왜 연결 직후에 설정할까</a></li>
     <li><a href="#하나씩-고쳐-보기">하나씩 고쳐 보기</a></li>
+    <li><a href="#번호-1이-두-번-나온-두-가지-이유">번호 1이 두 번 나온 두 가지 이유</a></li>
   </ul>
 </nav></details>
 
@@ -77,6 +78,8 @@
 <h2 id="하나씩-고쳐-보기">하나씩 고쳐 보기</h2>
 <p>12번의 고객 번호를 9에서 1로 바꿉니다. 이번에는 명단에 있는 고객입니다. 출력에 12번도 남아야 합니다. 13번은 수량을 <code>None</code>으로 바꿔 보세요. 값의 범위를 따지기 전에 빈칸을 막는 <code>NOT NULL</code>에서 걸립니다.</p>
 <p>지금은 마지막 상태를 화면에서 확인하고 연결을 닫습니다. 저장한 파일이 생기지 않으므로 다시 실행해도 이전 주문은 남지 않습니다.</p>
+<h2 id="번호-1이-두-번-나온-두-가지-이유">번호 1이 두 번 나온 두 가지 이유</h2>
+<p>기본키는 표 안에서 행 하나를 구별하는 값입니다. 주문표의 기본키가 주문 번호라면 번호 1인 주문은 한 건뿐이어야 합니다. 그런데 주문 상세 표에서 주문 번호가 두 번 보이는 것은 자연스럽습니다. 주문 하나에 상품이 두 개 담겼을 수 있기 때문입니다. 어느 표의 번호를 세고 있는지 먼저 확인하세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>같은 SQLite 파일을 연 창 A와 B가 있습니다. 각각 PRAGMA foreign_keys;를 실행했더니 A는 1, B는 0이 나왔습니다. 어느 창에서 외래 키 검사가 켜져 있나요?</p>
   <details><summary>결과와 풀이</summary><p>A입니다. 외래 키 검사는 연결마다 설정을 확인해야 합니다. B에서는 트랜잭션을 시작하기 전에 PRAGMA foreign_keys = ON;을 실행하고 설정값을 다시 확인합니다.</p>
@@ -97,6 +100,7 @@
     <li><a href="#고장-난-주문-세-개를-준비한다">고장 난 주문 세 개를 준비한다</a></li>
     <li><a href="#왜-연결-직후에-설정할까">왜 연결 직후에 설정할까</a></li>
     <li><a href="#하나씩-고쳐-보기">하나씩 고쳐 보기</a></li>
+    <li><a href="#번호-1이-두-번-나온-두-가지-이유">번호 1이 두 번 나온 두 가지 이유</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 02:48:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%ED%85%90%EC%84%9C/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -25,7 +25,7 @@
 				<link>https://yw8837.github.io/lab/mnist/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/mnist/</guid>
-				<description>&lt;h2 id=&#34;축을-잃어버리지-않기&#34;&gt;축을 잃어버리지 않기&lt;/h2&gt;&#xA;&lt;p&gt;흑백 이미지 32장을 PyTorch로 쌓으면 보통 모양은 [32, 1, 28, 28]입니다. 앞에서부터 배치, 채널, 높이, 너비입니다. 각 이미지를 펼쳐도 배치 크기는 남깁니다.&lt;/p&gt;&#xA;&lt;p&gt;마지막 층의 출력이 [32, 10]이면 한 행은 이미지 한 장에 해당합니다. 왼쪽부터 숫자 0에서 9까지의 점수입니다. 이 점수를 로짓이라고 부릅니다. 확률로 바꾸기 전에도 어느 숫자의 점수가 가장 높은지 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;9점이-나왔는데-답은-왜-3일까&#34;&gt;9점이 나왔는데 답은 왜 3일까?&lt;/h2&gt;&#xA;&lt;p&gt;아래의 두 행은 손글씨 두 장을 읽었다고 가정한 점수표입니다. 행마다 가장 큰 &lt;strong&gt;값&lt;/strong&gt;을 먼저 찾고, 그 값이 들어 있는 &lt;strong&gt;자리 번호&lt;/strong&gt;를 읽습니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;축을-잃어버리지-않기&#34;&gt;축을 잃어버리지 않기&lt;/h2&gt;&#xA;&lt;p&gt;MNIST는 손으로 쓴 숫자 한 개씩을 28칸 × 28칸의 흑백 이미지로 담은 자료입니다. 이미지 32장을 PyTorch로 쌓으면 보통 모양은 [32, 1, 28, 28]입니다. 앞에서부터 배치, 채널, 높이, 너비입니다. 각 이미지를 펼쳐도 배치 크기는 남깁니다.&lt;/p&gt;&#xA;&lt;p&gt;마지막 층의 출력이 [32, 10]이면 한 행은 이미지 한 장에 해당합니다. 왼쪽부터 숫자 0에서 9까지의 점수입니다. 이 점수를 로짓이라고 부릅니다. 확률로 바꾸기 전에도 어느 숫자의 점수가 가장 높은지 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;9점이-나왔는데-답은-왜-3일까&#34;&gt;9점이 나왔는데 답은 왜 3일까?&lt;/h2&gt;&#xA;&lt;p&gt;아래의 두 행은 손글씨 두 장을 읽었다고 가정한 점수표입니다. 행마다 가장 큰 &lt;strong&gt;값&lt;/strong&gt;을 먼저 찾고, 그 값이 들어 있는 &lt;strong&gt;자리 번호&lt;/strong&gt;를 읽습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="답변 문장을 섞었더니 한 상담의 첫 질문과 후속 질문이 양쪽에 들어갔습니다. 상담 번호를 기준으로 다시 나눕니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/trainer.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/trainer.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="연습 때 본 문의가 시험에 또 나왔다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/trainer.jpg"><meta name="twitter:image:alt" content="연습 때 본 문의가 시험에 또 나왔다 · 이어드림 노트"><meta name="twitter:title" content="연습 때 본 문의가 시험에 또 나왔다 · 이어드림 노트"><meta name="twitter:description" content="답변 문장을 섞었더니 한 상담의 첫 질문과 후속 질문이 양쪽에 들어갔습니다. 상담 번호를 기준으로 다시 나눕니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="trainer">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#줄-수와-상담-수가-다르다">줄 수와 상담 수가 다르다</a></li>
     <li><a href="#학습을-시작하기-전에-맞춰-볼-세-곳">학습을 시작하기 전에 맞춰 볼 세 곳</a></li>
     <li><a href="#어제-끊긴-곳에서-이어-하려면">어제 끊긴 곳에서 이어 하려면</a></li>
+    <li><a href="#직전-버전까지-맞히던-답이-한-칸씩-밀렸다면">직전 버전까지 맞히던 답이 한 칸씩 밀렸다면</a></li>
   </ul>
 </nav></details>
 
@@ -62,6 +63,10 @@
 <p>중간 저장본을 <strong class="compact">체크포인트</strong>라고 합니다. 이어서 훈련하려면 가중치 외에 현재 단계, 가중치를 갱신하던 상태, 학습률의 진행 상태도 살펴봅니다. 같은 데이터 버전과 설정으로 복구한 뒤, 다음 기록의 단계 번호와 손실이 자연스럽게 이어지는지 확인합니다.</p>
 <details><summary>상담 번호가 한 건도 겹치지 않으면 평가 자료가 충분할까요?</summary>예제의 검증 묶음은 두 줄이지만 상담은 하나입니다. 가격이나 교환 문의도 없습니다. 서로 다른 상담 수와 분류별 건수도 함께 기록합니다.</details>
 
+<h2 id="직전-버전까지-맞히던-답이-한-칸씩-밀렸다면">직전 버전까지 맞히던 답이 한 칸씩 밀렸다면</h2>
+<p>학습 코드의 디버깅을 시작하기 전에 원래 문의, 분류 이름, 숫자 번호, 다시 이름으로 바꾼 결과를 한 줄에 놓습니다. 데이터 품질을 확인할 때는 빈 문장과 중복뿐 아니라 같은 번호가 같은 뜻으로 쓰였는지도 봅니다.</p>
+<details><summary>학습 때 배송은 0, 화면에서 배송은 1이라면</summary>배송 문의에 0을 돌려준 모델도 화면에서는 오답으로 보입니다. 저장했던 번호표로 다시 읽고, 학습과 화면 양쪽에서 같은 한 건을 시험하세요. 번호를 고치기 전에 재학습하면 원인을 놓칠 수 있습니다.</details>
+
 <p><a href="/lab/finetune/">모델을 다시 학습할지 결정하기</a></p>
 </div>
 
@@ -73,6 +78,7 @@
     <li><a href="#줄-수와-상담-수가-다르다">줄 수와 상담 수가 다르다</a></li>
     <li><a href="#학습을-시작하기-전에-맞춰-볼-세-곳">학습을 시작하기 전에 맞춰 볼 세 곳</a></li>
     <li><a href="#어제-끊긴-곳에서-이어-하려면">어제 끊긴 곳에서 이어 하려면</a></li>
+    <li><a href="#직전-버전까지-맞히던-답이-한-칸씩-밀렸다면">직전 버전까지 맞히던 답이 한 칸씩 밀렸다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

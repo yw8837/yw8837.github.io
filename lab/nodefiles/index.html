@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="nodefiles">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-server">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>화면에서만 되던 빵값 계산을 터미널로 옮기기</h1><p class="entry">버튼과 입력칸을 잠시 떼어 내면 빵집 계산식은 숫자를 받아 숫자를 돌려주는 함수 하나입니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#새-파일-두-개">새 파일 두 개</a></li>
     <li><a href="#브라우저에서-함수만-검토하기">브라우저에서 함수만 검토하기</a></li>
+    <li><a href="#실행하는-곳과-문법의-이름-구별하기">실행하는 곳과 문법의 이름 구별하기</a></li>
   </ul>
 </nav></details>
 
@@ -58,6 +59,15 @@
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> [n, want] <span style="color:#ff7b72">of</span> cases) console.log(n, price(n) <span style="color:#ff7b72;font-weight:bold">===</span> want);
 </span></span></code></pre></div><details><summary>함수 안에 document.querySelector가 남아 있다면?</summary>순수 Node 환경에는 HTML 문서가 없습니다. 값을 꺼내는 일은 브라우저 쪽에 두고 함수는 꺼낸 숫자를 받도록 나눕니다. 테스트도 입력과 결과만 알면 실행할 수 있습니다.</details>
 
+<h2 id="실행하는-곳과-문법의-이름-구별하기">실행하는 곳과 문법의 이름 구별하기</h2>
+<p><strong class="compact">ES6</strong>는 2015년에 나온 자바스크립트 언어 표준의 여섯 번째 판을 가리킵니다. Node.js는 그 코드를 실행할 수 있는 환경입니다. 아래 문법은 브라우저에서도 써 볼 수 있습니다.</p>
+<ul>
+<li>값에 붙인 이름을 나중에 바꿀 수 있을까? <a href="/lab/jsvalues/">let과 const</a></li>
+<li>수량과 주문 번호를 한 줄에 어떻게 넣을까? <a href="/lab/digits/">템플릿 리터럴과 구조 분해</a></li>
+<li>주문을 한 건씩 골라 보려면? <a href="/lab/array/">화살표 함수로 목록 거르기</a></li>
+<li>손님마다 다른 장바구니를 가지려면? <a href="/lab/objects/">클래스와 인스턴스</a></li>
+<li>먼저 적은 줄이 나중에 찍히는 이유는? <a href="/lab/promises/">Promise와 콜백</a></li>
+</ul>
 <p>파일이 늘어나면 <code>package.json</code>의 <code>scripts</code>에 자주 실행하는 명령을 적습니다. <a href="/lab/setupweb/">실습 폴더의 npm test</a>와 <a href="https://nodejs.org/api/esm.html">Node.js의 모듈 문서</a>를 같이 보면 무엇을 불러오는지 찾기 쉽습니다.</p>
 </div>
 
@@ -68,6 +78,7 @@
   <ul>
     <li><a href="#새-파일-두-개">새 파일 두 개</a></li>
     <li><a href="#브라우저에서-함수만-검토하기">브라우저에서 함수만 검토하기</a></li>
+    <li><a href="#실행하는-곳과-문법의-이름-구별하기">실행하는 곳과 문법의 이름 구별하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

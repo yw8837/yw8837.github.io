@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 02:40:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/bert/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -18,7 +18,7 @@
 				<link>https://yw8837.github.io/lab/mask/</link>
 				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/mask/</guid>
-				<description>&lt;p&gt;한 문장은 세 조각, 다른 문장은 네 조각입니다. 두 문장을 한꺼번에 처리할 직사각형 표에 담으면 첫 문장 끝에 빈칸이 하나 생깁니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;문장&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;토큰 번호&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;읽을 자리 표시&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;첫째&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 5, 2, 0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 1, 1, 0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;둘째&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 8, 9, 2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 1, 1, 1&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;이 예제는 0번을 빈자리로 예약했습니다. 짧은 입력에 채움 기호를 보태는 일이 &lt;strong&gt;패딩&lt;/strong&gt;입니다. 오른쪽 표는 BERT가 다른 토큰을 참조할 때 어떤 위치를 무시할지 알려 주는 &lt;strong&gt;어텐션 마스크&lt;/strong&gt;입니다.&lt;/p&gt;</description>
+				<description>&lt;p&gt;한 문장은 세 조각, 다른 문장은 네 조각입니다. 두 문장을 한꺼번에 처리할 직사각형 표에 담으면 첫 문장 끝에 빈칸이 하나 생깁니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;문장&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;토큰 번호&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;읽을 자리 표시&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;첫째&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 5, 2, 0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 1, 1, 0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;둘째&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 8, 9, 2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1, 1, 1, 1&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;이 예제는 0번을 빈자리로 예약했습니다. 짧은 입력에 채움 기호를 보태는 일이 &lt;strong&gt;패딩&lt;/strong&gt;입니다. 오른쪽 표는 BERT가 다른 토큰을 참조할 때 어떤 위치를 무시할지 알려 주는 &lt;strong&gt;어텐션 마스크&lt;/strong&gt;(attention mask)입니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

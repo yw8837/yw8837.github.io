@@ -292,7 +292,7 @@ function enablePlayground(box,node,copyButton) {
     const token=++generation;
     render('busy','실행을 준비하고 있습니다.');
     try {
-      const {execute}=await import('/yd/run.mjs?v=7');
+      const {execute}=await import('/yd/run.mjs?v=8');
       if (token===generation) cancel=execute(lang,field.value,render,quick||!!node.closest('[data-sql-lab]'));
     } catch { render('error','실행 도구를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.'); }
   };

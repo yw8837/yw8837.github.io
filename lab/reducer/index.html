@@ -7,11 +7,11 @@
 <meta property="og:description" content="여러 버튼에서 수량을 바꿉니다. 값이 0보다 작아지거나 24를 넘지 않게 하려면 어느 함수에 규칙을 두는 게 좋을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/reducer.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/reducer.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/reducer.jpg"><meta name="twitter:image:alt" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트"><meta name="twitter:title" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트"><meta name="twitter:description" content="여러 버튼에서 수량을 바꿉니다. 값이 0보다 작아지거나 24를 넘지 않게 하려면 어느 함수에 규칙을 두는 게 좋을까요?">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="reducer">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,8 @@
     <li><a href="#버튼을-눌렀다는-사실부터-적기">버튼을 눌렀다는 사실부터 적기</a></li>
     <li><a href="#리액트에-연결하기">리액트에 연결하기</a></li>
     <li><a href="#언제-관리-범위를-넓힐까">언제 관리 범위를 넓힐까</a></li>
+    <li><a href="#배송지-입력칸-두-곳에서-읽기">배송지 입력칸 두 곳에서 읽기</a></li>
+    <li><a href="#같은-버튼을-세-번-눌렀다는-기록">같은 버튼을 세 번 눌렀다는 기록</a></li>
   </ul>
 </nav></details>
 
@@ -65,6 +67,15 @@
 <h2 id="언제-관리-범위를-넓힐까">언제 관리 범위를 넓힐까</h2>
 <p>수량 하나라면 <code>useState</code>로도 충분합니다. 수정과 삭제처럼 여러 정보가 함께 바뀌는 경우에는 리듀서로 모으면 각 동작의 결과를 테스트하기 쉽습니다. 깊이 있는 자식 화면까지 같은 값을 읽어야 하면 Context로 전달할 수 있습니다.</p>
 <p>여러 화면이 같은 저장소를 바꾸고 변경 이력을 추적해야 한다면 Redux Toolkit의 <code>createSlice</code>와 <code>configureStore</code>를 살펴볼 만합니다. 이 실습은 한 화면에 수량 하나뿐이라 별도 저장소는 쓰지 않았습니다.</p>
+<h2 id="배송지-입력칸-두-곳에서-읽기">배송지 입력칸 두 곳에서 읽기</h2>
+<p>수령 방법을 ‘매장’에서 ‘배송’으로 바꾸면 주소 입력칸이 나타납니다. 맨 아래 주문 요약에도 ‘배송’이 보여야 합니다. 선택한 값을 상위 화면 한 곳에서 관리하고 두 곳에서 함께 읽어 봅시다.</p>
+<details><summary>두 곳에 서로 다른 수령 방법이 보이면 어디부터 볼까요?</summary>가령 수령 방법을 나누는 통로에 <code>DeliveryContext</code>라는 이름을 붙입니다. 두 곳에서 <code>useContext(DeliveryContext)</code>를 호출하면 각각 위로 올라가 가장 가까운 제공자의 값을 읽습니다. 주소 입력칸만 별도의 제공자로 감싼 건 아닌지 확인하세요. 공통 부모가 같은 값을 제공하면 두 곳에서 따로 값을 고칠 필요가 없습니다.</details>
+
+<h2 id="같은-버튼을-세-번-눌렀다는-기록">같은 버튼을 세 번 눌렀다는 기록</h2>
+<p>‘한 개 더하기’를 세 번 눌러도 처음에 23개가 있었는지 2개가 있었는지에 따라 마지막 값이 달라집니다. 시작 상태와 일어난 일을 순서대로 적으면 화면을 보지 않고도 계산할 수 있습니다. Flux에서 이어진 <a href="https://redux.js.org/tutorials/essentials/part-1-overview-concepts">Redux의 데이터 흐름</a>도 이 순서로 읽을 수 있습니다.</p>
+<details><summary>타이머 앱에 같은 방식을 적용한다면</summary>‘시작, 일시 정지, 다시 시작’만으로는 남은 시간을 모릅니다. 버튼을 누른 시각도 기록해 보세요. 반대로 고객 목록을 보여 주는 테이블 앱에서 ‘세 번째 행 삭제’를 다시 실행하려면 당시 정렬 순서가 필요합니다. 삭제한 고객의 번호를 적어 두면 순서가 달라져도 대상을 찾을 수 있습니다.</details>
+
+<p><a href="https://ko.react.dev/reference/react/useContext">React의 useContext 예제</a>에서 제공자를 중첩한 부분을 찾아보세요.</p>
 <p><a href="https://react.dev/reference/react/useReducer">useReducer의 입력과 반환값</a> · <a href="https://redux-toolkit.js.org/introduction/getting-started">Redux Toolkit의 시작 예제</a></p>
 </div>
 
@@ -76,6 +87,8 @@
     <li><a href="#버튼을-눌렀다는-사실부터-적기">버튼을 눌렀다는 사실부터 적기</a></li>
     <li><a href="#리액트에-연결하기">리액트에 연결하기</a></li>
     <li><a href="#언제-관리-범위를-넓힐까">언제 관리 범위를 넓힐까</a></li>
+    <li><a href="#배송지-입력칸-두-곳에서-읽기">배송지 입력칸 두 곳에서 읽기</a></li>
+    <li><a href="#같은-버튼을-세-번-눌렀다는-기록">같은 버튼을 세 번 눌렀다는 기록</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

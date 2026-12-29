@@ -7,11 +7,11 @@
 <meta property="og:description" content="두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/strings.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/strings.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/strings.jpg"><meta name="twitter:image:alt" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트"><meta name="twitter:title" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트"><meta name="twitter:description" content="두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="strings">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -37,10 +37,12 @@
     <li><a href="#손님이-몇-개를-샀는지-구하려면">손님이 몇 개를 샀는지 구하려면</a></li>
     <li><a href="#빈-주문서가-들어왔다">빈 주문서가 들어왔다</a></li>
     <li><a href="#영수증-번호도-정수로-바꿀까요">영수증 번호도 정수로 바꿀까요?</a></li>
+    <li><a href="#수량은-숫자로-영수증은-글자로">수량은 숫자로, 영수증은 글자로</a></li>
   </ul>
 </nav></details>
 
-<div class="prose"><h2 id="계산대에-찍힌-23">계산대에 찍힌 23</h2>
+<div class="prose"><p>세 가지 덧셈을 직접 비교하려면 <a href="/yd/worksheet.html">첫 파이썬 실습지</a>를 함께 열어 두세요. 종이에 풀 때는 <a href="/yd/worksheet.pdf">문제와 풀이 두 쪽</a>을 인쇄하면 됩니다.</p>
+<h2 id="계산대에-찍힌-23">계산대에 찍힌 23</h2>
 <p>아래 코드는 두 손님이 주문서에 적은 값을 그대로 읽었다고 가정합니다. <code>print</code>는 괄호 안에 든 값을 화면에 보여 줍니다. <strong class="compact">직접 실습</strong>을 열고 <strong class="compact">실행</strong>을 눌러 보세요.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>first <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;2&#34;</span>
 </span></span><span style="display:flex;"><span>second <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;3&#34;</span>
@@ -73,6 +75,9 @@
 <details><summary>수량과 번호를 구분하는 기준</summary>수량은 다른 수량과 더해야 합니다. 영수증 번호는 인쇄된 글자가 그대로 맞아야 합니다. <code>int(&quot;0023&quot;)</code>은 <code>23</code>이라 원래 자릿수를 잃습니다. 번호는 문자열로 남깁니다.</details>
 
 <p>웹에서 값을 입력받는 프로그램을 만들 때도 같은 문제가 생깁니다. <a href="/lab/dom/">클릭 한 번에 값이 두 번 바뀌는 경우</a>도 확인해 보세요. 파이썬이 낯설다면 <a href="/begin/">처음 코드를 적는 창</a>에서 시작해도 됩니다.</p>
+<h2 id="수량은-숫자로-영수증은-글자로">수량은 숫자로, 영수증은 글자로</h2>
+<p>터미널에서 <code>input()</code>으로 수량을 받을 때도 <code>2</code>를 입력하면 문자열 <code>&quot;2&quot;</code>가 들어옵니다. 브라우저의 이 실습에서는 입력을 기다리는 대신 첫 두 줄에 그 값을 써 놓았습니다. 값의 종류를 자료형이라고 합니다.</p>
+<p>마지막 줄만 <code>print(f&quot;빵 {int(first) + int(second)}개&quot;)</code>로 바꾸면 <code>빵 5개</code>가 나옵니다. 따옴표 앞에 <code>f</code>가 붙은 문자열을 f-string이라고 합니다. 중괄호 안은 계산하고 바깥 글자는 그대로 둡니다.</p>
 <p><a href="/yd/bakery/">빵집 계산대에서 직접 고쳐 보기</a> · <a href="/lab/bakery/">실습 파일과 설명</a></p>
 </div>
 
@@ -85,6 +90,7 @@
     <li><a href="#손님이-몇-개를-샀는지-구하려면">손님이 몇 개를 샀는지 구하려면</a></li>
     <li><a href="#빈-주문서가-들어왔다">빈 주문서가 들어왔다</a></li>
     <li><a href="#영수증-번호도-정수로-바꿀까요">영수증 번호도 정수로 바꿀까요?</a></li>
+    <li><a href="#수량은-숫자로-영수증은-글자로">수량은 숫자로, 영수증은 글자로</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

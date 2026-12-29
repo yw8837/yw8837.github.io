@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 02:48:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%ED%95%99%EC%8A%B5%EB%A5%A0/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -18,7 +18,7 @@
 				<link>https://yw8837.github.io/lab/descent/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/descent/</guid>
-				<description>&lt;h2 id=&#34;틀린-방향과-움직일-거리를-나누기&#34;&gt;틀린 방향과 움직일 거리를 나누기&lt;/h2&gt;&#xA;&lt;p&gt;예측값 w가 2일 때 제곱 오차 (w−6)²은 16입니다. 이 식의 기울기는 2(w−6)이므로 지금 위치에서 −8입니다. 오른쪽으로 조금 움직이면 오차가 줄어든다는 뜻입니다.&lt;/p&gt;&#xA;&lt;p&gt;학습률은 기울기를 얼마나 반영할지 정하는 수입니다. 현재 값에서 학습률과 기울기의 곱을 빼면 다음 값이 됩니다. 여기서는 학습률을 0.25로 둡니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;2에서-출발해-6에-얼마나-가까워질까&#34;&gt;2에서 출발해 6에 얼마나 가까워질까?&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;w&lt;/code&gt;는 지금 위치입니다. 처음에는 2이므로 &lt;code&gt;2 * (w - 6)&lt;/code&gt;은 −8입니다. 음수의 4분의 1을 빼면 오히려 2만큼 오른쪽으로 갑니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;w &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2.0&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; _ &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; range(&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    w &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0.25&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; (w &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;6&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(w, (w&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;6&lt;/span&gt;)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;**&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;틀린-방향과-움직일-거리를-나누기&#34;&gt;틀린 방향과 움직일 거리를 나누기&lt;/h2&gt;&#xA;&lt;p&gt;예측값 w가 2일 때 제곱 오차 (w−6)²은 16입니다. 이 식을 w에 대해 미분해서 구한 기울기(gradient)는 2(w−6)이므로 지금 위치에서 −8입니다. 오른쪽으로 조금 움직이면 오차가 줄어든다는 뜻입니다.&lt;/p&gt;&#xA;&lt;p&gt;학습률은 기울기를 얼마나 반영할지 정하는 수입니다. 현재 값에서 학습률과 기울기의 곱을 빼면 다음 값이 됩니다. 여기서는 학습률을 0.25로 둡니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;2에서-출발해-6에-얼마나-가까워질까&#34;&gt;2에서 출발해 6에 얼마나 가까워질까?&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;w&lt;/code&gt;는 지금 위치입니다. 처음에는 2이므로 &lt;code&gt;2 * (w - 6)&lt;/code&gt;은 −8입니다. 음수의 4분의 1을 빼면 오히려 2만큼 오른쪽으로 갑니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

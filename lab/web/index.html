@@ -7,11 +7,11 @@
 <meta property="og:description" content="폭이 320px인 화면에서 400px짜리 그림을 보면 오른쪽이 잘립니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/web.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/web.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반응형 웹에서 가로 스크롤 없애기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/web.jpg"><meta name="twitter:image:alt" content="반응형 웹에서 가로 스크롤 없애기 · 이어드림 노트"><meta name="twitter:title" content="반응형 웹에서 가로 스크롤 없애기 · 이어드림 노트"><meta name="twitter:description" content="폭이 320px인 화면에서 400px짜리 그림을 보면 오른쪽이 잘립니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="web">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-screen">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>반응형 웹에서 가로 스크롤 없애기</h1><p class="entry">폭이 320px인 화면에서 400px짜리 그림을 보면 오른쪽이 잘립니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#화면보다-큰-요소-찾기">화면보다 큰 요소 찾기</a></li>
     <li><a href="#그림에-실제로-남은-288픽셀">그림에 실제로 남은 288픽셀</a></li>
+    <li><a href="#휴대폰을-눕혔을-때만-두-칸이-되려면">휴대폰을 눕혔을 때만 두 칸이 되려면</a></li>
   </ul>
 </nav></details>
 
@@ -52,6 +53,11 @@
 </span></span></code></pre></div><p>그림이 사용할 수 있는 폭은 양쪽 여백을 뺀 288px입니다. 긴 주소와 공백 없는 한글 제목으로도 다시 확인하세요.</p>
 <details><summary>화면 폭이 768px이면 그림을 꼭 키워야 할까요?</summary>아닙니다. 최대 폭만 제한했으므로 원래 400px로도 충분합니다. 확대하면 작은 그림이 흐려질 수 있습니다.</details>
 
+<h2 id="휴대폰을-눕혔을-때만-두-칸이-되려면">휴대폰을 눕혔을 때만 두 칸이 되려면</h2>
+<p>화면 방향보다 카드 두 장이 들어갈 너비를 기준으로 잡아 봅시다. 280px짜리 두 장과 사이 간격 16px, 양쪽 바깥 여백 20px씩을 더하면 616px입니다. 다른 여백이 없을 때 <code>@media (min-width: 616px)</code> 안에 두 열 규칙을 넣을 수 있습니다. 이렇게 조건을 만족할 때만 적용하는 CSS 규칙이 미디어 쿼리입니다.</p>
+<details><summary>615px와 616px에서 무엇을 확인할까요?</summary>615px에서는 카드가 한 열, 616px에서는 두 열이어야 합니다. 휴대폰에서 너무 작게 축소된 두 열이 보인다면 페이지 머리의 <code>viewport</code> 설정이 화면 너비를 기기의 너비로 맞췄는지부터 확인하세요.</details>
+
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using">미디어 쿼리로 조건을 정하는 방법</a></p>
 <hr>
 <p><a href="https://developer.mozilla.org/ko/docs/Learn_web_development">MDN 웹 개발 학습</a> · <a href="/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></p>
 </div>
@@ -63,6 +69,7 @@
   <ul>
     <li><a href="#화면보다-큰-요소-찾기">화면보다 큰 요소 찾기</a></li>
     <li><a href="#그림에-실제로-남은-288픽셀">그림에 실제로 남은 288픽셀</a></li>
+    <li><a href="#휴대폰을-눕혔을-때만-두-칸이-되려면">휴대폰을 눕혔을 때만 두 칸이 되려면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

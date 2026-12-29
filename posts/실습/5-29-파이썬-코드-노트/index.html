@@ -7,11 +7,11 @@
 <meta property="og:description" content="두 자리 숫자에 따옴표를 붙여 보세요. 덧셈 결과부터 달라집니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice3.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice3.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬 첫 계산과 조건문 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice3.jpg"><meta name="twitter:image:alt" content="파이썬 첫 계산과 조건문 · 이어드림 노트"><meta name="twitter:title" content="파이썬 첫 계산과 조건문 · 이어드림 노트"><meta name="twitter:description" content="두 자리 숫자에 따옴표를 붙여 보세요. 덧셈 결과부터 달라집니다.">
-<meta property="article:published_time" content="2026-05-29T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-05-29T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice3">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,15 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-first">파이썬</a> / 실습</span><time datetime="2026-05-29"><span class="sr-only">기록일 </span>2026. 5. 29.</time></div>
 <h1>파이썬 첫 계산과 조건문</h1><p class="entry">두 자리 숫자에 따옴표를 붙여 보세요. 덧셈 결과부터 달라집니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#먼저-결과를-정하고-코드를-바꾼다">먼저 결과를 정하고 코드를 바꾼다</a></li>
     <li><a href="#정원에-딱-한-명-모자란-경우">정원에 딱 한 명 모자란 경우</a></li>
+    <li><a href="#조건이-자리를-바꾸면">조건이 자리를 바꾸면</a></li>
+    <li><a href="#둘씩-짝을-지으면-누가-남을까">둘씩 짝을 지으면 누가 남을까</a></li>
     <li><a href="#신청자-번호에는-다른-규칙이-필요하다">신청자 번호에는 다른 규칙이 필요하다</a></li>
+    <li><a href="#참이-되는-쪽으로만-들어가기">참이 되는 쪽으로만 들어가기</a></li>
   </ul>
 </nav></details>
 
@@ -91,8 +94,24 @@
 	</tbody>
 </table>
 <p>이렇게 경계값의 양쪽을 시험하면 <code>&lt;</code>와 <code>&lt;=</code>를 바꿔 쓴 줄을 찾기 쉽습니다.</p>
+<h2 id="조건이-자리를-바꾸면">조건이 자리를 바꾸면</h2>
+<p>신청자가 15명부터 20명까지일 때 한 반을 엽니다. 15명은 들어가고 14명은 빠져야 합니다. 인원수를 직접 넣어서 아래 세 가지를 확인해 보세요.</p>
+<details><summary>12명이 두 배로 늘면 자리가 몇 개 모자랄까요?</summary>위 조건문 예제에서 <code>raw</code>의 입력값을 <code>&quot;24&quot;</code>로 바꾸면 ‘추가 좌석 4’가 찍힙니다. 두 배로 만드는 식도 직접 넣어 보세요. <code>int(&quot;12&quot;) * 2</code>는 24지만 <code>&quot;12&quot; * 2</code>는 <code>&quot;1212&quot;</code>가 됩니다.</details>
+
+<details><summary>15명이 들어왔는데 ‘더 필요한 인원 0’이라고 나옵니다. 어떤 기호를 바꿔야 할까요?</summary>첫 조건이 <code>people &lt;= 15</code>라면 <code>people &lt; 15</code>로 고칩니다. 15명이 다음 조건으로 넘어가 ‘한 반으로 진행’이 찍히면 14명에서도 다시 확인해 보세요.</details>
+
+<details><summary>인원이 20명보다 적으면 ‘늘리기’, 많으면 ‘줄이기’라고 알려 주려면?</summary><code>if people &lt; 20</code>에서 ‘늘리기’, <code>elif people &gt; 20</code>에서 ‘줄이기’를 출력하고 <code>else</code>에 ‘그대로’를 둡니다. 19, 20, 21을 차례로 넣으면 세 갈래를 한 번씩 지납니다.</details>
+
+<h2 id="둘씩-짝을-지으면-누가-남을까">둘씩 짝을 지으면 누가 남을까</h2>
+<p>신청자 수를 2로 나눈 나머지는 <code>people % 2</code>입니다. 15명은 일곱 쌍에 한 명이 남고, 16명은 여덟 쌍을 만들 수 있습니다. 앞의 코드에서 <code>people = int(value)</code> 바로 아래에 같은 깊이로 <code>print(people % 2)</code>를 추가하세요.</p>
+<details><summary>어느 값을 짝수라고 읽으면 될까요?</summary>나머지가 0이면 짝수이고 1이면 홀수입니다. <code>print(people % 2 == 0)</code>으로 바꾸면 15명일 때 <code>False</code>, 16명일 때 <code>True</code>입니다. 0명도 나머지는 0입니다. 수업을 열 수 있는지는 인원 조건을 한 번 더 봐야 합니다.</details>
+
 <h2 id="신청자-번호에는-다른-규칙이-필요하다">신청자 번호에는 다른 규칙이 필요하다</h2>
 <p>번호에 있는 앞자리 0이 중요하면 정수로 바꾸지 않습니다. <code>&quot;015&quot;</code>를 <code>15</code>로 바꾼 뒤 <code>str(15)</code>를 실행하면 <code>&quot;15&quot;</code>입니다. 원래 몇 자리였는지는 남지 않습니다.</p>
+<h2 id="참이-되는-쪽으로만-들어가기">참이 되는 쪽으로만 들어가기</h2>
+<p>‘자리가 하나 남았다’는 참인지 거짓인지 따질 수 있는 문장입니다. 이런 문장을 명제라고 합니다. 코드에서는 남은 자리를 <code>left</code>라고 할 때 <code>left == 1</code>로 적습니다. 이 식을 보고 어느 줄을 실행할지 고르는 <code>if</code>가 제어문의 한 예입니다.</p>
+<details><summary>자리가 두 칸 남았을 때도 한 명을 받을 수 있다면</summary><code>left == 1</code>은 두 칸이 남아도 거짓입니다. 남은 자리가 한 칸 이상이라는 뜻으로 <code>left &gt;= 1</code>을 쓰고 0, 1, 2를 차례로 넣어 보세요.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>입력한 인원은 글자로 들어왔습니다. 세 명이 더 타면 정원이 찰까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>raw <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;12&#34;</span>
@@ -115,7 +134,10 @@
   <ul>
     <li><a href="#먼저-결과를-정하고-코드를-바꾼다">먼저 결과를 정하고 코드를 바꾼다</a></li>
     <li><a href="#정원에-딱-한-명-모자란-경우">정원에 딱 한 명 모자란 경우</a></li>
+    <li><a href="#조건이-자리를-바꾸면">조건이 자리를 바꾸면</a></li>
+    <li><a href="#둘씩-짝을-지으면-누가-남을까">둘씩 짝을 지으면 누가 남을까</a></li>
     <li><a href="#신청자-번호에는-다른-규칙이-필요하다">신청자 번호에는 다른 규칙이 필요하다</a></li>
+    <li><a href="#참이-되는-쪽으로만-들어가기">참이 되는 쪽으로만 들어가기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

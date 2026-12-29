@@ -7,11 +7,11 @@
 <meta property="og:description" content="예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/features.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/features.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/features.jpg"><meta name="twitter:image:alt" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트"><meta name="twitter:title" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트"><meta name="twitter:description" content="예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="features">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-many">머신러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</h1><p class="entry">예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#작은-규칙을-먼저-고정하기">작은 규칙을 먼저 고정하기</a></li>
     <li><a href="#입력을-바꾸는-세-가지-방식">입력을 바꾸는 세 가지 방식</a></li>
+    <li><a href="#새-동네까지-거리가-7km라면">새 동네까지 거리가 7km라면</a></li>
     <li><a href="#특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</a></li>
+    <li><a href="#배달-시간을-예측할-때-쓸-수-있는-단서">배달 시간을 예측할 때 쓸 수 있는 단서</a></li>
   </ul>
 </nav></details>
 
@@ -64,9 +66,19 @@
 
 <p>드문 사례를 늘리는 작업도 입력을 바꿉니다. SMOTE는 가까운 소수 클래스 사례 사이에서 새 점을 만들고, 토멕 링크는 서로 다른 클래스에서 서로 가장 가까운 쌍을 찾아 경계를 살핍니다. 표본을 늘리거나 줄이는 처리는 학습 묶음 안에서만 합니다. <a href="/lab/imbalance/">불균형한 표를 읽는 실습</a>에서 원래 비율로 돌아가 점수를 확인해 보세요.</p>
 <p><a href="https://scikit-learn.org/stable/modules/permutation_importance.html">순열 중요도와 서로 비슷한 입력 열</a></p>
+<h2 id="새-동네까지-거리가-7km라면">새 동네까지 거리가 7km라면</h2>
+<p>위 표에서 가장 짧은 거리가 1km, 가장 긴 거리가 5km입니다. 1km를 0으로, 5km를 1로 맞춰 봅시다. 거리에서 1을 빼고 두 끝의 차이인 4로 나눕니다.</p>
+<details><summary>처음 보는 7km를 같은 눈금에 놓으면 얼마일까요?</summary><code>(7 - 1) / 4</code>는 1.5입니다. 새 값이 학습 범위 밖에 있어서 1보다 커도 됩니다. 시험 자료를 보고 눈금부터 다시 정하면 학습할 때와 같은 거리의 뜻이 달라집니다.</details>
+
+<details><summary>‘3km 이상이면 먼 곳’이라는 열을 더하면 4km와 7km는 구별될까요?</summary>새 열에는 둘 다 1이 들어갑니다. 원래 거리 열도 남기면 두 곳을 구별할 수 있습니다. 이처럼 이미 아는 값에서 모델이 쓸 단서를 새로 만드는 일을 <strong class="compact">특성 공학</strong>이라고 합니다.</details>
+
 <h2 id="특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</h2>
 <p>기록 속에서 반복되는 규칙을 찾아 쓰는 일을 데이터 마이닝이라고 합니다. 모델이 어떤 규칙을 썼는지 묻는 방법 가운데 하나가 이 글의 <strong class="compact">순열 특성 중요도</strong>입니다. 한 열을 섞어도 결과가 비슷하다면, 같은 단서가 다른 열에도 들어 있는지 봅니다. 거리와 예상 주행 시간이 거의 같은 정보를 준다면 둘 중 하나만 뒤섞어도 덜 티가 날 수 있습니다.</p>
 <p>실제 검증에서는 여러 번 섞은 결과의 차이도 적어 두세요. 기록 네 건에서 정해진 한 번의 섞기만으로 새 지역에서도 같은 열이 중요하다고 결론 낼 수는 없습니다.</p>
+<h2 id="배달-시간을-예측할-때-쓸-수-있는-단서">배달 시간을 예측할 때 쓸 수 있는 단서</h2>
+<p>가게와 목적지 사이에 강이 있다면 직선거리보다 다리를 건너는 경로의 길이가 더 유용할 수 있습니다. 배달 일을 알아야 떠올릴 수 있는 단서가 도메인 지식입니다. 이 생각을 주문 당시의 예상 경로 길이라는 새 열로 옮기는 일이 피처 엔지니어링입니다.</p>
+<details><summary>실제 배달을 마친 뒤 기록한 이동 거리가 더 정확하다면</summary>주문을 받는 순간에는 아직 모르는 값입니다. 예측 시각에 구할 수 있는 예상 경로와 구분해야 합니다. 거리의 단위를 바꾸거나 최솟값과 최댓값으로 정규화해도 이 시간 차이는 사라지지 않습니다.</details>
+
 </div>
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
@@ -76,7 +88,9 @@
   <ul>
     <li><a href="#작은-규칙을-먼저-고정하기">작은 규칙을 먼저 고정하기</a></li>
     <li><a href="#입력을-바꾸는-세-가지-방식">입력을 바꾸는 세 가지 방식</a></li>
+    <li><a href="#새-동네까지-거리가-7km라면">새 동네까지 거리가 7km라면</a></li>
     <li><a href="#특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</a></li>
+    <li><a href="#배달-시간을-예측할-때-쓸-수-있는-단서">배달 시간을 예측할 때 쓸 수 있는 단서</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

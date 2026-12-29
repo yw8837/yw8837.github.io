@@ -7,11 +7,11 @@
 <meta property="og:description" content="등교 시간대와 저녁 시간대에 주문이 몰리는 가게가 있습니다. 정오의 주문 한 건은 어느 쪽과 닮았을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/softcluster.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/softcluster.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="두 무리의 한가운데 놓인 점은 누구 편일까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/softcluster.jpg"><meta name="twitter:image:alt" content="두 무리의 한가운데 놓인 점은 누구 편일까? · 이어드림 노트"><meta name="twitter:title" content="두 무리의 한가운데 놓인 점은 누구 편일까? · 이어드림 노트"><meta name="twitter:description" content="등교 시간대와 저녁 시간대에 주문이 몰리는 가게가 있습니다. 정오의 주문 한 건은 어느 쪽과 닮았을까요?">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="softcluster">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -54,7 +54,7 @@
 </span></span><span style="display:flex;"><span>    print(x, round(am <span style="color:#ff7b72;font-weight:bold">/</span> (am <span style="color:#ff7b72;font-weight:bold">+</span> pm), <span style="color:#a5d6ff">3</span>))
 </span></span></code></pre></div><p>각 시각 옆은 오전 무리에 속할 확률입니다. 정오 주문에서는 이 값이 아주 작습니다. 오후 무리는 퍼져 있어서 정오에 나타나도 덜 이례적이기 때문입니다.</p>
 <h2 id="코드에서-고정한-가정">코드에서 고정한 가정</h2>
-<p>두 무리가 같은 비율로 나타나는 정규 분포라고 가정했습니다. 두 식에 공통으로 들어가는 상수는 마지막 나눗셈에서 사라져 생략했습니다. 실제 가우시안 혼합 모형(GMM)은 자료로부터 중심과 퍼짐, 각 무리의 비중을 추정합니다. 이 코드는 정해 놓은 값으로 한 건을 배정하는 부분만 계산합니다.</p>
+<p>두 무리의 시각이 각각 정규 분포를 따르고 두 무리의 비율도 같다고 가정했습니다. 이렇게 여러 정규 분포를 섞어 자료를 설명하는 방법이 가우시안 혼합 모형(Gaussian mixture model)입니다. 두 식에 공통으로 들어가는 상수는 마지막 나눗셈에서 사라져 생략했습니다. 실제 가우시안 혼합 모형(GMM)은 자료로부터 중심과 퍼짐, 각 무리의 비중을 추정합니다. 이 코드는 정해 놓은 값으로 한 건을 배정하는 부분만 계산합니다.</p>
 <details><summary>오후의 퍼짐을 3에서 1로 바꾸면 정오는?</summary>두 무리의 크기와 퍼짐이 같고 거리도 같으므로 0.5입니다. 정오 주문을 어느 쪽이라고 자신 있게 말하기 어렵습니다.</details>
 
 <h2 id="점들이-갈라져-보이면-군집이-확정될까">점들이 갈라져 보이면 군집이 확정될까?</h2>

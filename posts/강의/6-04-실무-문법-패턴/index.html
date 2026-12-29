@@ -7,11 +7,11 @@
 <meta property="og:description" content="목록에서 필요한 값만 남기고 정렬합니다. 짧은 표현이 어려우면 for문으로 다시 펴 보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note8.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note8.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정렬과 컴프리헨션 읽는 순서 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note8.jpg"><meta name="twitter:image:alt" content="정렬과 컴프리헨션 읽는 순서 · 이어드림 노트"><meta name="twitter:title" content="정렬과 컴프리헨션 읽는 순서 · 이어드림 노트"><meta name="twitter:description" content="목록에서 필요한 값만 남기고 정렬합니다. 짧은 표현이 어려우면 for문으로 다시 펴 보세요.">
-<meta property="article:published_time" content="2026-06-04T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-04T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note8">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#긴-표현에서-실행-순서를-찾는-법">긴 표현에서 실행 순서를 찾는 법</a></li>
     <li><a href="#한-줄에서-먼저-읽을-말은-for">한 줄에서 먼저 읽을 말은 for</a></li>
     <li><a href="#무엇을-기준으로-줄을-세울까">무엇을 기준으로 줄을 세울까</a></li>
+    <li><a href="#컴프리헨션과-정렬은-서로-다른-단계">컴프리헨션과 정렬은 서로 다른 단계</a></li>
   </ul>
 </nav></details>
 
@@ -70,6 +71,9 @@
 </span></span><span style="display:flex;"><span>print(sorted(prices, key<span style="color:#ff7b72;font-weight:bold">=</span>int))
 </span></span><span style="display:flex;"><span>print(sorted(prices, key<span style="color:#ff7b72;font-weight:bold">=</span>int, reverse<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>))
 </span></span></code></pre></div><p>둘째 줄은 <code>['4', '20', '100']</code>입니다. 원소의 따옴표가 그대로입니다. <code>key=int</code>는 순서를 정할 때만 쓸 값을 만들었습니다. <code>reverse=True</code>는 큰 것부터 봅니다. 파이썬의 정렬은 같은 기준값을 가진 원소끼리는 입력된 순서를 유지합니다.</p>
+<h2 id="컴프리헨션과-정렬은-서로-다른-단계">컴프리헨션과 정렬은 서로 다른 단계</h2>
+<p><code>[n for n in amounts if n &gt; 0]</code>처럼 새 목록을 한 식으로 만드는 문법이 리스트 컴프리헨션(list comprehension)입니다. 위 매출표에서는 <code>[400, 300, 200]</code>이 남습니다. 골라낸 순서 그대로입니다.</p>
+<p>가격표 <code>[&quot;20&quot;, &quot;100&quot;, &quot;4&quot;]</code>를 <code>sorted(prices, key=lambda s: int(s))</code>로 정렬해 보세요. <code>lambda</code> 뒤의 식은 비교할 숫자만 만듭니다. 결과가 <code>[&quot;4&quot;, &quot;20&quot;, &quot;100&quot;]</code>인 이유는 원래 글자를 줄 세웠기 때문입니다. 여기서는 <code>key=int</code>로 줄여도 같습니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>양수만 골라 정렬해도 원래 목록의 첫 값은 그대로 남을까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>values <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]
@@ -94,6 +98,7 @@
     <li><a href="#긴-표현에서-실행-순서를-찾는-법">긴 표현에서 실행 순서를 찾는 법</a></li>
     <li><a href="#한-줄에서-먼저-읽을-말은-for">한 줄에서 먼저 읽을 말은 for</a></li>
     <li><a href="#무엇을-기준으로-줄을-세울까">무엇을 기준으로 줄을 세울까</a></li>
+    <li><a href="#컴프리헨션과-정렬은-서로-다른-단계">컴프리헨션과 정렬은 서로 다른 단계</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

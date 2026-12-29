@@ -7,11 +7,11 @@
 <meta property="og:description" content="목록에서 상품을 눌렀을 때와 주소를 복사해 새 탭에 붙여 넣었을 때는 첫 요청부터 다릅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/routes.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/routes.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="클릭하면 보이는데 새로 고치면 404가 뜬다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/routes.jpg"><meta name="twitter:image:alt" content="클릭하면 보이는데 새로 고치면 404가 뜬다 · 이어드림 노트"><meta name="twitter:title" content="클릭하면 보이는데 새로 고치면 404가 뜬다 · 이어드림 노트"><meta name="twitter:description" content="목록에서 상품을 눌렀을 때와 주소를 복사해 새 탭에 붙여 넣었을 때는 첫 요청부터 다릅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="routes">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -37,11 +37,12 @@
     <li><a href="#작은-경로-해석기">작은 경로 해석기</a></li>
     <li><a href="#경로와-배포를-함께-정하기">경로와 배포를 함께 정하기</a></li>
     <li><a href="#페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</a></li>
+    <li><a href="#폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="주소를-적어-놓고-두-번-열기">주소를 적어 놓고 두 번 열기</h2>
-<p>예를 들어 <code>/items/7</code>이라는 상세 주소가 있습니다. 목록에서 항목을 눌렀을 때 앱은 이미 브라우저 안에 떠 있습니다. 화면 전체를 다시 받지 않고 내용만 바꾸는 방식을 단일 페이지 애플리케이션, 줄여서 SPA라고 합니다.</p>
+<p>예를 들어 <code>/items/7</code>이라는 상세 주소가 있습니다. <a href="https://reactrouter.com/start/declarative/routing">React Router</a>에서 <code>items/:id</code>처럼 경로를 정했다면 <code>:id</code> 자리에 7이 들어온 것입니다. 목록에서 항목을 눌렀을 때 앱은 이미 브라우저 안에 떠 있습니다. 화면 전체를 다시 받지 않고 내용만 바꾸는 방식을 단일 페이지 애플리케이션, 줄여서 SPA라고 합니다.</p>
 <p>링크를 새 창에 붙여 넣으면 아직 앱이 없습니다. 먼저 서버가 <code>/items/7</code>을 받아서 시작할 HTML을 줘야 합니다. 정적 파일만 있는 서버에 그 경로가 없다면 404가 날 수 있습니다.</p>
 <h2 id="작은-경로-해석기">작은 경로 해석기</h2>
 <p>다음 코드는 이미 열린 앱 쪽에서 주소를 나눕니다. 실제 인터넷 요청은 하지 않습니다.</p>
@@ -60,6 +61,9 @@
 
 <h2 id="페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</h2>
 <p>목록과 상세의 <code>.title</code>이 같은 CSS 파일을 쓰면 마지막 규칙이 양쪽에 적용될 수 있습니다. <code>.list .title</code>처럼 범위를 정하거나 CSS Modules가 만드는 지역 이름을 씁니다. 컴포넌트 안에서 스타일을 정하는 방식도 있습니다. 두 화면을 어느 순서로 열어도 모양이 같은지 확인하세요.</p>
+<h2 id="폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</h2>
+<details><summary>목록, 상세, 없는 주소를 맡을 화면을 어떻게 나눌까요?</summary>종이에 <code>/items</code>, <code>/items/7</code>, <code>/items/x</code>를 적고 옆에 목록, 7번 상세, 찾지 못함을 씁니다. 세 화면은 <code>pages</code> 폴더에, 어디서나 보이는 메뉴는 <code>components</code> 폴더에 둔다고 정해 봅시다. 이제 메뉴 문구를 바꿀 파일과 주소를 구분하는 <code>screen</code> 함수를 고칠 파일을 각각 하나씩 짚을 수 있으면 됩니다.</details>
+
 <p><a href="/lab/board/">실제 주소를 바꾸는 안내판</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404">404 응답</a></p>
 </div>
 
@@ -72,6 +76,7 @@
     <li><a href="#작은-경로-해석기">작은 경로 해석기</a></li>
     <li><a href="#경로와-배포를-함께-정하기">경로와 배포를 함께 정하기</a></li>
     <li><a href="#페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</a></li>
+    <li><a href="#폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

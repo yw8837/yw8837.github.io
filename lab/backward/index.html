@@ -7,11 +7,11 @@
 <meta property="og:description" content="두 배를 해 주는 계산기에 가중치 하나를 붙입니다. 출력이 틀렸을 때 그 가중치를 어느 방향으로 바꿀지 손으로 먼저 구해 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/backward.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/backward.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="예측은 2인데 정답은 6, 어느 숫자를 고칠까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/backward.jpg"><meta name="twitter:image:alt" content="예측은 2인데 정답은 6, 어느 숫자를 고칠까? · 이어드림 노트"><meta name="twitter:title" content="예측은 2인데 정답은 6, 어느 숫자를 고칠까? · 이어드림 노트"><meta name="twitter:description" content="두 배를 해 주는 계산기에 가중치 하나를 붙입니다. 출력이 틀렸을 때 그 가중치를 어느 방향으로 바꿀지 손으로 먼저 구해 봅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="backward">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#틀린-정도부터-적기">틀린 정도부터 적기</a></li>
     <li><a href="#계산표를-뒤에서-읽기">계산표를 뒤에서 읽기</a></li>
     <li><a href="#pytorch에서-같은-결과-찾기">PyTorch에서 같은 결과 찾기</a></li>
+    <li><a href="#자동-미분으로-같은-기울기-확인하기">자동 미분으로 같은 기울기 확인하기</a></li>
   </ul>
 </nav></details>
 
@@ -94,6 +95,11 @@
 <p>TensorFlow 예제를 읽을 때는 <code>GradientTape</code>가 어느 계산을 기록하고 <code>gradient</code>가 어떤 변수에 대한 미분을 요청하는지 보세요. 함수 이름이 달라도 이 표에서 찾을 숫자는 같습니다.</p>
 <details><summary>0.1 대신 1을 곱하면 더 빨리 도착할까요?</summary>가중치가 17이 되고 예측은 34까지 갑니다. 제곱 오차는 784입니다. 올바른 방향으로 가도 걸음이 크면 정답을 지나칩니다.</details>
 
+<h2 id="자동-미분으로-같은-기울기-확인하기">자동 미분으로 같은 기울기 확인하기</h2>
+<p>PyTorch에서 미분할 값을 <code>w = torch.tensor(1.0, requires_grad=True)</code>로 두고 <code>loss = (2*w - 6)**2</code>를 계산합니다. <code>loss.backward()</code>를 호출하면 <code>w.grad.item()</code>이 −16입니다. 앞에서 손으로 구한 기울기와 비교해 보세요. 이 계산 과정을 추적해 미분해 주는 기능이 autograd입니다.</p>
+<details><summary>같은 식을 새로 계산해 한 번 더 미분하면</summary>가중치를 그대로 둔 채 기울기를 지우지 않았다면 −32가 됩니다. PyTorch가 앞의 기울기에 새 값을 더하기 때문입니다. 두 번째 계산 전에 <code>w.grad = None</code>으로 비우면 다시 −16입니다. 이미 끝난 식을 재사용하지 말고 <code>loss</code>를 새로 계산하세요.</details>
+
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html">PyTorch의 자동 미분 예제</a></p>
 <p><a href="https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html">PyTorch의 자동 미분 예제</a> · <a href="https://www.tensorflow.org/guide/autodiff">TensorFlow의 계산 기록</a></p>
 </div>
 
@@ -105,6 +111,7 @@
     <li><a href="#틀린-정도부터-적기">틀린 정도부터 적기</a></li>
     <li><a href="#계산표를-뒤에서-읽기">계산표를 뒤에서 읽기</a></li>
     <li><a href="#pytorch에서-같은-결과-찾기">PyTorch에서 같은 결과 찾기</a></li>
+    <li><a href="#자동-미분으로-같은-기울기-확인하기">자동 미분으로 같은 기울기 확인하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

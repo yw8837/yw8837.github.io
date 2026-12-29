@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 02:48:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EA%B2%B0%EC%B8%A1%EC%B9%98/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -18,7 +18,7 @@
 				<link>https://yw8837.github.io/lab/clean/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/clean/</guid>
-				<description>&lt;h2 id=&#34;학습에서-정하고-검증에는-적용만-하기&#34;&gt;학습에서 정하고 검증에는 적용만 하기&lt;/h2&gt;&#xA;&lt;p&gt;학습 자료에는 20, 30과 빈칸 하나가 있습니다. 검증 자료에는 90과 빈칸 하나가 있습니다. 모두 합쳐 중앙값을 구하면 30이지만 학습 자료만으로는 25입니다.&lt;/p&gt;&#xA;&lt;p&gt;새 고객이 들어올 때마다 과거 모델의 기준이 바뀌면 평가를 재현할 수 없습니다. 평균, 표준편차, 범주 사전, PCA도 같은 원칙을 따릅니다. 교차 검증에서는 분할마다 다시 계산하세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;빈칸을-채울-숫자는-어디서-가져올까&#34;&gt;빈칸을 채울 숫자는 어디서 가져올까?&lt;/h2&gt;&#xA;&lt;p&gt;학습용으로 받은 두 값은 20과 30입니다. 가운데에 놓일 수를 미리 정한 다음, 한 번도 보지 못한 표를 열겠습니다. 아래 코드에서 &lt;code&gt;None&lt;/code&gt;은 값이 없는 자리입니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;학습에서-정하고-검증에는-적용만-하기&#34;&gt;학습에서 정하고 검증에는 적용만 하기&lt;/h2&gt;&#xA;&lt;p&gt;관측해야 할 값이 비어 있을 때 그 자리를 결측값이라고 부릅니다. 학습 자료에는 20, 30과 빈칸 하나가 있습니다. 검증 자료에는 90과 빈칸 하나가 있습니다. 모두 합쳐 중앙값을 구하면 30이지만 학습 자료만으로는 25입니다.&lt;/p&gt;&#xA;&lt;p&gt;새 고객이 들어올 때마다 과거 모델의 기준이 바뀌면 평가를 재현할 수 없습니다. 평균, 표준편차, 범주 사전, PCA도 같은 원칙을 따릅니다. 교차 검증에서는 분할마다 다시 계산하세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;빈칸을-채울-숫자는-어디서-가져올까&#34;&gt;빈칸을 채울 숫자는 어디서 가져올까?&lt;/h2&gt;&#xA;&lt;p&gt;학습용으로 받은 두 값은 20과 30입니다. 가운데에 놓일 수를 미리 정한 다음, 한 번도 보지 못한 표를 열겠습니다. 아래 코드에서 &lt;code&gt;None&lt;/code&gt;은 값이 없는 자리입니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

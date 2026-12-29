@@ -7,11 +7,11 @@
 <meta property="og:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice4.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta name="twitter:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
-<meta property="article:published_time" content="2026-06-01T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-01T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice4">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,14 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 실습</span><time datetime="2026-06-01"><span class="sr-only">기록일 </span>2026. 6. 1.</time></div>
 <h1>반복문과 함수로 목록 다루기</h1><p class="entry">입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
     <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
     <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
+    <li><a href="#정답이-빠진-자리까지-세기">정답이 빠진 자리까지 세기</a></li>
+    <li><a href="#기록이-없는-날의-최댓값">기록이 없는 날의 최댓값</a></li>
   </ul>
 </nav></details>
 
@@ -71,6 +73,14 @@
 </span></span><span style="display:flex;"><span>        print(day, <span style="color:#a5d6ff">&#34;첫 대량 주문&#34;</span>, n)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
 </span></span></code></pre></div><p>출력은 첫날의 5개와 셋째 날의 6개입니다. <code>break</code>는 가장 가까운 안쪽 반복문을 끝냅니다. 이 줄을 없애면 첫날의 8개도 나옵니다. 둘째 날은 조건을 만족한 기록이 없어 아무것도 나오지 않습니다.</p>
+<h2 id="정답이-빠진-자리까지-세기">정답이 빠진 자리까지 세기</h2>
+<p>정답 목록 <code>answers</code>는 <code>[&quot;가&quot;, &quot;다&quot;, &quot;나&quot;]</code>입니다. 학생이 적은 답 <code>guesses</code>는 <code>[&quot;가&quot;, &quot;&quot;, &quot;나&quot;]</code>입니다. 맞은 문항의 개수를 세어 봅시다. <code>&quot;&quot;</code>는 답을 쓰지 않은 칸입니다.</p>
+<details><summary>빈칸을 먼저 지우면 왜 한 문제를 더 틀릴까요?</summary>같은 자리끼리 비교하면 첫째와 셋째가 맞습니다. 빈칸을 지우면 셋째 답 ‘나’가 둘째로 옮겨 갑니다. 빈칸을 남겨 두고 <code>for i in range(len(answers)):</code> 안에서 <code>answers[i] == guesses[i]</code>일 때만 점수를 하나 올리세요. 시작하기 전에 두 목록의 길이도 확인합니다.</details>
+
+<h2 id="기록이-없는-날의-최댓값">기록이 없는 날의 최댓값</h2>
+<p><code>max([3, 2])</code>를 실행하면 큰 수인 3이 나옵니다. 괄호 안에서 함수에 넘긴 목록을 인자라고 합니다. 기온처럼 음수가 들어올 수 있는 자료는 ‘값이 없으면 0’이라는 규칙을 쓰기 전에 한 번 더 살펴보세요.</p>
+<details><summary>화요일 기록이 비었을 때 0과 빈칸을 구별하려면</summary><code>max([], default=None)</code>은 <code>None</code>을, <code>max([0], default=None)</code>은 0을 돌려줍니다. 수요일에는 0을 직접 관측했고 화요일에는 관측 자체가 없었습니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>첫날에는 두 번 기록했지만 둘째 날에는 기록이 없습니다. 빈 목록을 넣으면 함수가 무엇을 돌려줄까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(values):
@@ -98,6 +108,8 @@
     <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
     <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
     <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
+    <li><a href="#정답이-빠진-자리까지-세기">정답이 빠진 자리까지 세기</a></li>
+    <li><a href="#기록이-없는-날의-최댓값">기록이 없는 날의 최댓값</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

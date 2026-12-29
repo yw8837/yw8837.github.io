@@ -7,11 +7,11 @@
 <meta property="og:description" content="양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/xor.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/xor.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/xor.jpg"><meta name="twitter:image:alt" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트"><meta name="twitter:title" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트"><meta name="twitter:description" content="양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="xor">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,7 @@
   <ul>
     <li><a href="#켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</a></li>
     <li><a href="#직선-하나로는-왜-안-될까">직선 하나로는 왜 안 될까</a></li>
+    <li><a href="#중간에-한-층을-두는-이유">중간에 한 층을 두는 이유</a></li>
   </ul>
 </nav></details>
 
@@ -92,6 +93,10 @@
 <details><summary>둘 다 켜졌을 때도 불이 들어오게 하려면?</summary>마지막 출력으로 <code>one_or_more</code>만 쓰면 됩니다. 이때는 입력의 합이 1 이상인지만 보면 되므로 한 번의 판정으로 충분합니다.</details>
 
 <p>위 코드의 가중치와 경계는 손으로 정했습니다. 실제 신경망 학습에서는 <a href="/lab/relu/">비선형 함수</a>를 넣고 <a href="/lab/backward/">오차에 따라 가중치를 고칩니다</a>.</p>
+<h2 id="중간에-한-층을-두는-이유">중간에 한 층을 두는 이유</h2>
+<p>다층 신경망의 중간층에서 ‘하나 이상 켜졌나?’와 ‘둘 다 켜졌나?’를 따로 표시한다고 생각해 보세요. 첫 표시가 1이고 둘째 표시가 0일 때만 불을 켭니다.</p>
+<details><summary>스위치 두 개를 모두 켜면</summary>두 표시가 모두 1이어서 최종 출력은 0입니다. 중간에 이런 구분을 만들려면 선을 긋는 계산만 연이어 해서는 충분하지 않습니다. 중간값을 기준에 따라 다르게 바꾸는 비선형 연산이 필요합니다.</details>
+
 </div>
 
 <div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
@@ -101,6 +106,7 @@
   <ul>
     <li><a href="#켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</a></li>
     <li><a href="#직선-하나로는-왜-안-될까">직선 하나로는 왜 안 될까</a></li>
+    <li><a href="#중간에-한-층을-두는-이유">중간에 한 층을 두는 이유</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

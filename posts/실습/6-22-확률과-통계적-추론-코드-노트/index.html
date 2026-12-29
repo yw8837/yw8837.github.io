@@ -7,11 +7,11 @@
 <meta property="og:description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice20.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta name="twitter:image:alt" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta name="twitter:title" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta name="twitter:description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.">
-<meta property="article:published_time" content="2026-06-22T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-22T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice20">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -37,6 +37,7 @@
     <li><a href="#평균-변화가-우연히-커졌을까">평균 변화가 우연히 커졌을까</a></li>
     <li><a href="#비교할-질문을-다시-고른다면">비교할 질문을 다시 고른다면</a></li>
     <li><a href="#다른-문제로-바뀌면-어떤-줄을-고칠까">다른 문제로 바뀌면 어떤 줄을 고칠까</a></li>
+    <li><a href="#정말-알고-싶은-평균은-누구의-것일까">정말 알고 싶은 평균은 누구의 것일까</a></li>
   </ul>
 </nav></details>
 
@@ -96,6 +97,10 @@
 <h2 id="다른-문제로-바뀌면-어떤-줄을-고칠까">다른 문제로 바뀌면 어떤 줄을 고칠까</h2>
 <p>세 창구의 대기 시간을 재는 경우와 참석자 수를 세는 경우에는 입력부터 다릅니다. <a href="/lab/groups/">평균을 비교하는 실습</a>에서는 사람마다 몇 분을 기다렸는지 적고, <a href="/lab/counts/">신청자 60명의 교차표</a>에서는 각 칸에 몇 명이 있는지 적습니다.</p>
 <p>결과를 적을 때는 집단마다 몇 명인지, 차이가 얼마인지, 어떤 가정을 두고 계산했는지까지 씁니다. p값만 남겨 두면 다음 사람이 어떤 입력으로 계산을 재현할지 알기 어렵습니다.</p>
+<h2 id="정말-알고-싶은-평균은-누구의-것일까">정말 알고 싶은 평균은 누구의 것일까</h2>
+<p>수업을 들은 200명 전원의 평균 변화량을 알고 싶은데 20명의 기록만 모았습니다. 200명 전체의 평균처럼 모집단을 설명하는 값을 모수라고 합니다. 관측한 20명의 평균으로 그 모수를 추정합니다.</p>
+<details><summary>점수가 오른 사람만 답장을 보냈다면</summary>전후 이름을 정확히 맞춰도 답장을 보낸 사람과 나머지 사람의 차이는 남습니다. 응답자 수와 모집 방법을 적어야 결과를 누구에게까지 적용할 수 있을지 판단할 수 있습니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>두 학생의 연습 전후 점수입니다. 기록 순서가 바뀌었습니다. 누가 몇 점 올랐는지 어떻게 짝을 지을까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>before <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;A&#34;</span>: <span style="color:#a5d6ff">40</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>: <span style="color:#a5d6ff">70</span>}
@@ -120,6 +125,7 @@
     <li><a href="#평균-변화가-우연히-커졌을까">평균 변화가 우연히 커졌을까</a></li>
     <li><a href="#비교할-질문을-다시-고른다면">비교할 질문을 다시 고른다면</a></li>
     <li><a href="#다른-문제로-바뀌면-어떤-줄을-고칠까">다른 문제로 바뀌면 어떤 줄을 고칠까</a></li>
+    <li><a href="#정말-알고-싶은-평균은-누구의-것일까">정말 알고 싶은 평균은 누구의 것일까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

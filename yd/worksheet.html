@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>빵 두 개와 세 개를 더했더니 · 이어드림 노트 실습지</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="빵집 계산대의 파이썬 코드에서 마지막 줄만 바꿔 봅니다. 세 번의 예상과 실행 결과를 적은 뒤, 풀이와 두 가지 할인 규칙을 확인하세요.">
+<link rel="canonical" href="https://yw8837.github.io/yd/worksheet.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="이어드림 노트">
+<meta property="og:title" content="빵 두 개와 세 개를 더했더니 · 파이썬 첫 실습지">
+<meta property="og:description" content="빵집 계산대의 파이썬 코드에서 마지막 줄만 바꿔 봅니다. 세 번의 예상과 실행 결과를 적은 뒤, 풀이와 두 가지 할인 규칙을 확인하세요.">
+<meta property="og:url" content="https://yw8837.github.io/yd/worksheet.html">
+<meta property="og:image" content="https://yw8837.github.io/yd/cover/worksheet.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="첫 파이썬 실습지 표지. 빵 두 개와 세 개를 더했더니">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="빵 두 개와 세 개를 더했더니 · 파이썬 첫 실습지">
+<meta name="twitter:description" content="빵집 계산대의 파이썬 코드에서 마지막 줄만 바꿔 봅니다. 세 번의 예상과 실행 결과를 적은 뒤, 풀이와 두 가지 할인 규칙을 확인하세요.">
+<meta name="twitter:image" content="https://yw8837.github.io/yd/cover/worksheet.jpg">
+<style>
+/* 글꼴 안내는 같은 폴더의 LICENSE.txt에 있습니다. */
+@font-face{font-family:Note;src:url(PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#102746;--blue:#164fc3;--muted:#395372;--line:#c3d2e4;--paper:#fff;--wash:#eef4fc}
+*{box-sizing:border-box}
+html{font-family:Note,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#e6ebf2}
+body{margin:0;font-size:16px;line-height:1.57;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.014em}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit;border:1px solid #8ba2bf;background:white}
+button{border-radius:5px;min-height:44px;padding:7px 17px;cursor:pointer;white-space:nowrap}
+button:first-of-type{background:var(--blue);border-color:var(--blue);color:white;font-weight:650}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #225cd3;outline-offset:2px}
+.tools{margin:4px 0 12px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+ .tools button{color:var(--ink);background:#fff;font-weight:610;border-color:#7f98b7}
+ .tools button:hover,.return:hover{background:var(--wash)}
+ button.checkanswer:hover{background:#10429e}
+.tools p{margin:0;flex:1;line-height:1.5;font-size:14px;color:var(--muted)}
+.paper{max-width:210mm;min-height:296mm;margin:16px auto 30px;background:white;padding:13mm 16mm 11mm;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:2px solid var(--ink);padding-bottom:13px}
+.brand{display:flex;align-items:center;gap:9px;color:inherit;font-weight:790;text-decoration:none;font-size:19px;letter-spacing:-.046em}
+.brand svg{width:24px;height:24px}
+header>span{font-weight:650;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);font-size:13px;padding-top:13px;color:var(--muted);margin-top:auto}
+footer strong{font-weight:740;font-size:14px}
+h1,h2,h3,p,pre{margin:0}
+.lead h1,.lead #back{font-size:35px;line-height:1.21;letter-spacing:-.05em;font-weight:790}
+h2,h3{font-size:21px;font-weight:745;letter-spacing:-.035em;line-height:1.33;margin-bottom:9px}
+em{font-size:14px;color:var(--blue);font-style:normal;font-weight:760;margin-bottom:7px;display:block}
+.lead{margin:26px 0 22px;display:flex;align-items:center;gap:22px}
+.lead .copy{min-width:0;flex:1}
+.lead img{width:141px;display:block;border-radius:8px}
+.lead p{margin-top:10px;line-height:1.54;color:var(--muted)}
+code,pre{font-family:Consolas,"D2Coding",monospace;font-weight:500;letter-spacing:0}
+code{white-space:pre-wrap}
+pre{line-height:1.65;font-size:17px;background:var(--wash);padding:17px 22px;border-left:3px solid var(--blue)}
+b{font-weight:695}
+.openlink{display:flex;align-items:center;padding:13px 0 14px;gap:14px}
+.openlink img{width:90px;height:90px;flex:none}
+.openlink p{font-size:15px;color:var(--muted);margin-top:2px}
+.openlink a{font-weight:650;font-size:16px}
+.openlink .qr{display:flex;align-items:center;flex:none}
+.openlink .text{flex:1;min-width:0}
+.step{margin-bottom:22px}
+.stepnum{color:var(--blue);font-size:17px;font-weight:730;margin-right:10px;font-variant-numeric:tabular-nums}
+.instruction{margin:9px 0 12px}
+table{width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed;border-top:1.6px solid var(--ink)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:var(--wash);font-size:14px;font-weight:680}
+tbody th{font-weight:540;font-size:15px}
+th+th,td{border-left:1px solid var(--line)}
+.write th:first-child{width:52%}
+.write td{padding:7px}
+.write tr td input{display:block;width:100%;min-width:0;height:36px;font-size:16px;border-radius:4px;padding:3px 7px}
+.letter{color:var(--blue);font-size:14px;font-weight:750;display:inline-block;margin-right:12px}
+.hint{font-size:14px;color:var(--muted);margin-top:9px;line-height:1.55}
+label{display:block}
+textarea{resize:vertical;display:block;width:100%;font-size:16px;padding:9px 12px;line-height:1.53;min-height:78px;border-radius:5px;margin-top:12px}
+.beforeend{margin-bottom:19px}
+.paper.two .lead{margin-bottom:10px}
+.solution{display:grid;grid-template-columns:82px 1fr;gap:13px;border-top:1px solid var(--line);padding:16px 0}
+.solution:first-of-type{border-top:0}
+.solution .number{font-weight:770;font-size:26px;display:block;letter-spacing:-.04em;line-height:1.25}
+.solution h3{font-size:18px;margin-bottom:6px}
+.solution .error{display:block;font-family:Consolas,monospace;font-size:15px;color:var(--ink);font-weight:bold;letter-spacing:-.03em}
+.solution p{color:var(--muted);font-size:15.6px;line-height:1.55}
+.solution .letter{margin-right:0}
+.try{border-top:2px solid var(--ink);margin-top:8px;padding-top:18px}
+.sample{margin:15px 0 3px;font-size:15px}
+.sample th{font-weight:650}
+.sample tr td{font-variant-numeric:tabular-nums}
+.sample td,.sample th{text-align:right}
+.sample th:first-child{width:39%;text-align:left}
+.endnote{padding:13px 16px;background:var(--wash);font-size:15px}
+.copy .url,.noteurl{font-size:14px;color:var(--muted);font-weight:500}
+.echo{display:none}
+@media screen and (max-width:820px){
+ body{background:#fff}
+ .paper{min-height:auto;margin:0;padding:24px max(20px,5vw) 34px}
+ .paper+.paper{border-top:8px solid #e8edf3}
+ .tools{padding:13px 0 0;margin:0 0 10px;flex-wrap:wrap}
+ .tools p{min-width:230px}
+ .paper footer{margin-top:14px}
+ .lead h1,.lead #back{font-size:31px}
+}
+@media screen and (max-width:640px){
+ .lead img{display:none}.lead{margin-top:22px}
+ .lead h1,.lead #back{font-size:28px}.brand{font-size:17px}
+ .brand svg{width:21px;height:21px}header>span{font-size:13px}
+ .tools p{flex-basis:100%}.tools button{flex:1;padding-inline:6px;font-size:15px}
+ .write,.write tbody{display:block}
+ .write tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .write thead{display:none}
+ .write th:first-child{grid-column:1/-1;width:100%;background:var(--wash)}
+ .write td{display:block;border-left:0;padding:8px 6px 12px 0}
+ .write td+td{padding:8px 0 12px 6px}
+ .write td:before{content:attr(data-hint);display:block;font-weight:620;font-size:14px;margin-bottom:6px}
+ .write tr td input{height:46px}
+ .write code{font-size:clamp(12px,3.8vw,16px)}
+ .write th{padding:12px 8px}
+ .solution{display:block}
+ .solution .key{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+ .solution .number{font-size:23px}
+ .openlink{gap:8px}.openlink img{width:74px;height:74px}
+ .openlink .qr{display:none}
+ .openlink a{font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+ .sample td,.sample th{padding:9px 5px;font-size:14px}
+ footer{font-size:12px;gap:8px}
+ .sample th:first-child{width:38%}
+}
+.lead #back{margin-bottom:0;line-height:1.21;letter-spacing:-.05em;font-weight:790}
+ .lead #back:focus{outline:none}
+ .paper .checkanswer{margin:2px 0 14px;width:100%;min-height:48px}
+ .paper .return{border:1px solid #8ba2bf;font-size:15px;color:var(--ink);background:#fff;margin:2px 0 14px;width:100%}
+ .paper .printlink{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+ .paper header>span{display:flex;align-items:center;gap:15px}
+ @media screen{
+   .folded,.printpage{display:none}
+   .paper .step{margin-bottom:23px}
+   .paper .beforeend{margin-bottom:15px}
+   .paper header{padding-bottom:3px}
+   .write tr td input{height:44px}
+ }
+ @media screen and (max-width:520px){
+   .paper header>span{gap:9px}
+   .paper header>span .label{display:none}
+   .paper.two header>span{min-height:44px}
+   .paper .brand{min-height:44px}
+   .paper .write th code{overflow-wrap:anywhere;word-break:normal}
+   .paper .openlink .noteurl{display:none}
+   .paper .openlink a{min-height:44px}
+   .paper .openlink{padding:6px 0 18px}
+   .paper .sample th:first-child{width:36%}
+   .paper .sample tbody th span{display:block}
+   .paper .sample td{white-space:nowrap}
+   .tools{border-top:none;padding-top:4px}
+   .tools button{min-height:46px}
+   .paper .openlink p{margin-top:0}
+ }
+ @media screen and (max-width:350px){
+  .paper .sample th,.paper .sample td{font-size:13px;padding-inline:3px}
+  .paper .sample th:first-child{width:37%}
+ }
+ @media print{.paper .checkanswer,.paper .return,.paper .printlink,.screenpage{display:none!important}}
+ @page{size:A4;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{background:white}
+ .tools{display:none}
+ .paper{height:296.7mm;min-height:0;margin:0;break-after:page}
+ .paper:last-child{break-after:auto}
+ input,textarea{display:none!important}
+ .echo{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;line-height:20px;font-size:14px;text-align:left}
+ td .echo{min-height:34px}
+ .reflection .echo{min-height:68px;font-size:15px;line-height:32px;margin-top:6px;background:repeating-linear-gradient(transparent 0,transparent 31px,#b6c7dc 31px,#b6c7dc 32px)}
+}
+</style></head>
+<body>
+<main>
+<section class="paper one" aria-labelledby="front">
+<header><a target="_blank" rel="noopener noreferrer" class="brand" href="https://yw8837.github.io/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H35v29H9a3 3 0 0 0 0 6h26H9a4 4 0 0 1-4-4Z" fill="#112944"/>
+<path d="M9 32h25v5H9a2.5 2.5 0 0 1 0-5" fill="#fdfefe" stroke="#112944" stroke-width="2"/>
+<path fill="#2860db" d="M12 3h23v27H12z"/>
+<path d="M17 10h12m-12 5h9" stroke="white" stroke-width="2.4"/>
+<path d="M25 25h6v14l-3-2.7-3 2.7z" fill="#f8b54c"/>
+</svg>
+이어드림 노트</a><span><span class="label">파이썬 첫 실습</span><a target="_blank" rel="noopener noreferrer" class="printlink" href="https://yw8837.github.io/yd/worksheet.pdf" download="첫_파이썬_실습지.pdf">PDF 받기</a></span></header>
+<div class="lead"><div class="copy"><em>숫자와 문자열</em><h1 id="front">빵 두 개와 세 개를 더했더니</h1>
+<p>한 손님은 빵을 2개, 다른 손님은 3개 골랐습니다. 계산대에서 아래 세 줄을 실행하면 어떤 값이 뜰까요?</p></div>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMTg0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSIjZTNlZmZmIiBkPSJNMCAwaDI0MHYxODRIMHoiLz48cGF0aCBkPSJtNDAgMTMzIDExOC03MiA0NSA2OC0xMTUgNDJ6IiBmaWxsPSIjYzFkN2ZlIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU5IDM0KSByb3RhdGUoMTUpIj48cGF0aCBkPSJNMCAwaDUzdjg3bC01LTMtNSAzLTUtMy01IDMtNS0zLTUgMy01LTMtNSAzLTUtMy00IDMtNC0zWiIgc3Ryb2tlPSIjMzA2YWQ2IiBzdHJva2Utd2lkdGg9IjEuOSIgZmlsbD0id2hpdGUiLz4KPHBhdGggc3Ryb2tlPSIjNTI4MGRlIiBzdHJva2Utd2lkdGg9IjIuMiIgZD0iTTYgMTFoNDBNNiAyMWgzNm0tMzYgOWgyNW02IDBoOU03IDQ1aDE4bTExIDBoMTBNNyA1NGgyMm03IDBoMTBNNyA2MmgzOW0tMTIgOGgxMiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NCAxNikgcm90YXRlKC0xMyA1MiA3Mykgc2tld1goLTUpIiBzdHJva2U9IiMxMTJjNTEiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZmlsbD0iIzEyMzE2NSIgZD0iTTkgNEgxMDVMMTE2IDEzVjE0M1ExMTYgMTUxIDEwNyAxNTFIMTRRNyAxNTEgMyAxNDNMLTEgMTM0VjEyWiIvPgo8cmVjdCB4PSItMSIgeT0iMiIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxNDIiIHJ4PSIxMCIgZmlsbD0iI2ZiZmNmZiIvPgo8cmVjdCB4PSI4IiB5PSIxMiIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjM3IiByeD0iNSIgZmlsbD0iIzE0MmQ1MCIvPgo8cmVjdCB4PSIxMSIgeT0iMTUiIHdpZHRoPSI5MSIgaGVpZ2h0PSIzNCIgcng9IjMiIGZpbGw9IiNiYWQxZWMiLz4KPHBhdGggc3Ryb2tlPSIjZGVmMGZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yOSAxNyAxNCA0Nk0zNyAxNyAyMiA0NiIvPgo8ZyBzdHJva2U9IiMwOTI5NTUiIHN0cm9rZS13aWR0aD0iMy44IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIiBmaWxsPSJub25lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NyAyMikgc2tld1goLTYpIj4KPHBhdGggZD0iTTEzIDNWMEgyN1Y5SDIwVjEzTTIwIDE5VjIwIi8+CjwvZz4KPHBhdGggZD0iTTEwIDU3aDIyTTM2IDU3aDciIHN0cm9rZS13aWR0aD0iMi44Ii8+CjxwYXRoIGQ9Ik03NCA1NmgyOCIgc3Ryb2tlPSIjMjM1YmRmIiBzdHJva2Utd2lkdGg9IjMiLz4KPHJlY3QgeD0iMTAiIHk9IjY3IiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjkiIHk9IjY1IiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMzM3M2VhIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxyZWN0IHg9IjM0IiB5PSI2NyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzEwMjk1NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIzMyIgeT0iNjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiMzMzczZWEiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHJlY3QgeD0iNTgiIHk9IjY3IiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjU3IiB5PSI2NSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzMzNzNlYSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSI4MiIgeT0iNjciIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiMxMDI5NTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iODEiIHk9IjY1IiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMzM3M2VhIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxyZWN0IHg9IjEwIiB5PSI4NSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzEwMjk1NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI5IiB5PSI4MyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iI2UxZWNmZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIzNCIgeT0iODUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiMxMDI5NTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzMiIHk9IjgzIiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjZTFlY2ZmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxyZWN0IHg9IjU4IiB5PSI4NSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzEwMjk1NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI1NyIgeT0iODMiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNlMWVjZmYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHJlY3QgeD0iODIiIHk9Ijg1IiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjgxIiB5PSI4MyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzMzNzNlYSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIxMCIgeT0iMTAzIiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjkiIHk9IjEwMSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iI2UxZWNmZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIzNCIgeT0iMTAzIiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjMzIiB5PSIxMDEiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNlMWVjZmYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHJlY3QgeD0iNTgiIHk9IjEwMyIgd2lkdGg9IjE5IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzEwMjk1NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI1NyIgeT0iMTAxIiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjZTFlY2ZmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxyZWN0IHg9IjgyIiB5PSIxMDMiIHdpZHRoPSIxOSIgaGVpZ2h0PSIzMSIgcng9IjMiIGZpbGw9IiMxMDI5NTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iODEiIHk9IjEwMSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjMxIiByeD0iMyIgZmlsbD0iI2Y1YTM0MCIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIxMCIgeT0iMTIxIiB3aWR0aD0iNDQiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjkiIHk9IjExOSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iI2UxZWNmZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSI1OCIgeT0iMTIxIiB3aWR0aD0iMTkiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTAyOTU1IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjU3IiB5PSIxMTkiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNlMWVjZmYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PGcgc3Ryb2tlLXdpZHRoPSIxLjgiPjxwYXRoIGQ9Ik04NiAxMTRoOW0tOSA2aDlNODYgODloOU05MC41IDg1djhNMTcgODloNG0yMCAwaDRtMjAgMGg0bS01MiAxOGg0bTIwIDBoNG0yMCAwaDRNMjggMTI1aDVtMzIgMGg0Ii8+CjxwYXRoIGQ9Im04NiA2OCA4IDdtMC03LTggN00xNyA3MWg0bTIwIDBoNG0yMCAwaDQiIHN0cm9rZT0id2hpdGUiLz48L2c+PC9nPjwvc3ZnPg==" alt=""></div>
+<pre><code>first = "2"
+second = "3"
+print(first + second)</code></pre>
+<div class="openlink">
+<a target="_blank" rel="noopener noreferrer" class="qr" href="https://yw8837.github.io/lab/strings/" aria-label="첫 실습 열기"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik00LDRoMXYxaC0xek01LDRoMXYxaC0xek02LDRoMXYxaC0xek03LDRoMXYxaC0xek04LDRoMXYxaC0xek05LDRoMXYxaC0xek0xMCw0aDF2MWgtMXpNMTMsNGgxdjFoLTF6TTE0LDRoMXYxaC0xek0xNiw0aDF2MWgtMXpNMTcsNGgxdjFoLTF6TTE4LDRoMXYxaC0xek0xOSw0aDF2MWgtMXpNMjAsNGgxdjFoLTF6TTIxLDRoMXYxaC0xek0yMiw0aDF2MWgtMXpNMjMsNGgxdjFoLTF6TTI2LDRoMXYxaC0xek0yNyw0aDF2MWgtMXpNMjgsNGgxdjFoLTF6TTI5LDRoMXYxaC0xek0zMCw0aDF2MWgtMXpNMzEsNGgxdjFoLTF6TTMyLDRoMXYxaC0xek00LDVoMXYxaC0xek0xMCw1aDF2MWgtMXpNMTIsNWgxdjFoLTF6TTE1LDVoMXYxaC0xek0xNiw1aDF2MWgtMXpNMTgsNWgxdjFoLTF6TTE5LDVoMXYxaC0xek0yMCw1aDF2MWgtMXpNMjEsNWgxdjFoLTF6TTIzLDVoMXYxaC0xek0yNiw1aDF2MWgtMXpNMzIsNWgxdjFoLTF6TTQsNmgxdjFoLTF6TTYsNmgxdjFoLTF6TTcsNmgxdjFoLTF6TTgsNmgxdjFoLTF6TTEwLDZoMXYxaC0xek0xNSw2aDF2MWgtMXpNMTYsNmgxdjFoLTF6TTE5LDZoMXYxaC0xek0yMCw2aDF2MWgtMXpNMjMsNmgxdjFoLTF6TTI2LDZoMXYxaC0xek0yOCw2aDF2MWgtMXpNMjksNmgxdjFoLTF6TTMwLDZoMXYxaC0xek0zMiw2aDF2MWgtMXpNNCw3aDF2MWgtMXpNNiw3aDF2MWgtMXpNNyw3aDF2MWgtMXpNOCw3aDF2MWgtMXpNMTAsN2gxdjFoLTF6TTE2LDdoMXYxaC0xek0xNyw3aDF2MWgtMXpNMTksN2gxdjFoLTF6TTIwLDdoMXYxaC0xek0yMiw3aDF2MWgtMXpNMjYsN2gxdjFoLTF6TTI4LDdoMXYxaC0xek0yOSw3aDF2MWgtMXpNMzAsN2gxdjFoLTF6TTMyLDdoMXYxaC0xek00LDhoMXYxaC0xek02LDhoMXYxaC0xek03LDhoMXYxaC0xek04LDhoMXYxaC0xek0xMCw4aDF2MWgtMXpNMTIsOGgxdjFoLTF6TTE0LDhoMXYxaC0xek0xNSw4aDF2MWgtMXpNMTYsOGgxdjFoLTF6TTE3LDhoMXYxaC0xek0xOCw4aDF2MWgtMXpNMTksOGgxdjFoLTF6TTIxLDhoMXYxaC0xek0yMiw4aDF2MWgtMXpNMjMsOGgxdjFoLTF6TTI0LDhoMXYxaC0xek0yNiw4aDF2MWgtMXpNMjgsOGgxdjFoLTF6TTI5LDhoMXYxaC0xek0zMCw4aDF2MWgtMXpNMzIsOGgxdjFoLTF6TTQsOWgxdjFoLTF6TTEwLDloMXYxaC0xek0xMyw5aDF2MWgtMXpNMTgsOWgxdjFoLTF6TTE5LDloMXYxaC0xek0yMCw5aDF2MWgtMXpNMjIsOWgxdjFoLTF6TTIzLDloMXYxaC0xek0yNiw5aDF2MWgtMXpNMzIsOWgxdjFoLTF6TTQsMTBoMXYxaC0xek01LDEwaDF2MWgtMXpNNiwxMGgxdjFoLTF6TTcsMTBoMXYxaC0xek04LDEwaDF2MWgtMXpNOSwxMGgxdjFoLTF6TTEwLDEwaDF2MWgtMXpNMTIsMTBoMXYxaC0xek0xNCwxMGgxdjFoLTF6TTE2LDEwaDF2MWgtMXpNMTgsMTBoMXYxaC0xek0yMCwxMGgxdjFoLTF6TTIyLDEwaDF2MWgtMXpNMjQsMTBoMXYxaC0xek0yNiwxMGgxdjFoLTF6TTI3LDEwaDF2MWgtMXpNMjgsMTBoMXYxaC0xek0yOSwxMGgxdjFoLTF6TTMwLDEwaDF2MWgtMXpNMzEsMTBoMXYxaC0xek0zMiwxMGgxdjFoLTF6TTE2LDExaDF2MWgtMXpNMjAsMTFoMXYxaC0xek0yMSwxMWgxdjFoLTF6TTIyLDExaDF2MWgtMXpNNCwxMmgxdjFoLTF6TTYsMTJoMXYxaC0xek04LDEyaDF2MWgtMXpNMTAsMTJoMXYxaC0xek0xNCwxMmgxdjFoLTF6TTE1LDEyaDF2MWgtMXpNMTYsMTJoMXYxaC0xek0yMCwxMmgxdjFoLTF6TTIxLDEyaDF2MWgtMXpNMjIsMTJoMXYxaC0xek0yNCwxMmgxdjFoLTF6TTI4LDEyaDF2MWgtMXpNMzEsMTJoMXYxaC0xek00LDEzaDF2MWgtMXpNNSwxM2gxdjFoLTF6TTYsMTNoMXYxaC0xek04LDEzaDF2MWgtMXpNMTQsMTNoMXYxaC0xek0xNSwxM2gxdjFoLTF6TTE2LDEzaDF2MWgtMXpNMTcsMTNoMXYxaC0xek0yMCwxM2gxdjFoLTF6TTI0LDEzaDF2MWgtMXpNMjYsMTNoMXYxaC0xek0yNywxM2gxdjFoLTF6TTI5LDEzaDF2MWgtMXpNMzIsMTNoMXYxaC0xek03LDE0aDF2MWgtMXpNOSwxNGgxdjFoLTF6TTEwLDE0aDF2MWgtMXpNMTEsMTRoMXYxaC0xek0xMywxNGgxdjFoLTF6TTE2LDE0aDF2MWgtMXpNMTgsMTRoMXYxaC0xek0yMCwxNGgxdjFoLTF6TTIxLDE0aDF2MWgtMXpNMjYsMTRoMXYxaC0xek0yOCwxNGgxdjFoLTF6TTMwLDE0aDF2MWgtMXpNMzEsMTRoMXYxaC0xek0zMiwxNGgxdjFoLTF6TTgsMTVoMXYxaC0xek0xMywxNWgxdjFoLTF6TTE0LDE1aDF2MWgtMXpNMTUsMTVoMXYxaC0xek0xNiwxNWgxdjFoLTF6TTE3LDE1aDF2MWgtMXpNMTgsMTVoMXYxaC0xek0yMCwxNWgxdjFoLTF6TTIxLDE1aDF2MWgtMXpNMjIsMTVoMXYxaC0xek0yMywxNWgxdjFoLTF6TTI0LDE1aDF2MWgtMXpNMjYsMTVoMXYxaC0xek0yNywxNWgxdjFoLTF6TTI4LDE1aDF2MWgtMXpNMzEsMTVoMXYxaC0xek00LDE2aDF2MWgtMXpNNSwxNmgxdjFoLTF6TTcsMTZoMXYxaC0xek04LDE2aDF2MWgtMXpNOSwxNmgxdjFoLTF6TTEwLDE2aDF2MWgtMXpNMTIsMTZoMXYxaC0xek0xMywxNmgxdjFoLTF6TTE1LDE2aDF2MWgtMXpNMTgsMTZoMXYxaC0xek0xOSwxNmgxdjFoLTF6TTIwLDE2aDF2MWgtMXpNMjEsMTZoMXYxaC0xek0yNiwxNmgxdjFoLTF6TTI3LDE2aDF2MWgtMXpNMjksMTZoMXYxaC0xek0zMSwxNmgxdjFoLTF6TTMyLDE2aDF2MWgtMXpNNCwxN2gxdjFoLTF6TTYsMTdoMXYxaC0xek03LDE3aDF2MWgtMXpNMTEsMTdoMXYxaC0xek0xMywxN2gxdjFoLTF6TTE1LDE3aDF2MWgtMXpNMTYsMTdoMXYxaC0xek0xOCwxN2gxdjFoLTF6TTIwLDE3aDF2MWgtMXpNMjQsMTdoMXYxaC0xek0yNiwxN2gxdjFoLTF6TTI3LDE3aDF2MWgtMXpNMjksMTdoMXYxaC0xek0zMiwxN2gxdjFoLTF6TTQsMThoMXYxaC0xek03LDE4aDF2MWgtMXpNMTAsMThoMXYxaC0xek0xMSwxOGgxdjFoLTF6TTE0LDE4aDF2MWgtMXpNMTcsMThoMXYxaC0xek0yNCwxOGgxdjFoLTF6TTI1LDE4aDF2MWgtMXpNMjYsMThoMXYxaC0xek0yOCwxOGgxdjFoLTF6TTI5LDE4aDF2MWgtMXpNMzEsMThoMXYxaC0xek0zMiwxOGgxdjFoLTF6TTYsMTloMXYxaC0xek03LDE5aDF2MWgtMXpNMTMsMTloMXYxaC0xek0xOSwxOWgxdjFoLTF6TTIxLDE5aDF2MWgtMXpNMjMsMTloMXYxaC0xek0yNiwxOWgxdjFoLTF6TTI3LDE5aDF2MWgtMXpNMjgsMTloMXYxaC0xek0yOSwxOWgxdjFoLTF6TTMxLDE5aDF2MWgtMXpNNCwyMGgxdjFoLTF6TTcsMjBoMXYxaC0xek0xMCwyMGgxdjFoLTF6TTEyLDIwaDF2MWgtMXpNMTQsMjBoMXYxaC0xek0xOSwyMGgxdjFoLTF6TTIwLDIwaDF2MWgtMXpNMjEsMjBoMXYxaC0xek0yMywyMGgxdjFoLTF6TTI0LDIwaDF2MWgtMXpNMjYsMjBoMXYxaC0xek0yNywyMGgxdjFoLTF6TTI5LDIwaDF2MWgtMXpNMzEsMjBoMXYxaC0xek0zMiwyMGgxdjFoLTF6TTUsMjFoMXYxaC0xek03LDIxaDF2MWgtMXpNOCwyMWgxdjFoLTF6TTksMjFoMXYxaC0xek0xNSwyMWgxdjFoLTF6TTE3LDIxaDF2MWgtMXpNMjAsMjFoMXYxaC0xek0yMSwyMWgxdjFoLTF6TTI0LDIxaDF2MWgtMXpNMjUsMjFoMXYxaC0xek0yNiwyMWgxdjFoLTF6TTI3LDIxaDF2MWgtMXpNMjksMjFoMXYxaC0xek0zMCwyMWgxdjFoLTF6TTMyLDIxaDF2MWgtMXpNNCwyMmgxdjFoLTF6TTYsMjJoMXYxaC0xek03LDIyaDF2MWgtMXpNOCwyMmgxdjFoLTF6TTEwLDIyaDF2MWgtMXpNMTIsMjJoMXYxaC0xek0xNCwyMmgxdjFoLTF6TTE4LDIyaDF2MWgtMXpNMjAsMjJoMXYxaC0xek0yMiwyMmgxdjFoLTF6TTI0LDIyaDF2MWgtMXpNMjUsMjJoMXYxaC0xek0yNywyMmgxdjFoLTF6TTMxLDIyaDF2MWgtMXpNMzIsMjJoMXYxaC0xek01LDIzaDF2MWgtMXpNNywyM2gxdjFoLTF6TTgsMjNoMXYxaC0xek05LDIzaDF2MWgtMXpNMTQsMjNoMXYxaC0xek0xNywyM2gxdjFoLTF6TTE4LDIzaDF2MWgtMXpNMjEsMjNoMXYxaC0xek0yMiwyM2gxdjFoLTF6TTIzLDIzaDF2MWgtMXpNMjQsMjNoMXYxaC0xek0yNSwyM2gxdjFoLTF6TTI2LDIzaDF2MWgtMXpNMjksMjNoMXYxaC0xek0zMSwyM2gxdjFoLTF6TTQsMjRoMXYxaC0xek02LDI0aDF2MWgtMXpNNywyNGgxdjFoLTF6TTEwLDI0aDF2MWgtMXpNMTEsMjRoMXYxaC0xek0xMiwyNGgxdjFoLTF6TTEzLDI0aDF2MWgtMXpNMTQsMjRoMXYxaC0xek0xNiwyNGgxdjFoLTF6TTE4LDI0aDF2MWgtMXpNMjEsMjRoMXYxaC0xek0yNCwyNGgxdjFoLTF6TTI1LDI0aDF2MWgtMXpNMjYsMjRoMXYxaC0xek0yNywyNGgxdjFoLTF6TTI4LDI0aDF2MWgtMXpNMTIsMjVoMXYxaC0xek0xMywyNWgxdjFoLTF6TTE0LDI1aDF2MWgtMXpNMTUsMjVoMXYxaC0xek0xOCwyNWgxdjFoLTF6TTIwLDI1aDF2MWgtMXpNMjEsMjVoMXYxaC0xek0yNCwyNWgxdjFoLTF6TTI4LDI1aDF2MWgtMXpNMzAsMjVoMXYxaC0xek0zMSwyNWgxdjFoLTF6TTMyLDI1aDF2MWgtMXpNNCwyNmgxdjFoLTF6TTUsMjZoMXYxaC0xek02LDI2aDF2MWgtMXpNNywyNmgxdjFoLTF6TTgsMjZoMXYxaC0xek05LDI2aDF2MWgtMXpNMTAsMjZoMXYxaC0xek0xMywyNmgxdjFoLTF6TTE1LDI2aDF2MWgtMXpNMTYsMjZoMXYxaC0xek0xNywyNmgxdjFoLTF6TTIwLDI2aDF2MWgtMXpNMjEsMjZoMXYxaC0xek0yMiwyNmgxdjFoLTF6TTIzLDI2aDF2MWgtMXpNMjQsMjZoMXYxaC0xek0yNiwyNmgxdjFoLTF6TTI4LDI2aDF2MWgtMXpNMjksMjZoMXYxaC0xek0zMSwyNmgxdjFoLTF6TTMyLDI2aDF2MWgtMXpNNCwyN2gxdjFoLTF6TTEwLDI3aDF2MWgtMXpNMTYsMjdoMXYxaC0xek0xOSwyN2gxdjFoLTF6TTIwLDI3aDF2MWgtMXpNMjEsMjdoMXYxaC0xek0yNCwyN2gxdjFoLTF6TTI4LDI3aDF2MWgtMXpNMjksMjdoMXYxaC0xek00LDI4aDF2MWgtMXpNNiwyOGgxdjFoLTF6TTcsMjhoMXYxaC0xek04LDI4aDF2MWgtMXpNMTAsMjhoMXYxaC0xek0xMiwyOGgxdjFoLTF6TTEzLDI4aDF2MWgtMXpNMjEsMjhoMXYxaC0xek0yMiwyOGgxdjFoLTF6TTI0LDI4aDF2MWgtMXpNMjUsMjhoMXYxaC0xek0yNiwyOGgxdjFoLTF6TTI3LDI4aDF2MWgtMXpNMjgsMjhoMXYxaC0xek0zMSwyOGgxdjFoLTF6TTMyLDI4aDF2MWgtMXpNNCwyOWgxdjFoLTF6TTYsMjloMXYxaC0xek03LDI5aDF2MWgtMXpNOCwyOWgxdjFoLTF6TTEwLDI5aDF2MWgtMXpNMTMsMjloMXYxaC0xek0xNCwyOWgxdjFoLTF6TTE1LDI5aDF2MWgtMXpNMTYsMjloMXYxaC0xek0yMCwyOWgxdjFoLTF6TTI4LDI5aDF2MWgtMXpNMzAsMjloMXYxaC0xek0zMSwyOWgxdjFoLTF6TTMyLDI5aDF2MWgtMXpNNCwzMGgxdjFoLTF6TTYsMzBoMXYxaC0xek03LDMwaDF2MWgtMXpNOCwzMGgxdjFoLTF6TTEwLDMwaDF2MWgtMXpNMTIsMzBoMXYxaC0xek0xMywzMGgxdjFoLTF6TTE4LDMwaDF2MWgtMXpNMjEsMzBoMXYxaC0xek0yNywzMGgxdjFoLTF6TTI4LDMwaDF2MWgtMXpNMjksMzBoMXYxaC0xek0zMiwzMGgxdjFoLTF6TTQsMzFoMXYxaC0xek0xMCwzMWgxdjFoLTF6TTEzLDMxaDF2MWgtMXpNMTUsMzFoMXYxaC0xek0xNywzMWgxdjFoLTF6TTE4LDMxaDF2MWgtMXpNMjEsMzFoMXYxaC0xek0yMiwzMWgxdjFoLTF6TTIzLDMxaDF2MWgtMXpNMjQsMzFoMXYxaC0xek0zMSwzMWgxdjFoLTF6TTQsMzJoMXYxaC0xek01LDMyaDF2MWgtMXpNNiwzMmgxdjFoLTF6TTcsMzJoMXYxaC0xek04LDMyaDF2MWgtMXpNOSwzMmgxdjFoLTF6TTEwLDMyaDF2MWgtMXpNMTIsMzJoMXYxaC0xek0xNiwzMmgxdjFoLTF6TTE3LDMyaDF2MWgtMXpNMjEsMzJoMXYxaC0xek0yMywzMmgxdjFoLTF6TTI0LDMyaDF2MWgtMXpNMjUsMzJoMXYxaC0xek0yOSwzMmgxdjFoLTF6TTMxLDMyaDF2MWgtMXpNMzIsMzJoMXYxaC0xeiIgZmlsbD0iYmxhY2siLz48L3N2Zz4=" alt="첫 실습 QR 코드"></a>
+<div class="text"><a target="_blank" rel="noopener noreferrer" href="https://yw8837.github.io/lab/strings/">파이썬 실습 열기</a>　<span class="noteurl">yw8837.github.io/lab/strings/</span>
+<p>예상부터 적고 새 탭에서 글을 여세요. 첫 번째 코드에서 <b>직접 실습</b>을 누른 뒤 <b>실행</b>을 누르면 <code>print</code>가 보여 주는 값이 코드 아래에 나타납니다.</p></div>
+</div>
+<div class="step"><h2><span aria-hidden="true" class="stepnum">01</span>마지막 줄만 바꿔 보세요</h2>
+<p class="instruction">첫 두 줄은 그대로 둡니다. 표를 보고 예상부터 적으세요. A, B, C 순서로 세 번째 줄을 바꿔 실행합니다. 오류가 나면 맨 아래에 나오는 오류 이름만 적어도 됩니다.</p>
+<table class="write" aria-label="세 가지 덧셈의 예상과 실행 결과">
+<thead><tr><th scope="col">세 번째 줄</th><th scope="col">내 예상</th><th scope="col">실행 결과</th></tr></thead>
+<tbody><tr><th scope="row"><span class="letter">A</span><code>print(first + second)</code></th><td data-hint="내 예상"><input autocomplete="off" type="text" maxlength="12" aria-label="A 내 예상" data-label="A 내 예상"><span class="echo"></span></td><td data-hint="실행 결과"><input autocomplete="off" type="text" maxlength="12" aria-label="A 실행 결과" data-label="A 실행 결과"><span class="echo"></span></td></tr>
+<tr><th scope="row"><span class="letter">B</span><code>print(int(first) + int(second))</code></th><td data-hint="내 예상"><input autocomplete="off" type="text" maxlength="12" aria-label="B 내 예상" data-label="B 내 예상"><span class="echo"></span></td><td data-hint="실행 결과"><input autocomplete="off" type="text" maxlength="12" aria-label="B 실행 결과" data-label="B 실행 결과"><span class="echo"></span></td></tr>
+<tr><th scope="row"><span class="letter">C</span><code>print(int(first) + second)</code></th><td data-hint="내 예상"><input autocomplete="off" type="text" maxlength="12" aria-label="C 내 예상" data-label="C 내 예상"><span class="echo"></span></td><td data-hint="실행 결과"><input autocomplete="off" type="text" maxlength="12" aria-label="C 실행 결과" data-label="C 실행 결과"><span class="echo"></span></td></tr></tbody></table>
+<p class="hint"><b>힌트</b>　<code>int</code>는 <code>"2"</code>처럼 정수가 적힌 글자를 숫자로 바꿉니다. 여는 괄호와 닫는 괄호의 수가 같은지도 세어 보세요.</p></div>
+<div class="step beforeend"><h2><span aria-hidden="true" class="stepnum">02</span>C의 마지막 줄은 어떻게 고칠까요?</h2>
+<label class="reflection">주문한 빵의 개수를 더하려면 어떤 값을 왜 바꿔야 하는지 한 문장으로 적으세요.
+<textarea rows="2" maxlength="68" aria-label="C를 고칠 방법" data-label="C를 고칠 방법" placeholder="어떤 값이 아직 글자인지 찾아보세요."></textarea><span class="echo"></span></label>
+</div>
+<div role="group" class="tools" aria-label="내 기록 보관"><p id="save-tip" role="status">창을 닫으면 답이 사라집니다. ‘내 기록 받기’를 눌러 저장하세요.</p>
+<button id="save" type="button">내 기록 받기</button><button id="print" type="button">인쇄하기</button></div>
+<button class="checkanswer" type="button" id="show" hidden aria-controls="answers" aria-expanded="false">풀이와 응용 보기</button>
+<footer><a target="_blank" rel="noopener noreferrer" href="https://yw8837.github.io/">yw8837.github.io</a><span class="printpage">뒷면에서 풀이를 확인하세요.</span><span class="screenpage">파이썬 첫 실습</span><strong>1 / 2</strong></footer>
+</section>
+<section class="paper two" id="answers" aria-labelledby="back">
+<header><a target="_blank" rel="noopener noreferrer" class="brand" href="https://yw8837.github.io/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H35v29H9a3 3 0 0 0 0 6h26H9a4 4 0 0 1-4-4Z" fill="#112944"/>
+<path d="M9 32h25v5H9a2.5 2.5 0 0 1 0-5" fill="#fdfefe" stroke="#112944" stroke-width="2"/>
+<path fill="#2860db" d="M12 3h23v27H12z"/>
+<path d="M17 10h12m-12 5h9" stroke="white" stroke-width="2.4"/>
+<path d="M25 25h6v14l-3-2.7-3 2.7z" fill="#f8b54c"/>
+</svg>
+이어드림 노트</a><span>풀이와 응용</span></header>
+<div class="lead"><div class="copy"><em>세 줄의 차이</em><h2 id="back" tabindex="-1">더하기 전에 숫자로 바꿨나요?</h2></div></div>
+<div class="solution"><div class="key"><span class="letter">A</span><span class="number">23</span></div><div><h3>글자 두 개가 이어졌습니다.</h3>
+<p>파이썬에서 따옴표로 감싼 값은 문자열입니다. <code>"2" + "3"</code>에서 더하기 기호는 글자를 차례로 붙입니다. <code>"빵" + "집"</code>이 <code>"빵집"</code>이 되는 것과 같습니다.</p></div></div>
+<div class="solution"><div class="key"><span class="letter">B</span><span class="number">5</span></div><div><h3>각각 숫자로 바꾼 다음 더했습니다.</h3>
+<p><code>int(first)</code>는 2, <code>int(second)</code>는 3이므로 더하면 5입니다. 그런데 <code style="white-space:nowrap">int(first + second)</code>로 쓰면 두 글자가 먼저 붙습니다. 그 뒤에 정수로 바꿔 봐도 값은 23입니다.</p></div></div>
+<div class="solution"><div class="key"><span class="letter">C</span><span class="error">TypeError</span></div><div><h3>한쪽만 숫자가 됐습니다.</h3>
+<p><code>int(first)</code>는 정수이고 <code>second</code>는 아직 글자입니다. 이 상태에서 <code>+</code>를 쓰면 두 값의 종류가 맞지 않아 멈춥니다. B처럼 <code>second</code>도 <code>int</code>로 감싸면 됩니다.</p></div></div>
+<div class="try"><h3>같은 계산대에서 할인 규칙도 바꿔 볼까요?</h3>
+<p>빵은 한 개에 800원입니다. 첫 봉지와 둘째 봉지에 4개씩 담습니다. 고른 빵 네 개마다 한 개 값을 빼 준다면 얼마를 내야 할까요?</p>
+<table class="sample" aria-label="빵 8개의 할인 규칙에 따른 금액"><thead><tr><th scope="col">두 봉지에 4개씩</th><th scope="col">무료</th><th scope="col">결제 수량</th><th scope="col">결제 금액</th></tr></thead><tbody>
+<tr><th scope="row">네 개 이상이면 <span>딱 한 개</span></th><td>1개</td><td>7개</td><td>5,600원</td></tr>
+<tr><th scope="row">네 개마다 <span>한 개씩</span></th><td>2개</td><td>6개</td><td>4,800원</td></tr>
+</tbody></table></div>
+<div class="openlink">
+<a target="_blank" rel="noopener noreferrer" class="qr" href="https://yw8837.github.io/yd/bakery/" aria-label="빵집 계산대 열기"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik00LDRoMXYxaC0xek01LDRoMXYxaC0xek02LDRoMXYxaC0xek03LDRoMXYxaC0xek04LDRoMXYxaC0xek05LDRoMXYxaC0xek0xMCw0aDF2MWgtMXpNMTMsNGgxdjFoLTF6TTE0LDRoMXYxaC0xek0xOCw0aDF2MWgtMXpNMjEsNGgxdjFoLTF6TTIyLDRoMXYxaC0xek0yMyw0aDF2MWgtMXpNMjYsNGgxdjFoLTF6TTI3LDRoMXYxaC0xek0yOCw0aDF2MWgtMXpNMjksNGgxdjFoLTF6TTMwLDRoMXYxaC0xek0zMSw0aDF2MWgtMXpNMzIsNGgxdjFoLTF6TTQsNWgxdjFoLTF6TTEwLDVoMXYxaC0xek0xNiw1aDF2MWgtMXpNMjAsNWgxdjFoLTF6TTIxLDVoMXYxaC0xek0yNiw1aDF2MWgtMXpNMzIsNWgxdjFoLTF6TTQsNmgxdjFoLTF6TTYsNmgxdjFoLTF6TTcsNmgxdjFoLTF6TTgsNmgxdjFoLTF6TTEwLDZoMXYxaC0xek0xMyw2aDF2MWgtMXpNMTgsNmgxdjFoLTF6TTE5LDZoMXYxaC0xek0yMSw2aDF2MWgtMXpNMjMsNmgxdjFoLTF6TTI0LDZoMXYxaC0xek0yNiw2aDF2MWgtMXpNMjgsNmgxdjFoLTF6TTI5LDZoMXYxaC0xek0zMCw2aDF2MWgtMXpNMzIsNmgxdjFoLTF6TTQsN2gxdjFoLTF6TTYsN2gxdjFoLTF6TTcsN2gxdjFoLTF6TTgsN2gxdjFoLTF6TTEwLDdoMXYxaC0xek0xNSw3aDF2MWgtMXpNMTYsN2gxdjFoLTF6TTE3LDdoMXYxaC0xek0yMiw3aDF2MWgtMXpNMjYsN2gxdjFoLTF6TTI4LDdoMXYxaC0xek0yOSw3aDF2MWgtMXpNMzAsN2gxdjFoLTF6TTMyLDdoMXYxaC0xek00LDhoMXYxaC0xek02LDhoMXYxaC0xek03LDhoMXYxaC0xek04LDhoMXYxaC0xek0xMCw4aDF2MWgtMXpNMTMsOGgxdjFoLTF6TTE1LDhoMXYxaC0xek0yMSw4aDF2MWgtMXpNMjIsOGgxdjFoLTF6TTI0LDhoMXYxaC0xek0yNiw4aDF2MWgtMXpNMjgsOGgxdjFoLTF6TTI5LDhoMXYxaC0xek0zMCw4aDF2MWgtMXpNMzIsOGgxdjFoLTF6TTQsOWgxdjFoLTF6TTEwLDloMXYxaC0xek0xMiw5aDF2MWgtMXpNMTMsOWgxdjFoLTF6TTE1LDloMXYxaC0xek0xOSw5aDF2MWgtMXpNMjAsOWgxdjFoLTF6TTIxLDloMXYxaC0xek0yMiw5aDF2MWgtMXpNMjMsOWgxdjFoLTF6TTI0LDloMXYxaC0xek0yNiw5aDF2MWgtMXpNMzIsOWgxdjFoLTF6TTQsMTBoMXYxaC0xek01LDEwaDF2MWgtMXpNNiwxMGgxdjFoLTF6TTcsMTBoMXYxaC0xek04LDEwaDF2MWgtMXpNOSwxMGgxdjFoLTF6TTEwLDEwaDF2MWgtMXpNMTIsMTBoMXYxaC0xek0xNCwxMGgxdjFoLTF6TTE2LDEwaDF2MWgtMXpNMTgsMTBoMXYxaC0xek0yMCwxMGgxdjFoLTF6TTIyLDEwaDF2MWgtMXpNMjQsMTBoMXYxaC0xek0yNiwxMGgxdjFoLTF6TTI3LDEwaDF2MWgtMXpNMjgsMTBoMXYxaC0xek0yOSwxMGgxdjFoLTF6TTMwLDEwaDF2MWgtMXpNMzEsMTBoMXYxaC0xek0zMiwxMGgxdjFoLTF6TTE1LDExaDF2MWgtMXpNMTYsMTFoMXYxaC0xek0xNywxMWgxdjFoLTF6TTIxLDExaDF2MWgtMXpNMjIsMTFoMXYxaC0xek0yMywxMWgxdjFoLTF6TTQsMTJoMXYxaC0xek03LDEyaDF2MWgtMXpNOSwxMmgxdjFoLTF6TTEwLDEyaDF2MWgtMXpNMTIsMTJoMXYxaC0xek0xNSwxMmgxdjFoLTF6TTE4LDEyaDF2MWgtMXpNMTksMTJoMXYxaC0xek0yMCwxMmgxdjFoLTF6TTIyLDEyaDF2MWgtMXpNMjUsMTJoMXYxaC0xek0yNywxMmgxdjFoLTF6TTQsMTNoMXYxaC0xek02LDEzaDF2MWgtMXpNOCwxM2gxdjFoLTF6TTksMTNoMXYxaC0xek0xMSwxM2gxdjFoLTF6TTE0LDEzaDF2MWgtMXpNMTUsMTNoMXYxaC0xek0xNywxM2gxdjFoLTF6TTI0LDEzaDF2MWgtMXpNMjYsMTNoMXYxaC0xek0yNywxM2gxdjFoLTF6TTI5LDEzaDF2MWgtMXpNMzIsMTNoMXYxaC0xek03LDE0aDF2MWgtMXpNOCwxNGgxdjFoLTF6TTEwLDE0aDF2MWgtMXpNMTEsMTRoMXYxaC0xek0xMywxNGgxdjFoLTF6TTE3LDE0aDF2MWgtMXpNMTgsMTRoMXYxaC0xek0yMCwxNGgxdjFoLTF6TTIxLDE0aDF2MWgtMXpNMjMsMTRoMXYxaC0xek0yOCwxNGgxdjFoLTF6TTI5LDE0aDF2MWgtMXpNMzAsMTRoMXYxaC0xek0zMSwxNGgxdjFoLTF6TTQsMTVoMXYxaC0xek01LDE1aDF2MWgtMXpNNywxNWgxdjFoLTF6TTksMTVoMXYxaC0xek0xMSwxNWgxdjFoLTF6TTEyLDE1aDF2MWgtMXpNMTMsMTVoMXYxaC0xek0xNSwxNWgxdjFoLTF6TTE3LDE1aDF2MWgtMXpNMTksMTVoMXYxaC0xek0yMiwxNWgxdjFoLTF6TTIzLDE1aDF2MWgtMXpNMjYsMTVoMXYxaC0xek0yOCwxNWgxdjFoLTF6TTMwLDE1aDF2MWgtMXpNMzEsMTVoMXYxaC0xek02LDE2aDF2MWgtMXpNNywxNmgxdjFoLTF6TTksMTZoMXYxaC0xek0xMCwxNmgxdjFoLTF6TTE2LDE2aDF2MWgtMXpNMTgsMTZoMXYxaC0xek0xOSwxNmgxdjFoLTF6TTIxLDE2aDF2MWgtMXpNMjYsMTZoMXYxaC0xek0yNywxNmgxdjFoLTF6TTI5LDE2aDF2MWgtMXpNMzEsMTZoMXYxaC0xek0zMiwxNmgxdjFoLTF6TTYsMTdoMXYxaC0xek03LDE3aDF2MWgtMXpNOCwxN2gxdjFoLTF6TTksMTdoMXYxaC0xek0xMSwxN2gxdjFoLTF6TTEzLDE3aDF2MWgtMXpNMTUsMTdoMXYxaC0xek0xNiwxN2gxdjFoLTF6TTE3LDE3aDF2MWgtMXpNMTgsMTdoMXYxaC0xek0yMiwxN2gxdjFoLTF6TTIzLDE3aDF2MWgtMXpNMjQsMTdoMXYxaC0xek0yNywxN2gxdjFoLTF6TTUsMThoMXYxaC0xek04LDE4aDF2MWgtMXpNOSwxOGgxdjFoLTF6TTEwLDE4aDF2MWgtMXpNMTMsMThoMXYxaC0xek0xNCwxOGgxdjFoLTF6TTE1LDE4aDF2MWgtMXpNMTcsMThoMXYxaC0xek0xOCwxOGgxdjFoLTF6TTIwLDE4aDF2MWgtMXpNMjEsMThoMXYxaC0xek0yMiwxOGgxdjFoLTF6TTI1LDE4aDF2MWgtMXpNMjYsMThoMXYxaC0xek0yNywxOGgxdjFoLTF6TTI4LDE4aDF2MWgtMXpNMjksMThoMXYxaC0xek0zMCwxOGgxdjFoLTF6TTMxLDE4aDF2MWgtMXpNMzIsMThoMXYxaC0xek04LDE5aDF2MWgtMXpNOSwxOWgxdjFoLTF6TTExLDE5aDF2MWgtMXpNMTIsMTloMXYxaC0xek0xMywxOWgxdjFoLTF6TTE1LDE5aDF2MWgtMXpNMTYsMTloMXYxaC0xek0yMSwxOWgxdjFoLTF6TTIyLDE5aDF2MWgtMXpNMjMsMTloMXYxaC0xek0yNiwxOWgxdjFoLTF6TTI3LDE5aDF2MWgtMXpNMjgsMTloMXYxaC0xek0yOSwxOWgxdjFoLTF6TTMxLDE5aDF2MWgtMXpNNCwyMGgxdjFoLTF6TTYsMjBoMXYxaC0xek03LDIwaDF2MWgtMXpNMTAsMjBoMXYxaC0xek0xMiwyMGgxdjFoLTF6TTEzLDIwaDF2MWgtMXpNMTYsMjBoMXYxaC0xek0xNywyMGgxdjFoLTF6TTIwLDIwaDF2MWgtMXpNMjEsMjBoMXYxaC0xek0yNCwyMGgxdjFoLTF6TTI3LDIwaDF2MWgtMXpNMzEsMjBoMXYxaC0xek02LDIxaDF2MWgtMXpNMTEsMjFoMXYxaC0xek0xNCwyMWgxdjFoLTF6TTE1LDIxaDF2MWgtMXpNMTcsMjFoMXYxaC0xek0xOCwyMWgxdjFoLTF6TTIwLDIxaDF2MWgtMXpNMjUsMjFoMXYxaC0xek0yNiwyMWgxdjFoLTF6TTI5LDIxaDF2MWgtMXpNMzIsMjFoMXYxaC0xek00LDIyaDF2MWgtMXpNNiwyMmgxdjFoLTF6TTcsMjJoMXYxaC0xek05LDIyaDF2MWgtMXpNMTAsMjJoMXYxaC0xek0xMiwyMmgxdjFoLTF6TTEzLDIyaDF2MWgtMXpNMTQsMjJoMXYxaC0xek0xNSwyMmgxdjFoLTF6TTE4LDIyaDF2MWgtMXpNMjQsMjJoMXYxaC0xek0yNSwyMmgxdjFoLTF6TTI3LDIyaDF2MWgtMXpNMzEsMjJoMXYxaC0xek0zMiwyMmgxdjFoLTF6TTcsMjNoMXYxaC0xek04LDIzaDF2MWgtMXpNOSwyM2gxdjFoLTF6TTEyLDIzaDF2MWgtMXpNMTMsMjNoMXYxaC0xek0xNSwyM2gxdjFoLTF6TTE4LDIzaDF2MWgtMXpNMTksMjNoMXYxaC0xek0yMSwyM2gxdjFoLTF6TTI0LDIzaDF2MWgtMXpNMjUsMjNoMXYxaC0xek0zMSwyM2gxdjFoLTF6TTMyLDIzaDF2MWgtMXpNNCwyNGgxdjFoLTF6TTYsMjRoMXYxaC0xek0xMCwyNGgxdjFoLTF6TTEzLDI0aDF2MWgtMXpNMjAsMjRoMXYxaC0xek0yMiwyNGgxdjFoLTF6TTI0LDI0aDF2MWgtMXpNMjUsMjRoMXYxaC0xek0yNiwyNGgxdjFoLTF6TTI3LDI0aDF2MWgtMXpNMjgsMjRoMXYxaC0xek0zMCwyNGgxdjFoLTF6TTEyLDI1aDF2MWgtMXpNMTMsMjVoMXYxaC0xek0xNCwyNWgxdjFoLTF6TTE2LDI1aDF2MWgtMXpNMTgsMjVoMXYxaC0xek0yMCwyNWgxdjFoLTF6TTI0LDI1aDF2MWgtMXpNMjgsMjVoMXYxaC0xek0zMCwyNWgxdjFoLTF6TTMxLDI1aDF2MWgtMXpNMzIsMjVoMXYxaC0xek00LDI2aDF2MWgtMXpNNSwyNmgxdjFoLTF6TTYsMjZoMXYxaC0xek03LDI2aDF2MWgtMXpNOCwyNmgxdjFoLTF6TTksMjZoMXYxaC0xek0xMCwyNmgxdjFoLTF6TTE0LDI2aDF2MWgtMXpNMTUsMjZoMXYxaC0xek0xNiwyNmgxdjFoLTF6TTIwLDI2aDF2MWgtMXpNMjEsMjZoMXYxaC0xek0yNCwyNmgxdjFoLTF6TTI2LDI2aDF2MWgtMXpNMjgsMjZoMXYxaC0xek0zMSwyNmgxdjFoLTF6TTQsMjdoMXYxaC0xek0xMCwyN2gxdjFoLTF6TTEyLDI3aDF2MWgtMXpNMTMsMjdoMXYxaC0xek0xNSwyN2gxdjFoLTF6TTE2LDI3aDF2MWgtMXpNMTgsMjdoMXYxaC0xek0yMiwyN2gxdjFoLTF6TTI0LDI3aDF2MWgtMXpNMjgsMjdoMXYxaC0xek0yOSwyN2gxdjFoLTF6TTMwLDI3aDF2MWgtMXpNMzIsMjdoMXYxaC0xek00LDI4aDF2MWgtMXpNNiwyOGgxdjFoLTF6TTcsMjhoMXYxaC0xek04LDI4aDF2MWgtMXpNMTAsMjhoMXYxaC0xek0xNiwyOGgxdjFoLTF6TTE5LDI4aDF2MWgtMXpNMjAsMjhoMXYxaC0xek0yMSwyOGgxdjFoLTF6TTI0LDI4aDF2MWgtMXpNMjUsMjhoMXYxaC0xek0yNiwyOGgxdjFoLTF6TTI3LDI4aDF2MWgtMXpNMjgsMjhoMXYxaC0xek0zMiwyOGgxdjFoLTF6TTQsMjloMXYxaC0xek02LDI5aDF2MWgtMXpNNywyOWgxdjFoLTF6TTgsMjloMXYxaC0xek0xMCwyOWgxdjFoLTF6TTEyLDI5aDF2MWgtMXpNMTQsMjloMXYxaC0xek0xNSwyOWgxdjFoLTF6TTE2LDI5aDF2MWgtMXpNMTcsMjloMXYxaC0xek0yMSwyOWgxdjFoLTF6TTIzLDI5aDF2MWgtMXpNMjYsMjloMXYxaC0xek0yOCwyOWgxdjFoLTF6TTI5LDI5aDF2MWgtMXpNMzAsMjloMXYxaC0xek0zMSwyOWgxdjFoLTF6TTQsMzBoMXYxaC0xek02LDMwaDF2MWgtMXpNNywzMGgxdjFoLTF6TTgsMzBoMXYxaC0xek0xMCwzMGgxdjFoLTF6TTE2LDMwaDF2MWgtMXpNMTcsMzBoMXYxaC0xek0yMiwzMGgxdjFoLTF6TTI0LDMwaDF2MWgtMXpNMjgsMzBoMXYxaC0xek0yOSwzMGgxdjFoLTF6TTMwLDMwaDF2MWgtMXpNMzIsMzBoMXYxaC0xek00LDMxaDF2MWgtMXpNMTAsMzFoMXYxaC0xek0xMywzMWgxdjFoLTF6TTE1LDMxaDF2MWgtMXpNMTYsMzFoMXYxaC0xek0xNywzMWgxdjFoLTF6TTE5LDMxaDF2MWgtMXpNMjEsMzFoMXYxaC0xek0yMywzMWgxdjFoLTF6TTI0LDMxaDF2MWgtMXpNMzEsMzFoMXYxaC0xek00LDMyaDF2MWgtMXpNNSwzMmgxdjFoLTF6TTYsMzJoMXYxaC0xek03LDMyaDF2MWgtMXpNOCwzMmgxdjFoLTF6TTksMzJoMXYxaC0xek0xMCwzMmgxdjFoLTF6TTEyLDMyaDF2MWgtMXpNMTQsMzJoMXYxaC0xek0xNywzMmgxdjFoLTF6TTIxLDMyaDF2MWgtMXpNMjQsMzJoMXYxaC0xek0yNSwzMmgxdjFoLTF6TTI2LDMyaDF2MWgtMXpNMzEsMzJoMXYxaC0xeiIgZmlsbD0iYmxhY2siLz48L3N2Zz4=" alt="빵집 계산대 QR 코드"></a>
+<div class="text"><a target="_blank" rel="noopener noreferrer" href="https://yw8837.github.io/yd/bakery/">빵집 계산대 열기</a>　<span class="noteurl">yw8837.github.io/yd/bakery/</span>
+<p>두 입력칸에 4를 적고 <b>숫자로 바꿔 더하기</b>를 고르세요. 두 할인 규칙을 번갈아 눌러 영수증과 위 표가 맞는지 확인합니다.</p></div>
+</div>
+<p class="endnote beforeend"><b>다음 실험</b>　두 봉지에 2개, 3개를 담으면 어느 쪽이든 3,200원입니다. 빵 5개짜리 영수증만 보고 가게에서 어느 규칙을 썼는지 알아낼 수 있을까요?</p>
+<button type="button" class="return" id="return" hidden>내 답으로 돌아가기</button>
+<footer><a target="_blank" rel="noopener noreferrer" href="https://yw8837.github.io/errors/">오류 메시지 읽는 법</a><a target="_blank" rel="noopener noreferrer" href="https://yw8837.github.io/course/">주차별 단원 보기</a><strong>2 / 2</strong></footer>
+</section></main>
+<script>
+const panel = document.getElementById("answers");
+const toggle = document.getElementById("show");
+const back = document.getElementById("return");
+const show = (on) => {
+  panel.classList.toggle("folded", !on);
+  toggle.setAttribute("aria-expanded", String(on));
+  toggle.textContent = on ? "풀이 접기" : "풀이와 응용 보기";
+};
+toggle.hidden = false;
+back.hidden = false;
+show(false);
+toggle.onclick = () => {
+  const open = panel.classList.contains("folded");
+  show(open);
+  if (open) {
+    document.getElementById("back").focus({preventScroll:true});
+    panel.scrollIntoView({block:"start"});
+  }
+};
+back.onclick = () => {
+  show(false);
+  toggle.focus({preventScroll:true});
+  document.querySelector(".write").scrollIntoView({block:"center"});
+};
+const inputs = Array.from(document.querySelectorAll("input, textarea"));
+const update = () => inputs.forEach(el => {
+  el.nextElementSibling.textContent = el.value.replace(/\s+/gu, " ").trim();
+});
+inputs.forEach(el => el.addEventListener("input", update));
+window.addEventListener("beforeprint", update);
+document.getElementById("print").onclick = () => window.print();
+document.getElementById("save").onclick = () => {
+  const lines = ["빵 두 개와 세 개를 더했더니","https://yw8837.github.io/lab/strings/",""];
+  for (const el of inputs) lines.push(el.dataset.label + "　" + (el.value.trim() || "미작성"));
+  lines.push("","풀이와 응용","https://yw8837.github.io/yd/bakery/");
+  const file = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/plain;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "첫_파이썬_실습_기록.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 20000);
+  document.getElementById("save-tip").textContent = "다운로드한 기록을 확인하세요. 답을 고친 뒤에는 파일을 다시 받으세요.";
+};
+</script></body></html>

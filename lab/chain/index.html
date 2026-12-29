@@ -7,11 +7,11 @@
 <meta property="og:description" content="도서관 안내 챗봇에 서로 다른 자료를 건네 봅니다. 언제 답하고, 언제 책 제목을 다시 물어야 할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/chain.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/chain.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반납일을 물었는데 휴관일을 알려 줬다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/chain.jpg"><meta name="twitter:image:alt" content="반납일을 물었는데 휴관일을 알려 줬다 · 이어드림 노트"><meta name="twitter:title" content="반납일을 물었는데 휴관일을 알려 줬다 · 이어드림 노트"><meta name="twitter:description" content="도서관 안내 챗봇에 서로 다른 자료를 건네 봅니다. 언제 답하고, 언제 책 제목을 다시 물어야 할까요?">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="chain">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#답을-쓰기-전에-도착한-자료부터-보기">답을 쓰기 전에 도착한 자료부터 보기</a></li>
     <li><a href="#앞-함수의-결과를-다음-함수에-건네기">앞 함수의 결과를 다음 함수에 건네기</a></li>
     <li><a href="#langchain-코드에서-같은-역할-찾기">LangChain 코드에서 같은 역할 찾기</a></li>
+    <li><a href="#네-가지-부품을-도서관-질문에-대입하기">네 가지 부품을 도서관 질문에 대입하기</a></li>
   </ul>
 </nav></details>
 
@@ -77,6 +78,11 @@
 </ul>
 <details><summary>반납일이 일요일이고 일요일은 휴관입니다. 월요일로 고쳐 답할까요?</summary>휴관일과 자동 연장 규정은 별개입니다. 대출 기록에서 확인한 날짜를 보여 주고, 연장 여부는 관련 규정을 확인할 때까지 보류합니다.</details>
 
+<h2 id="네-가지-부품을-도서관-질문에-대입하기">네 가지 부품을 도서관 질문에 대입하기</h2>
+<p>문서에서 <code>PromptTemplate</code>을 만나면 질문과 자료가 들어갈 빈칸을 찾습니다. 무엇을 채웠는지 확인해야 언어 모델(LLM)이 어떤 문장을 읽었는지 알 수 있습니다. 답이 돌아오면 <code>OutputParser</code>가 그중 날짜처럼 프로그램에서 쓸 값을 꺼냅니다.</p>
+<p>도서 대출 목록을 확인하는 기능은 도구(tool), 앞에서 어떤 책을 골랐는지 남겨 둔 대화 기록은 기억(memory)에 해당합니다. 앞에서 고른 책이 바뀌면 어느 단계부터 다시 실행해야 할지도 생각해 보세요.</p>
+<details><summary>날짜는 맞는데 다른 책의 반납일이라면</summary>날짜를 꺼내는 규칙보다 먼저 책 번호를 비교합니다. 사용자가 고른 번호, 대출 조회에 보낸 번호, 도서관에서 받은 번호 세 곳이 같아야 합니다.</details>
+
 <p><a href="/lab/routequery/">어떤 자료를 읽을지 나누기</a> · <a href="/lab/graph/">다시 검색할 때 멈출 조건</a></p>
 </div>
 
@@ -88,6 +94,7 @@
     <li><a href="#답을-쓰기-전에-도착한-자료부터-보기">답을 쓰기 전에 도착한 자료부터 보기</a></li>
     <li><a href="#앞-함수의-결과를-다음-함수에-건네기">앞 함수의 결과를 다음 함수에 건네기</a></li>
     <li><a href="#langchain-코드에서-같은-역할-찾기">LangChain 코드에서 같은 역할 찾기</a></li>
+    <li><a href="#네-가지-부품을-도서관-질문에-대입하기">네 가지 부품을 도서관 질문에 대입하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

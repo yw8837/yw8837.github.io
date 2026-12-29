@@ -7,11 +7,11 @@
 <meta property="og:description" content="회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note14.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note14.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="JOIN으로 두 표 연결하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note14.jpg"><meta name="twitter:image:alt" content="JOIN으로 두 표 연결하기 · 이어드림 노트"><meta name="twitter:title" content="JOIN으로 두 표 연결하기 · 이어드림 노트"><meta name="twitter:description" content="회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.">
-<meta property="article:published_time" content="2026-06-11T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-11T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note14">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -37,6 +37,7 @@
     <li><a href="#소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</a></li>
     <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
     <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
+    <li><a href="#매장-번호와-상품-번호를-따로-비교할-때">매장 번호와 상품 번호를 따로 비교할 때</a></li>
   </ul>
 </nav></details>
 
@@ -87,6 +88,10 @@
 <p>각 주문에 상품 두 가지를 연결하면 같은 주문 금액이 두 줄에 나타날 수 있습니다. 합계가 커졌다고 매출이 늘어난 것은 아닙니다. 연결 전후에 주문 번호별 줄 수를 세고, 합계가 어느 단위로 기록됐는지 확인합니다. <a href="/lab/joins/">금액이 두 번 잡히는 장면</a>에서 직접 확인할 수 있습니다.</p>
 <h2 id="같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</h2>
 <p>사람 이름이 적힌 표에서 내 행과 나를 돕는 멘토의 행을 찾아야 한다면 표가 한 장이어도 됩니다. <a href="/lab/mentor/">참가자와 멘토를 한 줄에 놓기</a>에서 두 별칭을 바꿔 봅니다.</p>
+<h2 id="매장-번호와-상품-번호를-따로-비교할-때">매장 번호와 상품 번호를 따로 비교할 때</h2>
+<p>할인 목록에 (서울점, 식빵)과 (부산점, 우유) 두 쌍만 있습니다. 매장 목록에 서울점이 있고 상품 목록에 우유가 있으니 서울점 우유도 할인하면 될까요?</p>
+<details><summary>한 번에 두 열을 비교하는 이유</summary>서울점의 우유는 할인 목록에 없습니다. 서브쿼리에서 매장과 상품을 한 쌍으로 꺼내거나, 조인할 때 매장과 상품이 모두 같은 행만 연결해야 합니다. 열마다 따로 확인하면 없던 조합을 만듭니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>회원 한 명과 주문 두 건을 연결합니다. 결과가 두 줄이면 회원도 두 명일까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -114,6 +119,7 @@
     <li><a href="#소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</a></li>
     <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
     <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
+    <li><a href="#매장-번호와-상품-번호를-따로-비교할-때">매장 번호와 상품 번호를 따로 비교할 때</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

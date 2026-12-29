@@ -7,11 +7,11 @@
 <meta property="og:description" content="점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/resample.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/resample.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/resample.jpg"><meta name="twitter:image:alt" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트"><meta name="twitter:title" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트"><meta name="twitter:description" content="점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="resample">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -38,12 +38,12 @@
   </ul>
 </nav></details>
 
-<div class="prose"><p>분류기 연습용 점 아홉 개가 일렬로 놓여 있습니다. 동그라미가 여섯 개, 네모가 세 개입니다. 네모를 전부 놓쳐도 아홉 개 중 여섯 개를 맞힐 수 있습니다.</p>
+<div class="prose"><p>분류기 연습용 점 아홉 개가 일렬로 놓여 있습니다. 동그라미가 여섯 개, 네모가 세 개입니다. 이렇게 종류에 따라 샘플 수에 차이가 있는 상황을 클래스 불균형이라고 부릅니다. 네모를 전부 놓쳐도 아홉 개 중 여섯 개를 맞힐 수 있습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>위치   0   1   2   3   4   6   7   10   14
 </span></span><span style="display:flex;"><span>종류   ○   ○   ○   ○   ○   ○   ■    ■    ■
 </span></span></code></pre></div><p>동그라미를 좀 줄이거나 네모를 더 만들어 보고 싶습니다. 그러기 <strong class="compact">전에</strong> 검증 자료를 따로 둡니다. 이 아홉 점은 학습용으로만 쓰겠습니다.</p>
 <h2 id="두-점이-서로를-가장-가깝다고-하면">두 점이 서로를 가장 가깝다고 하면</h2>
-<p>6에서 가장 가까운 점은 7입니다. 7에서도 가장 가까운 점은 6입니다. 종류가 다르면서 서로 가장 가까운 이런 쌍을 <strong class="compact">토멕 링크</strong>라고 합니다. 경계의 혼란을 줄이려고 다수 쪽 점을 덜어 내는 방법이 있습니다.</p>
+<p>6에서 가장 가까운 점은 7입니다. 7에서도 가장 가까운 점은 6입니다. 종류가 다르면서 서로 가장 가까운 이런 쌍을 <strong class="compact">토멕 링크</strong>(Tomek links)라고 합니다. 경계의 혼란을 줄이려고 다수 쪽 점을 덜어 내는 방법이 있습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">14</span>]
 </span></span><span style="display:flex;"><span>y <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>]
 </span></span><span style="display:flex;"><span>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="공지 한 문장에서 두 질문에 다르게 답한 원인을 찾습니다. LangChain과 LangGraph를 연결해 어느 단계에서 정보를 놓쳤는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/paths.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/paths.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="마감은 아는데 마감일은 모르는 챗봇 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/paths.jpg"><meta name="twitter:image:alt" content="마감은 아는데 마감일은 모르는 챗봇 · 이어드림 노트"><meta name="twitter:title" content="마감은 아는데 마감일은 모르는 챗봇 · 이어드림 노트"><meta name="twitter:description" content="공지 한 문장에서 두 질문에 다르게 답한 원인을 찾습니다. LangChain과 LangGraph를 연결해 어느 단계에서 정보를 놓쳤는지 확인합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="paths">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-rag">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>마감은 아는데 마감일은 모르는 챗봇</h1><p class="entry">공지 한 문장에서 두 질문에 다르게 답한 원인을 찾습니다. LangChain과 LangGraph를 연결해 어느 단계에서 정보를 놓쳤는지 확인합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#검색을-한-줄로-줄이면">검색을 한 줄로 줄이면</a></li>
     <li><a href="#세-갈래의-작업을-연결하기">세 갈래의 작업을 연결하기</a></li>
     <li><a href="#마감일-하나를-고친-다음">‘마감일’ 하나를 고친 다음</a></li>
+    <li><a href="#공지를-고쳤는데도-어제의-답이-나올-때">공지를 고쳤는데도 어제의 답이 나올 때</a></li>
   </ul>
 </nav></details>
 
@@ -115,6 +116,10 @@
 </span></span></code></pre></div><p>네 줄이 모두 통과합니다. 파일에도 <code>aliases</code>를 추가하고 <code>find</code>에서 같은 방식으로 바꾼 이름으로 검색해 보세요. ‘장소’까지 마감 시간으로 답하게 되면 잘못 고친 겁니다.</p>
 <details><summary>‘마감일이 바뀌었나요?’에도 금요일이라고 대답하면 될까요?</summary>변경 여부를 답하려면 이전 공지와 새 공지가 둘 다 필요합니다. 단어가 일부 겹친다는 이유로 같은 질문이라고 처리하면 안 됩니다.</details>
 
+<h2 id="공지를-고쳤는데도-어제의-답이-나올-때">공지를 고쳤는데도 어제의 답이 나올 때</h2>
+<p>검색한 내용을 모델에 건네 답하게 하는 방법이 검색 증강 생성(RAG)입니다. <a href="https://developers.llamaindex.ai/python/framework/understanding/rag/">LlamaIndex의 안내</a>에서 자료를 읽고 색인을 만든 뒤 질문하는 과정을 찾아보세요. 한 번 만든 결과를 보관해 다시 쓰는 캐싱을 적용했다면 공지가 바뀌었을 때 무엇을 새로 만들어야 하는지도 정해야 합니다.</p>
+<details><summary>PDF 공지에는 접수 방법, 엑셀에는 신청 건수가 있다면</summary>‘어디에 신청하나요?’에는 공지의 해당 문장을 찾아 보여 줍니다. ‘월요일에 몇 건 받았나요?’에는 엑셀의 날짜 열과 한 행이 뜻하는 바를 확인하고 집계합니다. AI가 만든 계산 코드는 직접 답을 셀 수 있는 작은 표에서 먼저 확인하세요. 질문은 같아도 표가 갱신됐으면 저장해 둔 합계를 그대로 쓰면 안 됩니다.</details>
+
 <p><a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph의 상태와 경로</a> · <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">정해진 작업 순서와 분기</a> · <a href="/lab/routequery/">근거를 찾지 못했을 때</a></p>
 </div>
 
@@ -126,6 +131,7 @@
     <li><a href="#검색을-한-줄로-줄이면">검색을 한 줄로 줄이면</a></li>
     <li><a href="#세-갈래의-작업을-연결하기">세 갈래의 작업을 연결하기</a></li>
     <li><a href="#마감일-하나를-고친-다음">‘마감일’ 하나를 고친 다음</a></li>
+    <li><a href="#공지를-고쳤는데도-어제의-답이-나올-때">공지를 고쳤는데도 어제의 답이 나올 때</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/torch.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/torch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/torch.jpg"><meta name="twitter:image:alt" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트"><meta name="twitter:title" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트"><meta name="twitter:description" content="예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="torch">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-tools">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>PyTorch 학습 루프를 손으로 한 번 돌리기</h1><p class="entry">예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</a></li>
     <li><a href="#연필로-한-번-바꿔-본-가중치">연필로 한 번 바꿔 본 가중치</a></li>
+    <li><a href="#학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</a></li>
   </ul>
 </nav></details>
 
@@ -53,6 +54,10 @@
 </span></span></code></pre></div><p>새 예측 5.2는 처음 값 2보다 정답에 가깝습니다. Adam은 기울기 이력도 반영하므로 이 단순 SGD 계산과 갱신 폭이 다릅니다.</p>
 <details><summary>왜 매번 zero_grad를 부를까요?</summary>기울기가 기본적으로 누적되기 때문입니다. 여러 배치를 의도적으로 누적할 때만 정한 주기로 초기화합니다.</details>
 
+<h2 id="학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</h2>
+<p>손으로 썼던 입력과 가중치를 PyTorch에서는 텐서로 담습니다. 숫자 하나도, 여러 행이 있는 표도 텐서가 될 수 있습니다. 층을 정해진 순서로 통과시키기만 하면 <code>nn.Sequential</code>로 연결할 수 있습니다. 중간 결과를 뒤에서 다시 더하는 구조라면 <code>nn.Module</code>을 상속해 <code>forward</code> 안에 두 경로를 적는 편이 읽기 쉽습니다.</p>
+<details><summary>학습 루프에서 backward만 부르면 예측도 바뀔까요?</summary>이 예제의 학습 루프(training loop)에서 미분은 기울기를 계산해 둡니다. 가중치를 실제로 고치는 일은 최적화 도구의 <code>step()</code>이 맡습니다. 입력 2와 가중치 1을 그대로 두면 여전히 예측은 2입니다.</details>
+
 <hr>
 <p><a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch 학습 루프</a> · <a href="/lab/backward/">예측은 2인데 정답은 6, 어느 숫자를 고칠까?</a></p>
 </div>
@@ -64,6 +69,7 @@
   <ul>
     <li><a href="#가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</a></li>
     <li><a href="#연필로-한-번-바꿔-본-가중치">연필로 한 번 바꿔 본 가중치</a></li>
+    <li><a href="#학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="같은 링크를 목록 두 곳에서 이어 붙여 보고, 주소 중간에 catalogue가 두 번 들어간 이유를 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/book1.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/book1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="도서 수집 1 · 상대 주소를 절대 주소로 바꾸기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/book1.jpg"><meta name="twitter:image:alt" content="도서 수집 1 · 상대 주소를 절대 주소로 바꾸기 · 이어드림 노트"><meta name="twitter:title" content="도서 수집 1 · 상대 주소를 절대 주소로 바꾸기 · 이어드림 노트"><meta name="twitter:description" content="같은 링크를 목록 두 곳에서 이어 붙여 보고, 주소 중간에 catalogue가 두 번 들어간 이유를 찾습니다.">
-<meta property="article:published_time" content="2026-05-27T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-05-27T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="book1">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +30,18 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-data">AI 서비스 개발</a> / 실습</span><time datetime="2026-05-27"><span class="sr-only">기록일 </span>2026. 5. 27.</time></div>
 <h1>도서 수집 1 · 상대 주소를 절대 주소로 바꾸기</h1><p class="entry">같은 링크를 목록 두 곳에서 이어 붙여 보고, 주소 중간에 catalogue가 두 번 들어간 이유를 찾습니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#링크-안에-없는-주소">링크 안에 없는 주소</a></li>
     <li><a href="#어느-페이지에서-가져왔을까">어느 페이지에서 가져왔을까</a></li>
+    <li><a href="#링크-수와-책-수가-같을까">링크 수와 책 수가 같을까</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><p><a href="https://books.toscrape.com/">연습용 서점의 첫 화면</a>에서 <em>Sapiens</em>를 눌렀습니다. 브라우저에는 긴 주소가 보이는데, 목록에 걸린 링크에는 <code>https://</code>가 없습니다. 복사해서 그 뒷부분만 열면 왜 책을 못 찾을까요?</p>
 <h2 id="링크-안에-없는-주소">링크 안에 없는 주소</h2>
-<p>HTML에서 링크는 <code>a</code>라는 요소로 만듭니다. 어디로 갈지는 <code>href</code> 속성에 씁니다. 아래처럼 지금 보고 있는 문서에 기대어 쓴 경로를 <strong class="compact">상대 주소</strong>라고 부릅니다.</p>
+<p>웹페이지의 뼈대를 적는 HTML에서 링크는 <code>a</code>라는 요소로 만듭니다. 어디로 갈지는 <code>href</code> 속성에 씁니다. 아래처럼 지금 보고 있는 문서에 기대어 쓴 경로를 <strong class="compact">상대 주소</strong>라고 부릅니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#7ee787">a</span> href<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;catalogue/sapiens-a-brief-history-of-humankind_996/index.html&#34;</span>&gt;Sapiens&lt;/<span style="color:#7ee787">a</span>&gt;
 </span></span></code></pre></div><p>먼저 짧은 가짜 경로로 실험해 봅시다. 파이썬의 <code>urljoin</code>은 문자가 이어질 자리를 계산합니다. 실제로 사이트에 접속하지 않아도 됩니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">urllib.parse</span> <span style="color:#ff7b72">import</span> urljoin
@@ -62,6 +63,9 @@
 </span></span></code></pre></div><p>실행한 주소의 끝부분을 <a href="https://books.toscrape.com/catalogue/sapiens-a-brief-history-of-humankind_996/index.html">상세 페이지</a>와 비교하세요. 같은 책이면 가격 칸도 확인해 두세요. 다음 글에서 필요합니다.</p>
 <details><summary>두 번째 페이지에서 /help/라는 링크를 읽으면 catalogue가 남을까요?</summary>맨 앞의 빗금이 사이트의 시작을 가리켜서 <code>https://books.toscrape.com/help/</code>가 됩니다. 실제로 그 페이지가 있는지는 따로 확인해야 합니다.</details>
 
+<h2 id="링크-수와-책-수가-같을까">링크 수와 책 수가 같을까</h2>
+<p>목록에서 다음 페이지와 상세 페이지로 연결된 주소를 차례로 찾는 작업을 <strong class="compact">크롤링</strong>이라고 합니다. 상세 페이지 하나에서 가격이나 제목을 골라내는 일은 흔히 <strong class="compact">스크래핑</strong>이라고 부릅니다.</p>
+<p>책 사진과 제목이 같은 상세 페이지로 연결됐다면 링크는 두 개, 책은 한 권입니다. 위의 방식으로 두 주소를 먼저 완성한 뒤 비교해 보세요. 이 단계에서는 상세 페이지를 요청할 필요가 없습니다.</p>
 <p><a href="https://docs.python.org/ko/3/library/urllib.parse.html#urllib.parse.urljoin">파이썬의 주소 결합 규칙</a> · <a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-2/">도서 수집 2 · 가격 문자열에서 통화 분리하기</a></p>
 </div>
 
@@ -72,6 +76,7 @@
   <ul>
     <li><a href="#링크-안에-없는-주소">링크 안에 없는 주소</a></li>
     <li><a href="#어느-페이지에서-가져왔을까">어느 페이지에서 가져왔을까</a></li>
+    <li><a href="#링크-수와-책-수가-같을까">링크 수와 책 수가 같을까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="perceptron">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-network">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>퍼셉트론으로 두 조건을 함께 판정하기</h1><p class="entry">두 센서가 모두 켜졌을 때만 신호를 보내는 회로를 계산해 봅니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#가중합에서-한-번-결정하기">가중합에서 한 번 결정하기</a></li>
     <li><a href="#두-스위치가-모두-켜졌을-때만-켜지는-불">두 스위치가 모두 켜졌을 때만 켜지는 불</a></li>
+    <li><a href="#같은-두-스위치로-네-가지-규칙-만들기">같은 두 스위치로 네 가지 규칙 만들기</a></li>
   </ul>
 </nav></details>
 
@@ -53,6 +54,56 @@
 </span></span></code></pre></div><p>편향을 −0.5로 바꾸면 둘 중 하나만 켜져도 신호가 나옵니다. 네 점을 좌표평면에 찍고 선을 옮겨 보세요.</p>
 <details><summary>딱 하나만 켜져야 하는 XOR은 어떨까요?</summary>대각선으로 마주 보는 두 점씩 묶어야 하므로 직선 하나로 나눌 수 없습니다. 여러 층과 비선형 함수가 필요한 이유입니다.</details>
 
+<h2 id="같은-두-스위치로-네-가지-규칙-만들기">같은 두 스위치로 네 가지 규칙 만들기</h2>
+<p>위의 식은 두 스위치를 모두 켜야 1인 <strong class="compact">AND</strong>입니다. <code>1.5</code>를 <code>0.5</code>로 바꾸면 적어도 하나만 켜져도 1인 <strong class="compact">OR</strong>가 됩니다. 출력된 0과 1을 뒤집으면 순서대로 <strong class="compact">NAND</strong>와 <strong class="compact">NOR</strong>입니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">첫째</th>
+					<th style="text-align: right">둘째</th>
+					<th style="text-align: right">AND</th>
+					<th style="text-align: right">OR</th>
+					<th style="text-align: right">NAND</th>
+					<th style="text-align: right">NOR</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+			</tr>
+	</tbody>
+</table>
+<details><summary>원래 예제에서 식 한 곳만 고쳐 NAND를 찍으려면?</summary><code>int(x+y-1.5 &gt;= 0)</code> 앞에 <code>1 -</code>를 붙입니다. 0을 빼면 1, 1을 빼면 0이 남습니다. 표의 NAND 열과 같은 순서로 1, 1, 1, 0이 나오는지 보세요.</details>
+
 <hr>
 <p><a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch 학습 루프</a> · <a href="/lab/xor/">스위치 하나만 켜졌을 때 불이 들어오게 하기</a></p>
 </div>
@@ -64,6 +115,7 @@
   <ul>
     <li><a href="#가중합에서-한-번-결정하기">가중합에서 한 번 결정하기</a></li>
     <li><a href="#두-스위치가-모두-켜졌을-때만-켜지는-불">두 스위치가 모두 켜졌을 때만 켜지는 불</a></li>
+    <li><a href="#같은-두-스위치로-네-가지-규칙-만들기">같은 두 스위치로 네 가지 규칙 만들기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

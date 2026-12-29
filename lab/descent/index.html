@@ -7,11 +7,11 @@
 <meta property="og:description" content="숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/descent.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/descent.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/descent.jpg"><meta name="twitter:image:alt" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트"><meta name="twitter:title" content="미분과 경사 하강법으로 오차 줄이기 · 이어드림 노트"><meta name="twitter:description" content="숫자 하나를 고쳐서 예측을 정답 6에 가깝게 만들어 봅니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:48:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="descent">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -39,7 +39,7 @@
 </nav></details>
 
 <div class="prose"><h2 id="틀린-방향과-움직일-거리를-나누기">틀린 방향과 움직일 거리를 나누기</h2>
-<p>예측값 w가 2일 때 제곱 오차 (w−6)²은 16입니다. 이 식의 기울기는 2(w−6)이므로 지금 위치에서 −8입니다. 오른쪽으로 조금 움직이면 오차가 줄어든다는 뜻입니다.</p>
+<p>예측값 w가 2일 때 제곱 오차 (w−6)²은 16입니다. 이 식을 w에 대해 미분해서 구한 기울기(gradient)는 2(w−6)이므로 지금 위치에서 −8입니다. 오른쪽으로 조금 움직이면 오차가 줄어든다는 뜻입니다.</p>
 <p>학습률은 기울기를 얼마나 반영할지 정하는 수입니다. 현재 값에서 학습률과 기울기의 곱을 빼면 다음 값이 됩니다. 여기서는 학습률을 0.25로 둡니다.</p>
 <h2 id="2에서-출발해-6에-얼마나-가까워질까">2에서 출발해 6에 얼마나 가까워질까?</h2>
 <p><code>w</code>는 지금 위치입니다. 처음에는 2이므로 <code>2 * (w - 6)</code>은 −8입니다. 음수의 4분의 1을 빼면 오히려 2만큼 오른쪽으로 갑니다.</p>

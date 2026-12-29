@@ -7,11 +7,11 @@
 <meta property="og:description" content="학생 한 명이 두 과목에 등록할 때 어디에 두 번째 행이 생기는지 찾아보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice16.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice16.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정규화한 표 구현하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice16.jpg"><meta name="twitter:image:alt" content="정규화한 표 구현하기 · 이어드림 노트"><meta name="twitter:title" content="정규화한 표 구현하기 · 이어드림 노트"><meta name="twitter:description" content="학생 한 명이 두 과목에 등록할 때 어디에 두 번째 행이 생기는지 찾아보세요.">
-<meta property="article:published_time" content="2026-06-16T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-16T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice16">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#한-명이-두-과목에-신청했다">한 명이 두 과목에 신청했다</a></li>
     <li><a href="#같은-신청을-두-번-넣어-보기">같은 신청을 두 번 넣어 보기</a></li>
     <li><a href="#인덱스가-필요한지-확인하려면">인덱스가 필요한지 확인하려면</a></li>
+    <li><a href="#두-사람이-같은-과목을-신청했다면">두 사람이 같은 과목을 신청했다면</a></li>
   </ul>
 </nav></details>
 
@@ -103,6 +104,10 @@
 <h2 id="인덱스가-필요한지-확인하려면">인덱스가 필요한지 확인하려면</h2>
 <p><code>by_subject</code>는 과목 번호로 찾을 때 참고할 수 있는 색인입니다. 행이 세 개뿐이면 색인을 만드는 쪽이 더 번거로울 수 있습니다. 같은 자료로 색인을 만들기 전후에 <code>EXPLAIN QUERY PLAN SELECT COUNT(*) FROM enroll WHERE subject_id=20</code>을 실행해 봅니다. 전체 표를 훑는지, 색인에서 원하는 구간을 탐색하는지 확인합니다. <a href="https://sqlite.org/queryplanner.html">SQLite 조회 계획 설명</a></p>
 <p>다음 학기에 재수강이 가능해지면 두 열만으로는 지난 학기와 새 학기를 구별할 수 없습니다. 키에 학기나 개설 강좌 번호를 포함할지 정해야 합니다.</p>
+<h2 id="두-사람이-같은-과목을-신청했다면">두 사람이 같은 과목을 신청했다면</h2>
+<p>데이터베이스 생성과 표 만들기를 구별해 봅시다. 파이썬에서 <code>sqlite3.connect(&quot;:memory:&quot;)</code>로 연 빈 데이터베이스에는 아직 학생도 과목도 없습니다. 학생과 과목 정보를 따로 저장하고, 신청을 기록할 관계 테이블을 하나 더 만드는 이유를 아래 예로 확인할 수 있습니다.</p>
+<details><summary>민지와 현우가 파이썬 수업을 함께 듣는다면</summary>공유하는 과목은 한 개입니다. 학생 두 줄, 과목 한 줄, 신청 두 줄이 필요합니다. 민지가 SQL까지 신청하면 과목과 신청에 한 줄씩 늘고 학생 수는 그대로입니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>한 학생이 서로 다른 두 과목에 등록했습니다. 같은 과목을 중복 신청한 경우만 찾으려면 어떤 두 값을 묶어야 할까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -127,6 +132,7 @@
     <li><a href="#한-명이-두-과목에-신청했다">한 명이 두 과목에 신청했다</a></li>
     <li><a href="#같은-신청을-두-번-넣어-보기">같은 신청을 두 번 넣어 보기</a></li>
     <li><a href="#인덱스가-필요한지-확인하려면">인덱스가 필요한지 확인하려면</a></li>
+    <li><a href="#두-사람이-같은-과목을-신청했다면">두 사람이 같은 과목을 신청했다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

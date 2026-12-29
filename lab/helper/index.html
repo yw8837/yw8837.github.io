@@ -7,11 +7,11 @@
 <meta property="og:description" content="가게의 취소 주문까지 매출에 들어갔습니다. AI에게 코드를 다시 맡기기 전에 정답을 손으로 셀 수 있는 주문 세 건을 만들었습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/helper.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/helper.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI가 만든 합계 함수에서 빠진 한 줄 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/helper.jpg"><meta name="twitter:image:alt" content="AI가 만든 합계 함수에서 빠진 한 줄 · 이어드림 노트"><meta name="twitter:title" content="AI가 만든 합계 함수에서 빠진 한 줄 · 이어드림 노트"><meta name="twitter:description" content="가게의 취소 주문까지 매출에 들어갔습니다. AI에게 코드를 다시 맡기기 전에 정답을 손으로 셀 수 있는 주문 세 건을 만들었습니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T03:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="helper">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,18 +36,19 @@
     <li><a href="#파일보다-먼저-적을-것">파일보다 먼저 적을 것</a></li>
     <li><a href="#고칠-범위를-적어서-요청하기">고칠 범위를 적어서 요청하기</a></li>
     <li><a href="#보고서에는-어디까지-쓸까">보고서에는 어디까지 쓸까</a></li>
+    <li><a href="#말로-주문한-코드를-어디까지-믿을까">말로 주문한 코드를 어디까지 믿을까</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="파일보다-먼저-적을-것">파일보다 먼저 적을 것</h2>
 <p>연습 폴더에 가상의 주문 세 건을 넣습니다. 결제한 빵은 1,200원, 취소한 빵은 800원, 결제한 커피는 2,000원입니다. 주문 건수는 세 건이지만 받은 돈은 3,200원입니다.</p>
-<p>아래 함수는 계산이 틀렸습니다. 출력과 3,200원의 차이가 어느 행과 같은지 찾아보세요.</p>
+<p>아래 코드를 실행해 보세요. 출력된 값에서 3,200원을 빼면 어느 주문의 금액이 남나요?</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>orders <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;결제&#34;</span>, <span style="color:#a5d6ff">1200</span>), (<span style="color:#a5d6ff">&#34;취소&#34;</span>, <span style="color:#a5d6ff">800</span>), (<span style="color:#a5d6ff">&#34;결제&#34;</span>, <span style="color:#a5d6ff">2000</span>)]
 </span></span><span style="display:flex;"><span>print(sum(price <span style="color:#ff7b72">for</span> state, price <span style="color:#ff7b72;font-weight:bold">in</span> orders))
 </span></span></code></pre></div><h2 id="고칠-범위를-적어서-요청하기">고칠 범위를 적어서 요청하기</h2>
-<p>Antigravity처럼 작업 폴더의 파일을 읽고 수정할 수 있는 도구를 쓸 때는 연습용 폴더만 엽니다. 여기서는 <code>sales.py</code> 한 파일로 충분합니다. 실제 주문 내역, 고객 정보나 접근 키를 넣을 이유가 없습니다.</p>
+<p>Antigravity처럼 작업 폴더의 파일을 읽고 수정할 수 있는 도구를 쓸 때는 연습용 폴더만 엽니다. 위 코드를 <code>sales.py</code>라는 파일에 저장하세요. 실제 주문 내역, 고객 정보나 접근 키를 넣을 이유가 없습니다.</p>
 <blockquote>
-<p>sales.py의 합계 함수만 바꿔 주세요. 결제한 건의 원화 금액만 더합니다. 취소만 있는 경우와 빈 주문의 답은 0입니다. 바꾸기 전에 틀리는 예를 먼저 보여 주세요. 새 패키지 설치와 파일 업로드는 하지 마세요.</p>
+<p>sales.py에서 합계를 계산하는 부분을 <code>sales(orders)</code>라는 함수로 옮겨 주세요. 결제한 건의 원화 금액만 더합니다. 취소만 있는 경우와 빈 주문의 답은 0입니다. 바꾸기 전에 틀리는 예를 먼저 보여 주세요. 새 패키지 설치와 파일 업로드는 하지 마세요.</p>
 </blockquote>
 <p>수정된 파일 비교 화면에서 어느 줄이 바뀌었는지 찾습니다. <code>if state == &quot;결제&quot;</code>가 그 조건입니다. 아래처럼 미리 정한 값과 비교하면 같은 오류를 다시 잡아낼 수 있습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">sales</span>(orders):
@@ -57,10 +58,14 @@
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">assert</span> sales([(<span style="color:#a5d6ff">&#34;취소&#34;</span>, <span style="color:#a5d6ff">800</span>)]) <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">assert</span> sales([]) <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;세 경우를 확인했습니다&#34;</span>)
-</span></span></code></pre></div><p><code>assert</code> 뒤의 조건이 거짓이면 실행을 멈춥니다. 첫 줄의 <code>3200</code>을 <code>4000</code>으로 바꿔 보세요. 검사 자체가 실패를 찾아내는지 보려는 겁니다.</p>
+</span></span></code></pre></div><p><code>assert</code> 뒤의 조건이 거짓이면 실행을 멈춥니다. 첫 번째 <code>assert</code> 줄의 <code>3200</code>을 <code>4000</code>으로 바꿔 보세요. 검사 자체가 실패를 찾아내는지 보려는 겁니다.</p>
 <h2 id="보고서에는-어디까지-쓸까">보고서에는 어디까지 쓸까</h2>
 <p>“매출이 늘었다”는 말에는 비교할 기간이 필요합니다. 지금 자료로 확인한 건 결제 두 건의 합계뿐입니다. “예시 주문 3건 중 결제 2건, 합계 3,200원. 취소 1건 제외”라고 적으면 다른 사람이 손으로 검산할 수 있습니다.</p>
 <details><summary>환불이 추가되면 방금 함수로 충분할까요?</summary>환불 행이 따로 들어올 때 원래 결제 행을 그대로 더하면 받은 돈보다 크게 나옵니다. 주문 번호와 부분 환불 규칙부터 정해야 합니다. 다음으로 추가할 테스트는 1,200원 결제 뒤 300원만 환불된 주문입니다.</details>
+
+<h2 id="말로-주문한-코드를-어디까지-믿을까">말로 주문한 코드를 어디까지 믿을까</h2>
+<p>‘취소한 주문을 빼 줘’처럼 원하는 결과를 말로 설명하고, AI가 만든 코드를 실행해 가며 고치는 방식을 흔히 바이브 코딩(vibe coding)이라고 부릅니다. 이때 합계가 3,200원인 예시만 주면 AI가 엉뚱한 규칙을 써도 눈치채기 어렵습니다.</p>
+<details><summary>취소 금액을 800원에서 2,500원으로 바꿔도 될까요?</summary>결제한 빵 1,200원과 커피 2,000원이 그대로라면 합계도 3,200원입니다. 첫 번째 <code>assert</code> 줄을 원래대로 돌려놓고 <code>(&quot;취소&quot;, 800)</code>만 <code>(&quot;취소&quot;, 2500)</code>으로 고쳐 보세요. 검사를 통과하지 못하면 취소 건을 제외하는 조건부터 확인하세요.</details>
 
 <p><a href="/lab/streamlit/">작은 입력 화면 만들기</a>에서 이 규칙을 화면과 분리해 둡니다.</p>
 </div>
@@ -73,6 +78,7 @@
     <li><a href="#파일보다-먼저-적을-것">파일보다 먼저 적을 것</a></li>
     <li><a href="#고칠-범위를-적어서-요청하기">고칠 범위를 적어서 요청하기</a></li>
     <li><a href="#보고서에는-어디까지-쓸까">보고서에는 어디까지 쓸까</a></li>
+    <li><a href="#말로-주문한-코드를-어디까지-믿을까">말로 주문한 코드를 어디까지 믿을까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -7,11 +7,11 @@
 <meta property="og:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note12.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계 함수와 서브쿼리 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta name="twitter:image:alt" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:title" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.">
-<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note12">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
     <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
     <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
+    <li><a href="#평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</a></li>
   </ul>
 </nav></details>
 
@@ -67,6 +68,10 @@
 <p><code>WHERE amount IS NOT NULL</code>은 집계에 들어갈 행 자체를 줄입니다. 모르는 금액을 찾을 때 <code>= NULL</code> 대신 <code>IS NULL</code>을 쓰는 이유도 여기 있습니다. 값이 알려지지 않았다면 같은 값인지 비교해도 참이라고 단정하지 못합니다.</p>
 <details><summary>합계가 2,400원이면 오늘 매출이 2,400원이라고 써도 될까요?</summary>확인된 세 건의 합계라고 표시합니다. 네 번째 주문이 유료인지, 취소된 주문인지 아직 확인하지 못했습니다.</details>
 
+<h2 id="평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</h2>
+<p>한 줄을 돌려주는 쿼리를 단일행 서브쿼리라고 합니다. 그중 열도 하나라서 값 하나처럼 쓰는 것이 스칼라 서브쿼리입니다. 전체 주문의 평균과 비교하는 자리라면 가게별로 그룹을 나눌 이유가 없습니다.</p>
+<details><summary>가게가 세 곳이라서 LIMIT 1을 붙였다면</summary>가게 세 곳의 평균 중 하나만 남습니다. 전체 평균으로 바뀌지는 않습니다. 이를테면 첫 가게에서 100원짜리 두 건, 둘째와 셋째 가게에서 각각 400원짜리 한 건을 받았다면 전체 평균은 250원입니다. 어느 가게의 평균과도 다릅니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가격을 모르는 한 건과 무료 한 건이 있습니다. 행 수와 가격을 아는 건수가 어떻게 다를까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -90,6 +95,7 @@
     <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
     <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
     <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
+    <li><a href="#평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

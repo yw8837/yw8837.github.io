@@ -7,11 +7,11 @@
 <meta property="og:description" content="새 항목을 더하는 동작과 이미 있는 글자를 고치는 동작을 작은 문서 하나로 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/nodes.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/nodes.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="수량만 바꾸려는데 영수증이 두 장 생겼다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/nodes.jpg"><meta name="twitter:image:alt" content="수량만 바꾸려는데 영수증이 두 장 생겼다 · 이어드림 노트"><meta name="twitter:title" content="수량만 바꾸려는데 영수증이 두 장 생겼다 · 이어드림 노트"><meta name="twitter:description" content="새 항목을 더하는 동작과 이미 있는 글자를 고치는 동작을 작은 문서 하나로 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="nodes">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,16 +30,17 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-js">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>수량만 바꾸려는데 영수증이 두 장 생겼다</h1><p class="entry">새 항목을 더하는 동작과 이미 있는 글자를 고치는 동작을 작은 문서 하나로 비교합니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#브라우저가-만든-문서의-구조">브라우저가 만든 문서의 구조</a></li>
     <li><a href="#어디에-몇-번-붙였는지-세기">어디에 몇 번 붙였는지 세기</a></li>
+    <li><a href="#맨-위로-돌아가는-링크와-한-번만-받는-주문">맨 위로 돌아가는 링크와 한 번만 받는 주문</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="브라우저가-만든-문서의-구조">브라우저가 만든 문서의 구조</h2>
-<p>HTML을 열면 브라우저는 제목, 입력칸, 목록을 프로그램에서 다룰 수 있게 연결합니다. 이 구조와 요소를 다루는 방법을 DOM이라고 합니다. 아래에는 목록이 하나, 합계가 하나 있습니다.</p>
+<p>제목 태그에 글자 색을 바꾸는 스타일을 덧붙여도 제목은 여전히 하나입니다. HTML을 열면 브라우저는 제목, 입력칸, 목록을 프로그램에서 다룰 수 있게 연결합니다. 이 구조와 요소를 다루는 방법을 DOM이라고 합니다. 아래에는 목록이 하나, 합계가 하나 있습니다.</p>
 <p>다음 전체를 <code>receipt.html</code>에 저장하고 브라우저로 여세요. 버튼은 실제로 결제하지 않습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">&lt;!doctype html&gt;</span>
 </span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">html</span> lang<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;ko&#34;</span>&gt;
@@ -64,6 +65,11 @@
 <p><code>createElement</code>는 새 요소를 만듭니다. <code>appendChild</code>가 그 요소를 목록에 붙입니다. 합계는 이미 있으므로 <code>textContent</code>만 고칩니다. 글자를 그대로 넣으므로 <code>&lt;b&gt;빵&lt;/b&gt;</code>을 넣어도 굵은 글씨 대신 꺾쇠를 포함한 글자가 보입니다.</p>
 <details><summary>목록 항목을 만드는 줄을 클릭 함수 밖으로 빼면?</summary>같은 요소를 다시 붙이면 복사되지 않고 위치가 옮겨집니다. 새 항목이 생기지 않아 아무리 눌러도 합계가 800원입니다. 만들기를 반복할 곳은 목록 항목이고, 한 번만 찾을 곳은 합계입니다.</details>
 
+<h2 id="맨-위로-돌아가는-링크와-한-번만-받는-주문">맨 위로 돌아가는 링크와 한 번만 받는 주문</h2>
+<details><summary>목록이 길어져 첫 버튼이 안 보입니다. 맨 위로 가는 클릭 함수도 만들어야 할까요?</summary>첫 버튼에 이미 <code>id=&quot;add&quot;</code>가 있습니다. 합계 밑에 <code>&lt;a href=&quot;#add&quot;&gt;첫 버튼으로&lt;/a&gt;</code>를 넣고 스크롤이 생길 만큼 주문을 담아 보세요. 링크를 누르면 브라우저가 해당 위치를 찾습니다. 버튼을 눌러 담는 동작까지 실행하지는 않습니다.</details>
+
+<details><summary>버튼을 여러 번 눌러도 출석은 한 번만 기록하려면?</summary>한 사람만 쓰는 출석 화면을 가정해 봅시다. 첫 번째 클릭 때만 명단에 한 줄을 쓰려고 합니다. 클릭을 처리하는 함수의 맨 앞에서 <code>if (list.children.length &gt; 0) return</code>으로 끝내면 두 번째 줄은 생기지 않습니다. 새로 고치면 목록도 사라집니다. 여러 사람의 출석을 받으려면 이름이 같은 경우에 대비해 별도의 번호와 저장할 곳이 필요합니다.</details>
+
 <p>한 번 눌렀는데 두 줄이 생기면 <a href="/lab/dom/">여러 번 연결한 함수</a>와 <a href="/lab/bubbles/">부모까지 전달된 클릭</a>을 각각 확인해 보세요.</p>
 </div>
 
@@ -74,6 +80,7 @@
   <ul>
     <li><a href="#브라우저가-만든-문서의-구조">브라우저가 만든 문서의 구조</a></li>
     <li><a href="#어디에-몇-번-붙였는지-세기">어디에 몇 번 붙였는지 세기</a></li>
+    <li><a href="#맨-위로-돌아가는-링크와-한-번만-받는-주문">맨 위로 돌아가는 링크와 한 번만 받는 주문</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

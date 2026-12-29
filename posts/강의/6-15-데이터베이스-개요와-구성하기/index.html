@@ -7,11 +7,11 @@
 <meta property="og:description" content="잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note16.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note16.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="데이터베이스와 제약 조건 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note16.jpg"><meta name="twitter:image:alt" content="데이터베이스와 제약 조건 · 이어드림 노트"><meta name="twitter:title" content="데이터베이스와 제약 조건 · 이어드림 노트"><meta name="twitter:description" content="잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.">
-<meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note16">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,7 +30,7 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-build">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-15"><span class="sr-only">기록일 </span>2026. 6. 15.</time></div>
 <h1>데이터베이스와 제약 조건</h1><p class="entry">잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</a></li>
@@ -38,6 +38,8 @@
     <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
     <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
     <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
+    <li><a href="#내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</a></li>
+    <li><a href="#형식은-맞는데-없는-주문-번호라면">형식은 맞는데 없는 주문 번호라면</a></li>
   </ul>
 </nav></details>
 
@@ -107,6 +109,36 @@
 <h2 id="표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</h2>
 <p><code>CREATE TABLE</code>로 표 구조를 정의하는 명령을 <strong class="compact">DDL</strong>이라고 묶어 부릅니다. <code>INSERT</code>로 행을 넣고 <code>UPDATE</code>로 바꾸는 일은 <strong class="compact">DML</strong>입니다. 사용자에게 읽기 권한을 주거나 거두는 명령은 <strong class="compact">DCL</strong>로 분류합니다. 시스템에 따라 지원하는 명령이 다릅니다. 이 블로그의 SQL 칸에서는 예제 데이터를 읽는 쿼리 한 문장만 실행합니다.</p>
 <p>표 사이의 관계를 다루는 관계형 데이터베이스(RDB)의 예로 MySQL과 PostgreSQL이 있습니다. 문서나 키와 값처럼 여러 저장 방식을 가리키는 말로 NoSQL도 만납니다. 이름만 보고 입력값 검사를 생략하지 마세요. <a href="/lab/keys/">한 과목을 두 학기에 개설하는 예</a>처럼 어떤 조합을 허용할지부터 정합니다.</p>
+<h2 id="내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</h2>
+<p>이 블로그의 SQL 연습 칸은 SQLite로 계산합니다. 여기에서 표를 만들 수 없다고 해서 내 컴퓨터에 MySQL을 설치해야 하는 것은 아닙니다. MySQL 수업을 따로 따라갈 때는 세 가지를 구별하세요.</p>
+<table>
+	<thead>
+			<tr>
+					<th>확인할 것</th>
+					<th>확인하는 방법</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>어디에 설치할까</td>
+					<td>제공된 서버를 쓰는 수업인지, 내 컴퓨터에서 연습용 서버를 띄우는지 확인합니다.</td>
+			</tr>
+			<tr>
+					<td>어떤 프로그램이 필요할까</td>
+					<td>표를 보관하고 질의를 처리하는 쪽이 서버입니다. 명령을 보내는 프로그램을 클라이언트라고 합니다.</td>
+			</tr>
+			<tr>
+					<td>접속 뒤 무엇을 할 수 있을까</td>
+					<td>실습용으로 허용된 계정에서 <code>SELECT VERSION()</code>으로 서버 버전을 확인하고 <code>SHOW GRANTS</code>로 내 계정의 권한을 살펴봅니다.</td>
+			</tr>
+	</tbody>
+</table>
+<p>SQL을 입력하는 창이 열려도 서버 연결은 실패할 수 있습니다. 명령줄 클라이언트에서 한 문장씩 보낼 때는 명령 끝에 세미콜론을 붙입니다. 이미 쓰는 서버가 있는지, 수업에서 지정한 버전이 있는지 먼저 확인하세요. 예를 들어 MySQL 8.4를 쓴다면 <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/windows-installation.html">Windows용 설치 안내</a>와 <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/macos-installation.html">macOS용 설치 안내</a>가 따로 있습니다.</p>
+<details><summary>주문표를 읽을 수 있는데 새 주문을 넣을 수는 없습니다. 다시 설치해야 할까요?</summary>읽기와 추가는 서로 다른 권한입니다. 오류에 권한이 없다고 적혀 있는지, 읽기 연습 전용 계정인지부터 봅니다. 권한을 바꾸기 전에 담당자에게 이 계정으로 쓸 수 있는 연습 표를 확인하세요.</details>
+
+<p><a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/show-grants.html">MySQL에서 권한 확인하기</a></p>
+<h2 id="형식은-맞는데-없는-주문-번호라면">형식은 맞는데 없는 주문 번호라면</h2>
+<p>영수증에 적힌 901은 숫자입니다. 숫자라는 조건만으로는 주문표에 901번 주문이 있는지 알 수 없습니다. 결제 내역에 실재하는 주문 번호만 적히게 하려면 두 표의 관계까지 검사해야 합니다. 이렇게 서로 모순되는 값이 들어가지 않게 지키는 성질을 데이터 무결성이라고 합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>사람 표에 등록되지 않은 번호를 쓴 주문은 몇 번인가요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -134,6 +166,8 @@
     <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
     <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
     <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
+    <li><a href="#내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</a></li>
+    <li><a href="#형식은-맞는데-없는-주문-번호라면">형식은 맞는데 없는 주문 번호라면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

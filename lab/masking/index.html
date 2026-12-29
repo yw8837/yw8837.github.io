@@ -7,11 +7,11 @@
 <meta property="og:description" content="물건 세 가지의 가격표를 두 매장에 같이 씁니다. 빈 진열대를 표시하고 매장마다 남은 물건의 금액을 계산합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/masking.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/masking.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="재고표 두 줄에 가격표 한 줄을 어떻게 곱할까 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/masking.jpg"><meta name="twitter:image:alt" content="재고표 두 줄에 가격표 한 줄을 어떻게 곱할까 · 이어드림 노트"><meta name="twitter:title" content="재고표 두 줄에 가격표 한 줄을 어떻게 곱할까 · 이어드림 노트"><meta name="twitter:description" content="물건 세 가지의 가격표를 두 매장에 같이 씁니다. 빈 진열대를 표시하고 매장마다 남은 물건의 금액을 계산합니다.">
-<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="masking">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#곱할-짝부터-적기">곱할 짝부터 적기</a></li>
     <li><a href="#배열-모양으로-같은-작업-읽기">배열 모양으로 같은 작업 읽기</a></li>
     <li><a href="#비어-있는-칸의-위치를-남기려면">비어 있는 칸의 위치를 남기려면</a></li>
+    <li><a href="#재고가-없는-상품-이름만-뽑아-보려면">재고가 없는 상품 이름만 뽑아 보려면</a></li>
   </ul>
 </nav></details>
 
@@ -98,6 +99,10 @@
 <p><code>qty &gt; 0</code>은 각 칸을 참과 거짓으로 바꾼 <strong class="compact">마스크</strong>입니다. <code>qty[qty &gt; 0]</code>은 참인 값만 뽑은 <code>[3, 1, 1, 2]</code>가 됩니다. 매장별 모양은 사라집니다. <code>np.where</code>로 글자만 바꾸면 2행 3열을 유지합니다. <code>np.unique</code>는 같은 수량을 한 번씩 보여 주고 <code>np.argsort</code>는 정렬된 <strong class="compact">위치</strong>를 돌려줍니다. 여기서는 금액에 음수를 붙여 큰 금액부터 0, 1, 2번으로 나옵니다.</p>
 <details><summary>우유와 물의 가격 순서만 바꾸면 파이썬이 잡아 줄까요?</summary>둘 다 길이가 3이라 계산이 됩니다. 열 이름을 먼저 맞추거나 상품 번호를 기준으로 가격을 붙여야 합니다. 모양 검사는 값이 같은 대상을 가리키는지까지 알려 주지 않습니다.</details>
 
+<h2 id="재고가-없는-상품-이름만-뽑아-보려면">재고가 없는 상품 이름만 뽑아 보려면</h2>
+<p>가 매장의 수량 <code>[3, 1, 0]</code>을 보며 ‘0인가?’를 세 번 물으면 <code>[False, False, True]</code>가 나옵니다. 이 표시를 상품명에 나란히 대고 참인 칸만 읽으면 ‘물’이 남습니다. 이렇게 조건에 맞는 자리만 고르는 방법이 마스킹입니다.</p>
+<details><summary>수량이 하나 이하인 상품을 고른다면</summary><code>[False, True, True]</code>이므로 두 번째와 세 번째 상품이 남습니다. ‘0인가?’와 ‘1 이하인가?’를 같은 표에서 비교해 보세요.</details>
+
 <p><a href="/lab/pricelist/">가격표에서 상품 번호가 겹치면</a> · <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy의 브로드캐스팅 규칙</a></p>
 </div>
 
@@ -109,6 +114,7 @@
     <li><a href="#곱할-짝부터-적기">곱할 짝부터 적기</a></li>
     <li><a href="#배열-모양으로-같은-작업-읽기">배열 모양으로 같은 작업 읽기</a></li>
     <li><a href="#비어-있는-칸의-위치를-남기려면">비어 있는 칸의 위치를 남기려면</a></li>
+    <li><a href="#재고가-없는-상품-이름만-뽑아-보려면">재고가 없는 상품 이름만 뽑아 보려면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

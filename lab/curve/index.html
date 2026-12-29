@@ -7,11 +7,11 @@
 <meta property="og:description" content="제곱한 열 하나를 보탠 뒤 같은 세 점에서 회귀 모델 다섯 가지를 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/curve.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/curve.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="직선을 그었더니 양 끝에서 크게 틀렸다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/curve.jpg"><meta name="twitter:image:alt" content="직선을 그었더니 양 끝에서 크게 틀렸다 · 이어드림 노트"><meta name="twitter:title" content="직선을 그었더니 양 끝에서 크게 틀렸다 · 이어드림 노트"><meta name="twitter:description" content="제곱한 열 하나를 보탠 뒤 같은 세 점에서 회귀 모델 다섯 가지를 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="curve">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -38,7 +38,7 @@
   </ul>
 </nav></details>
 
-<div class="prose"><p>입력 0, 1, 2가 차례로 들어오면 정답이 2, 3, 6입니다. 입력 4, 5, 6에는 18, 27, 38이 대응합니다. 건너뛴 3과, 아직 보지 못한 7과 8의 값은 얼마일까요?</p>
+<div class="prose"><p>모델의 평가 결과는 어떤 입력을 시험하느냐에 따라 달라집니다. 입력 0, 1, 2가 차례로 들어오면 정답이 2, 3, 6입니다. 입력 4, 5, 6에는 18, 27, 38이 대응합니다. 건너뛴 3과, 아직 보지 못한 7과 8의 값은 얼마일까요?</p>
 <p>이 문제는 일부러 <strong>입력의 제곱에 2를 더한 값</strong>으로 만들었습니다. 정답은 11, 51, 66입니다. 입력이 1만큼 늘어날 때마다 늘어나는 양은 일정하지 않습니다.</p>
 <h2 id="새-열을-만들기-전에-직선의-실수부터-재기">새 열을 만들기 전에 직선의 실수부터 재기</h2>
 <p>여섯 점에 직선을 맞추면 아래와 같은 예측값이 나옵니다. 반올림한 값이라 프로그램에서 계산한 결과와 끝자리는 다를 수 있습니다.</p>

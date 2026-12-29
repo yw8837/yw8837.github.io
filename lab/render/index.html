@@ -7,11 +7,11 @@
 <meta property="og:description" content="초기 화면만 보면 정상인 계산대가 있습니다. 화면을 처음 열었을 때와 한 번 클릭한 뒤를 각각 검사해 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/render.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/render.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="보이는 버튼이 정말 눌리는지 확인하는 법 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/render.jpg"><meta name="twitter:image:alt" content="보이는 버튼이 정말 눌리는지 확인하는 법 · 이어드림 노트"><meta name="twitter:title" content="보이는 버튼이 정말 눌리는지 확인하는 법 · 이어드림 노트"><meta name="twitter:description" content="초기 화면만 보면 정상인 계산대가 있습니다. 화면을 처음 열었을 때와 한 번 클릭한 뒤를 각각 검사해 봅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="render">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,7 +35,9 @@
   <ul>
     <li><a href="#계산이-맞는지-먼저-확인하기">계산이 맞는지 먼저 확인하기</a></li>
     <li><a href="#화면이-계산과-이어져-있는지-확인하기">화면이 계산과 이어져 있는지 확인하기</a></li>
+    <li><a href="#성공한-것처럼-보이는-화면-두-개">성공한 것처럼 보이는 화면 두 개</a></li>
     <li><a href="#첫-html을-누가-만들었을까">첫 HTML을 누가 만들었을까?</a></li>
+    <li><a href="#버튼이-보인-시각과-눌린-시각">버튼이 보인 시각과 눌린 시각</a></li>
   </ul>
 </nav></details>
 
@@ -80,11 +82,19 @@
 	</tbody>
 </table>
 <p>이제 <code>src.jsx</code>에서 추가 버튼이 <code>minus</code>를 보내도록 한 글자씩 고쳐 봅니다. 계산 함수의 검사만으로는 이 실수가 드러나지 않습니다. 화면에서 버튼을 눌러야 잡힙니다. 다시 <code>plus</code>로 돌려놓으세요.</p>
+<h2 id="성공한-것처럼-보이는-화면-두-개">성공한 것처럼 보이는 화면 두 개</h2>
+<details><summary>네 개를 담았다가 하나를 뺐습니다. 여전히 2,400원이면 검사를 통과시켜도 될까요?</summary>세 개와 네 개의 결제액이 같습니다. 빼기 전에는 ‘4개’, 누른 뒤에는 ‘3개’가 표시되는지도 함께 보세요. 버튼이 작동하지 않아도 금액 검사만 통과할 수 있습니다.</details>
+
+<details><summary>이름 칸을 비워도 제출할 수 없게 했다면 공백 세 칸도 시험해야 할까요?</summary>빈 문자열, 공백 세 칸, <code>&quot;  봄  &quot;</code> 세 가지를 넣습니다. 앞뒤 공백을 지우는 규칙이라면 앞의 두 입력에는 안내가 떠야 합니다. 마지막에는 ‘봄’ 한 건만 넘어가야 합니다. 화면의 문구와 제출 함수를 부른 횟수를 따로 확인하세요.</details>
+
 <h2 id="첫-html을-누가-만들었을까">첫 HTML을 누가 만들었을까?</h2>
-<p>이 실습은 브라우저가 스크립트를 실행한 뒤 화면을 그립니다. 서버에서 HTML을 미리 만들어 보내는 <strong>서버 사이드 렌더링(SSR)</strong> 화면은 코드가 내려오기 전에도 버튼 모양이 보일 수 있습니다. 기존 HTML에 브라우저 동작을 연결하는 과정이 하이드레이션입니다. 처음부터 보인다는 사실만으로 눌리는지 판단할 수 없습니다.</p>
+<p>이 실습은 브라우저가 스크립트를 실행한 뒤 화면을 그립니다. 서버에서 HTML을 미리 만들어 보내는 <strong class="compact">서버 사이드 렌더링</strong>(Server Side Rendering, SSR) 화면은 코드가 내려오기 전에도 버튼 모양이 보일 수 있습니다. 기존 HTML에 브라우저 동작을 연결하는 과정이 하이드레이션입니다. 처음부터 보인다는 사실만으로 눌리는지 판단할 수 없습니다.</p>
 <details><summary>개발 화면에서 됐는데 배포한 주소에서 흰 화면이라면?</summary>문서 자체가 열리는지, 자바스크립트와 CSS 파일 요청이 성공했는지 순서대로 확인합니다. 사이트가 하위 경로에 있으면 파일 주소의 시작점이 달라질 수 있습니다.</details>
 
 <p>이 예제는 <code>npm run build</code>로 <code>dist</code>를 만듭니다. 압축한 코드에는 실습 원본과 잠금 파일이 들어 있습니다. <a href="https://vite.dev/guide/build">Vite의 배포 경로</a> · <a href="https://react.dev/reference/react-dom/client/hydrateRoot">리액트가 기존 HTML에 동작을 잇는 방법</a></p>
+<h2 id="버튼이-보인-시각과-눌린-시각">버튼이 보인 시각과 눌린 시각</h2>
+<p>테스팅 도구 <a href="https://jestjs.io/docs/getting-started">Jest</a>에서 계산 함수의 반환값을 확인하는 검사와 실제 버튼에 클릭 이벤트를 보내는 검사는 서로 다른 질문에 답합니다. 예를 들어 ‘자세히’ 토글 버튼을 한 번 눌러 설명이 보이고, 다시 누르면 사라지는지 확인해 보세요.</p>
+<p><a href="https://testing-library.com/docs/queries/about/">Testing Library 문서에 나온 쿼리의 우선순위</a>를 따라갈 때는 버튼의 역할과 이름으로 먼저 찾습니다. 색이나 CSS 클래스가 바뀌어도 독자에게는 같은 버튼입니다. 성능을 잴 때도 버튼이 보인 시각과 눌러서 결과가 나온 시각을 따로 적어야 기다린 이유를 좁힐 수 있습니다.</p>
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
@@ -94,7 +104,9 @@
   <ul>
     <li><a href="#계산이-맞는지-먼저-확인하기">계산이 맞는지 먼저 확인하기</a></li>
     <li><a href="#화면이-계산과-이어져-있는지-확인하기">화면이 계산과 이어져 있는지 확인하기</a></li>
+    <li><a href="#성공한-것처럼-보이는-화면-두-개">성공한 것처럼 보이는 화면 두 개</a></li>
     <li><a href="#첫-html을-누가-만들었을까">첫 HTML을 누가 만들었을까?</a></li>
+    <li><a href="#버튼이-보인-시각과-눌린-시각">버튼이 보인 시각과 눌린 시각</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

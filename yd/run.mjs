@@ -52,7 +52,18 @@ function jsPrelude() {
     size += line.length + 1;
   };
   Object.assign(console, {log, info:log, warn:log, error:log});
-  self.finishExample = () => self.postMessage({state:'done', text:rows.join('\n')});
+  // A .then() can queue another callback after the outer async body returns.
+  // Allow microtasks to drain and give the worker time to report a rejected promise.
+  // Exercises with timers or pending I/O must still await their own work.
+  const rejectionGraceMs = 20;
+  const nextTask = self.setTimeout.bind(self);
+  self.finishExample = () => nextTask(() => {
+    self.postMessage({state:'done', text:rows.join('\n')});
+  }, rejectionGraceMs);
+  self.addEventListener('unhandledrejection', event => {
+    event.preventDefault();
+    self.postMessage({state:'error', text:String(event.reason)});
+  });
   self.postMessage({state:'ready'});
 }
 

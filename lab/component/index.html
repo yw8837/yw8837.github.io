@@ -7,11 +7,11 @@
 <meta property="og:description" content="화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/component.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/component.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/component.jpg"><meta name="twitter:image:alt" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트"><meta name="twitter:title" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트"><meta name="twitter:description" content="화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="component">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +30,19 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>리액트 화면에서 숫자 3의 출처 찾기</h1><p class="entry">화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
     <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
+    <li><a href="#화면에-숫자가-사라지는-두-가지-실수">화면에 숫자가 사라지는 두 가지 실수</a></li>
+    <li><a href="#주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</h2>
 <p><a href="/yd/bakery-kit.zip">빵집 실습 파일</a>의 <code>03-react/src.jsx</code>를 엽니다. 파일을 실행하지 않고도 읽을 수 있습니다. 메뉴 이름을 만드는 부분, 누르면 수량이 바뀌는 부분, 최종 금액을 보여 주는 부분을 구분해 보세요.</p>
-<p>리액트에서 화면 한 부분을 만드는 단위를 <strong class="compact">컴포넌트</strong>라고 합니다. 빵집에서는 상위 컴포넌트 <code>Counter</code>가 수량을 관리하고, <code>Summary</code>는 받은 수량을 보여 줍니다.</p>
+<p>리액트에서 화면 한 부분을 만드는 단위를 <strong class="compact">컴포넌트</strong>(component)라고 합니다. 빵집에서는 상위 컴포넌트 <code>Counter</code>가 수량을 관리하고, <code>Summary</code>는 받은 수량을 보여 줍니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> Summary({count}) {
 </span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> &lt;<span style="color:#7ee787">output</span>&gt;{count}개&lt;/<span style="color:#7ee787">output</span>&gt;;
 </span></span><span style="display:flex;"><span>}
@@ -57,6 +59,16 @@
 </span></span></code></pre></div><p>두 번 모두 2,400원이지만 개수가 바뀝니다. 위 코드는 JSX를 읽기 전 출력할 내용을 함수 하나로 확인한 것입니다.</p>
 <details><summary>화면 두 곳에 수량을 따로 저장하면?</summary>한쪽만 갱신해서 위에는 4개, 영수증에는 3개가 보일 수 있습니다. 두 화면이 함께 쓰는 수량을 상위 컴포넌트에 두고 아래로 건네면 한 번만 바꿔도 됩니다.</details>
 
+<h2 id="화면에-숫자가-사라지는-두-가지-실수">화면에 숫자가 사라지는 두 가지 실수</h2>
+<details><summary>수량이 3인데 영수증에 ‘count개’라고 찍힙니다. 무엇이 빠졌나요?</summary><code>&lt;output&gt;count개&lt;/output&gt;</code>에서는 count를 글자로 읽습니다. <code>&lt;output&gt;{count}개&lt;/output&gt;</code>처럼 중괄호로 감싸면 자바스크립트가 현재 값을 읽습니다.</details>
+
+<details><summary>중괄호를 넣었더니 ‘개’만 남았습니다. 값을 보내는 쪽에서 무엇을 볼까요?</summary><code>&lt;Summary qty={3} /&gt;</code>로 보내고 <code>function Summary({count})</code>로 받으면 이름이 어긋납니다. <code>&lt;Summary count={3} /&gt;</code>로 맞추고 3을 0으로도 바꿔 보세요. 글자가 사라진 자리와 ‘0개’는 구분돼야 합니다.</details>
+
+<h2 id="주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</h2>
+<p>상품 세 개를 목록으로 나열하고 둘째 상품에만 ‘품절’이라고 적는 부가 기능을 생각해 봅시다. jQuery로 화면을 직접 고친다면 바꿀 요소를 찾는 줄부터 읽게 됩니다. 리액트에서는 둘째 상품을 구별할 번호와 품절 상태가 어디에 있는지부터 찾습니다.</p>
+<p>리스트 표현에 상품 이름을 쓰더라도 항목을 구별할 <code>key</code>에는 상품 고유 번호가 낫습니다. 검색 폼(form)에서 ‘빵’을 골라 목록이 둘로 줄어도 번호는 그대로입니다. 글자를 회색으로 만드는 인라인 스타일만 바꿔서는 화면을 읽어 주는 도구에 품절 여부가 전달되지 않으니 글자로도 남겨 두세요.</p>
+<details><summary>맨 앞 상품을 지우면 품절 표시가 옮겨 간다면</summary>목록에서의 두 번째 자리와 상품 번호를 섞어 쓰지 않았는지 확인하세요. 번호가 7인 상품은 첫째 줄로 옮겨도 여전히 7번 상품입니다.</details>
+
 <p><a href="/lab/setupweb/">화면을 실제로 실행하는 순서</a> · <a href="https://react.dev/learn/passing-props-to-a-component">자식에게 props 전달하기</a></p>
 </div>
 
@@ -67,6 +79,8 @@
   <ul>
     <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
     <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
+    <li><a href="#화면에-숫자가-사라지는-두-가지-실수">화면에 숫자가 사라지는 두 가지 실수</a></li>
+    <li><a href="#주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

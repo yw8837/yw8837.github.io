@@ -7,11 +7,11 @@
 <meta property="og:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice11.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계와 서브쿼리 연습 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta name="twitter:image:alt" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:title" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?">
-<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice11">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-06-09"><span class="sr-only">기록일 </span>2026. 6. 9.</time></div>
 <h1>집계와 서브쿼리 연습</h1><p class="entry">주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-번도-주문하지-않은-손님까지-표에-남기기">한 번도 주문하지 않은 손님까지 표에 남기기</a></li>
     <li><a href="#목록이-필요한가-존재-여부만-필요한가">목록이 필요한가, 존재 여부만 필요한가</a></li>
+    <li><a href="#주문-수를-합칠-때-0인-회원도-평균에-들어갈까">주문 수를 합칠 때 0인 회원도 평균에 들어갈까</a></li>
   </ul>
 </nav></details>
 
@@ -68,6 +69,11 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>m.id;<span style="color:#6e7681">
 </span></span></span></code></pre></div><p>결과는 회원 3번입니다. 안쪽 질의가 바깥의 <code>m.id</code>를 가져다 쓰므로 <strong class="compact">상관 서브쿼리</strong>입니다. <code>SELECT 1</code>의 1은 주문 번호가 아닙니다. 여기서는 몇 번 주문했는지가 아니라 조건에 맞는 행이 있는지만 확인합니다.</p>
 <p><code>NOT</code>을 지우면 어떻게 될까요? 1번과 2번이 한 번씩 나옵니다. 두 번 주문했던 1번도 한 줄입니다. 첫 번째 쿼리에서 주문 수가 1 이상인 사람과 같은지 대조해 보세요.</p>
+<h2 id="주문-수를-합칠-때-0인-회원도-평균에-들어갈까">주문 수를 합칠 때 0인 회원도 평균에 들어갈까</h2>
+<p>세 회원의 주문 건수를 각각 2, 1, 0으로 구했다고 합시다. 이 열을 <code>n</code>이라고 하면 합 구하기는 <code>SUM(n)</code>, 평균은 <code>AVG(n)</code>, 가장 많은 건수와 가장 적은 건수는 <code>MAX(n)</code>과 <code>MIN(n)</code>입니다. 차례로 3, 1, 2, 0입니다.</p>
+<details><summary>마지막 0을 NULL로 바꿔 본다면</summary><code>AVG</code>는 <code>NULL</code>을 빼고 나눕니다. 분자가 여전히 3인데 분모는 2가 되어 평균이 1.5로 오릅니다. 주문을 한 번도 하지 않은 사람과 기록이 빠진 사람을 섞으면 이런 차이가 납니다.</details>
+
+<p><a href="https://www.sqlite.org/lang_aggfunc.html">SQLite 집계 함수에서 빈 값 처리하기</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>주문이 없는 회원의 주문 수는 어떻게 0으로 남길까요? 같은 행에서 두 종류의 COUNT를 비교해 보세요.</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -94,6 +100,7 @@
   <ul>
     <li><a href="#한-번도-주문하지-않은-손님까지-표에-남기기">한 번도 주문하지 않은 손님까지 표에 남기기</a></li>
     <li><a href="#목록이-필요한가-존재-여부만-필요한가">목록이 필요한가, 존재 여부만 필요한가</a></li>
+    <li><a href="#주문-수를-합칠-때-0인-회원도-평균에-들어갈까">주문 수를 합칠 때 0인 회원도 평균에 들어갈까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

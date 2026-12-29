@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="recursive">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,7 @@
   <ul>
     <li><a href="#하위-폴더를-가리키는-번호">하위 폴더를 가리키는 번호</a></li>
     <li><a href="#한-층까지만-보고-싶다면">한 층까지만 보고 싶다면</a></li>
+    <li><a href="#같은-폴더를-한-층-아래로-옮기기">같은 폴더를 한 층 아래로 옮기기</a></li>
   </ul>
 </nav></details>
 
@@ -58,6 +59,9 @@
 <p><code>w.depth &lt; 10</code>을 <code>w.depth &lt; 1</code>로 바꿔 보세요. 깊이 0인 자료함에서만 더 내려갈 수 있으므로 코드와 사진은 남고 연습은 보이지 않습니다. 위의 숫자 10은 예제가 끝없이 돌지 않도록 둔 상한입니다. 실제 자료에는 그보다 깊은 폴더가 있을 수 있습니다.</p>
 <details><summary>2번에서 시작해 4번으로 간 다음 다시 2번을 만나면?</summary>방문한 번호를 경로별로 기록하고 이미 나온 번호는 다시 들어가지 않게 합니다. UNION으로만 바꾸면 경로명이나 깊이가 달라져 같은 번호여도 서로 다른 행일 수 있습니다.</details>
 
+<h2 id="같은-폴더를-한-층-아래로-옮기기">같은 폴더를 한 층 아래로 옮기기</h2>
+<details><summary>사진 폴더의 상위 번호를 1에서 2로 바꾸면 경로와 깊이가 어떻게 달라질까요?</summary>위의 <code>(3, 1, '사진')</code>을 <code>(3, 2, '사진')</code>으로 바꾸고 실행해 보세요. <code>자료함/사진</code>이 <code>자료함/코드/사진</code>으로 바뀝니다. 자료함이 0층이므로 깊이는 1에서 2로 늘어납니다. 폴더 번호 3과 전체 네 줄은 그대로입니다.</details>
+
 <p><a href="https://www.sqlite.org/lang_with.html">SQLite의 재귀 쿼리</a>에는 시작점과 반복 단계가 따로 나옵니다. 다른 SQL 제품의 계층 조회 문법과 구분해서 읽으세요.</p>
 </div>
 
@@ -68,6 +72,7 @@
   <ul>
     <li><a href="#하위-폴더를-가리키는-번호">하위 폴더를 가리키는 번호</a></li>
     <li><a href="#한-층까지만-보고-싶다면">한 층까지만 보고 싶다면</a></li>
+    <li><a href="#같은-폴더를-한-층-아래로-옮기기">같은 폴더를 한 층 아래로 옮기기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

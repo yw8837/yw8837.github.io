@@ -7,11 +7,11 @@
 <meta property="og:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/async.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/async.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/async.jpg"><meta name="twitter:image:alt" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:title" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:48:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="async">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,16 +30,17 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-async">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>비동기 요청에서 늦게 도착한 응답 다루기</h1><p class="entry">검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
     <li><a href="#강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</a></li>
+    <li><a href="#등록한-사용자가-목록에서-안-보인다면">등록한 사용자가 목록에서 안 보인다면</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</h2>
-<p>사용자가 ‘강’을 입력하고 바로 ‘강남’을 입력했습니다. 첫 요청이 더 오래 걸리면 두 번째 결과를 화면에 그린 뒤 첫 결과가 도착합니다. 마지막으로 요청한 번호를 저장해 두면 오래된 응답을 걸러낼 수 있습니다.</p>
+<p>사용자가 ‘강’을 입력하고 바로 ‘강남’을 입력했습니다. 첫 답변을 받기 전에 다음 요청을 보내는 비동기 처리 방식입니다. 첫 요청이 더 오래 걸리면 두 번째 결과를 화면에 그린 뒤 첫 결과가 도착합니다. 마지막으로 요청한 번호를 저장해 두면 오래된 응답을 걸러낼 수 있습니다.</p>
 <p>실제 fetch에서는 응답의 ok를 확인한 다음 JSON을 읽습니다. HTTP 404도 응답 객체가 반환될 수 있으므로 catch만으로는 부족합니다. 로딩 중, 빈 결과, 실패를 별도 화면으로 준비하세요.</p>
 <h2 id="강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</h2>
 <p>검색어를 한 글자씩 바꿀 때마다 번호를 붙였습니다. 두 번째로 보낸 요청이 먼저 돌아옵니다. 화면에 남아야 할 마지막 검색어는 무엇일까요?</p>
@@ -53,6 +54,10 @@
 </span></span></code></pre></div><p>먼저 도착한 응답의 번호가 최신 번호와 일치하므로 강남만 출력됩니다. 응답 순서를 바꾸어도 같은지 확인하세요.</p>
 <details><summary>요청을 취소할 수 있으면 번호 확인도 필요할까요?</summary>취소 전에 이미 처리가 끝났거나 후처리가 남을 수 있습니다. 화면을 바꾸기 직전 최신 요청인지 다시 확인하면 안전합니다.</details>
 
+<h2 id="등록한-사용자가-목록에서-안-보인다면">등록한 사용자가 목록에서 안 보인다면</h2>
+<p>회원 등록 페이지에서 저장을 누른 직후 상세 페이지를 열려면, 서버가 돌려줄 새 회원 번호부터 기다려야 합니다. <code>async</code> 함수 안에서 <code>await</code>로 등록 요청의 응답을 기다리고, 성공 여부를 확인한 다음 본문을 데이터로 변환합니다. 그 번호로 다음 요청의 주소를 조합합니다.</p>
+<details><summary>등록과 조회를 Promise.all에 함께 넣어도 될까요?</summary>조회에 쓸 번호를 등록 응답이 정해 주므로 순서가 필요합니다. Postman에서 유저 등록과 목록 읽기를 따로 시험해 두 요청이 모두 성공했더라도 브라우저에서 보낸 순서까지 보장되지는 않습니다.</details>
+
 <hr>
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch 사용법</a> · <a href="/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></p>
 </div>
@@ -64,6 +69,7 @@
   <ul>
     <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
     <li><a href="#강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</a></li>
+    <li><a href="#등록한-사용자가-목록에서-안-보인다면">등록한 사용자가 목록에서 안 보인다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

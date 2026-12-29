@@ -7,11 +7,11 @@
 <meta property="og:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note1.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta name="twitter:image:alt" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:title" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.">
-<meta property="article:published_time" content="2026-05-26T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta property="article:published_time" content="2026-05-26T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="note1">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,15 +30,17 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step0">컴퓨터 기초</a> / 강의</span><time datetime="2026-05-26"><span class="sr-only">기록일 </span>2026. 5. 26.</time></div>
 <h1>인터넷에 주소를 입력한 뒤 일어나는 일</h1><p class="entry">브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#메뉴판을-눌렀는데-세-곳이-바뀌었다">메뉴판을 눌렀는데 세 곳이 바뀌었다</a></li>
     <li><a href="#html과-json을-눈으로-구별하기">HTML과 JSON을 눈으로 구별하기</a></li>
     <li><a href="#어느-주소로-무엇을-보낼지-정한다">어느 주소로 무엇을 보낼지 정한다</a></li>
     <li><a href="#검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</a></li>
-    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
     <li><a href="#화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</a></li>
+    <li><a href="#메뉴가-없어도-끝까지-그려-보기">메뉴가 없어도 끝까지 그려 보기</a></li>
+    <li><a href="#메뉴판을-바꾸는-사람과-계산하는-기계">메뉴판을 바꾸는 사람과 계산하는 기계</a></li>
+    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
   </ul>
 </nav></details>
 
@@ -90,10 +92,21 @@
 <p>화면과 서버를 만들 때 자주 쓰는 도구를 모아 둔 것이 라이브러리입니다. 전체 프로그램이 따라갈 흐름을 제공하고 필요한 곳에 내 코드를 연결하게 해 주는 도구는 흔히 프레임워크라고 부릅니다.</p>
 <h2 id="검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</h2>
 <p>검색 로봇은 링크를 따라 문서를 찾습니다. 페이지마다 내용을 잘 설명하는 제목을 붙이고, 그림 안에만 메뉴를 넣지 말고 이름과 가격을 글자로도 적어 보세요. 화면을 소리로 읽거나 단어를 찾는 독자에게도 도움이 됩니다. <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko">검색엔진 최적화(SEO) 기본 안내</a></p>
-<h2 id="가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</h2>
 <h2 id="화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</h2>
 <p>‘이 파일은 로컬에만 있습니다.’ 내 컴퓨터의 폴더에 저장했으니 다른 사람이 같은 이름의 폴더를 열어도 볼 수 없다는 뜻입니다. ‘링크가 있는 모든 사용자에게 공개됩니다.’ 주소가 다른 사람에게 전달돼도 볼 수 있다는 뜻입니다.</p>
 <p>이런 문구를 보고 <strong>어디에 저장되고 누가 볼 수 있는지</strong> 판단하는 일도 IT 리터러시입니다. 연습할 때는 실제 이름이 들어간 문서 대신 내용이 비어 있는 파일을 쓰세요.</p>
+<h2 id="메뉴가-없어도-끝까지-그려-보기">메뉴가 없어도 끝까지 그려 보기</h2>
+<p>종이에 ‘가게 선택 → 메뉴 요청 → 목록 표시’라고 적었습니다. 서버에서 빈 목록을 돌려주면 어떤 안내가 뜰까요? 화면의 흐름을 그린 그림을 <strong class="compact">순서도</strong> 또는 플로우차트라고 합니다. 갈림길에는 ‘메뉴가 있나?’처럼 답할 수 있는 질문을 씁니다.</p>
+<ul>
+<li>요청에 성공하고 메뉴가 있으면 이름과 가격을 보여 줍니다.</li>
+<li>요청에 성공했지만 메뉴가 없으면 ‘등록된 메뉴가 없습니다’라고 씁니다.</li>
+<li>요청에 실패하면 ‘다시 시도’ 버튼을 보여 줍니다.</li>
+</ul>
+<p>영업 중인 가게도 메뉴를 한 건도 등록하지 않았을 수 있습니다. 문을 닫았다고 알리려면 영업 여부를 알려 주는 값이 따로 필요합니다.</p>
+<h2 id="메뉴판을-바꾸는-사람과-계산하는-기계">메뉴판을 바꾸는 사람과 계산하는 기계</h2>
+<p>식당에서 가격을 바꾸려면 새 금액을 어디에 적어야 할까요? 내 브라우저에서 ‘800원’을 ‘900원’으로 고쳐 봐도 다른 손님의 메뉴판에는 800원으로 남아 있습니다. 이 웹 서비스가 가격을 어디에 저장하고 어느 순간에 읽는지부터 찾아야 합니다.</p>
+<p>가격을 읽고 수량을 곱하는 규칙은 파이썬 같은 프로그래밍 언어로 쓸 수 있습니다. 가령 <code>800 * 3</code>입니다. 컴퓨터의 중앙 처리 장치(CPU)가 직접 실행하는 명령을 기계어라고 합니다. 파이썬에서는 중간에 파이썬 실행기가 끼어 우리가 적은 식을 처리합니다.</p>
+<h2 id="가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</h2>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>브라우저가 식당 목록을 요청했습니다. 서버는 두 곳의 이름을 보냈는데 화면에는 첫 식당만 보입니다. 어느 쪽을 먼저 볼까요?</p>
   <details><summary>결과와 풀이</summary><p>응답에 두 곳이 모두 있으니 화면에 그릴 때 목록을 한 곳으로 줄였는지 먼저 확인합니다. 응답은 서버가 돌려준 값이고 화면은 그 값을 표시한 결과입니다.</p>
@@ -115,8 +128,10 @@
     <li><a href="#html과-json을-눈으로-구별하기">HTML과 JSON을 눈으로 구별하기</a></li>
     <li><a href="#어느-주소로-무엇을-보낼지-정한다">어느 주소로 무엇을 보낼지 정한다</a></li>
     <li><a href="#검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</a></li>
-    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
     <li><a href="#화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</a></li>
+    <li><a href="#메뉴가-없어도-끝까지-그려-보기">메뉴가 없어도 끝까지 그려 보기</a></li>
+    <li><a href="#메뉴판을-바꾸는-사람과-계산하는-기계">메뉴판을 바꾸는 사람과 계산하는 기계</a></li>
+    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

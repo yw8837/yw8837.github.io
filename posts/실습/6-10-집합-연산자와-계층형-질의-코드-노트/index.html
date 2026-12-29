@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="practice12">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +30,13 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-06-10"><span class="sr-only">기록일 </span>2026. 6. 10.</time></div>
 <h1>집합과 계층형 질의 연습</h1><p class="entry">같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#번호가-같으면-같은-행일까">번호가 같으면 같은 행일까</a></li>
     <li><a href="#발송-목록에만-있는-주문-찾기">발송 목록에만 있는 주문 찾기</a></li>
     <li><a href="#같은-자료로-다른-질문-한-가지-더">같은 자료로 다른 질문 한 가지 더</a></li>
+    <li><a href="#상자-안의-상자도-한-번에-찾을-수-있을까">상자 안의 상자도 한 번에 찾을 수 있을까</a></li>
   </ul>
 </nav></details>
 
@@ -75,6 +76,11 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
 </span></span></span></code></pre></div><p>출력은 <code>102 | 2</code>입니다. 마지막 행의 번호를 102로 바꾸면 같은 발송 기록이 하나 더 생깁니다. 이때 처리 기록 수와 서로 다른 상태 수를 비교하려면 <code>COUNT(DISTINCT state)</code>도 옆에 붙여 보세요.</p>
+<h2 id="상자-안의-상자도-한-번에-찾을-수-있을까">상자 안의 상자도 한 번에 찾을 수 있을까</h2>
+<p>이번에는 발송할 상자에 번호를 붙이고 큰 상자 안에 어느 상자를 담았는지 찾아봅니다. 101번 안에 102번이, 102번 안에 103번이 있습니다. 종이에 세 번호를 그리고 각 번호 옆에 바깥 상자의 번호를 적어 보세요.</p>
+<details><summary>101번 안쪽을 한 단계만 조회해도 103번이 나올까요?</summary>첫 단계에서 바깥 상자가 101번인 행은 102번뿐입니다. 그 결과의 102번을 다음 단계에서 바깥 상자로 써야 103번도 찾습니다. 앞에서 구한 번호를 다시 쓰는 것이 재귀입니다.</details>
+
+<p><a href="/lab/recursive/">폴더를 펼치는 SQL</a>에서 같은 관계를 확인해 보세요. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Hierarchical-Queries.html">Oracle의 계층형 질의</a>에서는 <code>START WITH</code>와 <code>CONNECT BY</code>를, <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/recursive-common-table-expression-transact-sql">SQL Server의 재귀 쿼리</a>에서는 처음 행을 얻는 부분과 반복해서 붙이는 부분을 짚습니다. 첫 줄의 문법은 이곳의 SQLite 예제와 다릅니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>같은 주문이 접수 상태와 발송 상태로 한 번씩 남았습니다. UNION으로 합치면 두 상태 중 하나가 사라질까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -100,6 +106,7 @@
     <li><a href="#번호가-같으면-같은-행일까">번호가 같으면 같은 행일까</a></li>
     <li><a href="#발송-목록에만-있는-주문-찾기">발송 목록에만 있는 주문 찾기</a></li>
     <li><a href="#같은-자료로-다른-질문-한-가지-더">같은 자료로 다른 질문 한 가지 더</a></li>
+    <li><a href="#상자-안의-상자도-한-번에-찾을-수-있을까">상자 안의 상자도 한 번에 찾을 수 있을까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

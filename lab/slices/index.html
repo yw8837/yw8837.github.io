@@ -7,11 +7,11 @@
 <meta property="og:description" content="주문 여섯 건에 번호를 붙이고, 번호 한 개와 범위 한 개로 꺼낸 결과를 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/slices.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/slices.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="목록에서 세 번째 것부터 두 개만 꺼내려면 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/slices.jpg"><meta name="twitter:image:alt" content="목록에서 세 번째 것부터 두 개만 꺼내려면 · 이어드림 노트"><meta name="twitter:title" content="목록에서 세 번째 것부터 두 개만 꺼내려면 · 이어드림 노트"><meta name="twitter:description" content="주문 여섯 건에 번호를 붙이고, 번호 한 개와 범위 한 개로 꺼낸 결과를 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T03:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="slices">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +35,8 @@
   <ul>
     <li><a href="#물건의-번호와-가위질할-자리를-따로-그리기">물건의 번호와 가위질할 자리를 따로 그리기</a></li>
     <li><a href="#상자에서-정말-빼려면">상자에서 정말 빼려면</a></li>
+    <li><a href="#상자-수를-그대로-두고-물건-바꾸기">상자 수를 그대로 두고 물건 바꾸기</a></li>
+    <li><a href="#귤-하나와-귤을-담은-목록">귤 하나와 귤을 담은 목록</a></li>
   </ul>
 </nav></details>
 
@@ -101,6 +103,17 @@
 </span></span><span style="display:flex;"><span>print(other)
 </span></span><span style="display:flex;"><span>print(len(order) <span style="color:#ff7b72;font-weight:bold">+</span> len(other))
 </span></span></code></pre></div><p>원래 상자의 빵과 밤이 빈자리로 당겨집니다. 마지막에 6이 찍히면 개수는 맞습니다. 같은 품목이 여러 번 담긴 주문이라면 원래 목록과 두 상자의 <strong class="compact">품목별 개수</strong>도 비교해야 합니다.</p>
+<h2 id="상자-수를-그대로-두고-물건-바꾸기">상자 수를 그대로 두고 물건 바꾸기</h2>
+<p>첫 예제의 <code>items</code>는 여섯 칸입니다. <code>print(items[2])</code> 바로 앞에 <code>items[2] = &quot;차&quot;</code>를 끼워 넣고 다시 실행하세요.</p>
+<details><summary>어느 칸이 달라졌을까요?</summary>세 번째 칸의 귤이 차로 바뀝니다. 번호는 0부터 시작하므로 앞의 우유와 차는 그대로입니다. <code>print(items[2:4])</code>에는 차와 물이 나옵니다.</details>
+
+<details><summary>‘차가 있다’와 ‘차가 두 개다’를 어떻게 구별할까요?</summary><code>print(&quot;차&quot; in items)</code>는 <code>True</code>, <code>print(items.count(&quot;차&quot;))</code>는 <code>2</code>를 보여 줍니다. <code>len(items)</code>는 여전히 6입니다. 한 칸을 바꾼 것과 한 칸을 더한 것은 이렇게 구분할 수 있습니다.</details>
+
+<h2 id="귤-하나와-귤을-담은-목록">귤 하나와 귤을 담은 목록</h2>
+<p>문자열, 리스트, 튜플처럼 원소에 순서가 있는 자료형을 <strong class="compact">시퀀스</strong>라고 합니다. <code>len(order)</code>는 항목 수를 세고, <code>&quot;물&quot; in order</code>는 ‘물’이 하나라도 있는지 확인합니다.</p>
+<p>두 번째 예제로 돌아가세요. <code>del order[2:4]</code> 바로 위에 <code>print(order[2], order[2:3])</code>을 한 줄 넣고, 바로 아래에도 같은 줄을 넣으세요. 두 줄의 결과가 어떻게 다를까요?</p>
+<details><summary>세 번째 값만 추출하는 두 표현의 차이</summary>삭제 전에는 <code>귤 ['귤']</code>, 삭제 후에는 <code>빵 ['빵']</code>이 나옵니다. 귤과 물을 꺼내자 빵이 세 번째로 옮겨 왔습니다. <code>order[2]</code>는 품목 이름 한 개를, <code>order[2:3]</code>은 그 이름을 담은 리스트를 돌려줍니다. 빈 목록에서 첫 표현은 <code>IndexError</code>를 내고 두 번째는 빈 리스트 <code>[]</code>를 돌려줍니다.</details>
+
 <p><a href="/lab/strings/">문자열에서도 같은 규칙 써 보기</a> · <a href="https://docs.python.org/ko/3/tutorial/introduction.html#lists">파이썬 자습서의 목록 예제</a></p>
 </div>
 
@@ -111,6 +124,8 @@
   <ul>
     <li><a href="#물건의-번호와-가위질할-자리를-따로-그리기">물건의 번호와 가위질할 자리를 따로 그리기</a></li>
     <li><a href="#상자에서-정말-빼려면">상자에서 정말 빼려면</a></li>
+    <li><a href="#상자-수를-그대로-두고-물건-바꾸기">상자 수를 그대로 두고 물건 바꾸기</a></li>
+    <li><a href="#귤-하나와-귤을-담은-목록">귤 하나와 귤을 담은 목록</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

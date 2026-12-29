@@ -7,11 +7,11 @@
 <meta property="og:description" content="버튼을 눌렀는데 숫자가 두 칸씩 오르면 이벤트 등록 위치를 확인하세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/dom.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/dom.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="클릭 한 번에 결과가 두 번 바뀌는 이유 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/dom.jpg"><meta name="twitter:image:alt" content="클릭 한 번에 결과가 두 번 바뀌는 이유 · 이어드림 노트"><meta name="twitter:title" content="클릭 한 번에 결과가 두 번 바뀌는 이유 · 이어드림 노트"><meta name="twitter:description" content="버튼을 눌렀는데 숫자가 두 칸씩 오르면 이벤트 등록 위치를 확인하세요.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="dom">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-js">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>클릭 한 번에 결과가 두 번 바뀌는 이유</h1><p class="entry">버튼을 눌렀는데 숫자가 두 칸씩 오르면 이벤트 등록 위치를 확인하세요.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#입력과-화면-그리기-분리하기">입력과 화면 그리기 분리하기</a></li>
     <li><a href="#한-번-눌러도-두-함수가-일을-한다">한 번 눌러도 두 함수가 일을 한다</a></li>
+    <li><a href="#버튼을-한-번-눌렀는데-불이-그대로라면">버튼을 한 번 눌렀는데 불이 그대로라면</a></li>
+    <li><a href="#마우스-없이도-같은-메뉴를-열-수-있을까">마우스 없이도 같은 메뉴를 열 수 있을까</a></li>
   </ul>
 </nav></details>
 
@@ -52,6 +54,15 @@
 </span></span></code></pre></div><p>두 함수가 각각 한 번 실행됩니다. 배열에서 하나를 빼고 다시 실행해 보세요. 실제 DOM에서 같은 함수 객체를 같은 조건으로 중복 등록하면 하나만 등록됩니다.</p>
 <details><summary>클릭 가능한 div 대신 button을 쓰는 이유는?</summary>키보드로 초점을 옮기고 Enter나 Space로 실행하는 기본 동작이 제공됩니다. 버튼에 의미 있는 이름도 붙이세요.</details>
 
+<h2 id="버튼을-한-번-눌렀는데-불이-그대로라면">버튼을 한 번 눌렀는데 불이 그대로라면</h2>
+<details><summary>클릭을 처리하는 함수 둘이 모두 전등 상태를 뒤집으면 어떻게 될까요?</summary>위 코드에서 <code>let count = 0</code>을 <code>let on = false</code>로 바꾸세요. 두 곳의 <code>count++</code>를 모두 <code>on = !on</code>으로, 마지막 출력도 <code>console.log(on)</code>으로 바꿉니다. 한 번 켜졌다가 곧바로 꺼져 결과는 <code>false</code>입니다. 함수를 한 개만 남긴 뒤 다시 실행하면 <code>true</code>가 됩니다.</details>
+
+<details><summary>자동차 두 대가 동시에 출발하는데 하나만 두 칸씩 움직입니다. 어디를 확인할까요?</summary>출발선에서 한 번만 이동시키고 각 차의 위치를 적습니다. 빠른 차가 한 칸씩 두 번 움직이는지, 한 번에 두 칸 움직이는지 구별하세요. 전자라면 같은 차를 움직이는 함수가 몇 번 호출되는지, 후자라면 거리 계산식을 봅니다.</details>
+
+<h2 id="마우스-없이도-같은-메뉴를-열-수-있을까">마우스 없이도 같은 메뉴를 열 수 있을까</h2>
+<p>메뉴를 여는 버튼에 달아 둔 <code>click</code> 이벤트 핸들러는 클릭이 들어왔을 때 실행할 함수입니다. 버튼에 키보드로 초점을 옮겨 Enter를 눌러 보세요. 마우스와 키보드로 각각 한 번 눌러 메뉴가 한 번씩 열리고 닫혀야 합니다.</p>
+<details><summary>체크박스 옆의 글자를 눌렀을 때 값이 되돌아온다면</summary>이름표와 체크박스가 연결되어 있으면 글자를 누르는 것만으로도 선택 상태가 바뀝니다. 글자에 별도 함수를 달아 상태를 또 뒤집지는 않았는지 확인하세요. 현재 상태 하나만 필요하면 체크박스의 <code>change</code>에서 <code>checked</code>를 읽어 보세요.</details>
+
 <hr>
 <p><a href="https://developer.mozilla.org/ko/docs/Learn_web_development">MDN 웹 개발 학습</a> · <a href="/lab/bubbles/">‘담기’를 한 번 눌렀는데 수량이 2가 됐다</a></p>
 </div>
@@ -63,6 +74,8 @@
   <ul>
     <li><a href="#입력과-화면-그리기-분리하기">입력과 화면 그리기 분리하기</a></li>
     <li><a href="#한-번-눌러도-두-함수가-일을-한다">한 번 눌러도 두 함수가 일을 한다</a></li>
+    <li><a href="#버튼을-한-번-눌렀는데-불이-그대로라면">버튼을 한 번 눌렀는데 불이 그대로라면</a></li>
+    <li><a href="#마우스-없이도-같은-메뉴를-열-수-있을까">마우스 없이도 같은 메뉴를 열 수 있을까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

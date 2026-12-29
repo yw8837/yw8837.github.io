@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 02:48:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EA%B5%B0%EC%A7%91/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -18,7 +18,7 @@
 				<link>https://yw8837.github.io/lab/cluster/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/cluster/</guid>
-				<description>&lt;h2 id=&#34;가장-가까운-중심을-고르고-다시-평균-내기&#34;&gt;가장 가까운 중심을 고르고 다시 평균 내기&lt;/h2&gt;&#xA;&lt;p&gt;아침에 탄 비율이 10%, 20%, 75%, 85%인 가상 역 네 곳이 있습니다. 시작 중심을 0과 100으로 놓고 각각 가까운 쪽에 보냅니다.&lt;/p&gt;&#xA;&lt;p&gt;K-means는 배정된 좌표들의 평균으로 중심을 다시 정합니다. 아래 코드는 한 번의 갱신입니다. 실제로는 중심의 변화가 작아질 때까지 반복하며 처음 잡은 중심에 따라 결과가 달라질 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;중심-두-개를-한-번만-옮겨-보기&#34;&gt;중심 두 개를 한 번만 옮겨 보기&lt;/h2&gt;&#xA;&lt;p&gt;아침 승차 비율이 20인 역은 100보다 0에 가깝습니다. 나머지 세 역에도 같은 규칙을 적용합니다. 같은 편이 된 역의 평균을 새 중심으로 정합니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;가장-가까운-중심을-고르고-다시-평균-내기&#34;&gt;가장 가까운 중심을 고르고 다시 평균 내기&lt;/h2&gt;&#xA;&lt;p&gt;아침에 탄 비율이 10%, 20%, 75%, 85%인 가상 역 네 곳이 있습니다. 시작 중심을 0과 100으로 놓고 각각 가까운 쪽에 보냅니다.&lt;/p&gt;&#xA;&lt;p&gt;K-means는 배정된 좌표들의 평균으로 중심을 다시 정합니다. 파이썬의 scikit-learn 예제에서 만나는 이름은 KMeans입니다. 아래 코드는 한 번의 갱신입니다. 실제로는 중심의 변화가 작아질 때까지 반복하며 처음 잡은 중심에 따라 결과가 달라질 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;중심-두-개를-한-번만-옮겨-보기&#34;&gt;중심 두 개를 한 번만 옮겨 보기&lt;/h2&gt;&#xA;&lt;p&gt;아침 승차 비율이 20인 역은 100보다 0에 가깝습니다. 나머지 세 역에도 같은 규칙을 적용합니다. 같은 편이 된 역의 평균을 새 중심으로 정합니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>두 무리의 한가운데 놓인 점은 누구 편일까?</title>

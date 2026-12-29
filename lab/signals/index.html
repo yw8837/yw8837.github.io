@@ -7,11 +7,11 @@
 <meta property="og:description" content="모두 앞면일 때만 경보를 울리면 멀쩡한 동전에 경보가 울릴 일은 줄어듭니다. 그 대신 앞면이 잘 나오는 동전도 자주 통과합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/signals.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/signals.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="동전 여섯 번으로 정한 경보가 놓치는 것 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/signals.jpg"><meta name="twitter:image:alt" content="동전 여섯 번으로 정한 경보가 놓치는 것 · 이어드림 노트"><meta name="twitter:title" content="동전 여섯 번으로 정한 경보가 놓치는 것 · 이어드림 노트"><meta name="twitter:description" content="모두 앞면일 때만 경보를 울리면 멀쩡한 동전에 경보가 울릴 일은 줄어듭니다. 그 대신 앞면이 잘 나오는 동전도 자주 통과합니다.">
-<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="signals">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,6 +36,7 @@
     <li><a href="#동전을-던지기-전에-정할-일">동전을 던지기 전에 정할 일</a></li>
     <li><a href="#64가지-가운데-몇-가지인가">64가지 가운데 몇 가지인가</a></li>
     <li><a href="#5라는-약속">5%라는 약속</a></li>
+    <li><a href="#경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</a></li>
   </ul>
 </nav></details>
 
@@ -85,6 +86,9 @@
 <p>공정한 동전에서 잘못 울리는 확률을 5% 이하로 정했다면 그 5%가 <strong class="compact">유의수준</strong>입니다. 여섯 번 중 다섯 번 이상이라는 규칙은 그 약속을 넘습니다. 모두 앞면일 때만 울리면 약속을 지키지만 앞면 확률이 0.8인 동전도 열 번 중 일곱 번꼴로 놓칩니다.</p>
 <details><summary>앞면이 5번 나왔습니다. 시작할 때는 어느 쪽으로 치우쳤는지 몰랐다면?</summary>앞면이 많은 쪽만 검사하기로 했던 이유가 사라집니다. 양쪽 치우침을 모두 찾으려 했다면 뒷면이 많이 나온 결과도 극단에 넣고 확률을 다시 계산해야 합니다. 데이터를 본 뒤 유리한 방향을 고르면 처음 정한 오류율을 지키기 어렵습니다.</details>
 
+<h2 id="경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</h2>
+<p>이 가설검정의 출발점은 ‘동전이 공정하다’입니다. 오류의 종류를 구별하려면 실제 동전과 우리가 내린 판단을 나눠 적어야 합니다.</p>
+<p>공정한 동전에 경보가 울리면 제1종 오류입니다. 앞면 쪽으로 기운 동전을 검사했는데 경보가 없으면 제2종 오류입니다. 기준을 여섯 번에서 다섯 번 이상으로 낮추면 첫 번째 실수는 늘고 두 번째는 줄어듭니다. 동전을 더 던지는 방법과 경보 기준을 바꾸는 방법은 서로 다른 실험입니다.</p>
 <p><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">동전 다섯 번의 모든 순서 세기</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html">이항검정의 세 가지 방향</a></p>
 </div>
 
@@ -96,6 +100,7 @@
     <li><a href="#동전을-던지기-전에-정할-일">동전을 던지기 전에 정할 일</a></li>
     <li><a href="#64가지-가운데-몇-가지인가">64가지 가운데 몇 가지인가</a></li>
     <li><a href="#5라는-약속">5%라는 약속</a></li>
+    <li><a href="#경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
 </head><body data-key="binding">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +30,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-js">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>함수를 꺼내자 컵의 이름이 사라졌다</h1><p class="entry">같은 함수를 빨간 컵과 파란 컵에 붙여 봅니다. 함수가 어떤 물건을 보고 있는지는 호출하는 한 줄에서 드러납니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#괄호-왼쪽부터-읽기">괄호 왼쪽부터 읽기</a></li>
     <li><a href="#나중에-불러도-같은-컵을-보게-하기">나중에 불러도 같은 컵을 보게 하기</a></li>
+    <li><a href="#함수-이름만-옮긴-경우와-대상을-정해-둔-경우">함수 이름만 옮긴 경우와 대상을 정해 둔 경우</a></li>
   </ul>
 </nav></details>
 
@@ -65,6 +66,11 @@
 <details><summary>처음 색을 기억하려면?</summary>색이 바뀌기 전에 <code>const before = cup.color</code>라고 별도로 보관합니다. 이 예제의 색은 문자열입니다. 객체 안의 또 다른 객체를 보관하면 참조를 공유할 수 있습니다.</details>
 
 <p>화살표 함수는 호출한 객체에 따라 자신만의 <code>this</code>를 새로 정하지 않습니다. 위에서는 <code>cup.read()</code>라고 대상을 직접 적었습니다. <a href="https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/this">메서드와 this</a>에서 호출 방식별 예를 살펴볼 수 있습니다.</p>
+<h2 id="함수-이름만-옮긴-경우와-대상을-정해-둔-경우">함수 이름만 옮긴 경우와 대상을 정해 둔 경우</h2>
+<details><summary>빨강에서 꺼낸 함수를 파랑에 붙이면 어느 색을 읽을까요?</summary>첫 예제의 마지막에 <code>blue.read = red.read</code>와 <code>console.log(blue.read())</code>를 한 줄씩 보태세요. 결과는 ‘파랑’입니다. 어느 컵에서 함수를 꺼냈는지보다 지금 괄호 앞의 점 왼쪽에 무엇이 있는지가 중요합니다.</details>
+
+<details><summary>처음에 묶은 함수를 두 번 부르면 처음 색만 두 번 나올까요?</summary>두 번째 예제에서 <code>bound()</code>는 색이 바뀌기 전에 ‘빨강’, 바뀐 뒤에 ‘초록’을 돌려줍니다. <code>bind</code>가 고정한 대상은 컵입니다. <code>console.log(bound().repeat(2))</code>를 맨 아래 붙이면 현재 색을 두 번 이어 쓴 ‘초록초록’이 나옵니다.</details>
+
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
@@ -74,6 +80,7 @@
   <ul>
     <li><a href="#괄호-왼쪽부터-읽기">괄호 왼쪽부터 읽기</a></li>
     <li><a href="#나중에-불러도-같은-컵을-보게-하기">나중에 불러도 같은 컵을 보게 하기</a></li>
+    <li><a href="#함수-이름만-옮긴-경우와-대상을-정해-둔-경우">함수 이름만 옮긴 경우와 대상을 정해 둔 경우</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
