@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice1.jpg"><meta name="twitter:title" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트"><meta name="twitter:description" content="현재 위치를 확인하고 파일을 옮긴 뒤 목록에서 다시 찾아보세요.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice1">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,7 +25,7 @@
 <div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#0-시작-전-준비--vs-code-설치와-개발환경-셋업">0. 시작 전 준비 · VS Code 설치와 개발환경 셋업</a></li>
         <li><a href="#시작-전에--경로path가-뭔지-딱-한-번만-짚고-가자">시작 전에 · 경로(Path)가 뭔지 딱 한 번만 짚고 가자</a></li>
@@ -50,6 +50,15 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>파일이 사라졌다면 가장 먼저 어떤 명령을 쓸까요?</summary>pwd로 지금 있는 폴더부터 확인하세요. 그런 다음 ls -a로 숨김 파일까지 봅니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>현재 폴더가 /study/code이고 읽으려는 파일은 /study/data/a.csv입니다. 현재 위치에서 출발하는 경로를 적어 보세요.</p>
+  <details><summary>결과와 풀이</summary><p>위로 한 단계 올라가 data 폴더에 들어가므로 ../data/a.csv가 됩니다. 리눅스에서 pwd로 위치를 확인한 뒤 ls ../data로 파일 목록을 볼 수 있습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　현재 위치가 /study라면 같은 파일로 가는 상대 경로에서 어느 부분을 뺄까요?</p>
+</section>
+
 
 <p>명령을 실행하기 전에 지금 어느 폴더에 있는지 살펴보세요. 같은 파일 이름을 적어도 위치에 따라 결과가 달라집니다.</p>
 <blockquote>
@@ -498,7 +507,7 @@ Ctrl+F 로 문서 내 검색하는 것과 같은 역할입니다.</p>
 <h3 id="12--왕초보를-위한-터미널-꿀팁-4가지">12. 🎁 왕초보를 위한 터미널 꿀팁 4가지</h3>
 <p>명령어를 일일이 치다 보면 오타도 나고 지치죠? 이 4가지만 손에 익히면 훨씬 편해집니다.</p>
 <p><strong>① <code>Tab</code> 키 · 자동 완성 마법 🪄</strong></p>
-<p>파일·폴더 이름의 앞 1~2글자만 치고 <code>Tab</code> 을 누르면 리눅스가 나머지를 자동으로 완성해 줍니다.<br>
+<p>파일·폴더 이름의 앞 1–2글자만 치고 <code>Tab</code> 을 누르면 리눅스가 나머지를 자동으로 완성해 줍니다.<br>
 이름이 길어서 오타 걱정이 될 때 최고의 친구입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ cd 05<span style="color:#ff7b72;font-weight:bold">[</span>Tab<span style="color:#ff7b72;font-weight:bold">]</span> → cd <span style="color:#a5d6ff">0528</span>  <span style="color:#8b949e;font-style:italic"># 자동 완성!</span>
 </span></span></code></pre></div><p><strong>② <code>↑</code> <code>↓</code> 방향키 · 이전 명령어 불러오기 ⏪</strong></p>
@@ -694,9 +703,7 @@ Ctrl+F 로 문서 내 검색하는 것과 같은 역할입니다.</p>
 </blockquote>
 <hr>
 <h3 id="마무리">마무리</h3>
-<p>검은 화면에 흰 글씨만 있어서 처음엔 외계어처럼 느껴지지만, <strong>환경설정(VS Code·PATH·Git Bash)</strong> 만 한 번 잡아두고 자주 쓰는 명령어 몇 개와 <code>Tab</code> 키·<code>Ctrl + L</code> 꿀팁만 손에 익으면 마우스보다 훨씬 빠르고 편해집니다.</p>
-<p>오늘 배운 명령어들을 바탕으로 내 컴퓨터에서 차근차근 직접 쳐보면서 연습해 보세요. 백 번 읽는 것보다 한 번 직접 쳐보는 게 훨씬 빠릅니다! 💪</p>
-<hr>
+<p>지금 있는 폴더와 파일이 있는 폴더를 그려 보세요. 현재 위치를 확인하고 목록을 읽은 다음 원하는 파일로 가는 상대 경로를 적습니다. 길을 잃으면 다시 현재 위치부터 확인하세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">5/27 핵심 운영체제와 리눅스 기초</a> — 리눅스 학습 전 배경 개념</li>
@@ -707,7 +714,7 @@ Ctrl+F 로 문서 내 검색하는 것과 같은 역할입니다.</p>
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">← 이전 글<strong>운영체제와 리눅스가 맡는 일</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">다음 글 →<strong>네트워크에서 주소와 응답 구분하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#0-시작-전-준비--vs-code-설치와-개발환경-셋업">0. 시작 전 준비 · VS Code 설치와 개발환경 셋업</a></li>
         <li><a href="#시작-전에--경로path가-뭔지-딱-한-번만-짚고-가자">시작 전에 · 경로(Path)가 뭔지 딱 한 번만 짚고 가자</a></li>

@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta name="twitter:title" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta name="twitter:description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice20">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -21,10 +21,11 @@
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step3">데이터 분석과 통계</a> / 실습</div>
 <h1>검정 방법을 고르고 결과 읽기</h1><p class="entry">같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.</p>
-<div class="tools"><span>약 16분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 17분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a></li>
     <li><a href="#g--통계분석-실습--취업hr마케팅-종합문제집">G · 통계분석 실습 · 취업/HR/마케팅 종합문제집</a>
       <ul>
@@ -39,7 +40,7 @@
         <li><a href="#08--종합문제--다중회귀--anova--피어슨-상관">08 · 종합문제 · 다중회귀 + ANOVA + 피어슨 상관</a></li>
       </ul>
     </li>
-    <li><a href="#h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6~10회</a>
+    <li><a href="#h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6–10회</a>
       <ul>
         <li><a href="#09--6회--anderson-정규성--다중회귀">09 · 6회 · Anderson 정규성 / 다중회귀</a></li>
         <li><a href="#10--7회--대응-t--로지스틱오즈비잔차이탈도오분류율">10 · 7회 · 대응 t / 로지스틱(오즈비·잔차이탈도·오분류율)</a></li>
@@ -63,9 +64,21 @@
 </nav></details>
 <div class="prose"><details><summary>같은 학생의 수업 전후 점수를 비교한다면요?</summary>학생 번호로 짝을 맞추고 차이값의 분포를 확인하세요. 가정이 맞으면 대응표본 t검정을 검토할 수 있습니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>두 학생의 연습 전후 점수입니다. 기록 순서가 바뀌었습니다. 누가 몇 점 올랐는지 어떻게 짝을 지을까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>before <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;A&#34;</span>: <span style="color:#a5d6ff">40</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>: <span style="color:#a5d6ff">70</span>}
+</span></span><span style="display:flex;"><span>after <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;B&#34;</span>: <span style="color:#a5d6ff">75</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>: <span style="color:#a5d6ff">52</span>}
+</span></span><span style="display:flex;"><span>print([after[k] <span style="color:#ff7b72;font-weight:bold">-</span> before[k] <span style="color:#ff7b72">for</span> k <span style="color:#ff7b72;font-weight:bold">in</span> before])</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">[12, 5]</code></pre><p>이름표로 같은 학생을 찾아 연습 후 점수에서 연습 전 점수를 뺍니다. 두 사람의 변화량을 계산했을 뿐, 연습 효과가 입증됐다는 뜻은 아닙니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　연습 후 기록에 B가 빠졌다면 0점으로 채우지 말고 어떤 학생의 변화량을 계산할 수 없는지 적으세요.</p>
+</section>
+
+
 <blockquote>
 <p><strong>코드 출처 안내.</strong> 아래 코드는 강사 배포 노트북 <strong><code>통계분석_실습_강의용.ipynb</code></strong>(정답+핵심정리 포함본), <strong><code>작업형_제3유형/{6~10}회/{N}_lecture.ipynb</code></strong>(기출 풀이), <strong><code>titanic/titanic_pandas_answers.ipynb</code></strong>(정답본)에서 <strong>그대로</strong> 가져왔다. 원본 코드는 변경하지 않았고, 누락 import 등 최소 보완만 <code># 보완:</code> 주석으로 명시했다. 출력 수치는 노트북 실측값이다.</p>
-<p><strong>경로 안내.</strong> 모든 노트북은 Colab 드라이브 마운트를 전제한다. 특히 작업형(6~10회)의 원본 <code>DATA_PATH</code>는 강사 <strong>Udemy 경로</strong>로 되어 있으니, 이어드림 환경에서는 아래 이어드림 드라이브 경로로 바꿔 실행한다. 코드는 원본을 보존하고 경로만 교체하면 된다.</p>
+<p><strong>경로 안내.</strong> 모든 노트북은 Colab 드라이브 마운트를 전제한다. 특히 작업형(6–10회)의 원본 <code>DATA_PATH</code>는 강사 <strong>Udemy 경로</strong>로 되어 있으니, 이어드림 환경에서는 아래 이어드림 드라이브 경로로 바꿔 실행한다. 코드는 원본을 보존하고 경로만 교체하면 된다.</p>
 <p>⚠원문 지문과 코드가 상충하는 지점(7회 잔차이탈도 값, 9회 반올림 자릿수·파일명)은 <strong><code>[원문 확인 필요]</code></strong> 태그로 그대로 남겼다 · 지어내지 않는다.</p>
 </blockquote>
 <h2 id="실습-노트">실습 노트</h2>
@@ -95,7 +108,7 @@
 <hr>
 <h2 id="g--통계분석-실습--취업hr마케팅-종합문제집">G · 통계분석 실습 · 취업/HR/마케팅 종합문제집</h2>
 <h3 id="00--환경-설정--colab-마운트--data_path">00 · 환경 설정 · Colab 마운트 + DATA_PATH</h3>
-<p>① Colab에 구글 드라이브를 붙이고 데이터 폴더 경로를 잡는다. <em>(출처: <code>통계분석_실습_강의용.ipynb</code> cell[2~3])</em></p>
+<p>① Colab에 구글 드라이브를 붙이고 데이터 폴더 경로를 잡는다. <em>(출처: <code>통계분석_실습_강의용.ipynb</code> cell[2–3])</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">google.colab</span> <span style="color:#ff7b72">import</span> drive
 </span></span><span style="display:flex;"><span>drive<span style="color:#ff7b72;font-weight:bold">.</span>mount(<span style="color:#a5d6ff">&#34;/content/drive&#34;</span>)
 </span></span><span style="display:flex;"><span>DATA_PATH <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;/content/drive/MyDrive/Colab Notebooks/2026/이어드림스쿨6기/dataset/&#34;</span>
@@ -187,7 +200,7 @@
 </span></span><span style="display:flex;"><span>y_pred <span style="color:#ff7b72;font-weight:bold">=</span> (prob_pred <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">0.5</span>)<span style="color:#ff7b72;font-weight:bold">.</span>astype(int)                  <span style="color:#8b949e;font-style:italic"># 0.5 기준 이진 분류</span>
 </span></span><span style="display:flex;"><span>acc <span style="color:#ff7b72;font-weight:bold">=</span> round(float(accuracy_score(df[<span style="color:#a5d6ff">&#34;doc_pass&#34;</span>], y_pred)), <span style="color:#a5d6ff">3</span>)
 </span></span></code></pre></div><p>③ 출력: 계수 toeic 0.0041, <strong>gpa 1.4085(최대)</strong>, intern 0.6128, cert 0.3361 / p-value 모두 &lt;0.05(유의변수 4개) / <strong>Accuracy=0.848</strong>
-④ <code>smf.logit</code>은 로지스틱 회귀다. <code>.predict</code>는 0~1 사이 <strong>확률</strong>을 주므로, <code>&gt;= 0.5</code>로 잘라 0/1 예측을 만든 뒤 <code>accuracy_score</code>로 실제와 맞춰본다. <code>fit(disp=False)</code>는 수렴 로그를 끈다.
+④ <code>smf.logit</code>은 로지스틱 회귀다. <code>.predict</code>는 0–1 사이 <strong>확률</strong>을 주므로, <code>&gt;= 0.5</code>로 잘라 0/1 예측을 만든 뒤 <code>accuracy_score</code>로 실제와 맞춰본다. <code>fit(disp=False)</code>는 수렴 로그를 끈다.
 ⑤ <strong>로지스틱 계수는 로그오즈다.</strong> 계수 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>
 를 
@@ -228,12 +241,12 @@
 <li>(2) 등급별 평균 Bronze 2099.997 / Silver 2005.596 / Gold 1944.158 / Platinum 2112.505, <strong>F=2.355, p=0.073 → 채택</strong>(등급 간 차이 유의 X)</li>
 <li>(3) 피어슨 <strong>r=−0.047, p=0.485 → 유의한 상관 없음</strong>(약한 음의 값)</li>
 </ul>
-<p>④ <code>stats.pearsonr(x, y)</code>는 상관계수 r(−1~1)과 p-value를 함께 준다(
+<p>④ <code>stats.pearsonr(x, y)</code>는 상관계수 r(−1–1)과 p-value를 함께 준다(
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0: \rho=0</annotation></semantics></math></span>
 , 상관 없음). p=0.485로 크므로 sns_growth와 csat_score는 유의한 선형 상관이 없다.
 ⑤ <strong>&ldquo;상관계수 값&quot;과 &ldquo;유의성&quot;은 다르다.</strong> r=−0.047은 값이 0에 가깝고 p=0.485로 유의하지도 않아 &ldquo;상관 없음&quot;이다. 반대로 r이 작아도 표본이 크면 유의할 수 있으니 <strong>r(크기)과 p(유의성)를 함께</strong> 봐야 한다.</p>
 <hr>
-<h2 id="h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6~10회</h2>
+<h2 id="h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6–10회</h2>
 <blockquote>
 <p><strong>DATA_PATH 교체.</strong> 아래 각 회차 원본은 <code>/content/drive/MyDrive/Colab Notebooks/Udemy/빅데이터분석기사_파이썬/작업형_제3유형/{N}회/data/</code> 를 쓴다. 이어드림에서는 <code>.../2026/이어드림스쿨6기/4주차/04_확률과통계적추론/작업형_제3유형/{N}회/data/</code> 로 바꿔 실행한다. <strong>코드는 원본 그대로</strong> 두고 경로만 교체한다.</p>
 </blockquote>
@@ -354,7 +367,7 @@
 </span></span><span style="display:flex;"><span>cnt <span style="color:#ff7b72;font-weight:bold">=</span> int((model<span style="color:#ff7b72;font-weight:bold">.</span>predict(df) <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">0.25</span>)<span style="color:#ff7b72;font-weight:bold">.</span>sum())                        <span style="color:#8b949e;font-style:italic"># (3) 확률≥0.25 수</span>
 </span></span></code></pre></div><p>③ 출력: (3) 생존확률 0.25 이상 승객 수 = <strong>468</strong>
 ④ 빅분기 결측치 지침대로 <strong>수치형은 중앙값</strong>(<code>age.median()</code>), <strong>범주형은 2번째 최빈값</strong>(value_counts 정렬 후 <code>iloc[1]</code>)으로 채운다. 이후 로지스틱을 적합하고 남성 오즈비(<code>exp(C(sex)[T.male])</code>)를 구한다.
-⑤ <strong>[원문 확인 필요]</strong> 지문 파일명은 <code>9_3_2_train.csv</code>인데 노트북 코드는 <code>9_3_2.csv</code>를 쓴다(불일치). (1) Age p-value 출력은 노트북에서 주석 처리돼 실행값이 없고, 9회 문제1은 cell[3]에만 있으며 중간 셀(4~9)은 비어 있다.</p>
+⑤ <strong>[원문 확인 필요]</strong> 지문 파일명은 <code>9_3_2_train.csv</code>인데 노트북 코드는 <code>9_3_2.csv</code>를 쓴다(불일치). (1) Age p-value 출력은 노트북에서 주석 처리돼 실행값이 없고, 9회 문제1은 cell[3]에만 있으며 중간 셀(4–9)은 비어 있다.</p>
 <hr>
 <h3 id="13--10회--hr-이직-로지스틱--주택가격-유의변수-재적합">13 · 10회 · HR 이직 로지스틱 / 주택가격 유의변수 재적합</h3>
 <p>① <strong>문제1</strong> · IBM HR 이직 로지스틱: Education 오즈비 + 특정 직원 이직확률. <em>(출처: <code>10_lecture.ipynb</code> cell[3], <code>10_3_1.csv</code>)</em></p>
@@ -396,7 +409,7 @@
 </span></span></code></pre></div><p>③ 출력: shape <strong>(891, 12)</strong>, object 컬럼 <code>['Name','Sex','Ticket','Cabin','Embarked']</code>
 ④ <code>describe()</code>는 수치형의 요약통계(개수·평균·사분위)를, <code>select_dtypes</code>는 특정 dtype 컬럼만 골라낸다.
 ⑤ 분석 전 <code>shape</code>·<code>dtypes</code>·<code>describe</code>로 데이터 생김새부터 파악하는 게 습관이다.</p>
-<p>① <strong>문제02~04 · loc 필터/조건 할당.</strong> <em>(출처: cell[5,7,9])</em></p>
+<p>① <strong>문제02–04 · loc 필터/조건 할당.</strong> <em>(출처: cell[5,7,9])</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 02 단일 조건 필터 + 정렬</span>
 </span></span><span style="display:flex;"><span>survived <span style="color:#ff7b72;font-weight:bold">=</span> df<span style="color:#ff7b72;font-weight:bold">.</span>loc[df[<span style="color:#a5d6ff">&#34;Survived&#34;</span>] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1</span>, [<span style="color:#a5d6ff">&#34;Name&#34;</span>, <span style="color:#a5d6ff">&#34;Sex&#34;</span>, <span style="color:#a5d6ff">&#34;Age&#34;</span>, <span style="color:#a5d6ff">&#34;Pclass&#34;</span>]]
 </span></span><span style="display:flex;"><span>survived<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(<span style="color:#a5d6ff">&#34;Age&#34;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head()
@@ -408,7 +421,7 @@
 </span></span><span style="display:flex;"><span>df<span style="color:#ff7b72;font-weight:bold">.</span>loc[df[<span style="color:#a5d6ff">&#34;Fare&#34;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">&#34;HighFare&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">True</span>   <span style="color:#8b949e;font-style:italic"># True 160행</span>
 </span></span></code></pre></div><p>④ <code>df.loc[조건, 컬럼목록]</code>으로 <strong>행 조건 + 열 선택</strong>을 한 번에 한다. 복합 조건은 각 조건을 괄호로 묶고 <code>&amp;</code>(and)/<code>|</code>(or)로 잇는다. <code>df.loc[조건, &quot;컬럼&quot;] = 값</code>은 조건에 맞는 행에만 값을 넣는 <strong>조건 할당</strong>이다.
 ⑤ 파이썬의 <code>and</code>/<code>or</code> 대신 pandas는 <code>&amp;</code>/<code>|</code>를 쓰고, 각 조건을 <strong>반드시 괄호로</strong> 감싼다(연산 우선순위 때문).</p>
-<p>① <strong>문제05~06 · groupby 집계.</strong> <em>(출처: cell[11,13])</em></p>
+<p>① <strong>문제05–06 · groupby 집계.</strong> <em>(출처: cell[11,13])</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 05 Pclass별 집계</span>
 </span></span><span style="display:flex;"><span>pclass_stats <span style="color:#ff7b72;font-weight:bold">=</span> (df<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;Pclass&#34;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>agg(
 </span></span><span style="display:flex;"><span>    passenger_count<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">&#34;PassengerId&#34;</span>, <span style="color:#a5d6ff">&#34;count&#34;</span>),
@@ -428,7 +441,7 @@
 </span></span><span style="display:flex;"><span>df_filled[<span style="color:#a5d6ff">&#34;Embarked&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> df_filled[<span style="color:#a5d6ff">&#34;Embarked&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>fillna(df_filled[<span style="color:#a5d6ff">&#34;Embarked&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mode()[<span style="color:#a5d6ff">0</span>])
 </span></span></code></pre></div><p>④ <code>isna().sum()</code>으로 컬럼별 결측 개수를 세고, 수치형 Age는 <strong>중앙값</strong>, 범주형 Embarked는 <strong>최빈값</strong>(<code>mode()[0]</code>)으로 채운다. <code>mode()</code>는 Series를 반환하므로 <code>[0]</code>으로 첫 값을 뽑는다.
 ⑤ 평균 대신 <strong>중앙값</strong>으로 채우면 이상치의 영향을 덜 받는다. Cabin(687개 결측)처럼 결측이 지나치게 많은 컬럼은 채우기보다 제거를 고려한다.</p>
-<p>① <strong>문제08~09 · 문자열 추출 / lambda apply.</strong> <em>(출처: cell[17,19])</em></p>
+<p>① <strong>문제08–09 · 문자열 추출 / lambda apply.</strong> <em>(출처: cell[17,19])</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 08 호칭 추출</span>
 </span></span><span style="display:flex;"><span>df[<span style="color:#a5d6ff">&#34;Title&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> df[<span style="color:#a5d6ff">&#34;Name&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>str<span style="color:#ff7b72;font-weight:bold">.</span>extract(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#34;,\s*([^\.]+)\.&#34;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>squeeze()
 </span></span><span style="display:flex;"><span>df[<span style="color:#a5d6ff">&#34;Title&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()<span style="color:#ff7b72;font-weight:bold">.</span>head()   <span style="color:#8b949e;font-style:italic"># Mr 517, Miss 182, Mrs 125, Master 40, Dr 7</span>
@@ -447,7 +460,7 @@
 </span></span><span style="display:flex;"><span>alone_high_count <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum(is_alone <span style="color:#ff7b72;font-weight:bold">&amp;</span> (fare_level <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;High&#34;</span>))   <span style="color:#8b949e;font-style:italic"># 79</span>
 </span></span></code></pre></div><p>③ 출력: 혼자이면서 고요금인 승객 = <strong>79명</strong>
 ④ <code>.values</code>로 numpy 배열을 꺼내 <strong>반복문 없이 한 번에</strong> 계산한다. <code>family_size</code>=형제/배우자(SibSp)+부모/자녀(Parch)+본인 1. <code>np.where(조건, 참값, 거짓값)</code>은 조건별 라벨을, <code>np.sum(불리언)</code>은 True 개수를 센다.
-⑤ <strong>벡터화가 빠른 이유.</strong> for 루프로 한 행씩 도는 대신, numpy가 배열 전체를 C 레벨에서 한 번에 처리한다 · 큰 데이터에서 수십~수백 배 빠르다.</p>
+⑤ <strong>벡터화가 빠른 이유.</strong> for 루프로 한 행씩 도는 대신, numpy가 배열 전체를 C 레벨에서 한 번에 처리한다 · 큰 데이터에서 수십–수백 배 빠르다.</p>
 <hr>
 <h2 id="보충-자료">보충 자료</h2>
 <ul>
@@ -461,7 +474,7 @@
 <p><strong>원문-코드 상충 지점(보존).</strong> §10(7회) 잔차이탈도 값이 관측 규모 대비 과대하고 <code>y</code> 매핑이 지문(0/1)과 코드(no/yes)에서 어긋난다. §12(9회) 반올림 자릿수(지문 셋째 vs 코드 둘째)와 파일명(<code>9_3_2_train.csv</code> vs <code>9_3_2.csv</code>)이 불일치한다. 모두 <code>[원문 확인 필요]</code>로 남기고 코드·출력은 원본 그대로 실었다 · 지어내지 않는다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘 실습은 6/22 이론(확률·추론·가설검정)을 <strong>scipy/statsmodels 코드로</strong> 옮겨 손에 익혔다. 큰 줄기는 · (G) 취업/HR/마케팅 종합문제로 <strong>독립 t(Levene→ttest_ind)·대응 t(ttest_rel)·ANOVA+Tukey·카이제곱 독립성·다중회귀·로지스틱</strong>을 한 세트로 돌리고, (H) 빅분기 기출 6~10회로 <strong>Anderson 정규성·Wilcoxon 비모수·로지스틱(오즈비·잔차이탈도·오분류율)·다중회귀(RMSE/MSE)·유의변수 재적합</strong>까지 회차별 기출 감각을 잡았으며, (I) titanic pandas 10문제로 <strong>loc 필터·조건할당·groupby 집계·결측치·문자열 추출·lambda·numpy 벡터화</strong>를 정리했다. 관통하는 원칙은 강의정리의 <strong>검정 선택 가이드</strong> 그대로다 · 집단 수·독립/대응·변수 유형을 먼저 판단하고, 정규성·등분산 가정을 확인해 맞는 검정(또는 비모수 대체재)을 고른다. 작업형 경로는 <strong>Udemy→이어드림 드라이브로 교체</strong>하고 코드는 원본을 보존했으며, 지문과 코드가 어긋나는 지점은 <strong>정직하게 확인 태그로</strong> 남겼다. 한 줄 결론 · <strong>검정은 &ldquo;돌리기&quot;보다 &ldquo;고르기&quot;가 어렵고, 가정 확인이 그 절반이다.</strong></p>
+<p>두 집단을 비교하기 전에 각 행의 주인을 확인하세요. 같은 사람을 두 번 잰 자료라면 전후가 짝을 이룹니다. 별개의 사람들을 비교할 때와 사용할 검정이 달라집니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">6/22 확률과 통계적 추론</a> · 오늘 코드의 이론 배경(확률·확률분포·통계적 추론·가설검정과 검정 선택 가이드). 어떤 상황에 어떤 검정을 고르는지, 귀무/대립가설·p-value 판정 규칙을 개념으로 정리</li>
@@ -472,6 +485,7 @@
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">← 이전 글<strong>표본에서 모집단을 추론하는 법</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">다음 글 →<strong>로지스틱 회귀로 타이타닉 생존 분류하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a></li>
     <li><a href="#g--통계분석-실습--취업hr마케팅-종합문제집">G · 통계분석 실습 · 취업/HR/마케팅 종합문제집</a>
       <ul>
@@ -486,7 +500,7 @@
         <li><a href="#08--종합문제--다중회귀--anova--피어슨-상관">08 · 종합문제 · 다중회귀 + ANOVA + 피어슨 상관</a></li>
       </ul>
     </li>
-    <li><a href="#h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6~10회</a>
+    <li><a href="#h--빅분기-작업형3유형-기출-610회">H · 빅분기 작업형3유형 기출 6–10회</a>
       <ul>
         <li><a href="#09--6회--anderson-정규성--다중회귀">09 · 6회 · Anderson 정규성 / 다중회귀</a></li>
         <li><a href="#10--7회--대응-t--로지스틱오즈비잔차이탈도오분류율">10 · 7회 · 대응 t / 로지스틱(오즈비·잔차이탈도·오분류율)</a></li>

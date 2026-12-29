@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계와 서브쿼리 연습 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta name="twitter:title" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice11">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#01--집계-함수--limit-슬라이드-예시">01 · 집계 함수 + LIMIT (슬라이드 예시)</a></li>
@@ -44,11 +45,27 @@
 </nav></details>
 <div class="prose"><details><summary>주문 건수가 0인 회원을 남기려면요?</summary>회원에서 주문으로 LEFT JOIN하고 주문 ID를 세어 보세요. COUNT(*)는 매칭되지 않은 회원 행도 셉니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>주문이 없는 회원의 주문 수는 어떻게 0으로 남길까요? 같은 행에서 두 종류의 COUNT를 비교해 보세요.</p>
+      <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
+    <div data-tryout="sql"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>users(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>),(<span style="color:#a5d6ff">2</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>orders(id,who)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">31</span>,<span style="color:#a5d6ff">1</span>),(<span style="color:#a5d6ff">32</span>,<span style="color:#a5d6ff">1</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>u.id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>),<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(o.id)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>users<span style="color:#6e7681"> </span>u<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>u.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.who<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>u.id<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>u.id;</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">1 | 2 | 2
+2 | 1 | 0</code></pre><p>회원 2도 왼쪽 표에 있으므로 연결된 행은 하나 있습니다. 그 행의 주문 번호는 NULL이어서 COUNT(o.id)는 0입니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　회원 2에게 주문 한 건을 추가하면 마지막 줄의 두 숫자가 어떻게 바뀌나요?</p>
+</section>
+
+
 <blockquote>
 <p><strong>정답 출처 안내 · 두 종류가 섞여 있다.</strong> 6/9 실습 파일(<code>Day02_*_student.sql</code>)은 문제 주석만 있고 정답 쿼리가 비어 있었으나, <strong>강사님 노션 답지(260609)에 핵심 문항의 실제 정답이 올라와 있어 그대로 반영</strong>했다.</p>
 <ul>
-<li><strong>실제 답지(노션):</strong> HAVING 문제 6<del>10, INNER JOIN 14</del>16, RIGHT/LEFT 19~20, 서브쿼리 1·4·5·6·10 · <strong>강사님 노션 원본 그대로</strong>다.</li>
-<li><strong><code>-- ⚠ 재구성</code>:</strong> 위 외 문항(GROUP BY 1<del>5, JOIN 11</del>13·17~18, 서브쿼리 그 외)은 노션에도 답지가 없어, 슬라이드 문법 + 수업 내용 + chinook 스키마로 <strong>학습용 재구성</strong>했다. 결과가 같더라도 표현(별칭·조인 순서)은 강사 의도와 다를 수 있다.</li>
+<li><strong>실제 답지(노션):</strong> HAVING 문제 6–10, INNER JOIN 14–16, RIGHT/LEFT 19–20, 서브쿼리 1·4·5·6·10 · <strong>당시 강의 해설을 따른 풀이</strong>다.</li>
+<li><strong><code>-- ⚠ 재구성</code>:</strong> 위 외 문항(GROUP BY 1–5, JOIN 11–13·17–18, 서브쿼리 그 외)은 당시 확인한 수업 해설에 없어, 슬라이드 문법 + 수업 내용 + chinook 스키마로 <strong>학습용 재구성</strong>했다. 결과가 같더라도 표현(별칭·조인 순서)은 강사 의도와 다를 수 있다.</li>
 </ul>
 </blockquote>
 <h2 id="실습-노트">실습 노트</h2>
@@ -99,7 +116,7 @@
 <h3 id="02--group-by--having-실습-chinook">02 · GROUP BY / HAVING 실습 (chinook)</h3>
 <p><strong>① 한 줄 설명</strong> · 기준 컬럼으로 묶어 집계(GROUP BY)하고, 그 그룹에 조건을 건다(HAVING).</p>
 <p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>GROUP BY 워밍업 1<del>5는 노션에 답지가 없어 <strong>재구성</strong>, HAVING 6</del>10은 <strong>노션 실제 답지 그대로</strong>다.</p>
+<p>GROUP BY 워밍업 1–5는 수업 해설에 없어 <strong>재구성</strong>, HAVING 6–10은 <strong>수업 해설 기준</strong>다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 1~5: 노션 답지 없음, 슬라이드 문법 기반)
 </span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 1. 아티스트별 앨범 수
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ArtistId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>ArtistId;<span style="color:#6e7681">
@@ -137,12 +154,12 @@
 </span></span></span></code></pre></div><blockquote>
 <p><strong>답지 디테일:</strong> 문제 6은 문제 지문이 &ldquo;5개 이상&quot;이지만 강사 답지 SQL은 <code>HAVING COUNT(*) &gt; 5</code>(=6개 이상)로 되어 있다. 지문과 1 차이가 나니 그대로 옮기되 참고만. 문제 10의 <code>ORDER BY 2</code>는 &ldquo;SELECT의 2번째 컬럼(<code>track_cnt</code>)으로 정렬&quot;이라는 뜻 · 컬럼명 대신 순번으로 정렬하는 문법이다.</p>
 </blockquote>
-<p><strong>③ 출력 결과</strong> · 각 그룹의 기준 컬럼 + 집계값(개수·합계·평균)이 출력된다. HAVING이 붙은 6~10은 조건을 통과한 그룹만 남는다.</p>
+<p><strong>③ 출력 결과</strong> · 각 그룹의 기준 컬럼 + 집계값(개수·합계·평균)이 출력된다. HAVING이 붙은 6–10은 조건을 통과한 그룹만 남는다.</p>
 <p><strong>④ 한 줄씩 뜯어보기</strong></p>
 <ul>
 <li><code>GROUP BY ArtistId</code> : ArtistId가 같은 행끼리 묶는다.</li>
 <li><code>SELECT ArtistId, COUNT(*)</code> : 기준 컬럼(ArtistId)을 SELECT에 함께 넣는 게 정석.</li>
-<li><code>HAVING COUNT(*) &gt;= 5</code> : 묶은 **결과(그룹)**에 조건. WHERE가 아니라 HAVING.</li>
+<li><code>HAVING COUNT(*) &gt;= 5</code> : 묶은 결과(그룹)에 조건. WHERE가 아니라 HAVING.</li>
 <li><code>ORDER BY COUNT(*) DESC</code> : 집계값 기준 정렬.</li>
 </ul>
 <p><strong>⑤ 팁</strong> · <code>WHERE</code>는 그룹화 <strong>전</strong> 행 필터, <code>HAVING</code>은 그룹화 <strong>후</strong> 그룹 필터. &ldquo;개수가 N 이상&rdquo; 같은 <strong>집계 조건</strong>은 무조건 HAVING이다.</p>
@@ -150,7 +167,7 @@
 <h3 id="03--inner-join-실습-chinook">03 · INNER JOIN 실습 (chinook)</h3>
 <p><strong>① 한 줄 설명</strong> · 두(또는 그 이상) 테이블을 키로 연결해 교집합을 가져온다.</p>
 <p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>11<del>13은 재구성, **14</del>16은 노션 실제 답지 그대로**다.</p>
+<p>11–13은 재구성, <strong>14–16은 수업 해설 기준</strong>다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 11~13: 노션 답지 없음)
 </span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 11. 앨범 제목 + 아티스트명
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>albums.Title,<span style="color:#6e7681"> </span>artists.Name<span style="color:#6e7681">
@@ -202,7 +219,7 @@
 <h3 id="04--left--right-join--null-필터링-chinook">04 · LEFT / RIGHT JOIN + NULL 필터링 (chinook)</h3>
 <p><strong>① 한 줄 설명</strong> · 한쪽 테이블을 전부 보존하는 조인. NULL을 거르면 &ldquo;관계 없는 행&quot;을 찾을 수 있다.</p>
 <p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>17<del>18(NULL 필터링)은 재구성, **19</del>20은 노션 실제 답지 그대로**다.</p>
+<p>17–18(NULL 필터링)은 재구성, <strong>19–20은 수업 해설 기준</strong>다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 17~18: 노션 답지 없음 — NULL 필터링 핵심 패턴)
 </span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 17. 모든 아티스트 기준 앨범 LEFT JOIN (앨범 없는 아티스트도 포함)
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name,<span style="color:#6e7681"> </span>albums.Title<span style="color:#6e7681">
@@ -302,7 +319,7 @@
 <li>문제 10 : &lsquo;Rock&rsquo; 장르의 GenreId → 그 장르 트랙의 AlbumId(다중) → 그 앨범 제목. 다중행이라 <code>IN</code>.</li>
 <li>(재구성) ANY/ALL → SQLite엔 없어 <strong>MAX/MIN으로 대체</strong>(ALL→MAX, ANY→MIN). 스칼라는 <strong>JOIN과 같은 결과</strong>, FROM 파생은 별칭(<code>AS sub</code>) <strong>필수</strong>, <code>NOT EXISTS</code>는 NULL에 안전.</li>
 </ul>
-<p><strong>⑤ 팁</strong> · 서브쿼리는 **&ldquo;분할 → 각각 실행 → 합치기&rdquo;**로 접근하자. 안쪽 서브쿼리만 따로 돌려 값이 맞는지 확인한 뒤 바깥 쿼리와 합치면 디버깅이 훨씬 쉽다. 특히 문제 6처럼 중첩이 깊을수록 안쪽부터 하나씩.</p>
+<p><strong>⑤ 팁</strong> · 서브쿼리는 &ldquo;분할 → 각각 실행 → 합치기&quot;로 접근하자. 안쪽 서브쿼리만 따로 돌려 값이 맞는지 확인한 뒤 바깥 쿼리와 합치면 디버깅이 훨씬 쉽다. 특히 문제 6처럼 중첩이 깊을수록 안쪽부터 하나씩.</p>
 <blockquote>
 <p>참고: <code>NOT IN</code>은 서브쿼리 결과에 NULL이 있으면 아무것도 반환 안 할 수 있어, &ldquo;구매 안 된 트랙&rdquo;(문제 9/19) 같은 건 <code>NOT EXISTS</code>가 안전하다(파일 주석에도 명시). 조인과 서브쿼리는 같은/유사 결과가 나오는 경우가 있어 &ldquo;정답은 하나가 아니다&rdquo;.</p>
 </blockquote>
@@ -310,16 +327,16 @@
 <h2 id="보충-자료">보충 자료</h2>
 <ul>
 <li>실습 문제 출처: <code>Day02_groupby_Join_student.sql</code>, <code>Day02_subquery_student.sql</code> (문제 주석만 수록 · 정답 칸은 비어 있음)</li>
-<li><strong>강사 실제 답지: 노션 260609</strong> · HAVING 6<del>10, JOIN 14</del>16·19~20, 서브쿼리 1·4·5·6·10은 이 답지 그대로 반영</li>
+<li><strong>강사 실제 답지: 노션 260609</strong> · HAVING 6–10, JOIN 14–16·19–20, 서브쿼리 1·4·5·6·10은 이 답지 그대로 반영</li>
 <li>슬라이드: 「SQL과 함수」, 「다수의 테이블 제어하기」, 「서브쿼리」 · 문법 근거</li>
 <li>실습 DB: <code>chinook.db</code></li>
 <li>SQLite 공식 문서 · <a href="https://www.sqlite.org/lang.html">https://www.sqlite.org/lang.html</a></li>
 </ul>
 <blockquote>
-<p><strong>정리:</strong> <code>실제 답지</code> 표시 쿼리는 강사님 노션 원본 그대로다. <code>⚠ 재구성</code> 표시 쿼리(노션에 답지가 없는 문항)만 슬라이드 문법·chinook 스키마로 채운 것이니, 결과가 같아도 표현은 강사 의도와 다를 수 있다.</p>
+<p><strong>정리:</strong> <code>실제 답지</code> 표시 쿼리는 당시 강의 해설을 따른 풀이다. <code>⚠ 재구성</code> 표시 쿼리(노션에 답지가 없는 문항)만 슬라이드 문법·chinook 스키마로 채운 것이니, 결과가 같아도 표현은 강사 의도와 다를 수 있다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘 실습은 SELECT 위에 네 층을 쌓았다 · <strong>집계 함수</strong>(요약), <strong>GROUP BY/HAVING</strong>(그룹 집계·필터), <strong>JOIN</strong>(테이블 결합), <strong>서브쿼리</strong>(쿼리 중첩). 양이 많지만 관통하는 한 가지는 **&ldquo;분할 → 각각 실행 → 합치기&rdquo;**다. 복잡한 쿼리는 한 번에 쓰려 하지 말고 조각으로 나눠 검증하자. 그리고 SQLite 특이점(ANY/ALL→MIN/MAX, RIGHT JOIN 버전 제약)과 NULL의 함정(<code>IS NULL</code>, <code>NOT IN</code> vs <code>NOT EXISTS</code>)을 꼭 기억하자. <code>실제 답지</code>는 강사 노션 원본이니 그대로 믿고, <code>⚠ 재구성</code>만 참고로 보며 자기 식으로 다시 풀어보는 게 진짜 실습이다.</p>
+<p>고객 수와 주문 수를 각각 계산한 뒤 주문이 없는 고객 한 명을 추가하세요. 어느 숫자는 그대로여야 하고 어느 숫자만 늘어나야 하는지 맞춰 보세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">6/9 SQL 함수와 서브쿼리 강의 정리</a> · 오늘 쿼리의 개념 정리</li>
@@ -330,6 +347,7 @@
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">← 이전 글<strong>집계 함수와 서브쿼리</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">다음 글 →<strong>집합 연산과 계층형 질의</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#01--집계-함수--limit-슬라이드-예시">01 · 집계 함수 + LIMIT (슬라이드 예시)</a></li>

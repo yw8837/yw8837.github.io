@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta name="twitter:title" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note1">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--컴퓨터의-이해">01 · 컴퓨터의 이해</a></li>
@@ -48,10 +49,16 @@
 </nav></details>
 <div class="prose"><details><summary>브라우저가 식당 목록을 받아 화면에 그렸다면, 목록을 돌려준 쪽은 어디일까요?</summary>서버입니다. 브라우저가 보낸 요청과 서버가 준 응답을 한 쌍으로 그려 보세요.</details>
 
-<blockquote>
-<p>이어드림스쿨 AI 과정 수업 자료를 기반으로 정리한 내용입니다.<br>
-코딩이나 IT 지식이 전혀 없는 비전공자도 이해할 수 있도록 풀어서 작성했습니다.</p>
-</blockquote>
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>브라우저가 식당 목록을 요청했습니다. 서버는 두 곳의 이름을 보냈는데 화면에는 첫 식당만 보입니다. 어느 쪽을 먼저 볼까요?</p>
+  <details><summary>결과와 풀이</summary><p>응답에 두 곳이 모두 있으니 화면에 그릴 때 목록을 한 곳으로 줄였는지 먼저 확인합니다. 응답은 서버가 돌려준 값이고 화면은 그 값을 표시한 결과입니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　응답에도 한 곳만 들어 있었다면 요청에 붙은 지역 조건과 서버가 읽은 데이터를 확인해 보세요.</p>
+</section>
+
+
+<p>브라우저가 식당 목록을 보여 주려면 컴퓨터가 자료를 저장하고, 인터넷으로 값을 받아서 화면에 그려야 합니다. 아래에서는 이 과정에 등장한 단어를 차례로 짚어 봅니다.</p>
 <hr>
 <h2 id="수업-내용">수업 내용</h2>
 <h3 id="01--컴퓨터의-이해">01 · 컴퓨터의 이해</h3>
@@ -293,7 +300,7 @@ Endpoint: shoppingmall.com/login
 </table>
 <p><strong>벡터 DB</strong>는 최근 AI 붐과 함께 떠오른 종류다. 글이나 이미지를 의미를 담은 숫자(벡터)로 바꿔 저장해서, &ldquo;비슷한 의미&quot;를 빠르게 찾아낼 수 있다. 그래서 LLM이 외부 지식을 참고해 답하는 <strong>RAG(검색 증강 생성)</strong> 같은 곳에 쓰인다. 아직 표준화가 진행 중인 성장 단계의 분야다.</p>
 <blockquote>
-<p>**<a href="https://survey.stackoverflow.co/2025/technology#1-databases">2025년 Stack Overflow 개발자 설문</a>**에서 응답자들이 지난 1년간 어떤 데이터베이스를 썼는지 볼 수 있다. 여러 제품을 선택할 수 있으므로 응답 비율을 더하면 100%를 넘을 수 있다.</p>
+<p><a href="https://survey.stackoverflow.co/2025/technology#1-databases">2025년 Stack Overflow 개발자 설문</a>에서 응답자들이 지난 1년간 어떤 데이터베이스를 썼는지 볼 수 있다. 여러 제품을 선택할 수 있으므로 응답 비율을 더하면 100%를 넘을 수 있다.</p>
 </blockquote>
 <hr>
 <h3 id="04--라이브러리와-프레임워크">04 · 라이브러리와 프레임워크</h3>
@@ -564,7 +571,7 @@ DNS 서버가 IP 주소로 변환 (172.217.175.46)
 </ul>
 <hr>
 <h3 id="마무리">마무리</h3>
-<p>브라우저와 서버 사이에 어떤 요청과 응답이 오갔는지 직접 그려 보세요. 다음 시간에는 그 브라우저가 컴퓨터에서 실행되는 동안 운영체제가 맡는 일을 살펴봅니다.</p>
+<p>서버가 보낸 식당 두 곳 중 한 곳만 화면에 보입니다. 요청 주소와 응답을 확인한 다음, 화면을 그리는 코드가 어떤 항목을 빼는지 살펴보세요.</p>
 <p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 IT 리터러시 수업 자료 (Elice)</em></p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
@@ -575,6 +582,7 @@ DNS 서버가 IP 주소로 변환 (172.217.175.46)
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">다음 글 →<strong>운영체제와 리눅스가 맡는 일</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--컴퓨터의-이해">01 · 컴퓨터의 이해</a></li>

@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬 실행 환경 준비하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice2.jpg"><meta name="twitter:title" content="파이썬 실행 환경 준비하기 · 이어드림 노트"><meta name="twitter:description" content="터미널에서는 실행되는데 노트북에서는 패키지가 안 보일 때 확인할 항목을 짚습니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice2">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,7 +25,7 @@
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#uv가-뭔가요">uv가 뭔가요?</a></li>
         <li><a href="#1-uv-설치하기">1. uv 설치하기</a></li>
@@ -45,9 +45,18 @@
 </nav></details>
 <div class="prose"><details><summary>파이썬 실행 파일의 위치는 어떻게 확인하나요?</summary>import sys 다음에 print(sys.executable)을 실행합니다. 노트북과 터미널의 결과를 비교하세요.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>터미널에는 /study/a/bin/python, 편집기에는 /study/b/bin/python이 표시됩니다. 어느 환경에서 코드를 실행했는지 확인할 단서를 찾아보세요.</p>
+  <details><summary>결과와 풀이</summary><p>두 경로는 중간 폴더 이름이 다릅니다. 각 실행 창에서 import sys 다음 줄에 print(sys.executable)을 적고 두 결과를 비교하면 실행한 파이썬의 위치를 확인할 수 있습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　자기 컴퓨터에서는 두 결과가 같을 수도 있습니다. 같다면 다음으로 불러오려는 모듈의 철자를 확인합니다.</p>
+</section>
+
+
 <p>본격적으로 코딩을 시작하기 전에 <strong>개발 환경</strong>부터 갖춰야 합니다. 이번 과정에서는 <strong>uv</strong>라는 도구로 파이썬 환경을 세팅했어요. 설치부터 실행, 자주 막히는 부분까지 처음 하는 분도 따라올 수 있게 정리했습니다.</p>
 <blockquote>
-<p><strong>로컬 uv vs Colab · 헷갈리지 않게.</strong> 이 글의 1<del>7번은 <strong>본인 PC에 직접 까는 로컬 환경(uv)</strong> 세팅입니다. 다만 첫 수업 당일에는 일부 환경에서 설치가 늦어져 <strong>실습은 Google Colab으로 진행</strong>했고, 로컬 환경은 다음 주에 한 번 더 점검하기로 했어요. 그래서 <strong>당장 실습은 아래 8번 Colab으로 시작</strong>하고, 로컬 uv 세팅은 시간 날 때 1</del>7번으로 마무리하면 됩니다.</p>
+<p><strong>내 컴퓨터에서 설치할 때</strong>　1–7번은 uv로 환경을 준비하는 과정입니다. 처음 수업에서는 설치가 늦어진 경우 Colab으로 실습했습니다. 지금 첫 계산만 해 보고 싶다면 <a href="/first/">브라우저 실습</a>에서 바로 시작할 수 있습니다.</p>
 </blockquote>
 <blockquote>
 <p>⚠아래 경로에 나오는 <code>&lt;사용자명&gt;</code> 부분은 <strong>본인 컴퓨터마다 다릅니다.</strong> 예시를 그대로 복사하지 말고, <strong>화면에 출력된 본인 값</strong>을 사용하세요.</p>
@@ -249,8 +258,7 @@ openpyxl      3.1.5
 </table>
 <hr>
 <h3 id="마무리">마무리</h3>
-<p>환경 설정은 처음 한 번이 제일 막막하지만, 핵심은 단 두 줄입니다 · <strong>설치(<code>install</code>) → 동기화(<code>uv sync</code>)</strong>. 그다음부터는 <code>uv run</code> 으로 코드를 돌리기만 하면 돼요. 막히면 7번 보안 항목을 먼저 확인해 보세요. 로컬 세팅이 늦어진다면 8번 Colab으로 실습을 먼저 시작해도 됩니다. 💪</p>
-<hr>
+<p>터미널에서 선택한 파이썬 경로와 편집기의 실행 경로를 나란히 놓고 비교해 보세요. 한쪽에서만 모듈을 찾지 못하면 서로 다른 환경을 쓰는 경우가 많습니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">리눅스 기초 명령어</a> · 터미널(명령어) 사용이 처음이라면 먼저 보기</li>
@@ -261,7 +269,7 @@ openpyxl      3.1.5
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>파이썬 첫 계산과 조건문</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">다음 글 →<strong>반복문과 함수로 중복 줄이기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#uv가-뭔가요">uv가 뭔가요?</a></li>
         <li><a href="#1-uv-설치하기">1. uv 설치하기</a></li>

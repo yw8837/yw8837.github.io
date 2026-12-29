@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>반복문과 함수로 목록 다루기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">
-<meta name="description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
-<meta property="og:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">
+<meta name="description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.">
+<meta property="og:title" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">
-<meta property="og:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice4.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta name="twitter:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
+<meta property="og:description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice5.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice5.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice5.jpg"><meta name="twitter:title" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트"><meta name="twitter:description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
-</head><body data-key="practice4">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="practice5">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
@@ -20,11 +20,12 @@
 <main class="wrap" id="main">
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
-<h1>반복문과 함수로 목록 다루기</h1><p class="entry">입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</p>
+<h1>Git 커밋부터 GitHub에 올리기까지</h1><p class="entry">커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.</p>
 <div class="tools"><span>약 4분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-내용">실습 내용</a>
       <ul>
         <li><a href="#01--github-레포저장소-만들기">01 · GitHub 레포(저장소) 만들기</a></li>
@@ -43,9 +44,18 @@
     </li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>빈 리스트를 for문에 넣으면 몇 번 반복할까요?</summary>한 번도 반복하지 않습니다. 반복 안에서만 값을 만들었다면 뒤에서 그 값을 쓰기 전에 초기화가 필요합니다.</details>
+<div class="prose"><details><summary>커밋할 변경만 골라 보려면요?</summary>git diff &ndash;cached는 스테이징한 변경을 보여 줍니다. 새 파일을 포함한 목록은 git status로 살펴보세요.</details>
 
-<p>오늘은 <strong>코드를 GitHub에 올리는 첫 실습</strong>을 했습니다. 레포(저장소)를 만들고 → 내 컴퓨터로 가져와(clone) → 내 정보를 등록하고(config) → 변경사항을 올리는(add·commit·push) 한 흐름을 그대로 따라가 봅니다. 마지막에는 실습 중 자주 만나는 <strong>uv 실행 에러 해결법</strong>까지 정리했어요. 🐙</p>
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>app.py와 notes.md를 고쳤습니다. git add app.py만 실행한 뒤 git diff --cached --name-only를 실행합니다. 처음에 준비된 파일은 없었습니다. 어떤 이름이 보여야 할까요?</p>
+  <details><summary>결과와 풀이</summary><p>app.py만 보여야 합니다. 편집한 파일 중 다음 커밋에 넣기로 고른 변경만 확인한 것입니다. 아직 원격 저장소로 보낸 내용은 없습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　그 뒤 app.py를 한 줄 더 바꾸면 git diff와 git diff --cached는 각각 어느 시점의 차이를 보여줄까요?</p>
+</section>
+
+
+<p>편집기에서 고친 파일은 아직 내 컴퓨터에만 있습니다. 이번에는 올릴 파일을 골라 변경 기록을 만들고 GitHub에서 같은 기록을 확인합니다. 마지막에는 uv로 실행할 때 생길 수 있는 오류를 다룹니다.</p>
 <blockquote>
 <p><strong>git이 왜 필요하죠?</strong> git은 코드의 <strong>변경 이력을 저장하고 되돌릴 수 있게</strong> 해주는 도구이고, GitHub은 그 코드를 <strong>온라인에 보관·공유</strong>하는 공간입니다. &ldquo;코드용 구글 드라이브 + 무한 되돌리기&quot;라고 생각하면 쉬워요. git이 왜 필요한지에 대한 개념은 <a href="/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">5/26 IT 리터러시</a>에서 먼저 다뤘습니다.</p>
 </blockquote>
@@ -171,11 +181,7 @@
 </table>
 <hr>
 <h3 id="마무리">마무리</h3>
-<blockquote>
-<p><strong>레포 생성 → clone → config → add·commit·push.</strong> 이 한 흐름이 앞으로 모든 코드를 GitHub에 올리는 기본기입니다.</p>
-</blockquote>
-<p>처음엔 명령어가 낯설지만, 며칠만 반복하면 손에 붙습니다. GitHub 세팅과 개발환경은 목요일 패키지 제작 실습의 토대가 되니, 매일 한 번씩 직접 쳐보며 익혀 두세요. 💪</p>
-<hr>
+<p>다음 커밋에 넣을 파일을 고르고 변경 내용을 한 줄씩 읽어 보세요. 실수로 다른 파일을 골랐다면 선택만 취소하고 작업한 내용은 남겨 둡니다. 보낼 준비가 끝난 뒤 원격 저장소와 동기화하세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">5/26 IT 리터러시</a> · git·버전관리가 왜 필요한지 개념부터</li>
@@ -184,9 +190,10 @@
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">← 이전 글<strong>반복문과 함수로 중복 줄이기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">다음 글 →<strong>모듈과 패키지로 파일 나누기</strong></a></div>
+<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">← 이전 글<strong>모듈과 패키지로 파일 나누기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>클래스와 인스턴스 만들기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-내용">실습 내용</a>
       <ul>
         <li><a href="#01--github-레포저장소-만들기">01 · GitHub 레포(저장소) 만들기</a></li>

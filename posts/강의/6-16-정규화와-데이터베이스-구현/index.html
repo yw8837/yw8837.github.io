@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note17.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정규화로 중복 줄이기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note17.jpg"><meta name="twitter:title" content="정규화로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note17">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</a></li>
@@ -50,6 +51,15 @@
 </nav></details>
 <div class="prose"><details><summary>오늘의 가격을 바꾸면 과거 결제 금액도 바뀌어야 할까요?</summary>아니요. 판매 당시 단가는 주문 상세에 기록하고 현재 판매가와 구분합니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>어제 800원에 산 물건의 표시 가격이 오늘 900원으로 올랐습니다. 상품 표와 주문 표 중 어제 영수증을 다시 만들 때 읽을 금액은 어디에 있어야 할까요?</p>
+  <details><summary>결과와 풀이</summary><p>주문 당시 단가를 주문 항목에 남깁니다. 상품의 현재 가격과 과거에 실제 지불한 가격은 서로 다른 사실입니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　두 개를 샀고 100원을 한 번 할인받았다면 다시 발행한 영수증의 합계가 1,500원인지 확인하세요.</p>
+</section>
+
+
 <blockquote>
 <p>지난 시간엔 제약조건·키로 <strong>테이블 하나를 잘 만드는</strong> 법을 배웠다. 오늘은 한 칸 위로 올라간다 · <strong>테이블들을 어떻게 나눠야 데이터가 꼬이지 않는가</strong>, 바로 <strong>정규화(Normalization)</strong> 다. 출발점은 &ldquo;왜 굳이 쪼개나?&ldquo;인데, 답은 <strong>잘못 설계하면 데이터를 넣고·고치고·지울 때 사고가 난다</strong>(이상현상)는 데 있다. 그래서 오늘은 → <strong>이상현상</strong>(삽입·갱신·삭제) → <strong>함수 종속</strong>(부분·이행) → <strong>1NF → 2NF → 3NF</strong> 로 같은 학생·수강 데이터를 단계적으로 쪼개고 → <strong>BCNF·4NF·5NF·역정규화</strong> 정리 → <strong>공유킥보드 최종 4테이블 ERD</strong> 로 마무리한다. 후반부는 <strong>MySQL DB 구현</strong>(설치·DATABASE 생성·DCL·인덱스)이다. 관통하는 한 문장은 · <strong>&ldquo;정규화는 ERD를 한 번에 그리는 게 아니라, 단계적으로 분해해 나가는 과정이다.&rdquo;</strong></p>
 </blockquote>
@@ -67,7 +77,7 @@
 </span></span><span style="display:flex;"><span>10. DB 구현 ③ DCL — GRANT / REVOKE     ⚠ MySQL 기준
 </span></span><span style="display:flex;"><span>11. DB 구현 ④ 인덱스(Index)            ⚠ MySQL 기준
 </span></span></code></pre></div><blockquote>
-<p>⚠<strong>실습 DBMS는 SQLite, DB 구현 슬라이드(08~11)는 MySQL 기준이다.</strong> 정규화 실습 코드(<code>norm_db.py</code>, 단계별 SQL)는 SQLite로 돌아가지만, 후반 DB 구현 슬라이드는 MySQL CLI(<code>net start mysql</code>, <code>GRANT</code>/<code>REVOKE</code>, <code>SHOW INDEX</code>)를 다룬다. SQLite엔 <strong>없는 기능</strong>(사용자 권한, <code>CREATE DATABASE</code>)이 섞여 있어, 해당 섹션은 <code>⚠ MySQL 기준</code>으로 표시한다. 실습은 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>에서 직접 돌려본다.</p>
+<p>⚠<strong>실습 DBMS는 SQLite, DB 구현 슬라이드(08–11)는 MySQL 기준이다.</strong> 정규화 실습 코드(<code>norm_db.py</code>, 단계별 SQL)는 SQLite로 돌아가지만, 후반 DB 구현 슬라이드는 MySQL CLI(<code>net start mysql</code>, <code>GRANT</code>/<code>REVOKE</code>, <code>SHOW INDEX</code>)를 다룬다. SQLite엔 <strong>없는 기능</strong>(사용자 권한, <code>CREATE DATABASE</code>)이 섞여 있어, 해당 섹션은 <code>⚠ MySQL 기준</code>으로 표시한다. 실습은 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>에서 직접 돌려본다.</p>
 </blockquote>
 <hr>
 <h3 id="01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</h3>
@@ -327,7 +337,7 @@
 </blockquote>
 <hr>
 <blockquote>
-<p>여기서부터(08~11)는 <strong>DB 구현 · 모두 ⚠ MySQL 기준</strong> 이다. 실습은 SQLite지만, 이 슬라이드들은 MySQL CLI를 전제로 한다.</p>
+<p>여기서부터(08–11)는 <strong>DB 구현 · 모두 ⚠ MySQL 기준</strong> 이다. 실습은 SQLite지만, 이 슬라이드들은 MySQL CLI를 전제로 한다.</p>
 </blockquote>
 <h3 id="08--db-구현--mysql-설치-윈도우--맥--mysql-기준">08 · DB 구현 ① MySQL 설치 (윈도우 / 맥) ⚠ MySQL 기준</h3>
 <p>MySQL은 <strong>서버형</strong> DBMS다(SQLite처럼 파일 하나가 아니라, 서버를 켜고 접속한다). OS별 설치·실행 방법이다.</p>
@@ -447,7 +457,7 @@
 <hr>
 <h2 id="참고자료">참고자료</h2>
 <ul>
-<li>Elice, 「데이터 모델링」 강의 자료 (슬라이드 43p) · 이상현상·정규화(1NF~5NF)·역정규화·공유킥보드 최종 ERD</li>
+<li>Elice, 「데이터 모델링」 강의 자료 (슬라이드 43p) · 이상현상·정규화(1NF–5NF)·역정규화·공유킥보드 최종 ERD</li>
 <li>Elice, 「데이터베이스 구현하기」 강의 자료 (슬라이드 37p) · MySQL 설치(윈도우/맥)·DATABASE 생성·DCL·인덱스</li>
 <li>정규화 SQL 답지: <code>1NF.sql</code> / <code>2NF.sql</code> / <code>3NF.sql</code> (ERD Editor import용 CREATE TABLE) · 강사 정답</li>
 <li>정규화 데모: <code>normalization_compare/</code>(<code>norm_db.py</code> + <code>README.md</code>, Streamlit) · 4단계 이상현상 비교</li>
@@ -455,7 +465,7 @@
 <ul>
 <li>E. F. Codd (1970), &ldquo;A Relational Model of Data for Large Shared Data Banks&rdquo;, <em>Communications of the ACM</em> 13(6), pp.377–387. DOI: 10.1145/362384.362685 · 관계형 모델 + 1NF 최초 정의</li>
 <li>E. F. Codd (1971/1972), &ldquo;Further Normalization of the Data Base Relational Model&rdquo;, IBM Research Report RJ909 / Prentice-Hall reprint · <strong>2NF·3NF 최초 정의</strong></li>
-<li>William Kent (1983), &ldquo;A Simple Guide to Five Normal Forms in Relational Database Theory&rdquo;, <em>CACM</em> 26(2), pp.120–125. DOI: 10.1145/358024.358054 · 1NF~5NF 가장 쉬운 해설</li>
+<li>William Kent (1983), &ldquo;A Simple Guide to Five Normal Forms in Relational Database Theory&rdquo;, <em>CACM</em> 26(2), pp.120–125. DOI: 10.1145/358024.358054 · 1NF–5NF 가장 쉬운 해설</li>
 </ul>
 </li>
 <li>MySQL 공식 문서: <code>dev.mysql.com/doc/refman/8.0/en/</code> (GRANT/REVOKE, CREATE INDEX)</li>
@@ -464,7 +474,7 @@
 <p><strong>6교시 메모:</strong> 이 회차 라이브 6교시는 다음날(6/17, 4주차) 진행할 <strong>데이터 리터러시 OT</strong>(환경 세팅·자료 배포 운영공지)였다. 데이터 리터러시(정형/비정형·데이터마이닝·척도 등) 개념 정리는 <strong>6/17 회차</strong>에서 다룬다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘은 &ldquo;테이블 하나 잘 만들기&quot;에서 &ldquo;<strong>테이블들을 어떻게 나눌까</strong>&ldquo;로 올라섰다. 핵심은 <strong>잘못된 설계가 부르는 이상현상</strong>(삽입·갱신·삭제)이고, 그 원인은 <strong>중복</strong>이다. 이를 없애려고 같은 학생·수강 데이터를 <strong>1NF(원자값) → 2NF(부분 종속 제거, 3테이블) → 3NF(이행 종속 제거, 5테이블)</strong> 로 단계적으로 쪼갰다. 특히 <strong>2NF까지 남는 &ldquo;학과 갱신 이상&quot;이 3NF에서 사라진다</strong>는 게 둘의 차이를 가장 잘 보여준다. 그 위의 <strong>BCNF·4NF·5NF</strong>는 이론적 완전성이고, 성능을 위해 일부러 되돌리는 <strong>역정규화</strong>도 있지만 · <strong>실무는 보통 3NF면 충분</strong>하다(타협 불가 기준선). 마지막으로 정규화의 도착점인 <strong>공유킥보드 4테이블 ERD</strong>를 봤고, 후반부는 <strong>MySQL DB 구현</strong>(설치·DATABASE 생성·DCL <code>GRANT</code>/<code>REVOKE</code>·인덱스)을 정리했다. 한 줄로 남기면 · <strong>정규화는 한 번에 그리는 그림이 아니라 단계적으로 분해해 나가는 과정이고, 3NF가 그 실무 기준선이다.</strong> 실습은 SQLite, DB 구현 슬라이드는 MySQL 기준이라는 차이도 꼭 기억하자.</p>
+<p>어제 영수증을 다시 뽑을 때에는 어제의 판매 단가가 필요합니다. 오늘의 상품 가격과 어제의 결제 단가를 구분한 다음 어느 표에 각각 남길지 정해 보세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/16 정규화 &amp; 데이터베이스 구현 코드 노트</a> · 같은 데이터를 4단계 DB(비정규화·1NF·2NF·3NF)에 저장해 이상현상을 비교하는 <code>normalization_compare</code> 데모와, 단계별 CREATE TABLE 답지를 직접 돌려보는 실습 노트</li>
@@ -475,6 +485,7 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>테이블과 제약 조건 만들기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>정규화한 표 구현하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</a></li>

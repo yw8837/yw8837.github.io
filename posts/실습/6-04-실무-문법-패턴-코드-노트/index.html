@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>파이썬 패키지 만들고 배포하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
-<meta name="description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.">
-<meta property="og:title" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정렬과 컴프리헨션 연습 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
+<meta name="description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.">
+<meta property="og:title" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
-<meta property="og:description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice8.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice8.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice8.jpg"><meta name="twitter:title" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트"><meta name="twitter:description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.">
+<meta property="og:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice7.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정렬과 컴프리헨션 연습 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta name="twitter:title" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
-</head><body data-key="practice8">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="practice7">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
@@ -20,12 +20,12 @@
 <main class="wrap" id="main">
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
-<h1>파이썬 패키지 만들고 배포하기</h1><p class="entry">로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<h1>정렬과 컴프리헨션 연습</h1><p class="entry">상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.</p>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#1-f-string-포매팅">1. f-string 포매팅</a></li>
         <li><a href="#2-리스트-컴프리헨션">2. 리스트 컴프리헨션</a></li>
@@ -40,7 +40,19 @@
     </li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>파일을 고치고 같은 버전 번호로 다시 배포하면요?</summary>PyPI는 이미 쓴 배포 파일 이름을 다시 받지 않습니다. 수정본은 새 버전으로 준비합니다.</details>
+<div class="prose"><details><summary>두 기준을 한 번에 정렬하려면요?</summary>정렬 키로 (가격, 이름) 튜플을 반환합니다. 첫 값이 같을 때 둘째 값을 비교합니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>점수가 높은 순서로 정렬하되 동점이면 이름이 앞선 쪽을 먼저 보여 주세요. 정렬 기준의 음수 기호는 어느 값에만 붙을까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">9</span>), (<span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">7</span>), (<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">9</span>)]
+</span></span><span style="display:flex;"><span>ranked <span style="color:#ff7b72;font-weight:bold">=</span> sorted(rows, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> row: (<span style="color:#ff7b72;font-weight:bold">-</span>row[<span style="color:#a5d6ff">1</span>], row[<span style="color:#a5d6ff">0</span>]))
+</span></span><span style="display:flex;"><span>print([name <span style="color:#ff7b72">for</span> name, score <span style="color:#ff7b72;font-weight:bold">in</span> ranked])</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">[&#39;A&#39;, &#39;B&#39;, &#39;C&#39;]</code></pre><p>점수에만 음수 기호를 붙였습니다. 점수가 큰 쪽이 앞서고 점수가 같으면 이름을 오름차순으로 비교합니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　음수 기호를 빼고 점수가 가장 낮은 C가 먼저 오는지 확인하세요.</p>
+</section>
+
 
 <p>실무에서 자주 쓰는 <strong>심화 문법 6가지</strong>를 코드로 익힌 실습 노트입니다. 강의 노트북 코드를 그대로 정리하고 한 줄씩 풀었어요.</p>
 <hr>
@@ -235,10 +247,10 @@
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">← 이전 글<strong>라이브러리 설치부터 배포까지</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>생성형 AI의 답을 검증하는 법</strong></a></div>
+<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">← 이전 글<strong>정렬과 컴프리헨션 읽는 순서</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">다음 글 →<strong>라이브러리 설치부터 배포까지</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
       <ul>
         <li><a href="#1-f-string-포매팅">1. f-string 포매팅</a></li>
         <li><a href="#2-리스트-컴프리헨션">2. 리스트 컴프리헨션</a></li>

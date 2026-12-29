@@ -119,8 +119,11 @@ function enablePlayground(box,node,copyButton) {
   const names = {python:'Python',javascript:'JavaScript',sql:'SQL'};
   if (!(lang in names)) return;
   const card = document.body.dataset.key;
-  if (lang === 'sql' && card !== 'station') return;
-  if (!(card==='first' || card==='errors' || /^\/(lab|use)\//.test(location.pathname))) return;
+  // Only standalone examples in the review are runnable. The archived
+  // lecture below can require separate files, tools or credentials.
+  const quick = node.closest('[data-tryout]')?.dataset.tryout === lang;
+  if (lang === 'sql' && card !== 'station' && !quick) return;
+  if (!(quick || card==='first' || card==='errors' || /^\/(lab|use)\//.test(location.pathname))) return;
   const original = node.textContent;
   const bar = text('div','');
   bar.className = 'example-head';
@@ -205,8 +208,8 @@ function enablePlayground(box,node,copyButton) {
     const token=++generation;
     render('busy','실행을 준비하고 있습니다.');
     try {
-      const {execute}=await import('/yd/run.mjs');
-      if (token===generation) cancel=execute(lang,field.value,render);
+      const {execute}=await import(quick ? '/yd/run.mjs?v=2' : '/yd/run.mjs');
+      if (token===generation) cancel=execute(lang,field.value,render,quick);
     } catch { render('error','실행 도구를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.'); }
   };
   field.addEventListener('keydown',event=>{

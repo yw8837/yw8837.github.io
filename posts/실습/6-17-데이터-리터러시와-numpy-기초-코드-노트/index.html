@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice17.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NumPy로 배열 계산하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice17.jpg"><meta name="twitter:title" content="NumPy로 배열 계산하기 · 이어드림 노트"><meta name="twitter:description" content="배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice17">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</a></li>
@@ -34,8 +35,8 @@
         <li><a href="#04--불리언마스킹-인덱싱">04 · 불리언(마스킹) 인덱싱</a></li>
         <li><a href="#05--형태-바꾸기--reshape--결합분할">05 · 형태 바꾸기 · reshape · 결합/분할</a></li>
         <li><a href="#06--축axis-집계--유니버설-함수">06 · 축(axis) 집계 · 유니버설 함수</a></li>
-        <li><a href="#07---브로드캐스팅--벡터화">07 · ★ 브로드캐스팅 · 벡터화</a></li>
-        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61~70) · 분석 실무 직결</a></li>
+        <li><a href="#07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</a></li>
+        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</a></li>
       </ul>
     </li>
     <li><a href="#보충-자료">보충 자료</a>
@@ -48,9 +49,24 @@
 </nav></details>
 <div class="prose"><details><summary>슬라이스를 고쳐도 원본을 유지하려면요?</summary>기본 슬라이스는 뷰일 수 있습니다. 별도 배열이 필요하면 슬라이스에 copy()를 호출하세요.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>배열의 앞 두 값을 복사한 뒤 첫 값을 99로 바꿉니다. 원래 배열에도 99가 있을까요?</p>
+      <p>이 예제는 NumPy가 설치된 파이썬에서 실행합니다. 지금은 출력될 값을 먼저 적어 보세요.</p>
+    <div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>])
+</span></span><span style="display:flex;"><span>y <span style="color:#ff7b72;font-weight:bold">=</span> x[:<span style="color:#a5d6ff">2</span>]<span style="color:#ff7b72;font-weight:bold">.</span>copy()
+</span></span><span style="display:flex;"><span>y[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">99</span>
+</span></span><span style="display:flex;"><span>print(x<span style="color:#ff7b72;font-weight:bold">.</span>tolist(), y<span style="color:#ff7b72;font-weight:bold">.</span>tolist())</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">[2, 4, 6] [99, 4]</code></pre><p>복사한 배열만 바뀝니다. NumPy의 기본 슬라이스는 원본의 일부를 가리키므로 따로 수정하려면 복사본이 필요합니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　copy() 호출을 빼고 첫 번째 목록을 다시 확인하세요.</p>
+</section>
+
+
 <blockquote>
 <p><strong>코드 출처 안내.</strong> 아래 코드는 모두 강사 배포 노트북 <strong><code>numpy_예제.ipynb</code>(예제 70선)</strong> 에서 <strong>그대로</strong> 가져왔고, 출력도 실제 실행 결과다. 원본 코드는 변경하지 않았다. NumPy 버전은 <code>2.4.4</code>, <code>dtype</code>이 <code>int64</code>로 보이는 건 64bit 환경 기준이다.</p>
-<p>문제 61~70의 데이터 경로(<code>dataset/정형/...</code>)는 예제 경로로 일반화했고, 출력에 보이는 가상환경 경로는 원본 출력이라 그대로 둔다.</p>
+<p>문제 61–70의 데이터 경로(<code>dataset/정형/...</code>)는 예제 경로로 일반화했고, 출력에 보이는 가상환경 경로는 원본 출력이라 그대로 둔다.</p>
 </blockquote>
 <h2 id="실습-노트">실습 노트</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>00. 준비 — import &amp; 버전 확인
@@ -63,7 +79,7 @@
 </span></span><span style="display:flex;"><span>07. ★ 브로드캐스팅 · 벡터화
 </span></span><span style="display:flex;"><span>08. 🔥 정형 데이터 가공 (문제 61~70) — 분석 실무 직결
 </span></span></code></pre></div><blockquote>
-<p><strong>실행 순서.</strong> 각 셀은 맨 위에서 <code>import numpy as np</code>를 다시 하므로 독립 실행이 가능하다. <strong>단 §08(문제 61~70)은 예외</strong> · 문제 61에서 <code>X</code>·<code>SRV</code>·<code>ISSUE_CAT</code>을 한 번 만들고, 62~70은 그 변수를 재사용하니 <strong>61을 먼저 실행</strong>해야 한다.</p>
+<p><strong>실행 순서.</strong> 각 셀은 맨 위에서 <code>import numpy as np</code>를 다시 하므로 독립 실행이 가능하다. <strong>단 §08(문제 61–70)은 예외</strong> · 문제 61에서 <code>X</code>·<code>SRV</code>·<code>ISSUE_CAT</code>을 한 번 만들고, 62–70은 그 변수를 재사용하니 <strong>61을 먼저 실행</strong>해야 한다.</p>
 </blockquote>
 <hr>
 <h3 id="00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</h3>
@@ -108,7 +124,7 @@
 </span></span><span style="display:flex;"><span>dtype: int64
 </span></span><span style="display:flex;"><span>itemsize (바이트/원소): 8
 </span></span><span style="display:flex;"><span>nbytes (전체 바이트): 96
-</span></span></code></pre></div><p>④ <code>arange(12)</code>로 0~11을 만들고 <code>reshape(3,4)</code>로 3행 4열로 바꿨다. <code>ndim</code>=축 개수, <code>shape</code>=각 축 길이, <code>size</code>=원소 수(=shape의 곱), <code>itemsize</code>=원소 1개 바이트, <code>nbytes</code>=전체 바이트(≈size×itemsize=12×8=96).
+</span></span></code></pre></div><p>④ <code>arange(12)</code>로 0–11을 만들고 <code>reshape(3,4)</code>로 3행 4열로 바꿨다. <code>ndim</code>=축 개수, <code>shape</code>=각 축 길이, <code>size</code>=원소 수(=shape의 곱), <code>itemsize</code>=원소 1개 바이트, <code>nbytes</code>=전체 바이트(≈size×itemsize=12×8=96).
 ⑤ <code>size == math.prod(shape)</code>가 <code>True</code>인 데서 보듯, <strong>원소 총개수는 항상 shape의 곱</strong>이다.</p>
 <p>① 생성 함수 모음 · 0/1로 채우기, 등간격, 균등 분할.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
@@ -122,7 +138,7 @@
 </span></span><span style="display:flex;"><span>[1. 1.]
 </span></span><span style="display:flex;"><span>[2 4 6 8]
 </span></span><span style="display:flex;"><span>[ 0.   2.5  5.   7.5 10. ]
-</span></span></code></pre></div><p>④ <code>zeros</code>/<code>ones</code>는 기본 dtype이 <code>float64</code>라 <code>0.</code>처럼 소수점이 붙는다. <code>arange(2,9,2)</code>는 간격 기반(끝 미포함), <code>linspace(0,10,5)</code>는 0~10을 5개로 <strong>양 끝 포함</strong> 균등 분할한다.
+</span></span></code></pre></div><p>④ <code>zeros</code>/<code>ones</code>는 기본 dtype이 <code>float64</code>라 <code>0.</code>처럼 소수점이 붙는다. <code>arange(2,9,2)</code>는 간격 기반(끝 미포함), <code>linspace(0,10,5)</code>는 0–10을 5개로 <strong>양 끝 포함</strong> 균등 분할한다.
 ⑤ 부동소수 간격이 필요하면 <code>arange</code>보다 <strong>개수가 명확한 <code>linspace</code></strong> 가 안전하다.</p>
 <hr>
 <h3 id="02--인덱싱--슬라이싱">02 · 인덱싱 · 슬라이싱</h3>
@@ -306,7 +322,7 @@
 </span></span></code></pre></div><p>④ <code>np.exp</code>·<code>np.sqrt</code>는 각 원소에 따로 적용된다(루프 없이 한 번에). <code>astype(float)</code>로 정수를 실수로 바꿔 제곱근을 안전하게 계산했다.
 ⑤ 같은 계열로 <code>np.where(조건, x, y)</code>(조건부 선택), <code>np.clip(a, min, max)</code>(범위 자르기), <code>np.unique</code>(고유값·빈도)도 분석에서 단골이다.</p>
 <hr>
-<h3 id="07---브로드캐스팅--벡터화">07 · ★ 브로드캐스팅 · 벡터화</h3>
+<h3 id="07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</h3>
 <p>강사가 <strong>&ldquo;오늘 가장 중요한 개념&rdquo;</strong> 이라 못 박은 부분. 모양이 달라도 연산되게 하고, 루프 없이 한 번에 처리한다.</p>
 <p>① 스칼라 브로드캐스팅 · 모든 원소에 같은 연산.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
@@ -330,8 +346,8 @@
 </span></span></code></pre></div><p>④ <code>(1,2)</code> 한 행이 <code>(3,2)</code>의 <strong>모든 행에 더해진다.</strong> 작은 배열이 큰 배열 모양으로 &ldquo;가상 확장&quot;되는 것이 브로드캐스팅.
 ⑤ <strong>규칙:</strong> 두 shape를 뒤에서부터 비교해 같거나 한쪽이 1이면 호환(1인 축이 늘어남). 데이터를 실제로 복제하진 않아 빠르고 메모리도 아낀다.</p>
 <hr>
-<h3 id="08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61~70) · 분석 실무 직결</h3>
-<p>오늘 실습의 백미. <strong>문제 61에서 한 번만</strong> pandas로 CSV를 읽어 ndarray로 바꾸고, <strong>62~70은 NumPy만으로</strong> 분석 실무에서 매일 쓰는 가공을 한다(추가 파일 읽기 없음).</p>
+<h3 id="08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</h3>
+<p>오늘 실습의 백미. <strong>문제 61에서 한 번만</strong> pandas로 CSV를 읽어 ndarray로 바꾸고, <strong>62–70은 NumPy만으로</strong> 분석 실무에서 매일 쓰는 가공을 한다(추가 파일 읽기 없음).</p>
 <h4 id="61--정형-csv--ndarray-1회-로드">61 · 정형 CSV → ndarray (1회 로드)</h4>
 <p>① pandas로 군수품·서버 CSV를 읽어 <code>to_numpy()</code>로 ndarray 3개를 만든다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">pathlib</span> <span style="color:#ff7b72">import</span> Path
@@ -445,7 +461,7 @@
 </span></span><span style="display:flex;"><span> [40.2  18.8   0.    1.48]]
 </span></span></code></pre></div><p>④ <code>SRV[:, 0] &gt; 35.0</code>로 0번 열(cpu) 마스크를 만들어 행을 필터링했다. <code>SRV[:, 2] == 1.0</code>은 수리 필요 행.
 ⑤ §04 불리언 마스킹을 <strong>실데이터에 적용</strong>한 것 · pandas의 <code>df[df.cpu_usage &gt; 35]</code>와 같은 원리다.</p>
-<h4 id="66--열-방향-표준화-z-score--브로드캐스팅-활용">66 · 열 방향 표준화 (z-score) · ★브로드캐스팅 활용</h4>
+<h4 id="66--열-방향-표준화-z-score--브로드캐스팅-활용">66 · 열 방향 표준화 (z-score) · 브로드캐스팅 활용</h4>
 <p>① 각 열을 평균 0·표준편차 1로 표준화한다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
 </span></span><span style="display:flex;"><span>
@@ -518,7 +534,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>train: (7699, 4) valid: (3301, 4)
 </span></span><span style="display:flex;"><span>[[22.    4.6   0.25  6.  ]
 </span></span><span style="display:flex;"><span> [22.    4.5   0.28  2.  ]]
-</span></span></code></pre></div><p>④ <code>rng.permutation(n)</code>으로 0~n-1을 섞은 인덱스를 만들고, <code>int(n*0.7)</code>로 70:30 분할 지점을 잡아 앞은 train, 뒤는 valid로 나눴다.
+</span></span></code></pre></div><p>④ <code>rng.permutation(n)</code>으로 0–n-1을 섞은 인덱스를 만들고, <code>int(n*0.7)</code>로 70:30 분할 지점을 잡아 앞은 train, 뒤는 valid로 나눴다.
 ⑤ <code>default_rng(42)</code>처럼 <strong>시드를 고정</strong>하면 매번 같은 분할이 재현된다. 데이터를 직접 섞지 않고 <strong>인덱스만 섞어</strong> 여러 배열에 동일 순서를 적용하는 게 깔끔하다.</p>
 <h4 id="70--설계행렬-column_stack">70 · 설계행렬 (column_stack)</h4>
 <p>① 절편 + 다항항을 열로 쌓아 회귀용 설계행렬을 만든다.</p>
@@ -550,7 +566,7 @@
 <li><a href="https://numpy.org/doc/stable/user/basics.indexing.html">NumPy · Indexing on ndarrays</a> · §04 불리언 마스킹 vs 정수 인덱싱 차이</li>
 </ul>
 <h3 id="마무리">마무리</h3>
-<p>오늘 실습은 NumPy 70선으로 기본기를 다진 뒤, <strong>문제 61~70의 정형 데이터 가공</strong>에서 정점을 찍었다. 핵심 줄기는 · <code>ndarray</code>를 만들고 속성(<code>shape</code>·<code>dtype</code>)을 읽고, <strong>슬라이스는 뷰</strong>라 <code>.copy()</code>로 원본을 지키며, <strong>불리언 마스킹</strong>(괄호 필수·bool 배열)으로 조건 필터를, <strong>axis</strong>(0=열·1=행)로 집계를 하고, 마지막으로 <strong>브로드캐스팅</strong>으로 z-score 표준화 같은 열별 연산을 한 줄에 끝낸 것이다. 특히 §66 z-score, §64 결측 행 제거, §68 범주→정수 라벨은 강의 1부(결측치·척도)와 정확히 맞물리는 <strong>분석 실무 패턴</strong>이다. 한 줄 결론 · <strong>pandas로 한 번 읽어 NumPy로 넘기면(<code>to_numpy</code>), 그 뒤의 가공·표준화·필터·라벨링은 전부 NumPy 한 겹으로 끝난다.</strong></p>
+<p>배열에서 일부를 잘라 값을 바꿀 때는 원본과 잘라낸 배열을 모두 출력하세요. 다음 계산에서도 원본을 써야 한다면 복사한 뒤 수정합니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">6/17 데이터 리터러시 &amp; NumPy 기초</a> · 오늘 코드의 개념 정리(데이터 리터러시·척도·결측치, NumPy 뷰/복사·불리언 마스킹·axis·브로드캐스팅)</li>
@@ -561,6 +577,7 @@
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">← 이전 글<strong>NumPy 배열의 모양과 축</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">다음 글 →<strong>pandas로 표 고치고 그래프 그리기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</a></li>
@@ -570,8 +587,8 @@
         <li><a href="#04--불리언마스킹-인덱싱">04 · 불리언(마스킹) 인덱싱</a></li>
         <li><a href="#05--형태-바꾸기--reshape--결합분할">05 · 형태 바꾸기 · reshape · 결합/분할</a></li>
         <li><a href="#06--축axis-집계--유니버설-함수">06 · 축(axis) 집계 · 유니버설 함수</a></li>
-        <li><a href="#07---브로드캐스팅--벡터화">07 · ★ 브로드캐스팅 · 벡터화</a></li>
-        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61~70) · 분석 실무 직결</a></li>
+        <li><a href="#07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</a></li>
+        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</a></li>
       </ul>
     </li>
     <li><a href="#보충-자료">보충 자료</a>

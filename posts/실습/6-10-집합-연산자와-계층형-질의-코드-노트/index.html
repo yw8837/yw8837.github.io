@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice12.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집합과 계층형 질의 연습 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice12.jpg"><meta name="twitter:title" content="집합과 계층형 질의 연습 · 이어드림 노트"><meta name="twitter:description" content="같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice12">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#01--union--합집합-중복-제거">01 · UNION · 합집합 (중복 제거)</a></li>
@@ -50,8 +51,22 @@
 </nav></details>
 <div class="prose"><details><summary>UNION은 주문 ID만 보고 중복을 지울까요?</summary>선택한 모든 열의 조합으로 비교합니다. 설명 열이 다르면 같은 ID도 두 행으로 남습니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>같은 주문이 접수 상태와 발송 상태로 한 번씩 남았습니다. UNION으로 합치면 두 상태 중 하나가 사라질까요?</p>
+      <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
+    <div data-tryout="sql"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;A&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;B&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>;</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">7 | A
+7 | B</code></pre><p>상태가 다르므로 두 행 모두 남습니다. 최신 상태만 보려면 어느 기록이 나중인지 판단할 시간이나 순서가 필요합니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　두 SELECT에서 상태 열을 빼고 번호만 남기면 행 수가 어떻게 바뀌나요?</p>
+</section>
+
+
 <blockquote>
-<p><strong>정답 출처 안내 · 이번엔 거의 전부 실제 답지다.</strong> 오늘 실습 쿼리는 강사님 <strong>정답본(<code>Day03_lecture.sql</code>)</strong> 과 <strong>노션 발표용 답지(0610)</strong> 두 곳에 실제 정답이 모두 있다. 그래서 아래 쿼리는 표시 없으면 모두 <strong><code>실제 답지</code></strong> (정답본 + 노션 답지 일치)다. 다만 정답본 자체의 사소한 흠 2건은 정직하게 처리했다.</p>
+<p><strong>정답 출처 안내 · 이번엔 거의 전부 실제 답지다.</strong> 오늘 실습 쿼리는 강사님 <strong>정답본(<code>Day03_lecture.sql</code>)</strong> 과 <strong>노션 발표용 답지(0610)</strong> 두 곳에 실제 정답이 모두 있다. 그래서 아래 쿼리는 표시 없으면 모두 <strong><code>실제 답지</code></strong> (정답본 + 노션 답지 일치)다. 다만 정답본 자체의 사소한 흠 2건은 처리했다.</p>
 <ul>
 <li><strong><code>/ 10000</code> 단위 오타(05 MAX 절):</strong> 정답본 원문이 분 환산이라면서 <code>/ 10000</code>으로 적혀 있다(분이면 <code>/ 60000</code>이 맞다). 노션엔 해당 쿼리가 없어 대조 불가 → <strong>학습용 편집본 싣고 한 줄 주석으로 안내</strong>한다.</li>
 <li><strong>괄호 누락 버그(07 4-2 확인3):</strong> 정답본의 해당 블록은 여는 <code>SELECT ... FROM (</code> 없이 닫는 <code>);</code> 만 남은 문법 오류다 → <strong>올바른 서브쿼리 래핑 형태로 보정</strong>해 싣고 그 자리에 명시한다.</li>
@@ -344,7 +359,7 @@
 <p><strong>④ 한 줄씩 뜯어보기</strong></p>
 <ul>
 <li>확인3 보정: EXCEPT 결과(판매O·플리X 트랙 ID들)를 <strong>FROM절 서브쿼리로 감싸</strong> <code>COUNT(*)</code>로 개수를 센다. 04와 같은 &ldquo;집합 연산을 서브쿼리로 감싸기&rdquo; 패턴.</li>
-<li>확인4 = 방향만 뒤집은 EXCEPT. EXCEPT는 좌우 순서에 따라 결과가 달라진다는 걸 확인1~4로 체감.</li>
+<li>확인4 = 방향만 뒤집은 EXCEPT. EXCEPT는 좌우 순서에 따라 결과가 달라진다는 걸 확인1–4로 체감.</li>
 </ul>
 <p><strong>⑤ 팁</strong> · 복잡한 EXCEPT는 이렇게 <strong>&ldquo;확인 쿼리&quot;로 양쪽 개수를 먼저 재 보고</strong> 본 쿼리를 짜면 검증이 쉽다. 원본 답지에도 오타가 있을 수 있으니, 실행이 안 되면 <strong>괄호 짝부터</strong> 점검하자(여는 괄호 없는 닫는 괄호는 흔한 실수).</p>
 <hr>
@@ -507,7 +522,7 @@
 <hr>
 <h2 id="보충-자료">보충 자료</h2>
 <ul>
-<li>실습 정답본: <code>Day03_lecture.sql</code> (PART 1~5 전 문항 실행 가능 · 단 4-2 확인3 괄호 누락 1건, 1-4(a) <code>/10000</code> 단위 1건은 위에서 표기/보정)</li>
+<li>실습 정답본: <code>Day03_lecture.sql</code> (PART 1–5 전 문항 실행 가능 · 단 4-2 확인3 괄호 누락 1건, 1-4(a) <code>/10000</code> 단위 1건은 위에서 표기/보정)</li>
 <li>강사 발표용 답지: 노션 0610 (UNION·INTERSECT·EXCEPT·계층형 재귀 CTE 정답, 한글 별칭)</li>
 <li><code>Day03_students.sql</code>(문제 스켈레톤, 본문 빈칸) · 정답 기준은 정답본 <code>lecture.sql</code></li>
 <li>실습 DB: <code>chinook.db</code> (SQLite)</li>
@@ -518,10 +533,10 @@
 <p><strong>정리:</strong> 오늘 쿼리는 대부분 <code>실제 답지</code>(정답본 + 노션 일치)다. 손댄 곳은 딱 두 군데 · <strong>07 확인3의 괄호 누락 보정</strong>, <strong>05 MAX 절의 <code>/10000</code> 단위 주석 안내</strong>(아래 별도) 뿐이다.</p>
 </blockquote>
 <blockquote>
-<p><strong>단위 오타 메모(집계 함수 MAX):</strong> 정답본 1-4(a) &ldquo;가장 긴 트랙(분)&ldquo;은 원문이 <code>SELECT MAX(Milliseconds) / 10000 ...</code> 으로 되어 있다. 밀리초 → 분 환산이면 <code>/ 60000</code>이 맞다(60,000ms = 1분). 노션엔 이 쿼리가 없어 대조 불가하므로 <strong>원문(<code>/10000</code>)을 보존</strong>하되, 분 단위가 의도라면 <code>/ 60000</code>으로 읽어야 한다. 오늘 코드 노트 본문(01~11)은 집합 연산자·계층형에 집중하므로 이 집계 쿼리는 여기 메모로만 남긴다.</p>
+<p><strong>단위 오타 메모(집계 함수 MAX):</strong> 정답본 1-4(a) &ldquo;가장 긴 트랙(분)&ldquo;은 원문이 <code>SELECT MAX(Milliseconds) / 10000 ...</code> 으로 되어 있다. 밀리초 → 분 환산이면 <code>/ 60000</code>이 맞다(60,000ms = 1분). 노션엔 이 쿼리가 없어 대조 불가하므로 <strong>원문(<code>/10000</code>)을 보존</strong>하되, 분 단위가 의도라면 <code>/ 60000</code>으로 읽어야 한다. 오늘 코드 노트 본문(01–11)은 집합 연산자·계층형에 집중하므로 이 집계 쿼리는 여기 메모로만 남긴다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘 실습은 <strong>조인 없이 합치고 빼는 법</strong>(UNION·UNION ALL·INTERSECT·EXCEPT)과 <strong>같은 테이블의 상하 계층을 펼치는 법</strong>(재귀 CTE)을 손으로 익혔다. UNION ALL로 엑셀 같은 <strong>소계 리포트</strong>를 만들고, 집합 연산 결과를 <strong>서브쿼리로 감싸 JOIN</strong>해 이름까지 붙이고, <code>WITH RECURSIVE</code>로 조직도를 펼쳐 거기에 다시 <strong>집계·경로·소계</strong>를 얹었다 · 어제 배운 집계·조인·서브쿼리가 오늘 주제와 그대로 맞물린다. 기억할 두 가지: <strong>DB마다 문법 지원이 다르다</strong>(MySQL INTERSECT/EXCEPT 미지원, Oracle CONNECT BY vs 표준 WITH RECURSIVE), 그리고 복잡할수록 <strong>&ldquo;분할 → 각각 실행 → 합치기&rdquo;</strong>.</p>
+<p>한 목록에 두 줄이 완전히 같습니다. 한 줄을 빼도 되는지 판단하려면 지금 세고 있는 것이 서로 다른 항목의 수인지, 기록된 사건의 수인지부터 정해야 합니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">6/10 집합 연산자 &amp; 계층형 질의 강의 정리</a> · 오늘 쿼리의 개념 정리(관계형 대수·DBMS 차이·재귀 CTE 원리)</li>
@@ -532,6 +547,7 @@
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">← 이전 글<strong>집합 연산과 계층형 질의</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">다음 글 →<strong>JOIN으로 두 표 연결하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
         <li><a href="#01--union--합집합-중복-제거">01 · UNION · 합집합 (중복 제거)</a></li>

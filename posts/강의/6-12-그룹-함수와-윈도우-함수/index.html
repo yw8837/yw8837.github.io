@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note15.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="그룹 함수와 윈도우 함수 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note15.jpg"><meta name="twitter:title" content="그룹 함수와 윈도우 함수 · 이어드림 노트"><meta name="twitter:description" content="주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note15">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--워밍업--이탈고객churn-분석-실전">01 · 워밍업 · 이탈고객(Churn) 분석 실전</a></li>
@@ -52,6 +53,21 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>세 주문에 모두 고객별 합계를 붙이려면 어떤 문법이 맞을까요?</summary>SUM(amount) OVER (PARTITION BY customer_id)를 사용합니다. GROUP BY만 쓰면 고객별 한 행으로 줄어듭니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>주문별 금액 옆에 고객별 총액을 적습니다. 결과에 A가 왜 두 번 나타날까요?</p>
+      <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
+    <div data-tryout="sql"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>t(who,n)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;A&#39;</span>,<span style="color:#a5d6ff">2</span>),(<span style="color:#a5d6ff">&#39;A&#39;</span>,<span style="color:#a5d6ff">5</span>),(<span style="color:#a5d6ff">&#39;B&#39;</span>,<span style="color:#a5d6ff">4</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>who,<span style="color:#6e7681"> </span>n,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(n)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>who)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>who,<span style="color:#6e7681"> </span>n;</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">A | 2 | 7
+A | 5 | 7
+B | 4 | 4</code></pre><p>창 함수는 각 행을 남겨 두고 계산값을 붙입니다. A의 두 주문 옆에는 같은 합계가 붙습니다. 이 열을 다시 더하면 A의 합계를 두 번 세게 됩니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　고객마다 한 행만 필요하다면 SELECT who, SUM(n) FROM t GROUP BY who로 바꾸세요.</p>
+</section>
+
 
 <blockquote>
 <p>어제(6/11)까지는 <strong>JOIN</strong>으로 테이블을 가로로 잇고 <strong>서브쿼리</strong>로 쿼리 안에 쿼리를 품었다. 오늘은 통계·분석 쿼리의 두 기둥을 세운다 · <strong>윈도우 함수</strong>(순위·누적·이전/이후 참조를 <em>원본 행을 줄이지 않고</em> 계산)와 <strong>그룹 함수</strong>(소계·총계를 더하는 ROLLUP/CUBE/GROUPING SETS). 그런데 <strong>실제 수업은 자료 목차대로 흐르지 않았다.</strong> 강사님은 어제 이어 <strong>이탈고객 분석 실전</strong>으로 몸을 풀고 → <strong>윈도우 함수</strong>를 한참 파고 → 마지막에 <strong>그룹 함수</strong>와 <strong>classicmodels 실전</strong>을 붙였다. 이 글은 그 <strong>라이브 진행순서 그대로</strong> 따라가는 복습 노트다. 그리고 함정도 어제와 같다 · <strong>이론 슬라이드는 Oracle/MariaDB 기준인데 실습은 SQLite</strong>라 일부 기능이 다르게 동작한다.</p>
@@ -286,7 +302,7 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
 </span></span></span></code></pre></div><ul>
 <li><strong><code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></strong> : &ldquo;맨 처음부터 지금 행까지&rdquo; = <strong>누적합</strong>.</li>
-<li>강사님이 직접 실험한 포인트 · 프레임을 <strong><code>CURRENT ROW AND UNBOUNDED FOLLOWING</code></strong>(현재 행부터 끝까지)으로 바꾸면 값이 **잔여합(뒤에서부터 더한 형태)**으로 완전히 달라진다. 그래서 &ldquo;<strong>창(window)의 너비·범위 개념을 잡는 게 중요</strong>&ldquo;하다고 강조했다.</li>
+<li>강사님이 직접 실험한 포인트 · 프레임을 <strong><code>CURRENT ROW AND UNBOUNDED FOLLOWING</code></strong>(현재 행부터 끝까지)으로 바꾸면 값이 잔여합(뒤에서부터 더한 형태)으로 완전히 달라진다. 그래서 &ldquo;<strong>창(window)의 너비·범위 개념을 잡는 게 중요</strong>&ldquo;하다고 강조했다.</li>
 </ul>
 <blockquote>
 <p>팁: &ldquo;<strong>누적</strong>&rdquo;, &ldquo;<strong>전월 대비</strong>&rdquo; 같은 키워드가 문제에 나오면 윈도우 함수를 떠올리면 된다. 누적합의 정석 프레임은 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. 통째로 외워두면 편하다.</p>
@@ -528,7 +544,7 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681">  </span>o.status<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Shipped&#39;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>e.employeeNumber,<span style="color:#6e7681"> </span>e.firstName,<span style="color:#6e7681"> </span>e.lastName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory,<span style="color:#6e7681"> </span>TerritoryRank;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>영업사원별 매출을 구해 <strong>지역(territory: NA/EMEA/APAC)별로 순위</strong>를 매긴다. 그럼 <strong>&ldquo;각 지역 1등만&rdquo;</strong> 뽑으려면? 윈도우 함수 결과는 <code>SELECT</code> 단계에서 계산되므로 같은 레벨의 <code>WHERE</code>로는 못 거른다. 그래서 **인라인뷰로 한 번 감싼 뒤 <code>WHERE rank = 1</code>**을 건다.</p>
+</span></span></span></code></pre></div><p>영업사원별 매출을 구해 <strong>지역(territory: NA/EMEA/APAC)별로 순위</strong>를 매긴다. 그럼 <strong>&ldquo;각 지역 1등만&rdquo;</strong> 뽑으려면? 윈도우 함수 결과는 <code>SELECT</code> 단계에서 계산되므로 같은 레벨의 <code>WHERE</code>로는 못 거른다. 그래서 인라인뷰로 한 번 감싼 뒤 <code>WHERE rank = 1</code>을 건다.</p>
 <blockquote>
 <p>DB: <strong>classicmodels</strong> / 출처: 노션 Day05 변형</p>
 </blockquote>
@@ -549,7 +565,7 @@
 </blockquote>
 <hr>
 <h3 id="13--classicmodels-실전--재주문-간격으로-이탈-위험군-탐지">13 · classicmodels 실전 · 재주문 간격으로 이탈 위험군 탐지</h3>
-<p>오늘의 마지막. 첫 시간 <strong>이탈고객 분석</strong>과 수미상관을 이룬다 · 이번엔 **윈도우 함수(LAG)**로 &ldquo;고객이 얼마 만에 다시 주문했나&rdquo;(재주문 간격)를 구해 이탈 위험군을 찾는다.</p>
+<p>오늘의 마지막. 첫 시간 <strong>이탈고객 분석</strong>과 수미상관을 이룬다 · 이번엔 윈도우 함수(LAG)로 &ldquo;고객이 얼마 만에 다시 주문했나&rdquo;(재주문 간격)를 구해 이탈 위험군을 찾는다.</p>
 <blockquote>
 <p>DB: <strong>classicmodels</strong> / 출처: <code>Day05_lecture_classicmodels_lecture.sql</code> [시계열2] 강사 정답</p>
 </blockquote>
@@ -610,7 +626,7 @@
 <p><strong>파일명 참고:</strong> 파일명은 &ldquo;Day05&quot;인데 내부 주석은 &ldquo;Day 04&rdquo;, 노션은 시험을 &ldquo;Day04-quiz&quot;로 부른다(강사 파일명 정정 공지 있었음). 이 글은 <strong>강의일 기준 Day05 수업</strong>으로 통일했다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘은 통계·분석 SQL의 두 기둥을 세웠다. <strong>윈도우 함수</strong>는 &ldquo;GROUP BY와 달리 원본 행을 줄이지 않고 통계 컬럼을 옆에 붙인다&quot;는 한 문장으로 요약된다 · 순위(RANK 계열), 누적합(ROWS BETWEEN), 첫/마지막 값(FIRST/LAST_VALUE), 이전/이후 참조(LAG/LEAD), 비율·분위(PERCENT_RANK/NTILE)까지. <strong>그룹 함수</strong>(ROLLUP/CUBE/GROUPING SETS)는 소계·총계를 더하지만, SQLite에선 <strong>UNION으로 우회</strong>한다는 게 핵심. 수업이 자료 목차가 아니라 <strong>이탈고객 분석 → 윈도우 함수 → 그룹 함수 → 실전</strong> 순으로 흐른 덕에, &ldquo;윈도우 함수로 무슨 문제를 푸는가&quot;가 자연스럽게 잡혔다. 그리고 잊지 말 것 · <strong>전체합은 <code>SUM() OVER()</code>가 아니라 스칼라 서브쿼리로</strong>(강사 정정), <strong>SQLite 차원집계는 UNION으로</strong>. 다음 주는 오늘 범위(윈도우 함수) 중심 시험이다.</p>
+<p>고객별 합계를 구한 다음 주문 번호가 남아 있어야 하는지 물어보세요. 고객 한 명에 한 줄이면 그룹 집계가 맞고, 개별 주문마다 합계를 붙이려면 창 함수를 씁니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/12 그룹 함수 &amp; 윈도우 함수 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(chinook·classicmodels, 거의 전부 강사 정답본 반영, 강사 GrandTotal 정정 포함)</li>
@@ -622,6 +638,7 @@
 <div class="next"><a href="/lab/station/">← 이전 글<strong>지하철 안내판 ① SQL로 승하차 집계하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>그룹별 순위와 이동 합계 구하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--워밍업--이탈고객churn-분석-실전">01 · 워밍업 · 이탈고객(Churn) 분석 실전</a></li>

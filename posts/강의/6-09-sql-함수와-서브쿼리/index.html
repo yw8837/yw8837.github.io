@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계 함수와 서브쿼리 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta name="twitter:title" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note12">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</a></li>
@@ -44,8 +45,20 @@
 </nav></details>
 <div class="prose"><details><summary>COUNT(*)와 COUNT(price)는 언제 달라질까요?</summary>price에 NULL이 있으면 해당 행은 COUNT(price)에서 제외됩니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>가격을 모르는 한 건과 무료 한 건이 있습니다. 행 수와 가격을 아는 건수가 어떻게 다를까요?</p>
+      <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
+    <div data-tryout="sql"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>t(price)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">6</span>),(<span style="color:#ff7b72">NULL</span>),(<span style="color:#a5d6ff">0</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>),<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(price),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(price)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>t;</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">3 | 2 | 3.0</code></pre><p>NULL은 값이 없다는 표시입니다. 0은 알려진 가격입니다. 평균을 계산할 때는 가격을 아는 두 행만 씁니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　NULL을 0으로 바꾸면 평균의 분모는 얼마일까요?</p>
+</section>
+
+
 <blockquote>
-<p>어제(6/8) <strong>SELECT</strong>로 데이터를 골라봤다면, 오늘은 그 위에 네 개의 무기를 얹었다 · <strong>집계함수</strong>(여러 행을 한 값으로 요약), <strong>GROUP BY</strong>(그룹별 집계), <strong>JOIN</strong>(여러 테이블 결합), <strong>서브쿼리</strong>(쿼리 속 쿼리). 난도가 확 올라가는 날이라, 강사님은 **&ldquo;분할 → 각각 실행 → 합치기&rdquo;**라는 학습법을 계속 강조했다.</p>
+<p>어제(6/8) <strong>SELECT</strong>로 데이터를 골라봤다면, 오늘은 그 위에 네 개의 무기를 얹었다 · <strong>집계함수</strong>(여러 행을 한 값으로 요약), <strong>GROUP BY</strong>(그룹별 집계), <strong>JOIN</strong>(여러 테이블 결합), <strong>서브쿼리</strong>(쿼리 속 쿼리). 난도가 확 올라가는 날이라, 강사님은 &ldquo;분할 → 각각 실행 → 합치기&quot;라는 학습법을 계속 강조했다.</p>
 </blockquote>
 <h2 id="수업-내용">수업 내용</h2>
 <p>오늘의 흐름은 이렇다.</p>
@@ -60,7 +73,7 @@
 </blockquote>
 <hr>
 <h3 id="01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</h3>
-<p>지금까지 SELECT는 행을 그대로 여러 줄 보여줬다. **집계 함수(Aggregate Function)**는 여러 행을 <strong>하나의 요약값</strong>으로 만든다. 다섯 가지를 배웠다.</p>
+<p>지금까지 SELECT는 행을 그대로 여러 줄 보여줬다. 집계 함수(Aggregate Function)는 여러 행을 <strong>하나의 요약값</strong>으로 만든다. 다섯 가지를 배웠다.</p>
 <table>
 	<thead>
 			<tr>
@@ -119,7 +132,7 @@
 </blockquote>
 <hr>
 <h3 id="02--group-by--having--그룹별로-묶어-집계하기">02 · GROUP BY / HAVING · 그룹별로 묶어 집계하기</h3>
-<p>집계 함수를 <strong>그룹별로</strong> 쓰고 싶을 때가 있다. &ldquo;<strong>나라별</strong> 고객 수&rdquo;, &ldquo;<strong>장르별</strong> 평균 재생시간&quot;처럼. 이때 **<code>GROUP BY</code>**를 쓴다.</p>
+<p>집계 함수를 <strong>그룹별로</strong> 쓰고 싶을 때가 있다. &ldquo;<strong>나라별</strong> 고객 수&rdquo;, &ldquo;<strong>장르별</strong> 평균 재생시간&quot;처럼. 이때 <code>GROUP BY</code>를 쓴다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>user_id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>user_id;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- user_id가 같은 것끼리 묶어서 각 그룹의 개수
@@ -220,17 +233,17 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>albums.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 앨범이 없는(매칭 실패) 아티스트만
 </span></span></span></code></pre></div><blockquote>
-<p>팁: NULL은 <code>= NULL</code>로 못 거른다. 반드시 **<code>IS NULL</code> / <code>IS NOT NULL</code>**을 써야 한다. &ldquo;관계가 없는 행 찾기&quot;의 핵심 기술이다.</p>
+<p>팁: NULL은 <code>= NULL</code>로 못 거른다. 반드시 <code>IS NULL</code> / <code>IS NOT NULL</code>을 써야 한다. &ldquo;관계가 없는 행 찾기&quot;의 핵심 기술이다.</p>
 </blockquote>
 <blockquote>
 <p>팁: <strong>RIGHT JOIN보다 LEFT JOIN을 권장</strong>한다. 두 테이블이면 <strong>테이블 순서만 바꾸면</strong> RIGHT 효과를 LEFT로 낼 수 있기 때문. 게다가 RIGHT JOIN은 <strong>SQLite 3.39.0 이상</strong>에서만 동작한다.</p>
 </blockquote>
 <blockquote>
-<p>참고: 강사님은 <code>Customer.SupportRepId</code> 같은 컬럼은 이름만 봐선 의미를 알기 어렵다며, **데이터 정의서(Data Dictionary)**가 있으면 &ldquo;SupportRepId = 담당 직원 EmployeeId&quot;를 추론 없이 확인할 수 있다고 강조했다.</p>
+<p>참고: 강사님은 <code>Customer.SupportRepId</code> 같은 컬럼은 이름만 봐선 의미를 알기 어렵다며, 데이터 정의서(Data Dictionary)가 있으면 &ldquo;SupportRepId = 담당 직원 EmployeeId&quot;를 추론 없이 확인할 수 있다고 강조했다.</p>
 </blockquote>
 <hr>
 <h3 id="04--서브쿼리--쿼리-속의-쿼리">04 · 서브쿼리 · 쿼리 속의 쿼리</h3>
-<p><strong>서브쿼리</strong>는 **&ldquo;하나의 쿼리 안에 포함된 또 하나의 쿼리&rdquo;**다. 메인쿼리가 서브쿼리를 품는 종속 관계다.</p>
+<p><strong>서브쿼리</strong>는 &ldquo;하나의 쿼리 안에 포함된 또 하나의 쿼리&quot;다. 메인쿼리가 서브쿼리를 품는 종속 관계다.</p>
 <p>왜 쓸까? <strong>기준값을 모를 때</strong> 유용하다. 예를 들어 &ldquo;elice보다 급여 높은 사람&quot;을 찾는데 elice 급여를 모른다면:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 급여 2500을 &#39;아는&#39; 상태라면:
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#f85149">급여</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2500</span>;<span style="color:#6e7681">
@@ -359,7 +372,7 @@
 <li>라이브 수업 진행 기록 (1-3교시 / 4-6교시) · 강사: 황지영</li>
 </ul>
 <h3 id="마무리">마무리</h3>
-<p>오늘은 SELECT 위에 <strong>집계·그룹·결합·중첩</strong>을 쌓은 날이다. <strong>집계 함수</strong>로 여러 행을 한 값으로 요약하고, <strong>GROUP BY/HAVING</strong>으로 그룹별로 집계·필터하고, <strong>JOIN</strong>으로 흩어진 테이블을 키로 잇고, <strong>서브쿼리</strong>로 모르는 기준까지 검색했다. 양이 많지만 관통하는 학습법은 하나다 · <strong>&ldquo;분할 → 각각 실행 → 합치기&rdquo;.</strong> 복잡한 쿼리일수록 한 번에 쓰려 하지 말고, 조각으로 나눠 각각 검증한 뒤 합치자. 그리고 SQLite의 특이점(ANY/ALL 미지원, RIGHT JOIN 버전 제약)과 NULL의 함정(<code>NOT IN</code> vs <code>NOT EXISTS</code>)을 꼭 기억하자.</p>
+<p>복잡한 쿼리는 안쪽 조회부터 실행하세요. 한 값이 나올지, 여러 행이 나올지, 값이 없는 행도 포함되는지 확인한 다음 바깥 조건과 합칩니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/9 SQL 함수와 서브쿼리 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(핵심 문항은 강사 노션 답지 반영)</li>
@@ -370,6 +383,7 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>SELECT와 데이터 변경 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집계와 서브쿼리 연습</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</a></li>

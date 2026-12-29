@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note3.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note3.jpg"><meta name="twitter:title" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트"><meta name="twitter:description" content="웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note3">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--네트워크-개요">01 · 네트워크 개요</a></li>
@@ -43,6 +44,15 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>404가 보이면 서버에서 답을 받았을까요?</summary>네. HTTP 응답을 받았고 해당 경로의 자원을 찾지 못했다는 뜻입니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>A는 주소를 연 뒤 HTTP 404를 받았습니다. B는 기다리다 응답 시간이 초과됐습니다. 두 기록 중 요청에 대한 HTTP 응답이 확인된 것은 어느 쪽일까요?</p>
+  <details><summary>결과와 풀이</summary><p>A입니다. 404는 요청한 자원을 찾지 못했다는 응답입니다. B는 정해진 시간 안에 응답을 확인하지 못했다는 뜻입니다. 이 기록만으로 원인을 한 곳에 단정할 수 없습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　A의 주소 끝에서 파일 이름이 한 글자 빠졌다고 가정해 보세요. 어떤 부분을 고쳐 다시 요청할까요?</p>
+</section>
+
 
 <h2 id="수업-내용">수업 내용</h2>
 <h3 id="01--네트워크-개요">01 · 네트워크 개요</h3>
@@ -827,12 +837,12 @@
 			</tr>
 			<tr>
 					<td><strong>SHA-2</strong></td>
-					<td>224~512 bit</td>
+					<td>224–512 bit</td>
 					<td>현재 가장 많이 사용 (SHA-256, SHA-512)</td>
 			</tr>
 			<tr>
 					<td><strong>SHA-3</strong></td>
-					<td>224~512 bit</td>
+					<td>224–512 bit</td>
 					<td>Keccak 알고리즘 기반, 최신 표준</td>
 			</tr>
 	</tbody>
@@ -1019,7 +1029,7 @@
 <h3 id="05--실습-보강-개발환경--vi-편집기--path">05 · (실습 보강) 개발환경 · vi 편집기 · PATH</h3>
 <p>네트워크 이론과 별개로, 이날 오후 실습에서는 개발환경을 직접 만지며 <strong>vi 편집기</strong>와 <strong>PATH 환경변수</strong>를 다뤘다. 다른 날 리눅스/환경 실습과도 이어지는 기본기라 함께 정리해 둔다.</p>
 <h4 id="vi-편집기-기초">vi 편집기 기초</h4>
-<p>리눅스/터미널에서 텍스트 파일을 편집하는 기본 도구가 <strong>vi</strong>다. 처음엔 &ldquo;글자가 안 써진다&quot;며 당황하기 쉬운데, **모드(mode)**가 나뉘어 있기 때문이다.</p>
+<p>리눅스/터미널에서 텍스트 파일을 편집하는 기본 도구가 <strong>vi</strong>다. 처음엔 &ldquo;글자가 안 써진다&quot;며 당황하기 쉬운데, 모드(mode)가 나뉘어 있기 때문이다.</p>
 <table>
 	<thead>
 			<tr>
@@ -1037,7 +1047,7 @@
 			<tr>
 					<td>입력 시작</td>
 					<td><code>i</code> 또는 <code>a</code></td>
-					<td>**입력 모드(INSERT)**로 전환 → 이제 글자 입력 가능</td>
+					<td>입력 모드(INSERT)로 전환 → 이제 글자 입력 가능</td>
 			</tr>
 			<tr>
 					<td>입력 끝</td>
@@ -1091,10 +1101,7 @@
 </ul>
 <hr>
 <h3 id="마무리">마무리</h3>
-<p>네트워크는 <strong>OSI 7계층 / TCP/IP 4계층</strong>이라는 모델 위에서 동작하며, 각 계층별 프로토콜이 역할을 분담한다.<br>
-HTTP의 <strong>Stateless 특성</strong>을 보완하기 위해 쿠키·세션·토큰이 등장했고, 보안 측면에서는 <strong>해시</strong>가 무결성과 패스워드 보호에 핵심적인 역할을 한다.<br>
-실무에서는 에러가 났을 때 <strong>상태코드 앞자리(4xx=클라이언트, 5xx=서버)</strong> 로 책임 소재부터 가르는 습관이 가장 빠른 디버깅이고, 멀리 있는 서버를 다룰 땐 <strong>SSH</strong>가 그 출입문이 된다.<br>
-TCP의 <strong>3-way Handshake</strong>와 DNS의 <strong>도메인→IP 변환</strong>, DHCP의 <strong>자동 IP 할당</strong>은 인터넷을 움직이는 기본 뼈대다.</p>
+<p>파일을 찾을 수 없다는 404 응답과 응답 시간 초과를 구별해 보세요. 첫 번째는 요청한 주소부터 대조할 수 있습니다. 두 번째는 어디까지 연결됐는지 추가 정보가 필요합니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">5/27 핵심 운영체제와 리눅스 기초</a> · 네트워크와 연동되는 OS·리눅스 기초</li>
@@ -1105,6 +1112,7 @@ TCP의 <strong>3-way Handshake</strong>와 DNS의 <strong>도메인→IP 변환<
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">← 이전 글<strong>리눅스에서 경로와 파일 확인하기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>문자열과 숫자, 조건문과 리스트</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--네트워크-개요">01 · 네트워크 개요</a></li>

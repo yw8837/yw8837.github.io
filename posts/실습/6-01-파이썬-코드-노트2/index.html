@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">
-<meta name="description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.">
-<meta property="og:title" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>반복문과 함수로 목록 다루기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">
+<meta name="description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
+<meta property="og:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">
-<meta property="og:description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice5.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice5.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice5.jpg"><meta name="twitter:title" content="Git 커밋부터 GitHub에 올리기까지 · 이어드림 노트"><meta name="twitter:description" content="커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.">
+<meta property="og:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice4.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta name="twitter:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
-</head><body data-key="practice5">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+</head><body data-key="practice4">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
 <nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
@@ -20,11 +20,12 @@
 <main class="wrap" id="main">
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
-<h1>Git 커밋부터 GitHub에 올리기까지</h1><p class="entry">커밋을 보내기 전에 어떤 파일이 함께 올라가는지 확인합니다.</p>
+<h1>반복문과 함수로 목록 다루기</h1><p class="entry">입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</p>
 <div class="tools"><span>약 16분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#part-1-반복문">Part 1. 반복문</a>
       <ul>
         <li><a href="#1-왜-반복문이-필요할까">1. 왜 반복문이 필요할까?</a></li>
@@ -58,7 +59,23 @@
     </li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>커밋할 변경만 골라 보려면요?</summary>git diff &ndash;cached는 스테이징한 변경을 보여 줍니다. 새 파일을 포함한 목록은 git status로 살펴보세요.</details>
+<div class="prose"><details><summary>빈 리스트를 for문에 넣으면 몇 번 반복할까요?</summary>한 번도 반복하지 않습니다. 반복 안에서만 값을 만들었다면 뒤에서 그 값을 쓰기 전에 초기화가 필요합니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>첫날에는 두 번 기록했지만 둘째 날에는 기록이 없습니다. 빈 목록을 넣으면 함수가 무엇을 돌려줄까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(values):
+</span></span><span style="display:flex;"><span>    result <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> values:
+</span></span><span style="display:flex;"><span>        result <span style="color:#ff7b72;font-weight:bold">+=</span> n
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> result
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(total([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">8</span>]), total([]))</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">10 0</code></pre><p>반복할 행이 없어서 초기값 0이 그대로 남습니다. 기록이 없다는 사실만으로 그날 실제 승객이 0명이었다고 결론지을 수는 없습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　빈 목록이면 None을 돌려주도록 함수 첫 줄에 조건을 하나 넣어 보세요.</p>
+</section>
+
 
 <p>파이썬 <strong>두 번째 실습</strong> · <strong>반복문·튜플·딕셔너리·함수</strong>를 강사님 노트북 코드 그대로 정리하고, 한 줄씩 풀어 설명했습니다. 각 개념마다 <strong>① 한 줄 설명 → ② 코드 → ③ 출력 → ④ 한 줄씩 뜯어보기 → ⑤ 팁</strong> 순서로 정리했어요. 눈으로만 읽지 말고 직접 쳐보세요!</p>
 <hr>
@@ -170,7 +187,7 @@ Launch!
 <li><code>i = i - 1</code> → 매번 1씩 줄임 → 결국 0이 되면 멈춤</li>
 </ul>
 <blockquote>
-<p>⚠<strong>무한루프 주의!</strong> <code>i = i - 1</code>을 깜빡하면 <code>i</code>가 영원히 5라서 멈추지 않습니다. while을 쓸 땐 **&ldquo;조건을 끝나게 만드는 줄&rdquo;**이 꼭 있어야 해요. (멈추면 <code>Ctrl + C</code>)</p>
+<p>⚠<strong>무한루프 주의!</strong> <code>i = i - 1</code>을 깜빡하면 <code>i</code>가 영원히 5라서 멈추지 않습니다. while을 쓸 땐 &ldquo;조건을 끝나게 만드는 줄&quot;이 꼭 있어야 해요. (멈추면 <code>Ctrl + C</code>)</p>
 </blockquote>
 <hr>
 <h3 id="5-break--반복-도중-탈출">5. <code>break</code> · 반복 도중 탈출</h3>
@@ -808,9 +825,10 @@ Launch!
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">← 이전 글<strong>모듈과 패키지로 파일 나누기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>클래스와 인스턴스 만들기</strong></a></div>
+<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">← 이전 글<strong>반복문과 함수로 중복 줄이기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">다음 글 →<strong>모듈과 패키지로 파일 나누기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#part-1-반복문">Part 1. 반복문</a>
       <ul>
         <li><a href="#1-왜-반복문이-필요할까">1. 왜 반복문이 필요할까?</a></li>

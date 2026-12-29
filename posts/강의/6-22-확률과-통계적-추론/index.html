@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note21.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="표본에서 모집단을 추론하는 법 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note21.jpg"><meta name="twitter:title" content="표본에서 모집단을 추론하는 법 · 이어드림 노트"><meta name="twitter:description" content="표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note21">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a></li>
     <li><a href="#1부--확률의-기초">1부 · 확률의 기초</a>
       <ul>
@@ -62,6 +63,15 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>p값 0.03은 귀무가설이 참일 확률이 3%라는 뜻일까요?</summary>아닙니다. 귀무가설과 검정의 가정 아래 관측치만큼 또는 더 극단적인 통계량이 나올 확률입니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>오전 첫차를 기다리는 80명에게 지하철 만족도를 물었습니다. 응답자 수를 같은 시간대에 800명으로 늘리면 야간 이용자의 의견도 반영될까요?</p>
+  <details><summary>결과와 풀이</summary><p>첫차를 이용하지 않는 야간 승객은 뽑힐 기회가 여전히 없습니다. 인원이 많아져도 조사 대상에서 빠진 사람은 그대로입니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　서로 다른 시간대와 요일에 누구에게 물어볼지 세 줄로 적으세요. 같은 사람의 중복 응답을 어떻게 처리할지도 정합니다.</p>
+</section>
+
 
 <blockquote>
 <p>어제(6/19)까지는 손에 쥔 자료를 <strong>요약·시각화</strong>했다. 그런데 우리가 가진 건 늘 <strong>전체(모집단)의 일부(표본)</strong> 뿐이다. 출구조사 몇 천 명으로 전체 유권자의 표심을, 환자 수십 명으로 새 약의 효과를 말해야 한다. 오늘은 바로 이 도약 · <strong>&ldquo;표본으로 모집단을 추론하는 법&rdquo;</strong> 을 배운다. 순서는 이렇다. <strong>확률</strong>(가능성을 숫자로) → <strong>확률변수·확률분포</strong>(불확실성을 함수로) → <strong>통계적 추론</strong>(표본 → 모수 추정) → <strong>가설검정</strong>(주장이 맞는지 표본으로 판정). 그리고 이 이론이 실무에서 어떻게 코드가 되는지 <strong>빅데이터분석기사 작업형 제3유형</strong>으로 확인한다. 관통하는 한 문장은 · <strong>&ldquo;통계적 추론은 불확실성을 인정한 채로, 표본이라는 증거로 모집단을 판단하는 일이다.&rdquo;</strong></p>
@@ -477,7 +487,7 @@
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span>
 는 그 값이 나올 <strong>확률 자체</strong>다. 하지만 연속(PDF)에서 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span>
-는 확률이 아니라 <strong>밀도</strong>이며, 확률은 <strong>구간을 적분한 넓이</strong>로만 정의된다. 그래서 연속에서는 &ldquo;정확히 X=3일 확률&quot;은 0이고, &ldquo;2.9~3.1 사이일 확률&quot;만 의미가 있다. <strong>누적분포함수(CDF)</strong> 는 둘 다 공통으로 &ldquo;x 이하일 확률&quot;을 누적한 것이다.</p>
+는 확률이 아니라 <strong>밀도</strong>이며, 확률은 <strong>구간을 적분한 넓이</strong>로만 정의된다. 그래서 연속에서는 &ldquo;정확히 X=3일 확률&quot;은 0이고, &ldquo;2.9–3.1 사이일 확률&quot;만 의미가 있다. <strong>누적분포함수(CDF)</strong> 는 둘 다 공통으로 &ldquo;x 이하일 확률&quot;을 누적한 것이다.</p>
 </blockquote>
 <hr>
 <h3 id="06--이산확률분포--베르누이이항초기하포아송">06 · 이산확률분포 · 베르누이·이항·초기하·포아송</h3>
@@ -590,13 +600,14 @@
 	</tbody>
 </table>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">scipy.stats</span>
-</span></span><span style="display:flex;"><span>scipy<span style="color:#ff7b72;font-weight:bold">.</span>stats<span style="color:#ff7b72;font-weight:bold">.</span>uniform(a, b)<span style="color:#ff7b72;font-weight:bold">.</span>pdf(x)   <span style="color:#8b949e;font-style:italic"># 균일분포</span>
+</span></span><span style="display:flex;"><span>scipy<span style="color:#ff7b72;font-weight:bold">.</span>stats<span style="color:#ff7b72;font-weight:bold">.</span>uniform(loc<span style="color:#ff7b72;font-weight:bold">=</span>a, scale<span style="color:#ff7b72;font-weight:bold">=</span>b<span style="color:#ff7b72;font-weight:bold">-</span>a)<span style="color:#ff7b72;font-weight:bold">.</span>pdf(x)  <span style="color:#8b949e;font-style:italic"># 구간 [a, b]에서 b &gt; a</span>
 </span></span><span style="display:flex;"><span>scipy<span style="color:#ff7b72;font-weight:bold">.</span>stats<span style="color:#ff7b72;font-weight:bold">.</span>norm(mu, sigma)<span style="color:#ff7b72;font-weight:bold">.</span>pdf(x) <span style="color:#8b949e;font-style:italic"># 정규분포 (cdf로 누적확률)</span>
 </span></span></code></pre></div><p><strong>표준화(standardization):</strong> 어떤 정규분포든 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">Z = \dfrac{X - \mu}{\sigma}</annotation></semantics></math></span>
  로 바꾸면 표준정규분포 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(0,1)</annotation></semantics></math></span>
  이 된다.</p>
+<p>균일분포에서 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.uniform.html">SciPy의 scale 인수</a>는 구간의 길이입니다. 구간이 2부터 5까지라면 시작점은 2, 길이는 3입니다.</p>
 <blockquote>
 <p><strong>왜 표준화하나.</strong> 정규분포는 μ·σ가 제각각이라 그대로는 비교가 어렵다. 표준화하면 모두 &ldquo;평균 0, 표준편차 1&rdquo; 자로 통일돼, 표준정규분포표(또는 <code>norm.cdf</code>) 하나로 확률을 읽을 수 있다. 이 Z가 다음 3부의 <strong>z검정 통계량</strong>으로 그대로 이어진다.</p>
 </blockquote>
@@ -656,7 +667,7 @@
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>105</mn><mo>±</mo><mn>1.96</mn><mo>⋅</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>10</mn><msqrt><mn>15</mn></msqrt></mfrac></mstyle><mo>=</mo><mo stretchy="false">(</mo><mn>99.94</mn><mo separator="true">,</mo><mtext> </mtext><mn>110.06</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">105 \pm 1.96 \cdot \dfrac{10}{\sqrt{15}} = (99.94,\ 110.06)</annotation></semantics></math></span>
 .</p>
 <blockquote>
-<p><strong>점추정 vs 구간추정.</strong> 점추정은 &ldquo;평균은 105다&quot;처럼 한 값을 찍는 것이고, 구간추정은 &ldquo;95% 신뢰로 99.94~110.06 사이&quot;처럼 폭을 준다. 표본은 뽑을 때마다 달라지므로, 하나의 값보다 <strong>불확실성을 담은 구간</strong>이 정직하다. 표본이 커질수록(
+<p><strong>점추정 vs 구간추정.</strong> 점추정은 &ldquo;평균은 105다&quot;처럼 한 값을 찍는 것이고, 구간추정은 &ldquo;95% 신뢰로 99.94–110.06 사이&quot;처럼 폭을 준다. 표본은 뽑을 때마다 달라지므로, 하나의 값보다 <strong>불확실성을 담은 구간</strong>이 정직하다. 표본이 커질수록(
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>↑</mo></mrow><annotation encoding="application/x-tex">n\uparrow</annotation></semantics></math></span>
 ) 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt{n}</annotation></semantics></math></span>
@@ -743,7 +754,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>두 오류를 동시에 최소화하는 검정은 없다(반비례 관계). 그래서 전통 통계학은 <strong>더 위험한 1종 오류를 먼저 일정 수준으로 억제</strong>한 뒤 2종을 줄인다. 이 &ldquo;1종 오류를 범할 확률의 최대 허용 한계&quot;가 <strong>유의수준 α</strong>(보통 0.01~0.10)다. 그리고 
+<p>두 오류를 동시에 최소화하는 검정은 없다(반비례 관계). 그래서 전통 통계학은 <strong>더 위험한 1종 오류를 먼저 일정 수준으로 억제</strong>한 뒤 2종을 줄인다. 이 &ldquo;1종 오류를 범할 확률의 최대 허용 한계&quot;가 <strong>유의수준 α</strong>(보통 0.01–0.10)다. 그리고 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math></span>
  를 <strong>검정력</strong>(거짓 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span>
@@ -787,23 +798,7 @@
 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mtext>-value</mtext><mo>&lt;</mo><mi>α</mi><mo>⇒</mo><msub><mi>H</mi><mn>0</mn></msub><mtext> 기각</mtext><mspace width="2em"/><mi>p</mi><mtext>-value</mtext><mo>&gt;</mo><mi>α</mi><mo>⇒</mo><msub><mi>H</mi><mn>0</mn></msub><mtext> 기각 못함</mtext></mrow><annotation encoding="application/x-tex">p\text{-value} &lt; \alpha \Rightarrow H_0 \text{ 기각} \qquad p\text{-value} &gt; \alpha \Rightarrow H_0 \text{ 기각 못함}</annotation></semantics></math></span>
 <blockquote>
-<p><strong>p-value 한 줄 해석.</strong> p-value는 &ldquo;
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span>
-이 참이라고 가정했을 때, 지금 관측한 것만큼(또는 더) 극단적인 결과가 나올 확률&quot;이다. 이 값이 유의수준 α보다 작으면 &ldquo;
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span>
- 하에서는 이런 데이터가 나오기 너무 힘들다 → 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span>
-이 틀렸다&quot;고 보아 기각한다. 빅분기에서는 관례적으로 <strong>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p&lt;0.05</annotation></semantics></math></span>
-면 기각(유의)</strong>, 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p\ge0.05</annotation></semantics></math></span>
-면 기각 못함으로 판정한다(
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p&lt;0.05</annotation></semantics></math></span>
- <code>*</code>, 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">p&lt;0.01</annotation></semantics></math></span>
- <code>**</code>, 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p&lt;0.001</annotation></semantics></math></span>
- <code>***</code>).</p>
+<p><strong>p값을 읽는 법</strong>　귀무가설과 검정의 가정이 맞을 때 지금처럼 극단적이거나 그보다 더 극단적인 결과가 나올 확률입니다. p값이 0.03이어도 귀무가설이 참일 확률이나 결과가 우연일 확률을 3%라고 쓸 수는 없습니다. <a href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf">미국통계학회 설명</a></p>
 </blockquote>
 <hr>
 <h3 id="10--이항검정--모평균-z검정">10 · 이항검정 · 모평균 z검정</h3>
@@ -1018,20 +1013,18 @@
 <hr>
 <h2 id="참고자료">참고자료</h2>
 <ul>
-<li><strong>이어드림 6기 강의 슬라이드</strong> · <code>[수업자료] 확률.pdf</code>(63p, 확률 기초·확률변수·확률분포) / <code>[수업자료] 추론 및 가설검정.pdf</code>(90p, 여러 확률분포·통계적 추론·가설검정). 1~3부 이론의 원전.</li>
-<li><strong>빅데이터분석기사 실기 교재</strong>(정지훈 강사/디에스끌로에, 2023.11) · 작업형 제3유형(p78~121, 가설검정) 파트. 4부 검정 선택 가이드의 근거.</li>
+<li><strong>이어드림 6기 강의 슬라이드</strong> · <code>[수업자료] 확률.pdf</code>(63p, 확률 기초·확률변수·확률분포) / <code>[수업자료] 추론 및 가설검정.pdf</code>(90p, 여러 확률분포·통계적 추론·가설검정). 1–3부 이론의 원전.</li>
+<li><strong>빅데이터분석기사 실기 교재</strong>(정지훈 강사/디에스끌로에, 2023.11) · 작업형 제3유형(p78–121, 가설검정) 파트. 4부 검정 선택 가이드의 근거.</li>
 <li><strong>scipy.stats 공식 문서</strong> · <a href="https://docs.scipy.org/doc/scipy/reference/stats.html">docs.scipy.org/doc/scipy/reference/stats.html</a> · t검정·카이제곱·ANOVA·정규성/등분산 검정 메서드.</li>
 <li><strong>statsmodels 공식 문서</strong> · <a href="https://www.statsmodels.org/">statsmodels.org</a> · OLS·Logit 회귀와 진단.</li>
 <li><strong>중심극한정리(CLT) · Wikipedia</strong> · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem">en.wikipedia.org/wiki/Central_limit_theorem</a> · §08 표본평균의 정규근사 근거.</li>
 <li>실습 노트북: <code>통계분석_실습_강의용.ipynb</code>(취업/HR/마케팅 종합) · <code>작업형_제3유형/{6~10}회/</code> (빅분기 기출) · <code>titanic/titanic_pandas_answers.ipynb</code> · 검정과 pandas 실습 (→ <a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>)</li>
 </ul>
 <h3 id="마무리">마무리</h3>
-<p>오늘은 통계학의 <strong>뼈대 전체</strong>를 한 번에 세웠다. 출발은 <strong>확률</strong> · 표본공간·사건에서 경우의 수(합/곱의 법칙)·순열/조합, 조건부확률과 독립까지. 그 위에 <strong>확률변수와 확률분포</strong>(이산 베르누이·이항·초기하·포아송, 연속 균일·정규·표준정규, PMF/PDF/CDF)를 얹었다. 이어 <strong>통계적 추론</strong> · 모집단을 표본으로 추정하는 점추정·구간추정·신뢰구간, 그리고 이를 가능케 하는 중심극한정리. 마지막으로 <strong>가설검정</strong> · 귀무/대립가설, 1종(α)·2종(β) 오류, 유의수준·검정력, 검정통계량·기각역·p-value의 판정 규칙(
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">p&lt;\alpha</annotation></semantics></math></span>
-면 기각)까지 정리했다. 그리고 이 이론이 <strong>빅분기 작업형 제3유형</strong>에서 어떻게 코드가 되는지 · 상황(집단 수·독립/대응·변수 유형)에 따라 t검정·카이제곱·ANOVA·상관·회귀·로지스틱을 고르는 <strong>검정 선택 가이드</strong>로 마무리했다. 한 줄로 · <strong>통계적 추론은 표본이라는 불완전한 증거로 모집단을 판단하는 일이고, p-value는 그 판단에 붙는 &ldquo;우연일 가능성&quot;의 눈금이다.</strong></p>
+<p>조사하려던 사람과 실제 응답한 사람이 어떻게 다른지부터 적으세요. p값을 보고할 때는 가설과 가정, 차이의 크기와 신뢰구간을 함께 봅니다. p값 하나로 가설이 맞을 확률을 알 수는 없습니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/22 확률과 통계적 추론 코드 노트</a> · 오늘 배운 검정 이론을 scipy/statsmodels 코드로 직접 돌려보는 실습. t검정(단일/독립/대응)·정규성·등분산·비모수·카이제곱·ANOVA+Tukey·상관·다중회귀·로지스틱을 취업/HR/마케팅 종합문제와 빅분기 기출 6~10회, titanic pandas로 구현하고 출력까지 확인한다</li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/22 확률과 통계적 추론 코드 노트</a> · 오늘 배운 검정 이론을 scipy/statsmodels 코드로 직접 돌려보는 실습. t검정(단일/독립/대응)·정규성·등분산·비모수·카이제곱·ANOVA+Tukey·상관·다중회귀·로지스틱을 취업/HR/마케팅 종합문제와 빅분기 기출 6–10회, titanic pandas로 구현하고 출력까지 확인한다</li>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">6/19 통계 자료의 요약 &amp; 시각화</a> · 어제 배운 기술통계(평균·표준편차·상관계수로 자료를 <em>요약</em>). 오늘은 그 표본 통계량으로 <em>모집단을 추론</em>하는 단계로 이어진다</li>
 </ul>
 </div>
@@ -1039,6 +1032,7 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>통계량과 분포 그리기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>검정 방법을 고르고 결과 읽기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a></li>
     <li><a href="#1부--확률의-기초">1부 · 확률의 기초</a>
       <ul>

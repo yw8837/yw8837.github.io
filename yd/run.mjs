@@ -95,7 +95,7 @@ function frameMain(py, js) {
 const base = location.origin + '/yd/py314/';
 const loadingError = '실행 환경을 불러오지 못했습니다. 연결을 확인하고 다시 시도하거나 코드를 복사해 실행해 보세요.';
 let running = null;
-export function execute(lang, source, onStatus) {
+export function execute(lang, source, onStatus, standalone=false) {
   if (!['javascript','python','sql'].includes(lang)) throw new Error('지원하지 않는 언어입니다.');
   if (running) running();
   const frame = document.createElement('iframe');
@@ -150,7 +150,7 @@ export function execute(lang, source, onStatus) {
           ModuleNotFoundError:'이 실습에서는 기본으로 제공하는 모듈만 사용할 수 있습니다.',
           IndexError:'첫 위치는 0이고 마지막 위치는 길이에서 1을 뺀 값입니다.',
           'no such column':'열 이름을 표의 첫 줄과 대조해 보세요.',
-          'no such table':'사용할 수 있는 표는 trips와 stations입니다.'
+          'no such table':standalone?'WITH 다음에 만든 표 이름과 FROM 뒤에 적은 이름이 같은지 확인하세요.':'사용할 수 있는 표는 trips와 stations입니다.'
         };
         for (const [key,tip] of Object.entries(tips)) if(value.includes(key)) {value=tip+'\n'+value;break;}
       }
@@ -162,7 +162,7 @@ export function execute(lang, source, onStatus) {
   frame.addEventListener('load', async () => {
     try {
       let seed = '';
-      if (lang==='sql') {
+      if (lang==='sql' && !standalone) {
         const response = await fetch('/yd/stations.sql');
         if (!response.ok) throw new Error('missing data');
         seed = await response.text();

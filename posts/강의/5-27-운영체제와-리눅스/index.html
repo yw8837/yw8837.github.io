@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="운영체제와 리눅스가 맡는 일 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note2.jpg"><meta name="twitter:title" content="운영체제와 리눅스가 맡는 일 · 이어드림 노트"><meta name="twitter:description" content="저장한 프로그램과 실행 중인 프로세스를 구분하면 작업 관리자가 읽힙니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note2">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--운영체제-소개">01 · 운영체제 소개</a></li>
@@ -48,11 +49,22 @@
 </nav></details>
 <div class="prose"><details><summary>같은 프로그램을 두 번 실행하면 프로세스도 반드시 하나일까요?</summary>여러 프로세스가 될 수 있습니다. 파일 이름과 실행 단위의 식별 번호인 PID를 구별하세요.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>같은 프로그램을 실행했을 때 작업 목록에 다음 두 줄이 보였습니다. 프로그램 이름만으로 어느 실행이 멈췄는지 가릴 수 있나요? 번호는 한 시점의 프로세스 ID입니다.</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>jobs <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">21</span>, <span style="color:#a5d6ff">&#34;편집기&#34;</span>), (<span style="color:#a5d6ff">36</span>, <span style="color:#a5d6ff">&#34;편집기&#34;</span>)]
+</span></span><span style="display:flex;"><span>print([pid <span style="color:#ff7b72">for</span> pid, name <span style="color:#ff7b72;font-weight:bold">in</span> jobs <span style="color:#ff7b72">if</span> name <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;편집기&#34;</span>])</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">[21, 36]</code></pre><p>이름은 같아도 번호가 다릅니다. 어느 실행이 어떤 일을 맡았는지 알아야 멈춘 쪽을 구별할 수 있습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　표에 시작 시각을 붙여 보세요. 먼저 시작한 쪽을 알아내려면 어떤 열을 비교할까요?</p>
+</section>
+
+
 <h2 id="수업-내용">수업 내용</h2>
 <h3 id="01--운영체제-소개">01 · 운영체제 소개</h3>
 <p>운영체제(OS, Operating System)는 <strong>하드웨어 리소스를 제어하고 프로그램이 실행될 수 있도록 관리하는 시스템 소프트웨어</strong>다.
 우리가 앱을 클릭하면 OS가 CPU·메모리·저장장치를 적절히 배분해 실행해준다.</p>
-<p>OS가 맡는 일은 크게 <strong>네 가지</strong>로 나뉜다 · ① 프로세스 관리 ② 메모리 관리 ③ 파일 시스템 관리 ④ 네트워크 관리. 아래 02~04장에서 앞의 세 가지를 다루고, 네트워크 관리는 08장에서 이어진다. 이 네 키워드는 LLM·AI 서비스를 직접 띄우고 운영할 때도 그대로 등장한다.</p>
+<p>OS가 맡는 일은 크게 <strong>네 가지</strong>로 나뉜다 · ① 프로세스 관리 ② 메모리 관리 ③ 파일 시스템 관리 ④ 네트워크 관리. 아래 02–04장에서 앞의 세 가지를 다루고, 네트워크 관리는 08장에서 이어진다. 이 네 키워드는 LLM·AI 서비스를 직접 띄우고 운영할 때도 그대로 등장한다.</p>
 <h4 id="os별-특성">OS별 특성</h4>
 <table>
 	<thead>
@@ -158,7 +170,7 @@
 			<tr>
 					<td><strong>Data</strong></td>
 					<td>전역 변수·정적 변수·배열 저장</td>
-					<td>프로그램 시작~종료까지 유지</td>
+					<td>프로그램 시작–종료까지 유지</td>
 			</tr>
 			<tr>
 					<td><strong>Heap</strong></td>
@@ -599,13 +611,7 @@ stderr (표준 오류)  → 오류 내용 출력
 </ul>
 <hr>
 <h3 id="마무리">마무리</h3>
-<blockquote>
-<p>운영체제는 컴퓨터가 돌아가는 무대 뒤의 감독이고,
-리눅스는 그 감독과 직접 대화할 수 있는 언어다.
-오늘 배운 프로세스·메모리·파일 시스템·명령어는
-<strong>모든 개발·서버·클라우드 환경의 공통 언어</strong>다.</p>
-</blockquote>
-<p>운영체제를 이해한다는 건 단순히 컴퓨터 사용법을 배우는 게 아니라, <strong>디지털 세상이 어떻게 돌아가는지</strong> 그 원리를 파악하는 것이다.</p>
+<p>문서 편집기를 두 번 열고 작업 관리자에서 이름과 프로세스 번호를 찾아보세요. 리눅스는 운영체제이고 셸은 명령을 받아 프로그램을 실행하는 도구입니다. 터미널에 적은 명령을 누가 해석하는지 구분해 두면 이후의 실습이 수월합니다.</p>
 <p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 운영체제·리눅스 수업 자료 (Elice)</em></p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
@@ -616,6 +622,7 @@ stderr (표준 오류)  → 오류 내용 출력
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">← 이전 글<strong>인터넷에 주소를 입력한 뒤 일어나는 일</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">다음 글 →<strong>리눅스에서 경로와 파일 확인하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--운영체제-소개">01 · 운영체제 소개</a></li>

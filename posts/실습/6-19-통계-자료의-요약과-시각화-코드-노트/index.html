@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice19.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="통계량과 분포 그리기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice19.jpg"><meta name="twitter:title" content="통계량과 분포 그리기 · 이어드림 노트"><meta name="twitter:description" content="히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="practice19">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,9 +25,10 @@
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
-        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 ★먼저 읽기</a></li>
+        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</a></li>
         <li><a href="#01--자료형-분류--tips-컬럼을-형태별로">01 · 자료형 분류 · tips 컬럼을 형태별로</a></li>
         <li><a href="#02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</a></li>
         <li><a href="#03--원형--막대그래프">03 · 원형 + 막대그래프</a></li>
@@ -56,10 +57,21 @@
 </nav></details>
 <div class="prose"><details><summary>구간을 잘게 나누면 표본도 늘어날까요?</summary>관측값 수는 같습니다. 빈 구간이 늘어날 수 있어 여러 구간 폭으로 비교하는 편이 좋습니다.</details>
 
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>대기 시간 다섯 개를 0분 이상 5분 미만과 5분 이상 두 구간으로 나눕니다. 정확히 5분인 사람은 어느 쪽일까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>]
+</span></span><span style="display:flex;"><span>print(sum(t <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> x), sum(t <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> x))</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">2 3</code></pre><p>5분은 두 번째 구간입니다. 두 구간의 인원을 더하면 원래 관측한 다섯 명이 됩니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　경계를 6분으로 바꿀 때 두 조건을 함께 고치세요. 합이 여전히 5인지 확인합니다.</p>
+</section>
+
+
 <blockquote>
 <p><strong>코드 출처 안내.</strong> 아래 코드는 강사 배포 노트북 <strong><code>viz_basic_01.ipynb</code>(코드 16셀)</strong> 과 <strong><code>matplotlib 시각화 원칙.ipynb</code></strong> 에서 <strong>그대로</strong> 가져왔고, 출력 수치도 노트북 실측값이다. 원본 코드는 변경하지 않았으며, 누락 import 등 보완은 <code># 보완:</code> 주석으로 명시했다. 셀 번호는 노트북의 실제 셀 인덱스다.</p>
 <p>데이터는 seaborn 내장 <strong><code>tips</code>(244행 × 7열)</strong> · 식당 영수증 244건. 차트 PNG 출력은 지면 관계상 <code>[출력 생략: 차트]</code>로 표기하고, 수치 출력은 그대로 싣는다.</p>
-<p>⏩ <strong>§10(고급 차트)은 라이브 진행 증거가 없는 후속/심화(자료 제공)분</strong>이라 별도 라벨로 묶었다. §11~12는 6/18 pandas의 당일 라이브 보충이다.</p>
+<p>⏩ <strong>§10(고급 차트)은 라이브 진행 증거가 없는 후속/심화(자료 제공)분</strong>이라 별도 라벨로 묶었다. §11–12는 6/18 pandas의 당일 라이브 보충이다.</p>
 </blockquote>
 <h2 id="실습-노트">실습 노트</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>00. 실습 환경설정 — Colab 한글폰트 설치 + 런타임 재시작 ★먼저 읽기
@@ -86,7 +98,7 @@
 <p><strong>실행 순서.</strong> <strong>§00(폰트) → 셋업 셀</strong>을 먼저 돌려 <code>tips</code>를 메모리에 올려야 §01 이후가 동작한다. Colab(리눅스)은 한글 폰트가 없어 §00에서 설치 + <strong>런타임 재시작</strong>이 필수다.</p>
 </blockquote>
 <hr>
-<h3 id="00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 ★먼저 읽기</h3>
+<h3 id="00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</h3>
 <p>① Colab(리눅스)은 기본 한글 폰트가 없어 차트의 한글이 네모로 깨진다. 나눔폰트를 설치하고 <strong>런타임을 재시작</strong>해야 적용된다. <em>(로컬 Windows는 Malgun Gothic이 있어 생략 가능.)</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Colab 최초 1회만 — 설치 후 [런타임 &gt; 세션 다시 시작] 필수</span>
 </span></span><span style="display:flex;"><span><span style="color:#f85149">!</span>sudo apt<span style="color:#ff7b72;font-weight:bold">-</span>get install <span style="color:#ff7b72;font-weight:bold">-</span>y <span style="color:#ff7b72;font-weight:bold">-</span>qq fonts<span style="color:#ff7b72;font-weight:bold">-</span>nanum
@@ -140,7 +152,7 @@
 </span></span></code></pre></div><p>③ 출력:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>day  : [&#39;Thur&#39;, &#39;Fri&#39;, &#39;Sat&#39;, &#39;Sun&#39;]
 </span></span><span style="display:flex;"><span>time : [&#39;Lunch&#39;, &#39;Dinner&#39;]
-</span></span></code></pre></div><p>④ 분류 결과 · <strong>연속형</strong>(<code>total_bill</code>, <code>tip</code>), <strong>이산형</strong>(<code>size</code> 1~6명), <strong>명목형</strong>(<code>sex</code>, <code>smoker</code>, <code>time</code>), <strong>순위형</strong>(<code>day</code>: Thur&lt;Fri&lt;Sat&lt;Sun, 요일 순서가 의미 있음).
+</span></span></code></pre></div><p>④ 분류 결과 · <strong>연속형</strong>(<code>total_bill</code>, <code>tip</code>), <strong>이산형</strong>(<code>size</code> 1–6명), <strong>명목형</strong>(<code>sex</code>, <code>smoker</code>, <code>time</code>), <strong>순위형</strong>(<code>day</code>: Thur&lt;Fri&lt;Sat&lt;Sun, 요일 순서가 의미 있음).
 ⑤ 같은 &ldquo;범주형&quot;이라도 <code>day</code>처럼 <strong>순서가 있으면 순위형</strong>, <code>sex</code>처럼 순서가 없으면 명목형이다. 순서 정보는 정렬·구간화에서 쓸모가 있어 구분해 둔다.</p>
 <hr>
 <h3 id="02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</h3>
@@ -190,7 +202,7 @@
 </span></span></code></pre></div><p>도수분포표 (계급 / 도수):</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>3~9 (10), 9~15 (67), 15~21 (78, 최다), 21~27 (41), 27~33 (24),
 </span></span><span style="display:flex;"><span>33~39 (12), 39~45 (7), 45~51 (4), 51~57 (1)
-</span></span></code></pre></div><p>④ <code>1+log2(244) ≈ 8.9 → 9</code>계급, 범위 47.74를 9로 나눠 올림하면 계급폭 6. 가장 도수가 많은 구간은 15~21(78건)이다.
+</span></span></code></pre></div><p>④ <code>1+log2(244) ≈ 8.9 → 9</code>계급, 범위 47.74를 9로 나눠 올림하면 계급폭 6. 가장 도수가 많은 구간은 15–21(78건)이다.
 ⑤ Sturges는 &ldquo;데이터 양에 맞춰 계급 수를 자동으로 정하는&rdquo; 경험식이다. 계급을 너무 잘게 쪼개면 들쭉날쭉하고, 너무 크게 묶으면 모양이 뭉개진다 · Sturges가 그 절충점을 준다.</p>
 <p>① 도수분포표를 히스토그램과 도수다각형으로 그린다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 14·16)</em></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, ax <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">4</span>))
@@ -260,17 +272,17 @@
 </span></span><span style="display:flex;"><span>P50 = 17.80
 </span></span><span style="display:flex;"><span>P75 = 24.13
 </span></span><span style="display:flex;"><span>P90 = 32.24
-</span></span></code></pre></div><p>④ P25·P50·P75는 각각 Q1·중앙값·Q3와 같다. IQR(Q1~Q3) 구간을 음영으로 표시하면 &ldquo;가운데 50%가 어디에 모여 있나&quot;가 보인다.
+</span></span></code></pre></div><p>④ P25·P50·P75는 각각 Q1·중앙값·Q3와 같다. IQR(Q1–Q3) 구간을 음영으로 표시하면 &ldquo;가운데 50%가 어디에 모여 있나&quot;가 보인다.
 ⑤ 백분위수는 사분위수(25·50·75)의 일반화다 · P10·P90까지 보면 양 끝 꼬리가 얼마나 멀리 있는지 가늠된다.</p>
 <hr>
 <h3 id="09--상자그림-boxplot">09 · 상자그림 (boxplot)</h3>
-<p>① 다섯 수치 요약(최솟값·Q1·Q2·Q3·최댓값)을 상자와 수염으로 그린다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 27)</em></p>
+<p>① 상자그림으로 중앙값, 가운데 절반이 놓인 범위, 다른 값에서 멀리 떨어진 관측값을 봅니다. (수업 예제 파일의 27번 셀)</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, axes <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">4</span>))
 </span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>boxplot(data<span style="color:#ff7b72;font-weight:bold">=</span>tips, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;day&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;total_bill&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>axes[<span style="color:#a5d6ff">0</span>])   <span style="color:#8b949e;font-style:italic"># 요일별 결제액</span>
 </span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>boxplot(data<span style="color:#ff7b72;font-weight:bold">=</span>tips, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;smoker&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;tip&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>axes[<span style="color:#a5d6ff">1</span>])       <span style="color:#8b949e;font-style:italic"># 흡연별 팁</span>
 </span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
 </span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 2분할 상자그림 · 좌 요일별 total_bill, 우 흡연별 tip]</code>
-④ 상자 = Q1~Q3(IQR), 상자 안 선 = 중앙값, <strong>수염 = Q1−1.5×IQR ~ Q3+1.5×IQR</strong>, 그 바깥 점 = 이상값이다.
+④ 상자는 Q1부터 Q3까지, 가운데 선은 중앙값입니다. 기본 설정일 때 수염 끝은 Q1 − 1.5×IQR과 Q3 + 1.5×IQR 사이에서 가장 바깥쪽에 있는 실제 관측값입니다. 수염 밖에 점이 찍혀도 기록 오류라고 단정하지 말고 원래 행부터 확인합니다.
 ⑤ <strong>상자그림 전에 히스토그램으로 분포 모양을 먼저 본다</strong> · 봉우리가 둘인 분포(다봉형)도 상자그림에선 멀쩡한 상자 하나로 보여 오해를 부르기 때문이다.</p>
 <hr>
 <h3 id="10--도수분포표-기반-요약-midpoint-가정">10 · 도수분포표 기반 요약 (midpoint 가정)</h3>
@@ -314,7 +326,7 @@
 </span></span><span style="display:flex;"><span>total_bill         1.000  0.676  0.598
 </span></span><span style="display:flex;"><span>tip                0.676  1.000  0.489
 </span></span><span style="display:flex;"><span>size               0.598  0.489  1.000
-</span></span></code></pre></div><p>④ 공분산은 단위가 있어 크기 해석이 어렵지만, 상관계수 r은 <strong>−1~1로 표준화</strong>돼 비교가 쉽다. <code>total_bill</code>–<code>tip</code> r=0.68(양의 상관) · 결제액이 클수록 팁도 느는 경향.
+</span></span></code></pre></div><p>④ 공분산은 단위가 있어 크기 해석이 어렵지만, 상관계수 r은 <strong>−1–1로 표준화</strong>돼 비교가 쉽다. <code>total_bill</code>–<code>tip</code> r=0.68(양의 상관) · 결제액이 클수록 팁도 느는 경향.
 ⑤ ⚠ <strong>&ldquo;상관계수 높음 ≠ 인과관계&rdquo;</strong> · 노트북 캡션이 강조한 그대로다. r이 커도 산점도(§05)로 모양을 먼저 확인하고, 숨은 공통 원인(교란 변수)을 의심해야 한다. 상관계수는 <strong>직선 관계만</strong> 재므로 곡선 관계는 r≈0이 나올 수 있다.</p>
 <hr>
 <h3 id="13--matplotlib--fig-ax-객체지향-방식">13 · matplotlib · <code>fig, ax</code> 객체지향 방식</h3>
@@ -459,8 +471,8 @@
 <h2 id="보충-자료">보충 자료</h2>
 <ul>
 <li>실습 노트북: <code>viz_basic_01.ipynb</code>(코드 16셀, tips로 통계요약 전 과정) · <code>matplotlib 시각화 원칙.ipynb</code>(fig/ax 객체지향) · <code>viz_advanced_01.ipynb</code>(후속 심화) · 본 노트는 핵심 셀을 기반 편집 수록, 차트 PNG는 생략.</li>
-<li>슬라이드 교안: <code>[수업자료] 논리적인 자료의 요약.pdf</code> · <code>[수업자료] 시각화를 통한 자료의 요약.pdf</code> · §06~12 이론의 근거.</li>
-<li><a href="https://seaborn.pydata.org/">seaborn <code>tips</code> dataset</a> · §00~12 실습 데이터(244건 식사 기록).</li>
+<li>슬라이드 교안: <code>[수업자료] 논리적인 자료의 요약.pdf</code> · <code>[수업자료] 시각화를 통한 자료의 요약.pdf</code> · §06–12 이론의 근거.</li>
+<li><a href="https://seaborn.pydata.org/">seaborn <code>tips</code> dataset</a> · §00–12 실습 데이터(244건 식사 기록).</li>
 <li><a href="https://matplotlib.org/stable/users/explain/quick_start.html">matplotlib · Quick start (pyplot vs OO interface)</a> · §13 <code>fig, ax</code> 객체지향 근거.</li>
 <li><a href="https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html">pandas · <code>crosstab</code></a> · <a href="https://pandas.pydata.org/docs/user_guide/categorical.html">Categorical data</a> · §02·11 교차표, §15 Categorical fillna 에러.</li>
 <li><strong>Okabe &amp; Ito 색각이상 안전 팔레트</strong> · §13 <code>PALETTE_OI</code>의 출처.</li>
@@ -469,7 +481,7 @@
 <p><strong>노트북 미커버 항목.</strong> 점도표(dot diagram)·줄기-잎그림(stem-leaf)·&ldquo;분포의 모양&quot;은 시각화 PDF 교안에만 있고 <code>viz_basic_01</code>에는 코드 구현이 없어 본 코드 노트에서도 다루지 않는다(강의정리에 이론으로만 소개). 히스토그램·도수다각형은 §04에 구현되어 있다.</p>
 </blockquote>
 <h3 id="마무리">마무리</h3>
-<p>오늘 실습은 seaborn <code>tips</code>(244건)로 <strong>통계 요약의 전 과정을 코드로</strong> 돌렸다. 줄기는 · 환경설정(Colab 한글폰트 설치+재시작)을 통과하고, <strong>자료형 분류</strong>(cell 6) → <strong>도수분포표·교차표</strong>(cell 8) → <strong>원형·막대</strong>(cell 10) → <strong>Sturges 도수분포표·히스토그램·도수다각형</strong>(cell 12·14·16) → <strong>산점도</strong>(cell 18) → <strong>중심위치</strong>(평균 19.79·중앙값 17.80·최빈값 13.42, cell 21) → <strong>산포</strong>(표준편차 8.90·IQR 10.78·변동계수 45%, cell 23) → <strong>백분위수</strong>(cell 25) → <strong>상자그림</strong>(cell 27) → <strong>도수분포표 midpoint 요약</strong>(그룹 19.66 vs 원자료 19.79, cell 29) → <strong>분할표</strong>(cell 31) → <strong>공분산·상관</strong>(r=0.6757, cell 33)이다. 도구로는 <strong><code>fig, ax</code> 객체지향</strong>과 <strong>Okabe-Ito 색 셋업</strong>(동일 범주=동일 색)을 익혔다. 두 가지를 정직하게 표시했다 · <strong>&ldquo;치우친 분포&quot;의 평균–중앙값은 봉우리/꼬리 두 관례로 갈리니 수치 관계(&ldquo;평균&gt;중앙값&rdquo;)로 말한다</strong>, 그리고 <strong>점도표·줄기잎그림은 PDF 이론에만 있고 코드 구현이 없다.</strong> 당일 라이브 보충 2건(Categorical <code>fillna</code> 에러 → <code>astype('object')</code>, <code>assign</code> 파생변수)도 함께 정리했다. 한 줄 결론 · <strong>요약 수치는 반드시 그림(산점도·히스토그램)으로 교차 확인하고, 상관은 인과가 아니다.</strong></p>
+<p>같은 자료로 히스토그램의 구간 수를 바꿔 그려 보세요. 봉우리 모양이 바뀌어도 표본은 같습니다. 그래프 아래에 자료의 개수와 구간을 정한 기준을 적어 두세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">6/19 통계 자료의 요약 &amp; 시각화</a> · 오늘 코드의 개념 정리(자료의 형태·도수분포표·중심위치·산포·상자그림·공분산/상관계수·상관≠인과, matplotlib 객체지향·Wilke 색 원칙)</li>
@@ -480,9 +492,10 @@
 <div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">← 이전 글<strong>평균과 중앙값을 고르는 기준</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">다음 글 →<strong>표본에서 모집단을 추론하는 법</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#실습-노트">실습 노트</a>
       <ul>
-        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 ★먼저 읽기</a></li>
+        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</a></li>
         <li><a href="#01--자료형-분류--tips-컬럼을-형태별로">01 · 자료형 분류 · tips 컬럼을 형태별로</a></li>
         <li><a href="#02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</a></li>
         <li><a href="#03--원형--막대그래프">03 · 원형 + 막대그래프</a></li>

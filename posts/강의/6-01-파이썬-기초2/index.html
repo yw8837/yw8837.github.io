@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note5.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 중복 줄이기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note5.jpg"><meta name="twitter:title" content="반복문과 함수로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note5">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -21,10 +21,11 @@
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 강의</div>
 <h1>반복문과 함수로 중복 줄이기</h1><p class="entry">하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.</p>
-<div class="tools"><span>약 6분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 7분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--문자열리스트-메서드">01 · 문자열·리스트 메서드</a></li>
@@ -47,6 +48,19 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>함수 안에서 print만 호출하고 return을 생략하면 무엇이 돌아올까요?</summary>None입니다. 화면에 표시하는 일과 다음 계산에 값을 넘기는 일은 다릅니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>정거장마다 승차 수와 하차 수를 더합니다. 마지막 줄까지 계산하려면 함수가 무엇을 돌려줘야 할까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">trips</span>(on, off):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> on <span style="color:#ff7b72;font-weight:bold">+</span> off
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(trips(<span style="color:#a5d6ff">18</span>, <span style="color:#a5d6ff">32</span>) <span style="color:#ff7b72;font-weight:bold">+</span> trips(<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>))</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">60</code></pre><p>덧셈에 쓸 숫자를 돌려줘야 합니다. 함수 안에서 출력만 하고 끝내면 다음 덧셈에 쓰이는 값은 None이 됩니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　두 번째 역의 하차 수를 6에서 7로 올리면 합계가 얼마가 될까요?</p>
+</section>
+
 
 <blockquote>
 <p>이어드림스쿨 AI 과정 <strong>파이썬 두 번째 시간</strong> 정리입니다.
@@ -287,11 +301,7 @@
 </span></span><span style="display:flex;"><span>    print(i)           <span style="color:#8b949e;font-style:italic"># 1 2 4 5</span>
 </span></span></code></pre></div><hr>
 <h3 id="마무리">마무리</h3>
-<blockquote>
-<p><strong>데이터를 묶고(튜플·딕셔너리) → 반복으로 처리하고(for·while) → 함수로 포장해 재사용한다.</strong>
-이 셋이 합쳐지면 &ldquo;성적표 분석·재고 계산·로그인 처리&rdquo; 같은 진짜 프로그램이 된다.</p>
-</blockquote>
-<p>머리로만 읽지 말고 직접 손으로 쳐보며 익히세요. 실습 코드는 아래 코드 노트에 정리해 두었습니다. 💪</p>
+<p>코드를 두 번 복사했다면 서로 다른 값에 밑줄을 그어 보세요. 그 값을 함수의 입력으로 받고, 다음 계산에 필요한 결과를 돌려주도록 고칩니다. 같은 입력으로 바꾸기 전후의 결과를 비교하세요.</p>
 <p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 기초 II 수업 자료 (Elice)</em></p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
@@ -301,9 +311,10 @@
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">← 이전 글<strong>파이썬 실행 환경 준비하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">다음 글 →<strong>반복문과 함수로 목록 다루기</strong></a></div>
+<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">← 이전 글<strong>파이썬 실행 환경 준비하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">다음 글 →<strong>반복문과 함수로 목록 다루기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--문자열리스트-메서드">01 · 문자열·리스트 메서드</a></li>

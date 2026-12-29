@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="라이브러리 설치부터 배포까지 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta name="twitter:title" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note9">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,13 +25,14 @@
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--라이브러리모듈패키지프레임워크">01 · 라이브러리·모듈·패키지·프레임워크</a></li>
         <li><a href="#02--라이브러리-고르기--좋은-도구-판별법">02 · 라이브러리 고르기 · 좋은 도구 판별법</a></li>
         <li><a href="#03--라이브러리-설치사용--pip-그리고-uv">03 · 라이브러리 설치·사용 · <code>pip</code> 그리고 <code>uv</code></a></li>
         <li><a href="#04--왜-배포를-하나--오픈소스의-의미">04 · 왜 &ldquo;배포&quot;를 하나 · 오픈소스의 의미</a></li>
-        <li><a href="#05---실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · ★ 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
+        <li><a href="#05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
         <li><a href="#06--한눈에-정리">06 · 한눈에 정리</a></li>
       </ul>
     </li>
@@ -47,6 +48,15 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>설치했는데 import가 실패하면 무엇부터 확인할까요?</summary>실행 중인 파이썬 경로와 python -m pip의 설치 환경이 같은지 확인하세요.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>프로젝트에는 도구 2.1이 필요합니다. A 환경에는 2.1이 있고 B에는 도구가 없습니다. 편집기 실행 경로는 B를 가리킵니다. A에 한 번 더 설치하면 해결될까요?</p>
+  <details><summary>결과와 풀이</summary><p>B가 실행하는 동안에는 A에 다시 설치해도 B의 상태는 달라지지 않습니다. 이 프로젝트가 쓸 환경을 한 곳으로 정하고 설치와 실행을 그 환경에 맞춥니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　설치할 때와 실행할 때의 파이썬 경로를 나란히 적으세요. 공개 질문에는 개인 폴더 이름을 지웁니다.</p>
+</section>
+
 
 <blockquote>
 <p>이어드림스쿨 AI 과정 <strong>파이썬 라이브러리 활용</strong> 정리입니다.
@@ -178,8 +188,8 @@
 <p>강사님 권장: 개발자 지망이라면 <strong>작은 라이브러리 1개를 만들어 배포</strong>해보세요. <code>src</code> 레이아웃 + pytest 통과 + 버전을 조금씩 올려가며(0.0.1 → 0.0.2 …) 키우는 경험이 그대로 포트폴리오가 됩니다.</p>
 </blockquote>
 <hr>
-<h3 id="05---실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · ★ 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</h3>
-<p>이번 수업에서 실제로 다룬 패키지 **<code>mathlib-evanjjh</code>**를 예로 전 과정을 봅니다. 이 패키지는 정말로 PyPI에 올라가 있어서 누구나 <code>pip install mathlib-evanjjh</code>로 받을 수 있어요(설치 시 <strong>0.1.5</strong> 버전 확인). 배포본에는 <code>arithmetic</code>, <code>geometric</code>, <code>trigonometry</code> <strong>세 모듈</strong>이 들어 있습니다.</p>
+<h3 id="05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</h3>
+<p>이번 수업에서 실제로 다룬 패키지 <code>mathlib-evanjjh</code>를 예로 전 과정을 봅니다. 이 패키지는 정말로 PyPI에 올라가 있어서 누구나 <code>pip install mathlib-evanjjh</code>로 받을 수 있어요(설치 시 <strong>0.1.5</strong> 버전 확인). 배포본에는 <code>arithmetic</code>, <code>geometric</code>, <code>trigonometry</code> <strong>세 모듈</strong>이 들어 있습니다.</p>
 <blockquote>
 <p>ℹ<strong>수업 중 라이브 배포 시연은 실패했습니다.</strong> 새 디바이스 인증 메일이 안 와서요. 하지만 패키지 자체는 사전/이후에 실제로 배포되어 PyPI에 존재합니다(0.1.5). 그래서 이 글은 &ldquo;흐름 설명 + 실제 결과물&rdquo; 기준으로 정리합니다.</p>
 </blockquote>
@@ -302,7 +312,7 @@ vi로 작성 시: <code>i</code>(입력 모드) → 내용 작성 → <code>Esc<
 </span></span></code></pre></div><blockquote>
 <p><strong>테스트를 통과한 코드만 배포</strong>하는 게 기본 관행입니다. <code>pytest.raises</code>는 &ldquo;이 코드가 정말 에러를 내는지&quot;까지 검증해줘요.</p>
 </blockquote>
-<h4 id="--버전을-올리며-twine으로-업로드-핵심-개념">⑨ ★ 버전을 올리며 twine으로 업로드 (핵심 개념)</h4>
+<h4 id="-버전을-올리며-twine으로-업로드-핵심-개념">⑨ 버전을 올리며 twine으로 업로드 (핵심 개념)</h4>
 <p>배포의 진짜 핵심은 <strong>버전을 계속 올리는 것</strong>입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run twine upload dist/*
 </span></span></code></pre></div><ul>
@@ -311,7 +321,7 @@ vi로 작성 시: <code>i</code>(입력 모드) → 내용 작성 → <code>Esc<
 <li>이번 <code>mathlib-evanjjh</code>는 실제로 <strong>0.1.5</strong>까지 올라갔습니다 · 수업 중 점진적 버전 업이 실제로 일어났다는 증거예요.</li>
 </ul>
 <blockquote>
-<p>&ldquo;개념 설명용 예시 버전(0.1.0→0.2.0→0.3.0)&ldquo;과 &ldquo;실제 배포가 도달한 버전(0.1.5)&ldquo;은 다른 얘기입니다. 핵심은 숫자가 아니라 **&ldquo;바꿀 때마다 버전을 올린다&rdquo;**는 원칙이에요.</p>
+<p>&ldquo;개념 설명용 예시 버전(0.1.0→0.2.0→0.3.0)&ldquo;과 &ldquo;실제 배포가 도달한 버전(0.1.5)&ldquo;은 다른 얘기입니다. 핵심은 숫자가 아니라 &ldquo;바꿀 때마다 버전을 올린다&quot;는 원칙이에요.</p>
 </blockquote>
 <blockquote>
 <p>참고: uv 없이 표준 도구만 쓰려면 <code>pip install build twine</code> → <code>python -m build</code> → <code>twine upload dist/*</code> 흐름도 가능합니다. 이번 수업의 메인은 <strong>uv + hatchling + twine</strong>입니다.
@@ -385,11 +395,7 @@ vi로 작성 시: <code>i</code>(입력 모드) → 내용 작성 → <code>Esc<
 <p>토큰이 들어 있어 누구나 내 이름으로 배포 가능. 즉시 PyPI에서 토큰 폐기(revoke) 후 재발급. 애초에 <code>.gitignore</code>로 커밋을 막는 게 1순위.</p>
 <hr>
 <h3 id="마무리">마무리</h3>
-<blockquote>
-<p><strong>라이브러리는 &ldquo;남이 만든 도구를 가져다 쓰는 것&rdquo;, 배포는 &ldquo;내 도구를 세상에 내놓는 것&rdquo;.</strong>
-핵심은 거창한 기능이 아니라 <strong>작게 시작해 버전을 꾸준히 올리는 습관</strong>이다. <code>mathlib-evanjjh</code>도 0.1.0에서 시작해 0.1.5까지 자랐다.</p>
-</blockquote>
-<p>numpy·pandas 같은 도구를 매일 가져다 쓰면서, 동시에 내 작은 패키지를 PyPI에 올려보는 경험은 그 자체로 강력한 포트폴리오가 됩니다.</p>
+<p>다른 사람이 내 패키지를 설치할 수 있는지 확인하려면 작업하던 폴더 밖에서 새 환경을 엽니다. 방금 만든 배포 파일을 설치하고 함수 하나를 불러 보세요. 패키지를 공개하지 않아도 이 과정까지 시험할 수 있습니다.</p>
 <p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 라이브러리 활용 수업 자료 (Elice)</em></p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
@@ -400,16 +406,17 @@ vi로 작성 시: <code>i</code>(입력 모드) → 내용 작성 → <code>Esc<
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>정렬과 컴프리헨션 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>파이썬 패키지 만들고 배포하기</strong></a></div>
+<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>정렬과 컴프리헨션 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>파이썬 패키지 만들고 배포하기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--라이브러리모듈패키지프레임워크">01 · 라이브러리·모듈·패키지·프레임워크</a></li>
         <li><a href="#02--라이브러리-고르기--좋은-도구-판별법">02 · 라이브러리 고르기 · 좋은 도구 판별법</a></li>
         <li><a href="#03--라이브러리-설치사용--pip-그리고-uv">03 · 라이브러리 설치·사용 · <code>pip</code> 그리고 <code>uv</code></a></li>
         <li><a href="#04--왜-배포를-하나--오픈소스의-의미">04 · 왜 &ldquo;배포&quot;를 하나 · 오픈소스의 의미</a></li>
-        <li><a href="#05---실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · ★ 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
+        <li><a href="#05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
         <li><a href="#06--한눈에-정리">06 · 한눈에 정리</a></li>
       </ul>
     </li>

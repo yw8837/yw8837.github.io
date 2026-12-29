@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note7.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="클래스로 상태와 동작 묶기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note7.jpg"><meta name="twitter:title" content="클래스로 상태와 동작 묶기 · 이어드림 노트"><meta name="twitter:description" content="교통카드 두 장을 떠올려 보세요. 충전 방법은 같아도 잔액은 따로 보관해야 합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note7">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -25,6 +25,7 @@
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#00--지역-변수-vs-전역-변수-스코프">00 · 지역 변수 vs 전역 변수 (스코프)</a></li>
@@ -54,6 +55,23 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>카드마다 다른 잔액은 어디에 둘까요?</summary>각 인스턴스의 self.balance에 둡니다. 여러 카드가 공유하는 변경 가능한 값은 특히 조심하세요.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>두 교통카드를 같은 금액으로 충전했습니다. 첫 카드만 사용하면 두 번째 카드의 잔액은 얼마일까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Card</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self):
+</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2000</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> Card()
+</span></span><span style="display:flex;"><span>b <span style="color:#ff7b72;font-weight:bold">=</span> Card()
+</span></span><span style="display:flex;"><span>a<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">-=</span> <span style="color:#a5d6ff">900</span>
+</span></span><span style="display:flex;"><span>print(a<span style="color:#ff7b72;font-weight:bold">.</span>balance, b<span style="color:#ff7b72;font-weight:bold">.</span>balance)</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">1100 2000</code></pre><p>두 장을 각각 만들었습니다. a의 잔액을 바꿔도 b에는 처음 넣은 금액이 남습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　b = Card()를 b = a로 바꾸면 두 이름이 같은 카드를 가리킵니다. 두 번째 숫자가 어떻게 달라지나요?</p>
+</section>
+
 
 <blockquote>
 <p>이어드림스쿨 AI 과정 <strong>파이썬 중급 · 클래스(OOP)</strong> 정리입니다.
@@ -409,11 +427,7 @@
 <p>함수 안에서 <strong>바깥 함수</strong>의 변수를 수정할 땐 <code>nonlocal</code>을 씁니다(<code>global</code>은 최상위 전역용). 다만 전역을 자주 바꾸는 코드는 추적이 어려워져, 실무에선 값을 <strong>인자로 받고 결과를 return</strong> 하는 방식을 더 권장합니다. → <a href="https://docs.python.org/ko/3/reference/executionmodel.html">실행 모델 문서</a></p>
 <hr>
 <h3 id="마무리">마무리</h3>
-<blockquote>
-<p><strong>클래스는 설계도, 객체는 그 설계도로 만든 실제 물건.</strong>
-데이터(속성)와 행동(메서드)을 한 덩어리로 묶고(캡슐화), 공통은 부모에 두고 물려받으며(상속), 같은 명령에 다르게 반응하게(다형성) 만드는 것 · 이게 <strong>객체지향(OOP)</strong> 의 핵심입니다.</p>
-</blockquote>
-<p>그 전에 <strong>지역/전역 변수</strong>로 &ldquo;데이터가 어디에 속하는가&quot;를 한 번 정리해 두면, 클래스의 <code>self.속성</code>(인스턴스에 속함)과 클래스 변수(모두가 공유)도 훨씬 자연스럽게 이해됩니다. 처음엔 <code>self</code>가 낯설지만, &ldquo;<strong>객체.메서드()</strong> 하면 그 객체가 <code>self</code>로 들어간다&quot;만 기억하면 술술 풀립니다. 직접 팀원·팀을 만들어 보세요! 💪</p>
+<p>카드 두 장을 만든 다음 한 장의 잔액만 바꿔 보세요. 두 장 모두 바뀌었다면 같은 객체를 두 이름으로 부르는지, 여러 객체가 한 값을 함께 쓰도록 작성했는지 확인합니다.</p>
 <p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 중급(클래스) 수업 자료 (Elice)</em></p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
@@ -426,6 +440,7 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>클래스와 인스턴스 만들기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">다음 글 →<strong>정렬과 컴프리헨션 읽는 순서</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#00--지역-변수-vs-전역-변수-스코프">00 · 지역 변수 vs 전역 변수 (스코프)</a></li>

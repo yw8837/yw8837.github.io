@@ -254,3 +254,14 @@ mark[data-match].active-match{background:#ffb553;color:#201300;outline:2px solid
 .scores [data-grade="1"] b,.scores [data-grade="3"] b{color:#a33310}
 .scores [data-grade="0"] b{color:#00654a}
 @media(max-width:500px){.evidence-run{padding:16px 14px}.evidence-run output{font-size:17px}.scores,.scores .score-head{font-size:14px}.scores>div{grid-template-columns:minmax(0,1fr) 2.45em 4.8em}}
+/* Short reviews keep the full input and the expected result in view. */
+.quick-review > details { margin-block: 18px; }
+.quick-review > details p { margin: 12px 0 3px; }
+@media (max-width: 760px) {
+  .quick-review pre, .quick-review pre code {
+    white-space: pre-wrap;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  .quick-review pre code > span > span { min-width: 0; }
+}

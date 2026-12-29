@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note22.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note22.jpg"><meta name="twitter:title" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트"><meta name="twitter:description" content="확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note22">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -21,14 +21,15 @@
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step4">머신러닝</a> / 강의</div>
 <h1>로지스틱 회귀로 타이타닉 생존 분류하기</h1><p class="entry">확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다.</p>
-<div class="tools"><span>약 8분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 9분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--왜-로지스틱-회귀인가--선형회귀로-분류하면-안-되는-이유-개념-보강">01 · 왜 로지스틱 회귀인가 · 선형회귀로 분류하면 안 되는 이유 [개념 보강]</a></li>
-        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0~1 확률로 눌러 담기 [개념 보강]</a></li>
+        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</a></li>
         <li><a href="#03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</a></li>
       </ul>
     </li>
@@ -41,6 +42,19 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>양성 기준을 0.5에서 0.8로 올리면 양성 예측 수가 늘어날까요?</summary>늘어나지 않습니다. 같은 점수에서 기준을 올리면 통과하는 대상은 같거나 줄어듭니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>점수가 기준 이상인 사람을 양성으로 표시합니다. 기준과 정확히 같은 점수는 어떻게 될까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0.20</span>, <span style="color:#a5d6ff">0.50</span>, <span style="color:#a5d6ff">0.80</span>, <span style="color:#a5d6ff">0.95</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> cut <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">0.50</span>, <span style="color:#a5d6ff">0.80</span>]:
+</span></span><span style="display:flex;"><span>    print(sum(s <span style="color:#ff7b72;font-weight:bold">&gt;=</span> cut <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> scores))</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">3
+2</code></pre><p>비교 기호가 크거나 같음이므로 0.50과 0.80은 각각 자기 기준을 통과합니다. 기준을 높이면 양성으로 고른 수는 같거나 줄어듭니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　기호를 &gt;로 바꾼 뒤 두 숫자가 각각 얼마만큼 줄었는지 세어 보세요.</p>
+</section>
+
 
 <blockquote>
 <p>수업에서 다룬 타이타닉 사례를 학습용으로 재구성했습니다. 결측값 처리는 학습 데이터에서만 기준을 구하도록 고쳤습니다. 모델 성능 수치는 실행 환경과 분할에 따라 달라집니다.</p>
@@ -78,7 +92,7 @@
 			<tr>
 					<td><strong>해석</strong></td>
 					<td>출력이 &ldquo;확률&quot;이 아니다</td>
-					<td>0~1 사이 확률로 읽고 싶은데 그게 보장 안 된다</td>
+					<td>0–1 사이 확률로 읽고 싶은데 그게 보장 안 된다</td>
 			</tr>
 			<tr>
 					<td><strong>극단값 취약</strong></td>
@@ -87,13 +101,13 @@
 			</tr>
 	</tbody>
 </table>
-<p><strong>로지스틱 회귀의 아이디어:</strong> 선형결합 <code>z = β₀ + β₁x₁ + … + βₖxₖ</code>까지는 똑같이 만들되, 그 결과를 <strong>시그모이드 함수에 통과시켜 0~1 사이 확률로 &ldquo;눌러 담는다&rdquo;.</strong> 그러면 출력이 항상 0~1이라 <strong>&ldquo;양성(생존)일 확률&rdquo;</strong> 로 자연스럽게 읽힌다.</p>
+<p><strong>로지스틱 회귀의 아이디어:</strong> 선형결합 <code>z = β₀ + β₁x₁ + … + βₖxₖ</code>까지는 똑같이 만들되, 그 결과를 <strong>시그모이드 함수에 통과시켜 0–1 사이 확률로 &ldquo;눌러 담는다&rdquo;.</strong> 그러면 출력이 항상 0–1이라 <strong>&ldquo;양성(생존)일 확률&rdquo;</strong> 로 자연스럽게 읽힌다.</p>
 <blockquote>
 <p><strong>한 줄 직관.</strong> 선형회귀는 &ldquo;값을 예측&quot;하고, 로지스틱 회귀는 <strong>&ldquo;확률을 예측&rdquo;</strong> 한다. 키·집값처럼 연속된 숫자를 맞힐 땐 선형회귀, <strong>생존/사망·합격/불합격처럼 둘 중 하나</strong>를 맞힐 땐 로지스틱 회귀다.</p>
 </blockquote>
 <hr>
-<h3 id="02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0~1 확률로 눌러 담기 [개념 보강]</h3>
-<p>로지스틱 회귀의 심장은 <strong>시그모이드(sigmoid) 함수</strong>다. 어떤 실수 <code>z</code>가 들어와도 <strong>0~1 사이 값</strong>으로 바꿔준다.</p>
+<h3 id="02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</h3>
+<p>로지스틱 회귀의 심장은 <strong>시그모이드(sigmoid) 함수</strong>다. 어떤 실수 <code>z</code>가 들어와도 <strong>0–1 사이 값</strong>으로 바꿔준다.</p>
 
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z) = \frac{1}{1 + e^{-z}}</annotation></semantics></math></span>
 <ul>
@@ -129,7 +143,7 @@
 					<td>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(1+e^{-z})</annotation></semantics></math></span>
 </td>
-					<td>그 값을 <strong>0~1 확률로 변환</strong></td>
+					<td>그 값을 <strong>0–1 확률로 변환</strong></td>
 			</tr>
 			<tr>
 					<td><strong>분류 규칙</strong></td>
@@ -141,7 +155,7 @@
 	</tbody>
 </table>
 <blockquote>
-<p><strong>&ldquo;S자 곡선&quot;이라 시그모이드다.</strong> 그래프를 그리면 완만한 S자 모양이다. 가운데(z=0 근처)에서는 z가 조금만 바뀌어도 확률이 크게 출렁이고, 양 끝(아주 크거나 작은 z)에서는 z가 많이 바뀌어도 확률이 0이나 1에 붙어 거의 안 움직인다. 이 &ldquo;눌러 담기&rdquo; 덕분에 출력이 절대 0~1을 벗어나지 않는다.</p>
+<p><strong>&ldquo;S자 곡선&quot;이라 시그모이드다.</strong> 그래프를 그리면 완만한 S자 모양이다. 가운데(z=0 근처)에서는 z가 조금만 바뀌어도 확률이 크게 출렁이고, 양 끝(아주 크거나 작은 z)에서는 z가 많이 바뀌어도 확률이 0이나 1에 붙어 거의 안 움직인다. 이 &ldquo;눌러 담기&rdquo; 덕분에 출력이 절대 0–1을 벗어나지 않는다.</p>
 </blockquote>
 <hr>
 <h3 id="03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</h3>
@@ -398,18 +412,18 @@
 <li><strong>색 구분</strong> · 계수가 +면 파랑(생존에 유리), −면 빨강(생존에 불리)으로 방향을 한눈에.</li>
 </ul>
 <blockquote>
-<p><strong>주의 · 계수 절댓값을 그대로 중요도로 쓸 땐 스케일에 주의.</strong> <code>fare</code>(수십<del>수백)와 <code>sibsp</code>(0</del>8)처럼 <strong>특성마다 단위 크기가 다르면</strong>, 표준화하지 않은 계수는 단위에 휘둘려 크기 비교가 왜곡될 수 있다. 정확히 비교하려면 특성을 표준화(평균 0·표준편차 1)한 뒤 계수를 봐야 한다. 오늘 코드는 표준화 여부를 명시하지 않았으니, 이 그래프는 &ldquo;방향(부호·색)&ldquo;을 읽는 용도로는 안전하지만 &ldquo;크기 순위&quot;는 참고만 하는 게 좋다. <em>(이 주의는 표준 개념 보강이며 노션에 없던 내용이다.)</em></p>
+<p><strong>주의 · 계수 절댓값을 그대로 중요도로 쓸 땐 스케일에 주의.</strong> <code>fare</code>(수십–수백)와 <code>sibsp</code>(0–8)처럼 <strong>특성마다 단위 크기가 다르면</strong>, 표준화하지 않은 계수는 단위에 휘둘려 크기 비교가 왜곡될 수 있다. 정확히 비교하려면 특성을 표준화(평균 0·표준편차 1)한 뒤 계수를 봐야 한다. 오늘 코드는 표준화 여부를 명시하지 않았으니, 이 그래프는 &ldquo;방향(부호·색)&ldquo;을 읽는 용도로는 안전하지만 &ldquo;크기 순위&quot;는 참고만 하는 게 좋다. <em>(이 주의는 표준 개념 보강이며 노션에 없던 내용이다.)</em></p>
 </blockquote>
 <hr>
 <h2 id="참고자료">참고자료</h2>
 <ul>
-<li><strong>로지스틱 회귀 / 시그모이드 · 표준 개념:</strong> 선형결합을 시그모이드로 0<del>1 확률에 사상하는 이진 분류 모델. §01</del>02 이론의 근거.</li>
+<li><strong>로지스틱 회귀 / 시그모이드 · 표준 개념:</strong> 선형결합을 시그모이드로 0–1 확률에 사상하는 이진 분류 모델. §01–02 이론의 근거.</li>
 <li><strong>오즈비(odds ratio) = exp(β):</strong> 계수의 지수가 오즈비라는 로지스틱 회귀의 핵심 해석 규칙. §03의 근거이며, 노션 코드 <code>np.exp(result.params)</code>가 이를 계산한다.</li>
 <li><strong><a href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.Logit.html">statsmodels · Logit</a>:</strong> §05 계수·표준오차·p-value·오즈비를 뽑는 <code>result</code> 객체의 출처.</li>
 <li><strong>혼동행렬·정밀도·재현율·F1 · 표준 정의:</strong> §06 평가지표 공식(정밀도 TP/(TP+FP), 재현율 TP/(TP+FN), F1 조화평균)의 근거.</li>
 </ul>
 <h3 id="마무리">마무리</h3>
-<p>같은 모델도 기준선을 옮기면 놓치는 승객 수가 달라집니다. 어떤 실수를 더 줄여야 하는지 정한 뒤 정밀도와 재현율을 비교하세요.</p>
+<p>같은 모델도 기준선을 옮기면 놓치는 승객 수가 달라집니다. 어떤 실수를 더 줄여야 하는지 정한 뒤 기준을 비교하세요.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">가상 승객 500명으로 실행하는 분류 실습</a></li>
@@ -420,10 +434,11 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>검정 방법을 고르고 결과 읽기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>타이타닉 생존 분류 코드 따라가기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--왜-로지스틱-회귀인가--선형회귀로-분류하면-안-되는-이유-개념-보강">01 · 왜 로지스틱 회귀인가 · 선형회귀로 분류하면 안 되는 이유 [개념 보강]</a></li>
-        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0~1 확률로 눌러 담기 [개념 보강]</a></li>
+        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</a></li>
         <li><a href="#03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</a></li>
       </ul>
     </li>

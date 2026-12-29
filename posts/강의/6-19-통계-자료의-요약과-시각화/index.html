@@ -8,7 +8,7 @@
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note20.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="평균과 중앙값을 고르는 기준 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note20.jpg"><meta name="twitter:title" content="평균과 중앙값을 고르는 기준 · 이어드림 노트"><meta name="twitter:description" content="유난히 큰 매출 한 건이 평균을 얼마나 바꾸는지 비교합니다.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
 </head><body data-key="note20">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
@@ -21,10 +21,11 @@
 
 <div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step3">데이터 분석과 통계</a> / 강의</div>
 <h1>평균과 중앙값을 고르는 기준</h1><p class="entry">유난히 큰 매출 한 건이 평균을 얼마나 바꾸는지 비교합니다.</p>
-<div class="tools"><span>약 12분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 13분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--자료의-형태--분석-방법을-정하는-첫-단추">01 · 자료의 형태 · 분석 방법을 정하는 첫 단추</a></li>
@@ -52,6 +53,18 @@
   </ul>
 </nav></details>
 <div class="prose"><details><summary>1, 2, 90 중 가운데 값과 평균은 각각 얼마일까요?</summary>중앙값은 2, 평균은 31입니다. 어떤 값을 대표로 쓸지는 설명할 대상에 달렸습니다.</details>
+
+<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>세 사람이 3분, 4분, 53분을 기다렸습니다. 가장 오래 기다린 한 명이 평균에 어떤 영향을 줄까요?</p>
+    <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> mean, median
+</span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">53</span>]
+</span></span><span style="display:flex;"><span>print(mean(x), median(x), max(x))</span></span></code></pre></div></div>
+  <details><summary>결과와 풀이</summary><pre><code data-lang="text">20 4 53</code></pre><p>평균은 20분, 가운데에 있는 값은 4분입니다. 중앙값만 쓰면 53분을 기다린 사례가 보이지 않으니 가장 긴 대기 시간도 함께 적습니다.</p>
+  </details>
+  <p><strong>조건을 바꿔 보면</strong>　53을 83으로 바꿨을 때 변하지 않는 통계량을 찾아보세요.</p>
+</section>
+
 
 <blockquote>
 <p>어제(6/18)는 <strong>pandas</strong>로 11,000행짜리 표를 자르고 묶고 합치는 방법을 배웠다. 그런데 표가 아무리 깔끔해도 244줄, 11,000줄을 사람이 통째로 읽을 수는 없다. 그래서 오늘은 <strong>&ldquo;많은 자료를 의미 있는 수치 하나, 또는 그림 한 장으로 줄이는 법&rdquo;</strong> · <strong>기술통계(자료의 요약)</strong> 를 배운다. 두 갈래다. <strong>수치로 줄이기</strong>(평균·표준편차·상관계수 같은 숫자)와 <strong>그림으로 줄이기</strong>(히스토그램·상자그림·산점도). 관통하는 한 문장은 · <strong>&ldquo;요약은 정보를 버리는 일이다. 무엇을 버리고 무엇을 남길지가 통계의 기술이다.&rdquo;</strong></p>
@@ -128,7 +141,7 @@
 <li><strong>수치형 → 범주형 변환:</strong> 나이(수치형)를 <code>10~19세 / 20~29세</code>로 구간화하면 <strong>범주형</strong>이 된다.</li>
 <li><strong>연속형 ↔ 이산형:</strong> 시간은 본래 연속형이지만 &ldquo;09시 12분&quot;으로 반올림해 쓰면 이산형처럼 다룬다.</li>
 </ul>
-<p>실습에서는 <code>tips</code>의 컬럼을 이 기준으로 분류한다 · 연속형(<code>total_bill</code>, <code>tip</code>), 이산형(<code>size</code> 1~6명), 명목형(<code>sex</code>, <code>smoker</code>, <code>time</code>), 순위형(<code>day</code>: Thur&lt;Fri&lt;Sat&lt;Sun). 코드: <a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트 §01</a>.</p>
+<p>실습에서는 <code>tips</code>의 컬럼을 이 기준으로 분류한다 · 연속형(<code>total_bill</code>, <code>tip</code>), 이산형(<code>size</code> 1–6명), 명목형(<code>sex</code>, <code>smoker</code>, <code>time</code>), 순위형(<code>day</code>: Thur&lt;Fri&lt;Sat&lt;Sun). 코드: <a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트 §01</a>.</p>
 </blockquote>
 <hr>
 <h3 id="02--범주형-자료의-요약--개수와-비율">02 · 범주형 자료의 요약 · 개수와 비율</h3>
@@ -212,7 +225,7 @@
 					<td><strong>점도표</strong>(dot diagram)</td>
 					<td>줄 위에 관측값마다 점 하나</td>
 					<td>·</td>
-					<td>관측값 적을 때(20~25 이하)</td>
+					<td>관측값 적을 때(20–25 이하)</td>
 			</tr>
 			<tr>
 					<td><strong>도수분포표</strong></td>
@@ -438,9 +451,9 @@
 )으로 계급을 만들어 비교하면, 그룹 평균 <strong>19.66</strong> vs 원자료 평균 <strong>19.79</strong> · 미세하게 어긋난다. <strong>가능하면 원 자료를 쓰고, 도수분포표 요약은 차선</strong>이다. 코드: <a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트 §06</a>.</p>
 </blockquote>
 <h4 id="상자그림box-whisker--다섯-수치로-분포-한눈에">상자그림(Box-Whisker) · 다섯 수치로 분포 한눈에</h4>
-<p><code>plt.boxplot()</code>. <strong>다섯 수치 요약</strong>(최솟값·Q1·Q2(중앙값)·Q3·최댓값)을 상자와 수염으로 그린다.</p>
+<p>Matplotlib의 기본 상자그림에서 상자는 1사분위수(Q1)부터 3사분위수(Q3)까지입니다. 가운데 선은 중앙값입니다.</p>
 <ul>
-<li><strong>수염(whisker)</strong>: Q1 − 1.5×IQR ~ Q3 + 1.5×IQR. 이 <strong>바깥에 있는 점은 이상값(outlier)</strong> 으로 표시.</li>
+<li><strong>수염</strong>은 경계 안에 있는 실제 관측값까지 뻗습니다. 기본 경계는 Q1에서 사분위 범위(IQR)의 1.5배를 뺀 값과 Q3에 그만큼을 더한 값입니다. 예를 들어 위쪽 경계가 12이고 그 안의 가장 큰 관측값이 10이라면 수염 끝은 10입니다. 경계 밖의 점은 따로 표시합니다. <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.boxplot.html">Matplotlib 상자그림 설명</a></li>
 <li>봉우리가 하나인 <strong>단봉형에 적절</strong>하고, 봉우리가 여럿인 다봉형에는 부적합.</li>
 </ul>
 <blockquote>
@@ -656,7 +669,7 @@
 <li>실습 노트북: <code>matplotlib 시각화 원칙.ipynb</code> · <code>viz_basic_01.ipynb</code>(16 코드셀) · <code>viz_advanced_01.ipynb</code>(후속 심화) · 슬라이드 교안 <code>[수업자료] 논리적인 자료의 요약.pdf</code> / <code>[수업자료] 시각화를 통한 자료의 요약.pdf</code> (→ <a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>)</li>
 </ul>
 <h3 id="마무리">마무리</h3>
-<p>오늘은 <strong>&ldquo;많은 자료를 작게 줄이는 두 가지 길&rdquo;</strong> 을 배웠다. <strong>수치로 줄이기</strong> · 자료의 형태를 먼저 분류하고(수치형/범주형), 범주형은 도수·상대도수·교차표로, 수치형은 도수분포표·히스토그램·도수다각형으로 본 뒤, <strong>중심위치</strong>(평균·중앙값·최빈값)와 <strong>산포</strong>(분산·표준편차·범위·IQR·변동계수)로 압축하고, 백분위수·상자그림으로 분포를 다섯 숫자로, 마지막으로 <strong>두 변수의 관계</strong>(분할표·공분산·상관계수)까지 요약했다. <strong>그림으로 줄이기</strong> · 정확한 그림을 위해 <code>fig, ax</code> 객체지향 방식과 Wilke/Okabe-Ito 색 원칙(동일 범주=동일 색, CVD 안전)을 익혔다. 두 번 강조된 경고가 있다 · <strong>&ldquo;상관계수 전에 산점도&rdquo;, &ldquo;상관 ≠ 인과&rdquo;</strong>. 그리고 &ldquo;치우친 분포&quot;의 평균–중앙값 관계는 <strong>봉우리 기준과 꼬리 기준이라는 두 관례</strong>로 갈리니, 방향 라벨 대신 <strong>&ldquo;평균 &gt; 중앙값&quot;이라는 수치 관계로</strong> 말하는 게 안전하다. 한 줄로 · <strong>요약은 정보를 버리는 일이고, 무엇을 남길지 정하는 게 통계의 기술이다.</strong></p>
+<p>대기 시간 자료를 한 문장으로 설명한다면 가운데 값과 함께 가장 오래 기다린 사람의 시간도 적어 보세요. 평균이 같아도 소수의 긴 기다림은 다르게 나타날 수 있습니다.</p>
 <h3 id="연관-노트">연관 노트</h3>
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/19 통계 자료의 요약 &amp; 시각화 코드 노트</a> · 오늘 통계 개념(도수분포표·중심위치·산포·상자그림·상관계수)을 seaborn <code>tips</code> 244건으로 직접 돌려보고(평균 19.79·표준편차 8.90·IQR 10.78·상관 r=0.68), Colab 한글폰트 설치+재시작·Categorical fillna 에러 같은 디버깅까지 출력으로 확인하는 실습 노트</li>
@@ -667,6 +680,7 @@
 <div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>pandas로 표를 읽고 시각화하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>통계량과 분포 그리기</strong></a></div>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
     <li><a href="#수업-내용">수업 내용</a>
       <ul>
         <li><a href="#01--자료의-형태--분석-방법을-정하는-첫-단추">01 · 자료의 형태 · 분석 방법을 정하는 첫 단추</a></li>
