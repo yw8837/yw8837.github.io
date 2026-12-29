@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>반례 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B0%98%EB%A1%80/</link>
+		<description>Recent content in 반례 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B0%98%EB%A1%80/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</title>
+				<link>https://yw8837.github.io/lab/loops/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/loops/</guid>
+				<description>&lt;h2 id=&#34;처음에-0을-넣은-이유&#34;&gt;처음에 0을 넣은 이유&lt;/h2&gt;&#xA;&lt;p&gt;지금까지 본 가장 큰 수를 &lt;code&gt;best&lt;/code&gt;에 남겨 두기로 합니다. 아직 아무것도 보지 않은 자리에 일단 0을 넣었습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;largest&lt;/span&gt;(numbers):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    best &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; numbers:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;&amp;gt;&lt;/span&gt; best:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            best &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; n&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; best&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(largest([&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;5&lt;/span&gt;]))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(largest([&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;]))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 5입니다. 둘째 줄은 목록에 없던 0입니다. &lt;code&gt;-4 &amp;gt; 0&lt;/code&gt;이 거짓이라 처음 값을 한 번도 바꾸지 못했습니다. &lt;code&gt;[-7, -4, -12]&lt;/code&gt;에서도 틀리지만 &lt;code&gt;[-4]&lt;/code&gt; 한 칸이면 원인을 설명할 수 있습니다. 이처럼 예상이 틀렸다는 걸 보여 주는 예가 &lt;strong&gt;반례&lt;/strong&gt;입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

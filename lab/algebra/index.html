@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>행렬이 화살표의 길이만 바꾸는 방향 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/algebra/">
+<meta name="description" content="사진을 가로로 두 배 늘렸습니다. 수평선은 길어지고 세로선은 그대로입니다. 대각선은 길이와 기울기가 함께 바뀝니다.">
+<meta property="og:title" content="행렬이 화살표의 길이만 바꾸는 방향 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/algebra/">
+<meta property="og:description" content="사진을 가로로 두 배 늘렸습니다. 수평선은 길어지고 세로선은 그대로입니다. 대각선은 길이와 기울기가 함께 바뀝니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/algebra.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/algebra.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="행렬이 화살표의 길이만 바꾸는 방향 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/algebra.jpg"><meta name="twitter:image:alt" content="행렬이 화살표의 길이만 바꾸는 방향 · 이어드림 노트"><meta name="twitter:title" content="행렬이 화살표의 길이만 바꾸는 방향 · 이어드림 노트"><meta name="twitter:description" content="사진을 가로로 두 배 늘렸습니다. 수평선은 길어지고 세로선은 그대로입니다. 대각선은 길이와 기울기가 함께 바뀝니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="algebra">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-math">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>행렬이 화살표의 길이만 바꾸는 방향</h1><p class="entry">사진을 가로로 두 배 늘렸습니다. 수평선은 길어지고 세로선은 그대로입니다. 대각선은 길이와 기울기가 함께 바뀝니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#격자-위에서-직접-늘이기">격자 위에서 직접 늘이기</a></li>
+    <li><a href="#방향을-알려-주는-벡터">방향을 알려 주는 벡터</a></li>
+    <li><a href="#같은-규칙을-기울어진-축에서-보기">같은 규칙을 기울어진 축에서 보기</a></li>
+    <li><a href="#행과-열의-수가-다를-때">행과 열의 수가 다를 때</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="격자-위에서-직접-늘이기">격자 위에서 직접 늘이기</h2>
+<p>오른쪽으로 한 칸은 <code>(1, 0)</code>, 위로 한 칸은 <code>(0, 1)</code>이라고 씁니다. 가로 좌표만 두 배로 만드는 행렬의 첫 번째 행은 <code>[2, 0]</code>이고 둘째 행은 <code>[0, 1]</code>입니다. 각 행과 입력 좌표를 자리끼리 곱해 더하면 새 좌표가 됩니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">stretch</span>(v):
+</span></span><span style="display:flex;"><span>    x, y <span style="color:#ff7b72;font-weight:bold">=</span> v
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> (<span style="color:#a5d6ff">2</span><span style="color:#ff7b72;font-weight:bold">*</span>x <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">0</span><span style="color:#ff7b72;font-weight:bold">*</span>y, <span style="color:#a5d6ff">0</span><span style="color:#ff7b72;font-weight:bold">*</span>x <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span><span style="color:#ff7b72;font-weight:bold">*</span>y)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> v <span style="color:#ff7b72;font-weight:bold">in</span> [(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>), (<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>), (<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>)]:
+</span></span><span style="display:flex;"><span>    print(v, stretch(v))
+</span></span></code></pre></div><p>출력 중 <code>(1, 1)</code>만 가로와 세로의 비율이 바뀌었습니다. 이때 화살표의 시작점은 모두 원점입니다.</p>
+<h2 id="방향을-알려-주는-벡터">방향을 알려 주는 벡터</h2>
+<p>변환 결과가 자기 자신의 일정한 배수가 되는 0이 아닌 벡터를 <strong class="compact">고유벡터</strong>라고 합니다. 그 배수가 <strong class="compact">고윳값</strong>입니다. 위 수평 벡터는 2배, 수직 벡터는 1배가 됩니다. 배수가 음수라면 같은 직선 위에서 반대쪽을 가리킬 수도 있습니다.</p>
+<p>수평 벡터끼리는 더해도 수평이고 몇 배를 해도 수평입니다. 여기에 영벡터까지 포함한 가로축은 <strong class="compact">부분 공간</strong>의 한 예입니다.</p>
+<h2 id="같은-규칙을-기울어진-축에서-보기">같은 규칙을 기울어진 축에서 보기</h2>
+<p>두 좌표를 서로 바꾸는 행렬을 생각해 봅시다. <code>(x, y)</code>가 <code>(y, x)</code>로 바뀝니다. 수평 벡터는 수직이 됩니다. 그런데 <code>(1, 1)</code>은 제자리이고 <code>(1, -1)</code>은 <code>(-1, 1)</code>로 바뀝니다. 이 두 대각선을 축으로 쓰면 각각 1배와 −1배로 적을 수 있습니다. 이런 축을 찾아 행렬을 단순한 대각 성분으로 표현하는 과정이 <strong class="compact">대각화</strong>입니다.</p>
+<details><summary>처음의 가로 늘이기에서 세로 방향까지 세 배 늘리면?</summary>행렬의 둘째 행을 <code>[0, 3]</code>으로 고칩니다. 가로축과 세로축의 고윳값은 각각 2와 3입니다. 이 실수 대칭행렬에서는 두 값이 모두 양수라 아무 방향의 0이 아닌 벡터를 골라도 원래 벡터와 변환한 벡터의 내적이 양수입니다. 이런 행렬을 양의 정부호라고 합니다.</details>
+
+<h2 id="행과-열의-수가-다를-때">행과 열의 수가 다를 때</h2>
+<p>학생 100명에게 문항 세 개를 물었다면 표는 100행 3열입니다. 이 표에 3칸짜리 벡터를 곱하면 100칸이 나와서 입력과 출력이 같은 방향인지 바로 비교할 수 없습니다.</p>
+<p><strong class="compact">특이값 분해</strong>(SVD)는 입력 쪽과 출력 쪽의 축을 따로 찾습니다. 입력을 적당한 직교축으로 표현하고 축마다 얼마씩 늘이거나 줄이는지 구한 다음 출력 쪽 축으로 옮깁니다. <a href="/lab/pca/">PCA</a>에서는 열마다 평균을 빼고 나서 큰 변화를 담는 방향을 찾는 데 이 분해를 이용할 수 있습니다.</p>
+<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html">NumPy의 특이값 분해 설명과 행렬 크기 예</a></p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/series/">← 이전 글<strong>시계열에서 미래를 가리는 방법</strong></a><a href="/lab/rank/">다음 글 →<strong>열이 두 개인데 숫자 한 줄만 보관해도 될까</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#격자-위에서-직접-늘이기">격자 위에서 직접 늘이기</a></li>
+    <li><a href="#방향을-알려-주는-벡터">방향을 알려 주는 벡터</a></li>
+    <li><a href="#같은-규칙을-기울어진-축에서-보기">같은 규칙을 기울어진 축에서 보기</a></li>
+    <li><a href="#행과-열의-수가-다를-때">행과 열의 수가 다를 때</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/express/">
+<meta name="description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.">
+<meta property="og:title" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/express/">
+<meta property="og:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/express.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/express.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/express.jpg"><meta name="twitter:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:title" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="express">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-server">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>주문 수량 8과 “8”에 다르게 답하는 서버</h1><p class="entry">화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
+    <li><a href="#명령-창을-하나-더-열기">명령 창을 하나 더 열기</a></li>
+    <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</h2>
+<p><a href="/yd/bakery-kit.zip">빵집 실습 꾸러미</a>를 모두 풀고 <code>02-server</code> 폴더에서 터미널을 엽니다. Node.js와 npm이 있어야 합니다. 패키지를 받을 때 인터넷에 연결합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npm ci --ignore-scripts
+</span></span><span style="display:flex;"><span>npm test
+</span></span><span style="display:flex;"><span>npm start
+</span></span></code></pre></div><p>검사 두 개가 통과하고 서버가 켜지면 주소창에 <code>http://127.0.0.1:8123/menu</code>를 입력합니다. 빵값 800과 무료 기준 4가 보입니다. 이 주소의 127.0.0.1은 지금 쓰는 컴퓨터입니다. 실습은 컴퓨터 밖에서 받을 수 없게 이 주소에만 연결했습니다.</p>
+<h2 id="명령-창을-하나-더-열기">명령 창을 하나 더 열기</h2>
+<p>Windows PowerShell에서 이 명령을 실행합니다. 수량이 8이고 금액이 4800인지 대조해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>Invoke-RestMethod -Method Post -Uri http<span style="color:#f85149">:</span>//<span style="color:#a5d6ff">127.0</span>.<span style="color:#79c0ff">0</span>.<span style="color:#a5d6ff">1</span><span style="color:#f85149">:</span><span style="color:#a5d6ff">8123</span>/estimate -ContentType <span style="color:#a5d6ff">&#34;application/json&#34;</span> -Body <span style="color:#a5d6ff">&#39;{&#34;count&#34;:8}&#39;</span>
+</span></span></code></pre></div><p>마지막 본문을 <code>'{&quot;count&quot;:&quot;8&quot;}'</code>로 바꾸면 이 서버는 400으로 돌려줍니다. PowerShell이 오류로 표시할 수 있습니다. 서버가 꺼진 것이 아닙니다. 숫자로 바꿔 다시 보내면 정상으로 돌아옵니다. API 요청 도구를 쓴다면 POST, 주소, JSON 본문을 똑같이 설정합니다.</p>
+<h2 id="코드가-실행되는-순서">코드가 실행되는 순서</h2>
+<p><code>app.mjs</code>에서 <code>express.json</code>, <code>app.post</code>, <code>res.json</code> 순서로 표시해 보세요.</p>
+<ol>
+<li>미들웨어가 JSON 본문을 읽습니다. 본문이 너무 크거나 문법이 맞지 않으면 계산까지 가지 않습니다.</li>
+<li>라우터는 메서드와 주소에 해당하는 처리 함수를 찾습니다. 수량은 0 이상 24 이하 정수여야 합니다.</li>
+<li>계산한 결과를 객체로 돌려줍니다. 주소가 없을 때와 처리 중 문제가 생겼을 때의 응답도 따로 정했습니다.</li>
+</ol>
+<details><summary>화면에서 이미 수량을 검사했는데 두 번 검사할까요?</summary>방금 화면을 열지 않고도 요청을 보냈습니다. 화면의 검사는 사용자가 그 자리에서 실수를 고치기 위한 것이고 서버는 실제로 들어온 값을 확인해야 합니다.</details>
+
+<p>서버가 열린 터미널에서 Ctrl+C를 눌러 끝냅니다. 이 예제는 가격만 계산합니다. 다음에는 <a href="/lab/documents/">저장할 주문의 모양</a>을 다룹니다.</p>
+<p><a href="https://expressjs.com/en/guide/using-middleware.html">Express의 미들웨어 실행 순서</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/http/">← 이전 글<strong>주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</strong></a><a href="/lab/documents/">다음 글 →<strong>게시글 하나에 댓글 만 개를 같이 보관할까?</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
+    <li><a href="#명령-창을-하나-더-열기">명령 창을 하나 더 열기</a></li>
+    <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

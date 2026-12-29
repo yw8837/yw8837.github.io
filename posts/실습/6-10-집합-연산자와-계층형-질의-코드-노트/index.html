@@ -6,52 +6,75 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice12.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice12.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집합과 계층형 질의 연습 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice12.jpg"><meta name="twitter:title" content="집합과 계층형 질의 연습 · 이어드림 노트"><meta name="twitter:description" content="같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice12.jpg"><meta name="twitter:image:alt" content="집합과 계층형 질의 연습 · 이어드림 노트"><meta name="twitter:title" content="집합과 계층형 질의 연습 · 이어드림 노트"><meta name="twitter:description" content="같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다.">
+<meta property="article:published_time" content="2026-06-10T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice12">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 실습</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-06-10"><span class="sr-only">기록일 </span>2026. 6. 10.</time></div>
 <h1>집합과 계층형 질의 연습</h1><p class="entry">같은 주문이 양쪽 표에 들어 있을 때 결과가 어떻게 달라지는지 비교합니다.</p>
-<div class="tools"><span>약 15분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--union--합집합-중복-제거">01 · UNION · 합집합 (중복 제거)</a></li>
-        <li><a href="#02--union-all--합집합중복-포함--소계-패턴">02 · UNION ALL · 합집합(중복 포함) + 소계 패턴</a></li>
-        <li><a href="#03--intersect--교집합">03 · INTERSECT · 교집합</a></li>
-        <li><a href="#04--intersect-결과를-join으로-확장-이름까지">04 · INTERSECT 결과를 JOIN으로 확장 (이름까지)</a></li>
-        <li><a href="#05--except--차집합-이탈-고객미포함-트랙">05 · EXCEPT · 차집합 (이탈 고객·미포함 트랙)</a></li>
-        <li><a href="#06--집계--조인--union-all--장르별-매출-리포트소계-포함">06 · 집계 + 조인 + UNION ALL · 장르별 매출 리포트(소계 포함)</a></li>
-        <li><a href="#07--서브쿼리--except-괄호-누락-버그-보정">07 · 서브쿼리 + EXCEPT (괄호 누락 버그 보정)</a></li>
-        <li><a href="#08--계층형-질의--기본-보고-체계-with-recursive">08 · 계층형 질의 ① 기본 보고 체계 (WITH RECURSIVE)</a></li>
-        <li><a href="#09--계층형-질의--계층--집계-담당-고객수매출">09 · 계층형 질의 ② 계층 + 집계 (담당 고객수·매출)</a></li>
-        <li><a href="#10--계층형-질의--경로-추적--leafbranch-판별">10 · 계층형 질의 ③ 경로 추적 + Leaf/Branch 판별</a></li>
-        <li><a href="#11--계층형-질의--레벨별-인원--합계-계층--union-all">11 · 계층형 질의 ④ 레벨별 인원 + 합계 (계층 + UNION ALL)</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#번호가-같으면-같은-행일까">번호가 같으면 같은 행일까</a></li>
+    <li><a href="#발송-목록에만-있는-주문-찾기">발송 목록에만 있는 주문 찾기</a></li>
+    <li><a href="#같은-자료로-다른-질문-한-가지-더">같은 자료로 다른 질문 한 가지 더</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>UNION은 주문 ID만 보고 중복을 지울까요?</summary>선택한 모든 열의 조합으로 비교합니다. 설명 열이 다르면 같은 ID도 두 행으로 남습니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="번호가-같으면-같은-행일까">번호가 같으면 같은 행일까</h2>
+<p>주문 102번이 접수 목록과 발송 목록에 한 번씩 나타납니다. 같은 번호가 두 번 있으니 하나는 지워도 될까요? 지금 뽑아야 하는 표가 ‘주문 목록’인지 ‘처리 이력’인지부터 정합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>received(id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">101</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>sent(id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;발송&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">103</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;발송&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>received<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>sent<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>열이 두 개인 결과는 네 줄입니다. 양쪽 <code>SELECT</code>에서 <code>, state</code>를 지우고 마지막 줄도 <code>ORDER BY id;</code>로 바꿉니다. 이제 세 줄입니다. 상태를 남기면 102번의 두 행이 서로 다르기 때문입니다.</p>
+<details><summary>UNION은 주문 ID만 보고 중복을 지울까요?</summary>선택한 모든 열의 조합으로 비교합니다. 설명 열이 다르면 같은 ID도 두 행으로 남습니다.</details>
+
+<h2 id="발송-목록에만-있는-주문-찾기">발송 목록에만 있는 주문 찾기</h2>
+<p>이번에는 발송한 기록 중 접수 목록에서 찾을 수 없는 번호를 확인합니다. 검사할 대상을 앞에 둡니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>received(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">101</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">     </span>sent(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">103</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>sent<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>received<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>103번이 나옵니다. 이 결과만 보고 접수 과정을 건너뛰었다고 결론 내리기는 이릅니다. 전날 접수분인지, 접수표를 뽑은 시점이 달랐는지 확인합니다. 102번은 두 표 모두에 있어 결과에서 빠졌습니다.</p>
+<h2 id="같은-자료로-다른-질문-한-가지-더">같은 자료로 다른 질문 한 가지 더</h2>
+<p>전체 이력에서 처리 기록이 두 번 이상인 주문을 찾아 봅니다. 같은 상태로 두 번 입력한 줄도 세려면 합칠 때부터 유지해야 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>steps(id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">101</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">102</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">102</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;발송&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">103</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;발송&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>events<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>steps<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>출력은 <code>102 | 2</code>입니다. 마지막 행의 번호를 102로 바꾸면 같은 발송 기록이 하나 더 생깁니다. 이때 처리 기록 수와 서로 다른 상태 수를 비교하려면 <code>COUNT(DISTINCT state)</code>도 옆에 붙여 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>같은 주문이 접수 상태와 발송 상태로 한 번씩 남았습니다. UNION으로 합치면 두 상태 중 하나가 사라질까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -61,518 +84,26 @@
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">7 | A
 7 | B</code></pre><p>상태가 다르므로 두 행 모두 남습니다. 최신 상태만 보려면 어느 기록이 나중인지 판단할 시간이나 순서가 필요합니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　두 SELECT에서 상태 열을 빼고 번호만 남기면 행 수가 어떻게 바뀌나요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　두 SELECT에서 상태 열을 빼고 번호만 남기면 행 수가 어떻게 바뀌나요?</p>
+  <p><a href="/yd/review.html#practice12">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p><strong>정답 출처 안내 · 이번엔 거의 전부 실제 답지다.</strong> 오늘 실습 쿼리는 강사님 <strong>정답본(<code>Day03_lecture.sql</code>)</strong> 과 <strong>노션 발표용 답지(0610)</strong> 두 곳에 실제 정답이 모두 있다. 그래서 아래 쿼리는 표시 없으면 모두 <strong><code>실제 답지</code></strong> (정답본 + 노션 답지 일치)다. 다만 정답본 자체의 사소한 흠 2건은 처리했다.</p>
-<ul>
-<li><strong><code>/ 10000</code> 단위 오타(05 MAX 절):</strong> 정답본 원문이 분 환산이라면서 <code>/ 10000</code>으로 적혀 있다(분이면 <code>/ 60000</code>이 맞다). 노션엔 해당 쿼리가 없어 대조 불가 → <strong>학습용 편집본 싣고 한 줄 주석으로 안내</strong>한다.</li>
-<li><strong>괄호 누락 버그(07 4-2 확인3):</strong> 정답본의 해당 블록은 여는 <code>SELECT ... FROM (</code> 없이 닫는 <code>);</code> 만 남은 문법 오류다 → <strong>올바른 서브쿼리 래핑 형태로 보정</strong>해 싣고 그 자리에 명시한다.</li>
-</ul>
-</blockquote>
-<h2 id="실습-노트">실습 노트</h2>
-<p>실습 DB는 <strong>chinook</strong>(SQLite)다. 오늘 쓰는 주요 관계(키)는 다음과 같다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>employees.EmployeeId   ↔ employees.ReportsTo     (자기 참조 = 계층형!)
-</span></span><span style="display:flex;"><span>employees.EmployeeId   ↔ customers.SupportRepId
-</span></span><span style="display:flex;"><span>customers.CustomerId   ↔ invoices.CustomerId
-</span></span><span style="display:flex;"><span>invoices.InvoiceId     ↔ invoice_items.InvoiceId
-</span></span><span style="display:flex;"><span>invoice_items.TrackId  ↔ tracks.TrackId
-</span></span><span style="display:flex;"><span>tracks.GenreId         ↔ genres.GenreId
-</span></span><span style="display:flex;"><span>tracks.AlbumId         ↔ albums.AlbumId
-</span></span><span style="display:flex;"><span>tracks.TrackId         ↔ playlist_track.TrackId
-</span></span></code></pre></div><p>순서:</p>
-<ol>
-<li>UNION · 합집합(중복 제거)</li>
-<li>UNION ALL · 합집합(중복 포함) + 소계 패턴</li>
-<li>INTERSECT · 교집합</li>
-<li>INTERSECT 결과를 JOIN으로 확장 (이름까지)</li>
-<li>EXCEPT · 차집합(이탈 고객·미포함 트랙)</li>
-<li>집계 + 조인 + UNION ALL · 장르별 매출 리포트(소계 포함)</li>
-<li>서브쿼리 + EXCEPT (괄호 누락 버그 보정)</li>
-<li>계층형 질의 ① 기본 보고 체계 (WITH RECURSIVE)</li>
-<li>계층형 질의 ② 계층 + 집계 (담당 고객수·매출)</li>
-<li>계층형 질의 ③ 경로 추적 + Leaf/Branch 판별</li>
-<li>계층형 질의 ④ 레벨별 인원 + 합계 (계층 + UNION ALL)</li>
-</ol>
-<hr>
-<h3 id="01--union--합집합-중복-제거">01 · UNION · 합집합 (중복 제거)</h3>
-<p><strong>① 한 줄 설명</strong> · 두 SELECT 결과를 세로로 합치되 중복 행은 한 번만 남긴다. 상수 컬럼으로 출처를 구분한다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 3-1 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (a) 직원 이름 + 고객 이름 통합 목록
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Employee&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">Type</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Customer&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (b) 구매 이력 유무별 고객 분류
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>LastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">고객명</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#a5d6ff">&#39;Has Invoice&#39;</span><span style="color:#6e7681">                </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">상태</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>LastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">고객명</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#a5d6ff">&#39;No Invoice&#39;</span><span style="color:#6e7681">                 </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">상태</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · (a) 직원+고객 이름이 한 명단으로, 세 번째 컬럼에 <code>Employee</code>/<code>Customer</code> 표시가 붙어 이름순으로 정렬. (b) 모든 고객이 <code>Has Invoice</code>/<code>No Invoice</code>로 분류돼 CustomerId순으로.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>'Employee' AS Type</code> : 어느 테이블에서 왔는지 표시하는 <strong>상수 컬럼</strong>. (b)의 두 번째 SELECT는 별칭을 생략했는데, 규칙 ③대로 결과 컬럼명은 <strong>첫 SELECT</strong>의 <code>Type</code>/<code>상태</code>를 따른다.</li>
-<li><code>FirstName || ' ' || LastName</code> : SQLite의 문자열 결합(<code>||</code>)으로 성+이름을 한 컬럼으로.</li>
-<li><code>ORDER BY</code> : 두 SELECT를 합친 <strong>최종 결과에만</strong> 한 번 적용(규칙 ④).</li>
-<li>(b)의 두 WHERE(<code>IN</code> / <code>NOT IN</code>)가 전체 고객을 &ldquo;청구서 있음 / 없음&quot;으로 정확히 둘로 가른다.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · UNION은 중복 제거를 위해 정렬 비용이 든다. (a)처럼 직원·고객 이름이 겹칠 가능성이 있을 때 중복을 합치고 싶으면 UNION이 맞다. 단순히 다 쌓기만 하면 되면 다음 절의 UNION ALL이 더 빠르다.</p>
-<hr>
-<h3 id="02--union-all--합집합중복-포함--소계-패턴">02 · UNION ALL · 합집합(중복 포함) + 소계 패턴</h3>
-<p><strong>① 한 줄 설명</strong> · 중복 제거·정렬 없이 그냥 이어 붙인다(더 빠름). 그룹 집계 + 전체 합계 행을 합치는 &ldquo;소계 리포트&quot;에 딱이다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 3-2 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (a) 연도별 매출 + 전체 합계 (소계 패턴)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">        </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">매출합계</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;── 전체합계&#39;</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (b) 장르별 트랙 수 + 전체 합계
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681">            </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">장르명</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(t.TrackId)<span style="color:#6e7681">  </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">트랙수</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.GenreId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;■ 전체합계&#39;</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">장르명</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · (a) 연도별 매출 행들 + <code>── 전체합계</code> 행 한 줄(전체 매출). (b) 장르별 트랙 수 + <code>■ 전체합계</code> 행(총 트랙 수). 합계 행이 함께 섞여 정렬돼 나온다.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>위쪽 SELECT = <strong>그룹별 집계</strong>(GROUP BY 연도 / 장르명).</li>
-<li>아래쪽 SELECT = <strong>전체 합계</strong>(GROUP BY 없이 전체 SUM/COUNT).</li>
-<li><code>'── 전체합계'</code> : 그룹 자리에 문자열을 박아 합계 행임을 표시. 두 SELECT의 컬럼 수·타입이 맞아야 한다(규칙 ①②).</li>
-<li>여기서 <strong>UNION ALL</strong>을 쓰는 이유 = 합계 행은 중복될 일이 없으니 굳이 중복 제거 비용을 치를 필요가 없다.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 강사님 진행법: 위 쿼리와 아래 쿼리를 <strong>따로 먼저 실행해 값을 확인</strong>한 뒤 UNION ALL로 합쳤다. &ldquo;분할 → 각각 실행 → 합치기&quot;가 소계 패턴에서 특히 유용하다. (노션 답지엔 합계 행 라벨이 <code>------전체합계</code>, 전체합계 ROUND 자릿수가 <code>1</code>로 적힌 버전도 있는데, 표시·반올림 취향 차이일 뿐 로직은 동일하다.)</p>
-<hr>
-<h3 id="03--intersect--교집합">03 · INTERSECT · 교집합</h3>
-<p><strong>① 한 줄 설명</strong> · 두 결과에 <strong>모두</strong> 들어 있는 행만 남긴다(중복 제거).</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 3-3 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (a) 청구서가 있는 고객 (INTERSECT 방식)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INTERSECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">USING</span><span style="color:#6e7681"> </span>(CustomerId)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (b) 2009년·2010년 모두 구매한 고객 ID
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2009&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INTERSECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2010&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · (a) 전체 고객 ∩ 청구서를 가진 고객 = 실제 구매 고객만. (b) 2009·2010 두 해 모두에 등장하는 고객 ID 목록.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>(a) 위 SELECT = 전체 고객, 아래 SELECT = invoices와 조인된(=청구서가 있는) 고객. 교집합 = 둘 다 충족 = 구매 고객.</li>
-<li><code>INNER JOIN customers USING (CustomerId)</code> : 두 테이블에 같은 이름 컬럼이 있을 때 <code>USING(컬럼)</code>으로 간결하게 조인.</li>
-<li>(b) 같은 invoices 테이블을 연도 조건만 다르게 두 번 조회해 교집합 → &ldquo;두 해 다 산 사람&rdquo;.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · <strong>MySQL은 INTERSECT를 지원하지 않는다.</strong> MySQL이라면 (b)는 <code>INNER JOIN</code>이나 <code>IN</code> 서브쿼리로 우회해야 한다. SQLite·Oracle·MariaDB는 그대로 동작.</p>
-<hr>
-<h3 id="04--intersect-결과를-join으로-확장-이름까지">04 · INTERSECT 결과를 JOIN으로 확장 (이름까지)</h3>
-<p><strong>① 한 줄 설명</strong> · 03(b)의 교집합 결과(ID 목록)를 <strong>FROM절 서브쿼리(인라인 뷰)로 감싸</strong> customers와 조인하면 이름까지 붙는다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 3-3(b) 확장 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.FirstName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2009&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">INTERSECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2010&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span>inv<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>inv.CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 2009·2010 두 해 모두 구매한 고객의 <code>CustomerId + FirstName + LastName</code>. ID만 있던 03(b)에 이름이 붙은 완성형.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>괄호 안 = 03(b)의 INTERSECT 쿼리 통째로. 이걸 <strong>하나의 임시 테이블(<code>inv</code>)</strong> 처럼 쓴다.</li>
-<li><code>INNER JOIN ( ... ) inv ON inv.CustomerId = c.CustomerId</code> : 교집합 결과(ID들)와 customers를 ID로 연결 → 이름 획득.</li>
-<li>어제 배운 <strong>인라인 뷰 + 조인</strong>이 집합 연산과 결합되는 지점.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 집합 연산 결과는 보통 ID 같은 식별자만 나온다. &ldquo;사람이 읽을 리포트&quot;로 만들려면 이렇게 <strong>서브쿼리로 감싸 원본 테이블과 JOIN</strong>하는 게 정석 패턴이다. EXCEPT 결과도 똑같이 확장할 수 있다.</p>
-<hr>
-<h3 id="05--except--차집합-이탈-고객미포함-트랙">05 · EXCEPT · 차집합 (이탈 고객·미포함 트랙)</h3>
-<p><strong>① 한 줄 설명</strong> · 앞 결과에서 뒤 결과에 있는 것을 빼낸다(중복 제거). &ldquo;있다가 없어진 것&rdquo; 찾기에 유용.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 3-4 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (a) 청구서 없는 고객 (전체 - 청구서 있는 고객)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">USING</span><span style="color:#6e7681"> </span>(CustomerId)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (b) 2009년 구매했지만 2010년엔 안 산 고객 (이탈 고객)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2009&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2010&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (c) 플레이리스트에 없는 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>TrackId,<span style="color:#6e7681"> </span>Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>t.TrackId,<span style="color:#6e7681"> </span>t.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>playlist_track<span style="color:#6e7681"> </span>pt<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>pt.TrackId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>TrackId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · (a) 전체 고객 − 청구서 있는 고객 = 청구서 없는 고객(아래 팁 참고). (b) 작년만 사고 올해 안 산 &ldquo;이탈 고객&rdquo; ID. (c) 어떤 플레이리스트에도 안 들어간 트랙.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>EXCEPT는 <strong>순서가 중요</strong>하다. <code>A EXCEPT B</code> = A에는 있고 B엔 없는 것. 뒤집으면 결과가 달라진다.</li>
-<li>(b)가 마케팅의 &ldquo;이탈 고객&rdquo;(작년 구매자 − 올해 구매자) 개념. (c)는 &ldquo;전체 트랙 − 플리에 든 트랙&rdquo;.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · (a)의 Chinook 데이터는 고객과 청구서가 거의 1:1이라 <strong>결과가 비어 보일 수 있다</strong>(쿼리가 틀린 게 아니라 데이터 특성). 그리고 EXCEPT는 <strong>Oracle에선 <code>MINUS</code></strong>, <strong>MySQL은 미지원</strong>(JOIN/<code>NOT IN</code>/<code>NOT EXISTS</code>로 우회)이다.</p>
-<hr>
-<h3 id="06--집계--조인--union-all--장르별-매출-리포트소계-포함">06 · 집계 + 조인 + UNION ALL · 장르별 매출 리포트(소계 포함)</h3>
-<p><strong>① 한 줄 설명</strong> · 3개 테이블 조인 → 장르별 집계 → UNION ALL로 전체 합계 행 추가. 오늘 가장 종합적인 쿼리.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 4-1 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681">                          </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">장르</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>ii.InvoiceId)<span style="color:#6e7681">    </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">청구서수</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(ii.Quantity)<span style="color:#6e7681">                </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">판매수량</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(ii.UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>ii.Quantity),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">총매출</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681"> </span>ii<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>ii.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.TrackId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.GenreId<span style="color:#6e7681">  </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.GenreId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;── 전체합계&#39;</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>InvoiceId),<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(Quantity),<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>Quantity),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">장르</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 장르별 <code>청구서수·판매수량·총매출</code> 4컬럼 + 맨 끝 <code>── 전체합계</code> 행.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>invoice_items → tracks → genres</code> 2단 조인으로 &ldquo;어떤 라인 아이템이 어느 장르인지&rdquo; 연결.</li>
-<li><code>COUNT(DISTINCT ii.InvoiceId)</code> : 한 청구서에 같은 장르 트랙이 여러 개여도 청구서는 1건으로(중복 제거).</li>
-<li><code>SUM(ii.UnitPrice * ii.Quantity)</code> : 라인별 (단가×수량)을 합산한 실제 매출.</li>
-<li>아래 SELECT는 GROUP BY 없이 invoice_items 전체를 같은 방식으로 집계 → 전체 합계 행.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 강사님이 &ldquo;혼자 풀면 고난도&quot;라 평한 문제다. 한 번에 쓰려 하지 말고 ① 3개 조인 + 장르 집계, ② 전체 합계, 두 쿼리를 따로 검증한 뒤 UNION ALL로 합치자. 집계·조인·집합 연산이 한 쿼리에 모이는 실무형 리포트.</p>
-<hr>
-<h3 id="07--서브쿼리--except-괄호-누락-버그-보정">07 · 서브쿼리 + EXCEPT (괄호 누락 버그 보정)</h3>
-<p><strong>① 한 줄 설명</strong> · &ldquo;판매됐지만 플레이리스트엔 없는 트랙&quot;을 EXCEPT로 구하고, 단계별로 개수를 확인한다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 4-2 · 실제 답지, 단 확인3은 보정)</p>
-<blockquote>
-<p>⚠<strong>보정 안내:</strong> 강사 원본 SQL의 &ldquo;확인 3&rdquo; 블록은 여는 <code>SELECT ... FROM (</code> 없이 닫는 <code>);</code> 만 남은 <strong>괄호 누락 오타</strong>라 그대로 실행하면 문법 오류가 난다. 아래는 의도(판매 트랙 − 플리 트랙)에 맞게 <strong>올바른 형태로 보정</strong>한 것이다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 확인 1: 판매된 트랙 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>TrackId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">판매된트랙수</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 확인 2: 플레이리스트에 있는 트랙 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>TrackId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">플리트랙수</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>playlist_track;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 확인 3: 판매됐지만 플리에 없는 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">--   ※ 강사 원본은 여는 &#39;SELECT ... FROM (&#39; 가 누락된 orphan &#34;);&#34; 버그 → 아래처럼 보정
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">판매</span>O_플리X_트랙수<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>playlist_track<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 확인 4: 플리에 있지만 판매 안 된 트랙 (반대 방향)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>t.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TrackId,<span style="color:#6e7681"> </span>t.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">트랙명</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>playlist_track<span style="color:#6e7681"> </span>pt<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>pt.TrackId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>t.TrackId,<span style="color:#6e7681"> </span>t.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681"> </span>ii<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>ii.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.TrackId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>TrackId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 확인1·2는 각각 개수 한 줄, 확인3은 (판매 트랙 − 플리 트랙) 개수, 확인4는 그 반대 방향(플리엔 있고 판매 안 된) 트랙 목록.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>확인3 보정: EXCEPT 결과(판매O·플리X 트랙 ID들)를 <strong>FROM절 서브쿼리로 감싸</strong> <code>COUNT(*)</code>로 개수를 센다. 04와 같은 &ldquo;집합 연산을 서브쿼리로 감싸기&rdquo; 패턴.</li>
-<li>확인4 = 방향만 뒤집은 EXCEPT. EXCEPT는 좌우 순서에 따라 결과가 달라진다는 걸 확인1–4로 체감.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 복잡한 EXCEPT는 이렇게 <strong>&ldquo;확인 쿼리&quot;로 양쪽 개수를 먼저 재 보고</strong> 본 쿼리를 짜면 검증이 쉽다. 원본 답지에도 오타가 있을 수 있으니, 실행이 안 되면 <strong>괄호 짝부터</strong> 점검하자(여는 괄호 없는 닫는 괄호는 흔한 실수).</p>
-<hr>
-<h3 id="08--계층형-질의--기본-보고-체계-with-recursive">08 · 계층형 질의 ① 기본 보고 체계 (WITH RECURSIVE)</h3>
-<p><strong>① 한 줄 설명</strong> · employees의 자기 참조(ReportsTo)를 재귀 CTE로 펼쳐 조직 보고 체계 전체를 레벨과 함께 조회한다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 5-1 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681"> </span>emp_hierarchy(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- Anchor: 최상위 직원 (Root)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- Recursive: 직속 부하 반복 탐색
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.EmployeeId,<span style="color:#6e7681"> </span>e.FirstName,<span style="color:#6e7681"> </span>e.LastName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>e.Title,<span style="color:#6e7681"> </span>e.ReportsTo,<span style="color:#6e7681"> </span>h.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>emp_hierarchy<span style="color:#6e7681"> </span>h<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>h.EmployeeId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">                                                </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">계층레벨</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>EmployeeId<span style="color:#6e7681">                                         </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원</span>ID,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>SUBSTR(<span style="color:#a5d6ff">&#39;                &#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span>lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>LastName<span style="color:#6e7681">                </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원명</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>Title<span style="color:#6e7681">                                              </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직책</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ReportsTo<span style="color:#6e7681">                                          </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">관리자</span>ID<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>emp_hierarchy<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>lvl,<span style="color:#6e7681"> </span>EmployeeId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 직원이 계층 레벨(0=사장) 순으로, 직원명이 레벨에 비례해 들여쓰기된 조직도 형태로 출력. 각 행에 직책·관리자ID 포함.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><strong>앵커</strong>: <code>WHERE ReportsTo IS NULL</code> → 관리자가 없는 최상위 1명, <code>lvl=0</code>.</li>
-<li><code>UNION ALL</code> : 앵커 결과와 재귀 결과를 계속 합치는 접착제.</li>
-<li><strong>재귀</strong>: <code>JOIN emp_hierarchy h ON e.ReportsTo = h.EmployeeId</code> → &ldquo;방금 찾은 사람(h)을 관리자로 둔 부하(e)&ldquo;를 찾아 <code>lvl+1</code>. 더 찾을 부하가 없으면 종료.</li>
-<li><code>SUBSTR('                ', 1, lvl * 4)</code> : 레벨×4칸 공백으로 들여쓰기 흉내(Oracle의 <code>LPAD</code> 대용).</li>
-</ul>
-<p><strong>⑤ 팁</strong> · SQLite엔 Oracle의 <code>CONNECT BY</code>가 <strong>없어</strong> 이 <code>WITH RECURSIVE</code>가 표준 대안이다. 재귀가 헷갈리면 &ldquo;앵커가 첫 줄을 깔고, 재귀가 그 아래 층을 한 단계씩 쌓는다&quot;로 기억. 들여쓰기는 폰트·뷰어에 따라 의도대로 안 보일 수 있다(강사님 언급).</p>
-<hr>
-<h3 id="09--계층형-질의--계층--집계-담당-고객수매출">09 · 계층형 질의 ② 계층 + 집계 (담당 고객수·매출)</h3>
-<p><strong>① 한 줄 설명</strong> · 08의 계층 CTE 결과에 customers·invoices를 LEFT JOIN하고 GROUP BY로 직원별 담당 고객수·매출을 붙인다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 5-2 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681"> </span>emp_hier(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.EmployeeId,<span style="color:#6e7681"> </span>e.FirstName,<span style="color:#6e7681"> </span>e.LastName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>e.Title,<span style="color:#6e7681"> </span>e.ReportsTo,<span style="color:#6e7681"> </span>h.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>emp_hier<span style="color:#6e7681"> </span>h<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>h.EmployeeId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>h.lvl<span style="color:#6e7681">        </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">계층레벨</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>h.EmployeeId<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원</span>ID,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>SUBSTR(<span style="color:#a5d6ff">&#39;                &#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span>h.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>h.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>h.LastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원명</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>h.Title<span style="color:#6e7681">      </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직책</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">c</span>.CustomerId)<span style="color:#6e7681">                     </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">담당고객수</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(i.Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">                  </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">담당매출합계</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>emp_hier<span style="color:#6e7681"> </span>h<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>h.EmployeeId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.SupportRepId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">  </span>i<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId<span style="color:#6e7681">  </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>i.CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>h.EmployeeId,<span style="color:#6e7681"> </span>h.lvl,<span style="color:#6e7681"> </span>h.FirstName,<span style="color:#6e7681"> </span>h.LastName,<span style="color:#6e7681"> </span>h.Title<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>h.lvl,<span style="color:#6e7681"> </span>h.EmployeeId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 계층 트리에 직원별 <code>담당고객수·담당매출합계</code>가 더해진 표. 담당 고객이 없는 직원(관리자급)은 0으로.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>CTE 부분은 08과 동일(이름만 <code>emp_hier</code>).</li>
-<li><code>LEFT JOIN customers c ON h.EmployeeId = c.SupportRepId</code> : 직원이 담당(SupportRep)하는 고객 연결. <strong>LEFT</strong>라 담당 고객 없는 직원도 빠지지 않는다.</li>
-<li><code>LEFT JOIN invoices i ON c.CustomerId = i.CustomerId</code> : 그 고객들의 청구서 → 매출 집계.</li>
-<li><code>GROUP BY</code>에 lvl·이름 등을 함께 넣어 들여쓰기·표시용 컬럼을 유지.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 어제 배운 <strong>집계+조인</strong>이 계층형 위에 그대로 얹힌다. <code>LEFT JOIN</code>이 핵심 · <code>INNER JOIN</code>이면 담당 고객이 없는 상위 관리자가 결과에서 사라진다. &ldquo;전부 보존&quot;이 필요하면 LEFT.</p>
-<hr>
-<h3 id="10--계층형-질의--경로-추적--leafbranch-판별">10 · 계층형 질의 ③ 경로 추적 + Leaf/Branch 판별</h3>
-<p><strong>① 한 줄 설명</strong> · 재귀하면서 &ldquo;루트 &gt; … &gt; 현재&rdquo; 경로 문자열을 누적하고, 부하가 없는 직원을 Leaf로 표시한다.</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 5-3 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681"> </span>emp_path(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span>lvl,<span style="color:#6e7681"> </span>path<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#a5d6ff">0</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>LastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>path<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.EmployeeId,<span style="color:#6e7681"> </span>e.FirstName,<span style="color:#6e7681"> </span>e.LastName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>e.Title,<span style="color:#6e7681"> </span>e.ReportsTo,<span style="color:#6e7681"> </span>p.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>p.path<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &gt; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>e.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>e.LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>emp_path<span style="color:#6e7681"> </span>p<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>p.EmployeeId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">        </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">계층레벨</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>EmployeeId<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원</span>ID,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>path<span style="color:#6e7681">       </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">조직경로</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>Title<span style="color:#6e7681">      </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직책</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">CASE</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span>EmployeeId<span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">               </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">               </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">               </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Leaf&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72">ELSE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Branch&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">END</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">노드유형</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>emp_path<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>path;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 각 직원의 <code>조직경로</code>(예: <code>Andrew Adams &gt; Nancy Edwards &gt; Jane Peacock</code>)와, 부하 유무에 따른 <code>Leaf</code>/<code>Branch</code> 구분.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>앵커에서 <code>path</code>를 자기 이름으로 시작.</li>
-<li>재귀에서 <code>p.path || ' &gt; ' || ...</code> : 부모 경로 뒤에 자기 이름을 이어 붙여 전체 경로를 누적. (Oracle <code>SYS_CONNECT_BY_PATH</code>에 대응.)</li>
-<li><code>CASE WHEN EmployeeId NOT IN (관리자로 등장하는 ID들)</code> : 아무의 관리자도 아니면 = 부하 없음 = <strong>Leaf</strong>, 아니면 <strong>Branch</strong>.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 경로 누적은 카테고리 트리(<code>가전 &gt; TV &gt; OLED</code>)나 댓글 스레드에도 똑같이 쓰는 패턴이다. Leaf 판별의 <code>NOT IN</code>은 서브쿼리에서 <strong><code>ReportsTo IS NOT NULL</code>로 NULL을 먼저 걸러야</strong> 안전하다(NOT IN + NULL 함정 회피).</p>
-<hr>
-<h3 id="11--계층형-질의--레벨별-인원--합계-계층--union-all">11 · 계층형 질의 ④ 레벨별 인원 + 합계 (계층 + UNION ALL)</h3>
-<p><strong>① 한 줄 설명</strong> · 계층 CTE를 레벨로 GROUP BY해 레벨별 인원을 세고, UNION ALL로 전체 합계 행을 붙인다(계층 + 소계 패턴 결합).</p>
-<p><strong>② 코드</strong> (출처: <code>Day03_lecture.sql</code> 5-4 / 노션 0610 · 실제 답지)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681"> </span>emp_cte(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>EmployeeId,<span style="color:#6e7681"> </span>FirstName,<span style="color:#6e7681"> </span>LastName,<span style="color:#6e7681"> </span>Title,<span style="color:#6e7681"> </span>ReportsTo,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.EmployeeId,<span style="color:#6e7681"> </span>e.FirstName,<span style="color:#6e7681"> </span>e.LastName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>e.Title,<span style="color:#6e7681"> </span>e.ReportsTo,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>emp_cte<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.EmployeeId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Level &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CAST</span>(lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TEXT)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">계층레벨</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">                      </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원수</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>emp_cte<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;── 합계&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>emp_cte<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">계층레벨</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · <code>Level 0</code>, <code>Level 1</code>, <code>Level 2</code> … 각 레벨 인원수 + 맨 끝 <code>── 합계</code>(전체 직원 수).</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>CTE는 08·09와 동일 구조(<code>emp_cte</code>). (노션 답지는 이 CTE 본문을 <code>( ... )</code>로 생략 표기 · 실제로는 5-1과 같은 정의를 넣어야 실행된다.)</li>
-<li>위 SELECT = <code>GROUP BY lvl</code>로 레벨별 인원, 아래 SELECT = 전체 인원 → <strong>UNION ALL</strong>로 합계 행.</li>
-<li><code>'Level ' || CAST(lvl AS TEXT)</code> : 숫자 lvl을 문자열로 바꿔 <code>Level 0</code> 형태 라벨로.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 오늘 배운 두 주제(<strong>계층형 + 집합 연산 소계</strong>)가 한 쿼리에서 만난다. 재귀 CTE로 계층을 펼친 결과도 결국 하나의 표일 뿐이라, 02·06에서 한 <strong>UNION ALL 소계</strong>를 똑같이 얹을 수 있다. &ldquo;배운 조각들이 서로 끼워 맞춰진다&quot;는 걸 보여주는 마무리 문제.</p>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>실습 정답본: <code>Day03_lecture.sql</code> (PART 1–5 전 문항 실행 가능 · 단 4-2 확인3 괄호 누락 1건, 1-4(a) <code>/10000</code> 단위 1건은 위에서 표기/보정)</li>
-<li>강사 발표용 답지: 노션 0610 (UNION·INTERSECT·EXCEPT·계층형 재귀 CTE 정답, 한글 별칭)</li>
-<li><code>Day03_students.sql</code>(문제 스켈레톤, 본문 빈칸) · 정답 기준은 정답본 <code>lecture.sql</code></li>
-<li>실습 DB: <code>chinook.db</code> (SQLite)</li>
-<li>SQLite 공식 튜토리얼 · UNION / INTERSECT / EXCEPT / 집계함수 / 서브쿼리 / EXISTS (sqlitetutorial.net)</li>
-<li>[참고] Oracle 계층형(CONNECT BY) 구문은 정답본 말미에 SQLite 미지원·비교용 주석으로 수록</li>
-</ul>
-<blockquote>
-<p><strong>정리:</strong> 오늘 쿼리는 대부분 <code>실제 답지</code>(정답본 + 노션 일치)다. 손댄 곳은 딱 두 군데 · <strong>07 확인3의 괄호 누락 보정</strong>, <strong>05 MAX 절의 <code>/10000</code> 단위 주석 안내</strong>(아래 별도) 뿐이다.</p>
-</blockquote>
-<blockquote>
-<p><strong>단위 오타 메모(집계 함수 MAX):</strong> 정답본 1-4(a) &ldquo;가장 긴 트랙(분)&ldquo;은 원문이 <code>SELECT MAX(Milliseconds) / 10000 ...</code> 으로 되어 있다. 밀리초 → 분 환산이면 <code>/ 60000</code>이 맞다(60,000ms = 1분). 노션엔 이 쿼리가 없어 대조 불가하므로 <strong>원문(<code>/10000</code>)을 보존</strong>하되, 분 단위가 의도라면 <code>/ 60000</code>으로 읽어야 한다. 오늘 코드 노트 본문(01–11)은 집합 연산자·계층형에 집중하므로 이 집계 쿼리는 여기 메모로만 남긴다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>한 목록에 두 줄이 완전히 같습니다. 한 줄을 빼도 되는지 판단하려면 지금 세고 있는 것이 서로 다른 항목의 수인지, 기록된 사건의 수인지부터 정해야 합니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">6/10 집합 연산자 &amp; 계층형 질의 강의 정리</a> · 오늘 쿼리의 개념 정리(관계형 대수·DBMS 차이·재귀 CTE 원리)</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/9 SQL 함수와 서브쿼리 코드 노트</a> · 전날 집계·GROUP BY·JOIN·서브쿼리 실습(오늘 응용의 토대)</li>
-</ul>
+<p><a href="/lab/journal/">상태 변화 이력으로 일지 쓰기</a> · <a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">JOIN으로 두 표 연결하기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">← 이전 글<strong>집합 연산과 계층형 질의</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">다음 글 →<strong>JOIN으로 두 표 연결하기</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">← 이전 글<strong>집합 연산과 계층형 질의</strong></a><a href="/lab/recursive/">다음 글 →<strong>폴더 안의 폴더를 SQL로 끝까지 펼치기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--union--합집합-중복-제거">01 · UNION · 합집합 (중복 제거)</a></li>
-        <li><a href="#02--union-all--합집합중복-포함--소계-패턴">02 · UNION ALL · 합집합(중복 포함) + 소계 패턴</a></li>
-        <li><a href="#03--intersect--교집합">03 · INTERSECT · 교집합</a></li>
-        <li><a href="#04--intersect-결과를-join으로-확장-이름까지">04 · INTERSECT 결과를 JOIN으로 확장 (이름까지)</a></li>
-        <li><a href="#05--except--차집합-이탈-고객미포함-트랙">05 · EXCEPT · 차집합 (이탈 고객·미포함 트랙)</a></li>
-        <li><a href="#06--집계--조인--union-all--장르별-매출-리포트소계-포함">06 · 집계 + 조인 + UNION ALL · 장르별 매출 리포트(소계 포함)</a></li>
-        <li><a href="#07--서브쿼리--except-괄호-누락-버그-보정">07 · 서브쿼리 + EXCEPT (괄호 누락 버그 보정)</a></li>
-        <li><a href="#08--계층형-질의--기본-보고-체계-with-recursive">08 · 계층형 질의 ① 기본 보고 체계 (WITH RECURSIVE)</a></li>
-        <li><a href="#09--계층형-질의--계층--집계-담당-고객수매출">09 · 계층형 질의 ② 계층 + 집계 (담당 고객수·매출)</a></li>
-        <li><a href="#10--계층형-질의--경로-추적--leafbranch-판별">10 · 계층형 질의 ③ 경로 추적 + Leaf/Branch 판별</a></li>
-        <li><a href="#11--계층형-질의--레벨별-인원--합계-계층--union-all">11 · 계층형 질의 ④ 레벨별 인원 + 합계 (계층 + UNION ALL)</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#번호가-같으면-같은-행일까">번호가 같으면 같은 행일까</a></li>
+    <li><a href="#발송-목록에만-있는-주문-찾기">발송 목록에만 있는 주문 찾기</a></li>
+    <li><a href="#같은-자료로-다른-질문-한-가지-더">같은 자료로 다른 질문 한 가지 더</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

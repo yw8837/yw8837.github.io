@@ -10,36 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 15:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/join/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>집계 함수와 서브쿼리</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/</link>
-				<pubDate>Tue, 09 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/</guid>
-				<description>전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.</description>
-			</item>
-			<item>
-				<title>집계와 서브쿼리 연습</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Tue, 09 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?</description>
-			</item>
-			<item>
-				<title>JOIN으로 두 표 연결하기</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/</link>
-				<pubDate>Thu, 11 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/</guid>
-				<description>회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.</description>
-			</item>
-			<item>
-				<title>JOIN과 뷰를 파이썬에서 쓰기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Thu, 11 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>뷰에 쓴 SQL과 파이썬에서 가져온 결과의 행 수를 대조합니다.</description>
+				<title>배송비 3천 원이 6천 원이 된 JOIN</title>
+				<link>https://yw8837.github.io/lab/joins/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/joins/</guid>
+				<description>&lt;h2 id=&#34;한-행이-가리키는-대상&#34;&gt;한 행이 가리키는 대상&lt;/h2&gt;&#xA;&lt;p&gt;주문 표에서는 7번 주문이 한 줄입니다. 품목 표에서는 그 주문에 든 빵과 우유가 각각 한 줄입니다. 같은 번호끼리 붙이면 어떤 표의 줄 수를 따라갈까요?&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sql&#34; data-lang=&#34;sql&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;WITH&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;orders(id,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;fee)&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;AS&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;(&lt;span style=&#34;color:#ff7b72&#34;&gt;VALUES&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;(&lt;span style=&#34;color:#a5d6ff&#34;&gt;7&lt;/span&gt;,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;3000&lt;/span&gt;)),&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;items(order_id,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;product,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;price)&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;AS&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;(&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;VALUES&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;(&lt;span style=&#34;color:#a5d6ff&#34;&gt;7&lt;/span&gt;,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;빵&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;1800&lt;/span&gt;),&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;(&lt;span style=&#34;color:#a5d6ff&#34;&gt;7&lt;/span&gt;,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;우유&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;2200&lt;/span&gt;)&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;SELECT&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;id,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;product,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;price,&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;fee&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;FROM&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;orders&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;JOIN&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;items&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;ON&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;orders.id&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;items.order_id&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;ORDER&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;BY&lt;/span&gt;&lt;span style=&#34;color:#6e7681&#34;&gt; &lt;/span&gt;price;&lt;span style=&#34;color:#6e7681&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;두 줄 모두 맨 끝에 3000이 보입니다. 여기서 품목값과 배송비를 전부 더하면 10,000원입니다. 실제 결제액은 4,000원에 배송비 한 번을 더한 7,000원입니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>지하철 안내판 ① SQL로 승하차 집계하기</title>

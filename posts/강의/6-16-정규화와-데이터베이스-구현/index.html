@@ -6,511 +6,99 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84/">
 <meta property="og:description" content="배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note17.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note17.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정규화로 중복 줄이기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note17.jpg"><meta name="twitter:title" content="정규화로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note17.jpg"><meta name="twitter:image:alt" content="정규화로 중복 줄이기 · 이어드림 노트"><meta name="twitter:title" content="정규화로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다.">
+<meta property="article:published_time" content="2026-06-16T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note17">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-build">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-16"><span class="sr-only">기록일 </span>2026. 6. 16.</time></div>
 <h1>정규화로 중복 줄이기</h1><p class="entry">배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다.</p>
-<div class="tools"><span>약 11분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</a></li>
-        <li><a href="#02--함수-종속--부분-종속--이행-종속--결정자">02 · 함수 종속 · 부분 종속 / 이행 종속 / 결정자</a></li>
-        <li><a href="#03--1차-정규화1nf--원자값">03 · 1차 정규화(1NF) · 원자값</a></li>
-        <li><a href="#04--2차-정규화2nf--부분-함수-종속-제거">04 · 2차 정규화(2NF) · 부분 함수 종속 제거</a></li>
-        <li><a href="#05--3차-정규화3nf--이행-함수-종속-제거">05 · 3차 정규화(3NF) · 이행 함수 종속 제거</a></li>
-        <li><a href="#06--정규화-정리--bcnf--4nf--5nf--역정규화">06 · 정규화 정리 · BCNF / 4NF / 5NF / 역정규화</a></li>
-        <li><a href="#07--공유킥보드-최종-db--4테이블-erd">07 · 공유킥보드 최종 DB · 4테이블 ERD</a></li>
-        <li><a href="#08--db-구현--mysql-설치-윈도우--맥--mysql-기준">08 · DB 구현 ① MySQL 설치 (윈도우 / 맥) ⚠ MySQL 기준</a></li>
-        <li><a href="#09--db-구현--데이터베이스-생성--mysql-기준">09 · DB 구현 ② 데이터베이스 생성 ⚠ MySQL 기준</a></li>
-        <li><a href="#10--db-구현--dcl--grant--revoke--mysql-기준">10 · DB 구현 ③ DCL · GRANT / REVOKE ⚠ MySQL 기준</a></li>
-        <li><a href="#11--db-구현--인덱스index--mysql-기준">11 · DB 구현 ④ 인덱스(Index) ⚠ MySQL 기준</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#빵-가격을-바꾸자-지난달-영수증까지-달라졌다">빵 가격을 바꾸자 지난달 영수증까지 달라졌다</a></li>
+    <li><a href="#한-줄-안에서-무엇이-무엇을-결정할까">한 줄 안에서 무엇이 무엇을 결정할까</a></li>
+    <li><a href="#새-주소를-입력했을-때-바뀌어야-하는-것">새 주소를 입력했을 때 바뀌어야 하는 것</a></li>
+    <li><a href="#1nf-2nf-3nf라는-이름을-만나면">1NF, 2NF, 3NF라는 이름을 만나면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>오늘의 가격을 바꾸면 과거 결제 금액도 바뀌어야 할까요?</summary>아니요. 판매 당시 단가는 주문 상세에 기록하고 현재 판매가와 구분합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="빵-가격을-바꾸자-지난달-영수증까지-달라졌다">빵 가격을 바꾸자 지난달 영수증까지 달라졌다</h2>
+<p>상품 표에서 식빵 가격을 800원에서 900원으로 바꿨습니다. 지난달에 두 개를 샀던 사람의 영수증을 다시 뽑자 1,800원이 나왔습니다. 실제로 받은 돈은 1,600원이었는데 말이죠.</p>
+<p>가격이 지금 어떤 의미로 쓰였는지부터 분리해야 합니다. <strong>오늘 매장에서 보여 줄 단가</strong>는 상품에, <strong class="compact">손님과 거래한 단가</strong>는 그 주문 안에 기록합니다. 때로는 숫자가 같아도 기록의 의미가 다릅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>product(id,<span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span>price_now)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#a5d6ff">900</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>detail(order_id,<span style="color:#6e7681"> </span>product_id,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span>paid_price)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">900</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>d.order_id,<span style="color:#6e7681"> </span>p.name,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>d.qty<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>d.paid_price<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>receipt,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>d.qty<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>p.price_now<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>today<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>detail<span style="color:#6e7681"> </span>d<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>product<span style="color:#6e7681"> </span>p<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>p.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>d.product_id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>d.order_id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>11번은 1,600원과 1,800원으로 갈립니다. 12번은 둘 다 900원입니다. 거래 이후 가격이 변한 사례가 없었다면 발견하기 힘든 오류입니다.</p>
+<details><summary>오늘의 가격을 바꾸면 과거 결제 금액도 바뀌어야 할까요?</summary>아니요. 판매 당시 단가는 주문 상세에 기록하고 현재 판매가와 구분합니다.</details>
+
+<h2 id="한-줄-안에서-무엇이-무엇을-결정할까">한 줄 안에서 무엇이 무엇을 결정할까</h2>
+<p>처음에는 한 주문의 품목을 <code>식빵 2개, 우유 1개</code> 같은 글자로 적었습니다. 이제 주문마다 상품별로 몇 개가 팔렸는지 세려고 합니다. 표를 조금씩 바꿉니다.</p>
+<ol>
+<li><strong class="compact">제1정규형</strong>을 생각하며 한 칸에 나열해 둔 상품과 수량을 분리합니다. 이 연습에선 한 주문에서 같은 상품을 한 줄로 모읍니다. 주문 번호와 상품 번호를 묶으면 한 행이 정해집니다.</li>
+<li><strong class="compact">제2정규형</strong>에서는 그 두 열 가운데 일부만 알아도 정해지는 속성을 옮깁니다. 주문일은 주문 번호만으로 알 수 있습니다. 상품의 현재 이름은 상품 번호만으로 찾습니다. 주문별 수량은 둘 다 있어야 합니다.</li>
+<li><strong class="compact">제3정규형</strong>에서는 다른 일반 열을 통해 결정되는 값을 살펴봅니다. 예를 들어 한 회원에게 하나의 등급이 있고 등급별 공통 혜택이 있다면 혜택 설명은 등급 표에 둡니다. 회원마다 똑같은 설명을 고칠 일이 줄어듭니다.</li>
+</ol>
+<p>이렇게 관계에 맞게 나누는 과정을 <strong class="compact">정규화</strong>라고 합니다. 이 예는 키가 명확한 작은 표로 짚은 것입니다. 주문 한 건 안에서 같은 상품을 서로 다른 가격으로 팔 수 있다면 지금의 행 구분 방법도 달라져야 합니다.</p>
+<h2 id="새-주소를-입력했을-때-바뀌어야-하는-것">새 주소를 입력했을 때 바뀌어야 하는 것</h2>
+<p>회원의 기본 배송지는 바뀔 수 있습니다. 이미 떠난 소포의 배송 기록에는 어느 주소를 썼는지 남아야 할 수 있습니다. 설계하기 전에 ‘이 정보는 현재 값을 보려는가, 그때 기록을 확인하려는가’를 먼저 적습니다. 실습에는 실제 주소를 쓰지 않습니다.</p>
+<h2 id="1nf-2nf-3nf라는-이름을-만나면">1NF, 2NF, 3NF라는 이름을 만나면</h2>
+<p><code>상품 번호 → 현재 상품명</code>은 번호 하나가 정해지면 현재 상품명이 한 가지로 정해진다는 뜻입니다. 이런 관계를 <strong class="compact">함수 종속</strong>이라고 부릅니다. 오늘 우연히 이름이 모두 달라도 같은 이름의 신상품을 만들 수 있다면 반대 방향의 화살표는 성립하지 않습니다.</p>
+<ul>
+<li><strong class="compact">1NF</strong>에서는 이 표에서 한 칸으로 다룰 단위를 먼저 정합니다. 한 칸에 여러 주문 품목을 계속 덧붙였는지 확인합니다.</li>
+<li><strong class="compact">2NF</strong>에서 찾는 <strong class="compact">부분 함수 종속</strong>의 예가 주문 번호와 상품 번호 중 상품 번호만으로 정해지는 현재 상품명입니다.</li>
+<li><strong class="compact">3NF</strong>에서 살펴본 <strong class="compact">이행 함수 종속</strong>은 회원 번호에서 등급을 거쳐 공통 혜택 설명이 결정되는 경우입니다. 이 예에서 등급이 같아도 회원마다 혜택이 다르다면 규칙부터 바뀝니다.</li>
+</ul>
+<p>같은 상품명을 열 번 적어 두고 아홉 곳만 고치면 이름이 둘로 갈립니다. 이런 갱신 <strong class="compact">이상 현상</strong>을 줄이려고 표를 나눕니다. <a href="/lab/forms/">표를 나눈 뒤 원래 사실을 되찾는지 보는 실험</a>에서는 오히려 정보가 꼬이는 사례도 다룹니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>어제 800원에 산 물건의 표시 가격이 오늘 900원으로 올랐습니다. 상품 표와 주문 표 중 어제 영수증을 다시 만들 때 읽을 금액은 어디에 있어야 할까요?</p>
   <details><summary>결과와 풀이</summary><p>주문 당시 단가를 주문 항목에 남깁니다. 상품의 현재 가격과 과거에 실제 지불한 가격은 서로 다른 사실입니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　두 개를 샀고 100원을 한 번 할인받았다면 다시 발행한 영수증의 합계가 1,500원인지 확인하세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　두 개를 샀고 100원을 한 번 할인받았다면 다시 발행한 영수증의 합계가 1,500원인지 확인하세요.</p>
+  <p><a href="/yd/review.html#note17">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>지난 시간엔 제약조건·키로 <strong>테이블 하나를 잘 만드는</strong> 법을 배웠다. 오늘은 한 칸 위로 올라간다 · <strong>테이블들을 어떻게 나눠야 데이터가 꼬이지 않는가</strong>, 바로 <strong>정규화(Normalization)</strong> 다. 출발점은 &ldquo;왜 굳이 쪼개나?&ldquo;인데, 답은 <strong>잘못 설계하면 데이터를 넣고·고치고·지울 때 사고가 난다</strong>(이상현상)는 데 있다. 그래서 오늘은 → <strong>이상현상</strong>(삽입·갱신·삭제) → <strong>함수 종속</strong>(부분·이행) → <strong>1NF → 2NF → 3NF</strong> 로 같은 학생·수강 데이터를 단계적으로 쪼개고 → <strong>BCNF·4NF·5NF·역정규화</strong> 정리 → <strong>공유킥보드 최종 4테이블 ERD</strong> 로 마무리한다. 후반부는 <strong>MySQL DB 구현</strong>(설치·DATABASE 생성·DCL·인덱스)이다. 관통하는 한 문장은 · <strong>&ldquo;정규화는 ERD를 한 번에 그리는 게 아니라, 단계적으로 분해해 나가는 과정이다.&rdquo;</strong></p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘은 라이브 본 수업 대신 <strong>슬라이드 + 답지</strong> 중심으로 정규화 이론과 DB 구현을 다뤘다(6교시는 다음날 진행할 데이터 리터러시 OT였다). 흐름은 아래 순서로 간다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>01. 왜 정규화인가 — 이상현상(Anomaly) 3종
-</span></span><span style="display:flex;"><span>02. 함수 종속 — 부분 종속 / 이행 종속 / 결정자
-</span></span><span style="display:flex;"><span>03. 1차 정규화(1NF) — 원자값
-</span></span><span style="display:flex;"><span>04. 2차 정규화(2NF) — 부분 함수 종속 제거
-</span></span><span style="display:flex;"><span>05. 3차 정규화(3NF) — 이행 함수 종속 제거
-</span></span><span style="display:flex;"><span>06. 정규화 정리 — BCNF / 4NF / 5NF / 역정규화 (&#34;3NF면 충분&#34;)
-</span></span><span style="display:flex;"><span>07. 공유킥보드 최종 DB — 4테이블 ERD
-</span></span><span style="display:flex;"><span>08. DB 구현 ① MySQL 설치 (윈도우/맥)  ⚠ MySQL 기준
-</span></span><span style="display:flex;"><span>09. DB 구현 ② 데이터베이스 생성        ⚠ MySQL 기준
-</span></span><span style="display:flex;"><span>10. DB 구현 ③ DCL — GRANT / REVOKE     ⚠ MySQL 기준
-</span></span><span style="display:flex;"><span>11. DB 구현 ④ 인덱스(Index)            ⚠ MySQL 기준
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>실습 DBMS는 SQLite, DB 구현 슬라이드(08–11)는 MySQL 기준이다.</strong> 정규화 실습 코드(<code>norm_db.py</code>, 단계별 SQL)는 SQLite로 돌아가지만, 후반 DB 구현 슬라이드는 MySQL CLI(<code>net start mysql</code>, <code>GRANT</code>/<code>REVOKE</code>, <code>SHOW INDEX</code>)를 다룬다. SQLite엔 <strong>없는 기능</strong>(사용자 권한, <code>CREATE DATABASE</code>)이 섞여 있어, 해당 섹션은 <code>⚠ MySQL 기준</code>으로 표시한다. 실습은 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>에서 직접 돌려본다.</p>
-</blockquote>
-<hr>
-<h3 id="01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</h3>
-<p>먼저 <strong>왜 테이블을 쪼개야 하는지</strong>부터. 한 테이블에 모든 걸 욱여넣으면(예: 학생·수강·과목·교수·학과를 한 표에) 데이터를 다룰 때 <strong>세 가지 사고</strong>가 난다. 이걸 <strong>이상현상(Anomaly)</strong> 이라 부르고, 정규화는 바로 이걸 없애려는 작업이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>이상 종류</th>
-					<th>무슨 뜻인가</th>
-					<th>학생 DB 예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>삽입 이상(Insertion)</strong></td>
-					<td>넣고 싶은 데이터만 넣고 싶은데, 관련 없는 데이터가 없으면 못 넣음</td>
-					<td>아직 학생이 한 명도 없는 <strong>신설 학과를 등록할 수 없다</strong> (학생 행에 끼워 넣어야 하므로)</td>
-			</tr>
-			<tr>
-					<td><strong>갱신 이상(Update)</strong></td>
-					<td>한 사실이 여러 행에 중복 저장돼 있어, 일부만 고치면 데이터가 어긋남</td>
-					<td><strong>학과 건물이 바뀌면</strong> 그 학과 학생 행을 <em>전부</em> 고쳐야 한다. 일부만 고치면 같은 학과인데 건물이 제각각</td>
-			</tr>
-			<tr>
-					<td><strong>삭제 이상(Deletion)</strong></td>
-					<td>한 행을 지웠더니 원치 않는 정보까지 같이 사라짐</td>
-					<td><strong>마지막 학생을 지우면</strong> 그 학과 정보까지 통째로 소멸</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>세 이상의 공통 원인은 &ldquo;중복&quot;이다.</strong> 같은 사실(학과 건물, 교수 연구실)이 여러 행에 복제돼 있어서 생긴다. <strong>정규화 = 중복을 줄여 무결성↑·중복↓.</strong> 단계는 <code>1NF → 2NF → 3NF → BCNF → 4NF → 5NF</code>.</p>
-</blockquote>
-<blockquote>
-<p><strong>강사 강조:</strong> 정규화는 <strong>ERD를 한 번에 그려 최종 형태를 만드는 게 아니라, 지속적으로 변경(단계적 분해)해 나가는 과정</strong>이다. 비정규화 한 덩어리에서 시작해 1NF·2NF·3NF로 차근차근 쪼갠다.</p>
-</blockquote>
-<hr>
-<h3 id="02--함수-종속--부분-종속--이행-종속--결정자">02 · 함수 종속 · 부분 종속 / 이행 종속 / 결정자</h3>
-<p>정규화의 &ldquo;쪼개는 기준&quot;을 알려면 먼저 <strong>함수 종속(Functional Dependency)</strong> 을 알아야 한다.</p>
-<p><strong>함수 종속이란</strong>, 어떤 속성 <strong>X의 값을 알면 다른 속성 Y의 값이 하나로 정해질 때</strong>를 말하고 <strong>X → Y</strong> 로 쓴다(&ldquo;X가 Y를 결정한다&rdquo;). 예: <code>학번 → 학생이름</code> · 학번 <code>001</code>만 알면 이름 <code>홍길동</code>이 하나로 확정된다. 반대로 <code>학생이름 → 학번</code>은? 동명이인이 있으니 하나로 안 정해진다. 그래서 함수 종속엔 <strong>방향</strong>이 있다.</p>
-<p>정규화에서 중요한 두 가지 &ldquo;나쁜&rdquo; 종속이 있다. 둘 다 <strong>복합키</strong>(여러 컬럼을 묶은 기본키) 상황에서 등장한다. 예제는 <code>기본키 = (학번 + 과목코드)</code> 인 수강 테이블이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>정의</th>
-					<th>예시</th>
-					<th>어느 정규형이 해결?</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>부분 함수 종속(Partial)</strong></td>
-					<td>복합키 <strong>일부에만</strong> 종속</td>
-					<td><code>학생이름 → 학번</code>(과목코드는 무관), <code>과목이름 → 과목코드</code></td>
-					<td><strong>2NF</strong></td>
-			</tr>
-			<tr>
-					<td><strong>이행 함수 종속(Transitive)</strong></td>
-					<td>키가 아닌 속성을 <strong>거쳐서</strong> 간접 종속 (X→Y, Y→Z ⇒ X→Z)</td>
-					<td><code>학번 → 학과코드 → 학과이름</code> (학과코드는 일반 컬럼)</td>
-					<td><strong>3NF</strong></td>
-			</tr>
-			<tr>
-					<td>(참고) <strong>완전 함수 종속</strong></td>
-					<td>복합키 <strong>전체</strong>가 있어야 결정</td>
-					<td><code>성적 → (학번 + 과목코드)</code> 둘 다 필요</td>
-					<td>정상</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>부분 vs 이행, 한 문장 구분.</strong> <em>부분 종속</em>은 &ldquo;복합키의 <strong>일부 조각</strong>만으로 값이 정해지는&rdquo; 문제(→ 2NF가 해결). <em>이행 종속</em>은 &ldquo;<strong>중간 컬럼을 거쳐</strong> 간접적으로 정해지는&rdquo; 문제(→ 3NF가 해결).</p>
-</blockquote>
-<p><strong>결정자(Determinant)</strong> 는 <code>X → Y</code>에서 다른 속성을 결정하는 쪽인 <strong>X</strong>를 가리킨다. 뒤에 나올 <strong>BCNF</strong>가 &ldquo;결정자이면서 후보키가 아닌 것&quot;을 제거하는 정규형이라, 이 용어를 미리 알아두면 좋다.</p>
-<hr>
-<h3 id="03--1차-정규화1nf--원자값">03 · 1차 정규화(1NF) · 원자값</h3>
-<p><strong>1NF의 규칙은 딱 하나</strong> · 모든 칸에 <strong>값이 하나만(원자값, atomic)</strong> 들어가야 한다. 한 칸에 여러 값을 콤마로 욱여넣으면 안 된다.</p>
-<p>비정규화 테이블에는 이런 칸이 있다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>student_id | student_name | course_ids
-</span></span><span style="display:flex;"><span>101        | 김민준        | &#39;CS301,CS302&#39;   ← 한 칸에 두 과목! (다중값)
-</span></span></code></pre></div><p><code>course_ids</code>에 <code>'CS301,CS302'</code>처럼 두 값이 들어가면, <code>WHERE course_id = 'CS301'</code> 같은 조회·<code>JOIN</code>·<code>ORDER BY</code>가 정상 동작하지 않는다. 그래서 <strong>다중값을 행으로 쪼갠다</strong>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>student_id | course_id | student_name | ...
-</span></span><span style="display:flex;"><span>101        | CS301     | 김민준        | ...
-</span></span><span style="display:flex;"><span>101        | CS302     | 김민준        | ...   ← 행 분리 (원자값)
-</span></span></code></pre></div><ul>
-<li><strong>변화:</strong> <code>student_course_all</code>(다중값) → <strong><code>student_course_1nf</code></strong>(원자값). 이제 기본키는 <strong>복합 PK <code>(student_id, course_id)</code></strong> 다(한 학생의 한 과목이 한 행).</li>
-<li><strong>아직 남은 문제:</strong> 여전히 <strong>단일 테이블</strong>이라 <code>김민준</code>·학과·교수 정보가 행마다 중복 저장된다 → 2NF·3NF가 필요하다.</li>
-</ul>
-<blockquote>
-<p>1NF는 &ldquo;값을 쪼개는&rdquo; 단계다. 테이블을 나누는 건 아직 시작 안 했다 · 그건 2NF부터.</p>
-</blockquote>
-<hr>
-<h3 id="04--2차-정규화2nf--부분-함수-종속-제거">04 · 2차 정규화(2NF) · 부분 함수 종속 제거</h3>
-<p><strong>2NF의 규칙</strong> · 1NF를 만족하면서, <strong>부분 함수 종속을 제거</strong>(= 모든 비키 속성이 복합키 <em>전체</em>에 완전 종속)한다. 쉽게 말해 <strong>&ldquo;복합키의 일부 조각에만 매달린 컬럼을 따로 빼낸다.&rdquo;</strong></p>
-<p>위 1NF 테이블의 복합키는 <code>(학번 + 과목코드)</code>였다. 그런데:</p>
-<ul>
-<li><code>학생이름</code>은 <strong>학번</strong>만 알면 정해진다 → 과목코드는 불필요 → <strong>부분 종속</strong></li>
-<li><code>과목이름</code>·<code>교수</code>는 <strong>과목코드</strong>만 알면 정해진다 → 학번은 불필요 → <strong>부분 종속</strong></li>
-<li><code>성적</code>만 학번·과목코드 <strong>둘 다</strong> 필요 → 완전 종속(이건 정상)</li>
-</ul>
-<p>그래서 각각이 매달린 키 기준으로 테이블을 <strong>3개로 분리</strong>한다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>분리된 테이블</th>
-					<th>무엇을 담나</th>
-					<th>키</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>student_2nf</code></strong></td>
-					<td>학생 정보(이름, 학과)</td>
-					<td><code>student_id</code> (PK)</td>
-			</tr>
-			<tr>
-					<td><strong><code>course_2nf</code></strong></td>
-					<td>과목·교수 정보</td>
-					<td><code>course_id</code> (PK)</td>
-			</tr>
-			<tr>
-					<td><strong><code>enrollment</code></strong></td>
-					<td>수강=성적 (연결 테이블)</td>
-					<td>복합 PK <code>(student_id, course_id)</code> + FK 2개</td>
-			</tr>
-	</tbody>
-</table>
-<ul>
-<li>학생이름은 <code>student_2nf</code>로, 과목이름·교수는 <code>course_2nf</code>로 빠지면서 <strong>부분 종속이 사라졌다.</strong></li>
-<li><strong>하지만 아직 한 가지 문제가 남는다:</strong> <code>student_2nf</code> 안에 <strong>학과 정보(dept_code/dept_name/dept_building)가 학생과 같이</strong> 들어 있다. <code>학번 → 학과코드 → 학과건물</code>이라는 <strong>이행 종속</strong>이 남아 있어서, <em>학과 건물을 바꾸면 그 학과 학생 행을 전부 고쳐야 하는 갱신 이상</em>이 여전히 발생한다. → <strong>3NF가 필요하다.</strong> (코드 노트의 데모가 이 &ldquo;2NF의 학과 갱신 이상 잔존&quot;을 눈으로 보여준다.)</li>
-</ul>
-<hr>
-<h3 id="05--3차-정규화3nf--이행-함수-종속-제거">05 · 3차 정규화(3NF) · 이행 함수 종속 제거</h3>
-<p><strong>3NF의 규칙</strong> · 2NF를 만족하면서, <strong>이행 함수 종속을 제거</strong>한다. 즉 <code>X → Y → Z</code>처럼 <strong>중간 컬럼(Y)을 거쳐 간접 종속되는 관계</strong>를 끊고, <code>Y → Z</code>를 <strong>독립 테이블로 빼서 FK로 연결</strong>한다.</p>
-<p>2NF에서 남았던 <code>학번 → 학과코드 → 학과건물</code>을 처리하자. <strong>학과(department)</strong> 를 독립 테이블로 분리하면, 학생 테이블은 학과의 ID만 <strong>FK로</strong> 가리키면 된다. 교수도 마찬가지로 <strong>professor</strong>로 분리한다. 결과는 <strong>5테이블</strong>이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>테이블</th>
-					<th>역할</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>department</code></strong></td>
-					<td>학과 마스터(학과코드·이름·건물). 학과 정보가 <strong>여기 한 곳</strong>에만 존재</td>
-			</tr>
-			<tr>
-					<td><strong><code>professor</code></strong></td>
-					<td>교수 마스터(이름·연구실), <code>dept_id</code>(FK)</td>
-			</tr>
-			<tr>
-					<td><strong><code>student</code></strong></td>
-					<td>학생, <code>dept_id</code>(FK)만 가짐 (학과 정보는 안 가짐)</td>
-			</tr>
-			<tr>
-					<td><strong><code>course</code></strong></td>
-					<td>과목, <code>professor_id</code>(FK)만 가짐</td>
-			</tr>
-			<tr>
-					<td><strong><code>enrollment_3nf</code></strong></td>
-					<td>수강=성적, 복합 PK + FK 2개</td>
-			</tr>
-	</tbody>
-</table>
-<ul>
-<li>이제 <strong>학과 건물을 바꿀 땐 <code>department</code> 한 행만</strong> 고치면 끝(<code>UPDATE department ... WHERE dept_code = ?</code>) → 갱신 이상 해소.</li>
-<li>학과의 마지막 학생을 지워도 <code>department</code>에 학과가 남으므로 삭제 이상도 없다.</li>
-<li><strong>결과: 삽입·갱신·삭제 이상이 모두 사라진다.</strong> (데모에서 3NF = 모든 시나리오 &ldquo;정상&rdquo;.)</li>
-</ul>
-<blockquote>
-<p><strong>2NF와 3NF의 차이를 가장 직관적으로 보여주는 건 &ldquo;학과 갱신 이상&quot;이다.</strong> 2NF까지는 학과 정보가 학생 테이블에 붙어 있어 갱신 이상이 남고, 3NF에서 학과를 독립 테이블로 빼야 비로소 사라진다.</p>
-</blockquote>
-<hr>
-<h3 id="06--정규화-정리--bcnf--4nf--5nf--역정규화">06 · 정규화 정리 · BCNF / 4NF / 5NF / 역정규화</h3>
-<p>3NF 위로도 정규형이 더 있다. 다만 실무에서 거의 안 쓰니 <strong>개념만</strong> 잡고 넘어간다.</p>
-<p><strong>단계 흐름 전체:</strong>
-<code>비정규화 → 1NF(원자값) → 2NF(부분 종속 제거) → 3NF(이행 종속 제거) → BCNF(결정자≠후보키 제거) → 4NF(다치 종속 제거) → 5NF(조인 종속 제거)</code></p>
-<table>
-	<thead>
-			<tr>
-					<th>정규형</th>
-					<th>무엇을 제거하나</th>
-					<th>한 줄 직관</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>BCNF</strong></td>
-					<td><strong>결정자이면서 후보키가 아닌 것</strong></td>
-					<td>예: &ldquo;교수가 과목을 결정하지만 교수는 후보키가 아닌&rdquo; 경우를 분리</td>
-			</tr>
-			<tr>
-					<td><strong>4NF</strong></td>
-					<td><strong>다치 종속(Multivalued Dependency)</strong></td>
-					<td>한 과목에 교수·교재처럼 <strong>서로 독립적인 다중값</strong>이 섞여 불필요한 조합 행이 생기는 걸 분리</td>
-			</tr>
-			<tr>
-					<td><strong>5NF</strong></td>
-					<td><strong>조인 종속(Join Dependency)</strong></td>
-					<td>테이블을 더 잘게 쪼갰다 <strong>다시 조인해 복원</strong>할 때 가짜(불필요) 행이 생기는 걸 막음</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="역정규화denormalization--일부러-되돌리기">역정규화(Denormalization) · 일부러 되돌리기</h4>
-<p><strong>정규화의 반대 방향</strong>도 있다. 테이블을 너무 잘게 쪼개면 조회할 때마다 여러 테이블을 <strong>JOIN</strong>해야 해서 <strong>성능이 떨어질 수 있다.</strong> 그래서 조회가 아주 잦은 곳에서는 <strong>의도적으로 중복을 허용</strong>해 테이블을 다시 합치기도 하는데, 이를 <strong>역정규화</strong>라 한다.</p>
-<blockquote>
-<p>⚠<strong>역정규화는 함부로 하지 않는다.</strong> 중복이 생기는 만큼 무결성이 깨질 위험이 따라온다 → <strong>반드시 성능 측정·근거</strong>가 있어야 한다.</p>
-</blockquote>
-<h4 id="3nf면-충분한가--실무-기준선">&ldquo;3NF면 충분한가?&rdquo; · 실무 기준선</h4>
-<ul>
-<li><strong>Codd(정규화 창시자):</strong> &ldquo;3NF는 응용 프로그램의 생명주기를 크게 연장한다&rdquo;(관계를 이해·조작하기 쉬워진다).</li>
-<li><strong>역정규화가 정당한 예외:</strong>
-<ul>
-<li><strong>Read-heavy(조회 위주) 시스템</strong> · JOIN 비용을 줄이려 의도적 비정규화</li>
-<li><strong>OLAP/데이터웨어하우스</strong> · Star Schema·Snowflake Schema 같은 비정규화 구조가 표준</li>
-<li><strong>NoSQL/Event Sourcing</strong> · 문서 DB·불변 로그는 정규화 개념을 다르게 적용</li>
-<li><strong>초소형 프로젝트</strong> · 데이터가 적고 정적이면 단순 구조가 유리</li>
-</ul>
-</li>
-<li><strong>결론:</strong> 4NF·5NF는 존재하지만 <strong>실무는 보통 3NF로 충분</strong>(99%의 응용). <strong>3NF는 타협 불가 기준선이고, 거기서 이탈(역정규화)할 땐 성능 측정·아키텍처 근거가 필요하다.</strong></li>
-</ul>
-<hr>
-<h3 id="07--공유킥보드-최종-db--4테이블-erd">07 · 공유킥보드 최종 DB · 4테이블 ERD</h3>
-<p>요구사항 모델링 → 정규화를 거치면, 공유킥보드 서비스의 <strong>최종 ERD는 4개 테이블</strong>로 정리된다. 정규화의 &ldquo;도착점&quot;을 보여주는 예시다.</p>
-<p><strong>관계:</strong> <code>customer 1·N borrow N·1 kickboard N·1 brand</code>
-(고객 1명이 여러 번 대여 → 한 번의 대여는 한 킥보드 → 킥보드는 한 브랜드 소속)</p>
-<table>
-	<thead>
-			<tr>
-					<th>테이블</th>
-					<th>키·주요 컬럼</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>customer (고객)</strong></td>
-					<td>PK <code>customer_number</code> / <code>name</code>·<code>id</code>(UNIQUE)·<code>pw</code>·<code>phone_number</code>·<code>birth_date</code></td>
-			</tr>
-			<tr>
-					<td><strong>borrow (대여)</strong></td>
-					<td>복합 PK <code>(customer_number, rental_time DATETIME)</code> / <code>lat_location</code>·<code>lon_location</code>·<code>rental_status ENUM('대여','반납')</code> / FK <code>kickboard_id</code></td>
-			</tr>
-			<tr>
-					<td><strong>kickboard (킥보드)</strong></td>
-					<td>PK <code>id</code> / FK <code>brand_number</code> / <code>model_year</code>·<code>price_per_minute</code>·<code>basic_price</code></td>
-			</tr>
-			<tr>
-					<td><strong>brand (브랜드)</strong></td>
-					<td>PK <code>brand_number</code> / <code>name</code>(UNIQUE)·<code>company</code></td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>⚠<strong>자료형은 MySQL 기준 표기다.</strong> ERD에 <code>ENUM('대여','반납')</code>·<code>DATETIME</code>·<code>FLOAT</code>가 쓰였는데, <code>ENUM</code>은 MySQL 자료형이라 <strong>SQLite엔 없다</strong>(SQLite에선 <code>CHECK</code>로 대체). 슬라이드 ERD가 MySQL 기준으로 그려졌다는 뜻이다.</p>
-</blockquote>
-<hr>
-<blockquote>
-<p>여기서부터(08–11)는 <strong>DB 구현 · 모두 ⚠ MySQL 기준</strong> 이다. 실습은 SQLite지만, 이 슬라이드들은 MySQL CLI를 전제로 한다.</p>
-</blockquote>
-<h3 id="08--db-구현--mysql-설치-윈도우--맥--mysql-기준">08 · DB 구현 ① MySQL 설치 (윈도우 / 맥) ⚠ MySQL 기준</h3>
-<p>MySQL은 <strong>서버형</strong> DBMS다(SQLite처럼 파일 하나가 아니라, 서버를 켜고 접속한다). OS별 설치·실행 방법이다.</p>
-<p><strong>윈도우</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방법 A: 공식 installer — https://dev.mysql.com/downloads/installer/</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방법 B: 패키지매니저 Chocolatey 사용 (https://chocolatey.org/install)</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">#   → PowerShell을 &#34;관리자 권한&#34;으로 실행해 Chocolatey 먼저 설치</span>
-</span></span><span style="display:flex;"><span>choco install mysql        <span style="color:#8b949e;font-style:italic"># 설치</span>
-</span></span><span style="display:flex;"><span>net start mysql            <span style="color:#8b949e;font-style:italic"># 서버 실행</span>
-</span></span><span style="display:flex;"><span>mysql -u root -p           <span style="color:#8b949e;font-style:italic"># 접속 (-p: 비밀번호 입력)</span>
-</span></span><span style="display:flex;"><span>quit                       <span style="color:#8b949e;font-style:italic"># 접속 종료 (또는 \q)</span>
-</span></span><span style="display:flex;"><span>net stop mysql             <span style="color:#8b949e;font-style:italic"># 서버 종료</span>
-</span></span></code></pre></div><p><strong>맥</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Homebrew 설치 — https://brew.sh/index_ko (안내 명령 복사 실행)</span>
-</span></span><span style="display:flex;"><span>brew install mysql         <span style="color:#8b949e;font-style:italic"># 설치</span>
-</span></span><span style="display:flex;"><span>mysql.server start         <span style="color:#8b949e;font-style:italic"># 서버 실행</span>
-</span></span><span style="display:flex;"><span>mysql -u root              <span style="color:#8b949e;font-style:italic"># 접속</span>
-</span></span><span style="display:flex;"><span>quit                       <span style="color:#8b949e;font-style:italic"># 접속 종료</span>
-</span></span><span style="display:flex;"><span>mysql.server stop          <span style="color:#8b949e;font-style:italic"># 서버 종료</span>
-</span></span></code></pre></div><blockquote>
-<p><strong><code>net start mysql</code>(윈도우) / <code>mysql.server start</code>(맥)</strong> 처럼 <strong>서버를 먼저 켜야</strong> 접속이 된다. SQLite엔 이런 &ldquo;서버 켜기&rdquo; 단계가 없다(파일을 열면 끝).</p>
-</blockquote>
-<hr>
-<h3 id="09--db-구현--데이터베이스-생성--mysql-기준">09 · DB 구현 ② 데이터베이스 생성 ⚠ MySQL 기준</h3>
-<p>MySQL 서버 <strong>하나 안에 여러 데이터베이스</strong>를 만들 수 있다. <code>USE</code>로 &ldquo;지금부터 이 DB를 쓰겠다&quot;고 컨텍스트를 지정한 뒤, 그 안에서 테이블을 다룬다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DATABASE</span><span style="color:#6e7681"> </span>shared_kickboard;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 데이터베이스 생성
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SHOW</span><span style="color:#6e7681"> </span>DATABASES;<span style="color:#6e7681">                     </span><span style="color:#8b949e;font-style:italic">-- 데이터베이스 목록 확인
-</span></span></span><span style="display:flex;"><span>USE<span style="color:#6e7681"> </span>shared_kickboard;<span style="color:#6e7681">               </span><span style="color:#8b949e;font-style:italic">-- 사용할 DB 지정 (이 안에서 테이블 조작)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DATABASE</span><span style="color:#6e7681"> </span>shared_kickboard;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 데이터베이스 삭제
-</span></span></span></code></pre></div><blockquote>
-<p>⚠<strong>SQLite 주의:</strong> SQLite는 <strong>파일 1개 = DB 1개</strong>라서 <code>CREATE DATABASE</code>·<code>USE</code> 개념 자체가 없다. 새 DB가 필요하면 새 파일을 만들면 된다. 이건 MySQL만의 관리 단위다.</p>
-</blockquote>
-<hr>
-<h3 id="10--db-구현--dcl--grant--revoke--mysql-기준">10 · DB 구현 ③ DCL · GRANT / REVOKE ⚠ MySQL 기준</h3>
-<p>지난 시간에 SQL을 DDL/DML/<strong>DCL</strong> 셋으로 나눴는데, 오늘은 그 <strong>DCL(Data Control Language, 데이터 제어어)</strong> 을 실제로 쓴다. DCL은 <strong>DB에 접근하는 권한을 관리</strong>하는 명령이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>명령</th>
-					<th>하는 일</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>GRANT</strong></td>
-					<td>권한 <strong>부여</strong></td>
-			</tr>
-			<tr>
-					<td><strong>REVOKE</strong></td>
-					<td>권한 <strong>회수</strong></td>
-			</tr>
-			<tr>
-					<td><strong>COMMIT</strong></td>
-					<td>트랜잭션을 영구 반영</td>
-			</tr>
-			<tr>
-					<td><strong>ROLLBACK</strong></td>
-					<td>트랜잭션 작업 취소(이전 상태 복원)</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 1) 사용자 생성
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span><span style="color:#6e7681"> </span><span style="color:#f85149">유저이름</span><span style="color:#ff7b72;font-weight:bold">@</span>localhost<span style="color:#6e7681"> </span>IDENTIFIED<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;비밀번호&#39;</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- localhost = 로컬 접속만 허용. 외부 접속까지 허용하려면 % 사용
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 2) 권한 부여 + 즉시 적용
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GRANT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">PRIVILEGES</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터베이스</span>.<span style="color:#f85149">테이블</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TO</span><span style="color:#6e7681"> </span><span style="color:#f85149">유저이름</span><span style="color:#ff7b72;font-weight:bold">@</span>localhost;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>FLUSH<span style="color:#6e7681"> </span><span style="color:#ff7b72">PRIVILEGES</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 변경한 권한을 즉시 적용
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ALL 대신 SELECT / INSERT / DELETE 등 개별 권한도 지정 가능
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 3) 권한 확인 / 회수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SHOW</span><span style="color:#6e7681"> </span>GRANTS<span style="color:#6e7681"> </span><span style="color:#ff7b72">FOR</span><span style="color:#6e7681"> </span><span style="color:#f85149">유저이름</span><span style="color:#ff7b72;font-weight:bold">@</span>localhost;<span style="color:#6e7681">                       </span><span style="color:#8b949e;font-style:italic">-- 권한 확인
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">REVOKE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터베이스</span>.<span style="color:#f85149">테이블</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">유저이름</span><span style="color:#ff7b72;font-weight:bold">@</span>localhost;<span style="color:#6e7681"> </span><span style="color:#8b949e;font-style:italic">-- 권한 회수
-</span></span></span></code></pre></div><blockquote>
-<p>권한을 <strong>꼭 필요한 만큼만</strong> 주는 게 보안의 기본이다. 분석가에겐 보통 <code>SELECT</code>만 주는 식. 그래서 <code>GRANT ALL</code>보다 <code>GRANT SELECT</code>처럼 개별 권한을 명시하는 경우가 많다.</p>
-</blockquote>
-<blockquote>
-<p>⚠<strong>SQLite 주의:</strong> SQLite는 <strong>사용자·권한 개념이 아예 없다.</strong> 따라서 <code>CREATE USER</code>·<code>GRANT</code>·<code>REVOKE</code>·<code>SHOW GRANTS</code>·<code>FLUSH PRIVILEGES</code>는 <strong>모두 MySQL 전용</strong>으로, SQLite에선 쓸 수 없다. (단 트랜잭션 <code>COMMIT</code>/<code>ROLLBACK</code>은 SQLite도 지원한다.)</p>
-</blockquote>
-<hr>
-<h3 id="11--db-구현--인덱스index--mysql-기준">11 · DB 구현 ④ 인덱스(Index) ⚠ MySQL 기준</h3>
-<p><strong>인덱스(Index)</strong> 는 테이블의 <strong>검색 속도를 높이는 자료구조</strong>다. <strong>책 맨 뒤의 색인</strong>과 같다 · 책 전체를 처음부터 넘기지 않고, 색인에서 단어 위치를 바로 찾는 것처럼.</p>
-<table>
-	<thead>
-			<tr>
-					<th></th>
-					<th>인덱스의 장점 / 단점</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>장점</strong></td>
-					<td>검색 속도·조회 성능 ↑</td>
-			</tr>
-			<tr>
-					<td><strong>단점</strong></td>
-					<td>추가 저장공간 필요. <strong>삽입/수정/삭제가 잦으면</strong> 인덱스도 매번 갱신돼 오히려 느려질 수 있음</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>인덱스를 거는 게 유리한 경우(전략):</strong></p>
-<ul>
-<li>크기가 <strong>큰</strong> 테이블</li>
-<li>삽입/수정/삭제가 <strong>적은</strong> 테이블</li>
-<li><code>WHERE</code>·<code>ORDER BY</code>·<code>JOIN</code>에 <strong>자주 쓰는</strong> 컬럼</li>
-<li>데이터 <strong>중복도가 낮은</strong>(고유값이 많은) 컬럼 · 예: 이메일, 주민번호류</li>
-</ul>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INDEX</span><span style="color:#6e7681"> </span><span style="color:#f85149">인덱스명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span>(<span style="color:#f85149">컬럼명</span>);<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 인덱스 추가
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SHOW</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INDEX</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span>;<span style="color:#6e7681">                    </span><span style="color:#8b949e;font-style:italic">-- 인덱스 확인
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ALTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INDEX</span><span style="color:#6e7681"> </span><span style="color:#f85149">인덱스명</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 인덱스 삭제
-</span></span></span></code></pre></div><blockquote>
-<p><strong>모든 컬럼에 인덱스를 거는 건 오히려 독.</strong> 인덱스는 &ldquo;자주 검색하는 조건 컬럼&quot;에 선택적으로 건다. <code>SELECT * FROM</code>처럼 전체를 다 읽는 쿼리엔 인덱스가 도움이 안 된다.</p>
-</blockquote>
-<blockquote>
-<p>⚠<strong>SQLite 주의:</strong> <code>CREATE INDEX</code>는 SQLite도 동일하지만, <strong><code>SHOW INDEX FROM ...</code>은 미지원</strong>(SQLite는 <code>PRAGMA index_list(테이블)</code> 사용), 삭제도 <strong><code>DROP INDEX 인덱스명;</code></strong> 문법이라 MySQL의 <code>ALTER TABLE ... DROP INDEX</code>와 다르다.</p>
-</blockquote>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「데이터 모델링」 강의 자료 (슬라이드 43p) · 이상현상·정규화(1NF–5NF)·역정규화·공유킥보드 최종 ERD</li>
-<li>Elice, 「데이터베이스 구현하기」 강의 자료 (슬라이드 37p) · MySQL 설치(윈도우/맥)·DATABASE 생성·DCL·인덱스</li>
-<li>정규화 SQL 답지: <code>1NF.sql</code> / <code>2NF.sql</code> / <code>3NF.sql</code> (ERD Editor import용 CREATE TABLE) · 강사 정답</li>
-<li>정규화 데모: <code>normalization_compare/</code>(<code>norm_db.py</code> + <code>README.md</code>, Streamlit) · 4단계 이상현상 비교</li>
-<li><strong>정규화 핵심 논문(심화 소재):</strong>
-<ul>
-<li>E. F. Codd (1970), &ldquo;A Relational Model of Data for Large Shared Data Banks&rdquo;, <em>Communications of the ACM</em> 13(6), pp.377–387. DOI: 10.1145/362384.362685 · 관계형 모델 + 1NF 최초 정의</li>
-<li>E. F. Codd (1971/1972), &ldquo;Further Normalization of the Data Base Relational Model&rdquo;, IBM Research Report RJ909 / Prentice-Hall reprint · <strong>2NF·3NF 최초 정의</strong></li>
-<li>William Kent (1983), &ldquo;A Simple Guide to Five Normal Forms in Relational Database Theory&rdquo;, <em>CACM</em> 26(2), pp.120–125. DOI: 10.1145/358024.358054 · 1NF–5NF 가장 쉬운 해설</li>
-</ul>
-</li>
-<li>MySQL 공식 문서: <code>dev.mysql.com/doc/refman/8.0/en/</code> (GRANT/REVOKE, CREATE INDEX)</li>
-</ul>
-<blockquote>
-<p><strong>6교시 메모:</strong> 이 회차 라이브 6교시는 다음날(6/17, 4주차) 진행할 <strong>데이터 리터러시 OT</strong>(환경 세팅·자료 배포 운영공지)였다. 데이터 리터러시(정형/비정형·데이터마이닝·척도 등) 개념 정리는 <strong>6/17 회차</strong>에서 다룬다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>어제 영수증을 다시 뽑을 때에는 어제의 판매 단가가 필요합니다. 오늘의 상품 가격과 어제의 결제 단가를 구분한 다음 어느 표에 각각 남길지 정해 보세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/16 정규화 &amp; 데이터베이스 구현 코드 노트</a> · 같은 데이터를 4단계 DB(비정규화·1NF·2NF·3NF)에 저장해 이상현상을 비교하는 <code>normalization_compare</code> 데모와, 단계별 CREATE TABLE 답지를 직접 돌려보는 실습 노트</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/">6/15 데이터베이스 개요 &amp; 구성하기</a> · 지난 시간(제약조건·키·무결성·ERD로 테이블 하나를 잘 만드는 법). 오늘은 그 테이블들을 <em>어떻게 나눌지</em>(정규화)로 이어진다</li>
-</ul>
+<p><a href="https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description">정규화와 표 설계</a> · <a href="/lab/wifi/">공동구매 상품에 마감일이 두 개라면</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>테이블과 제약 조건 만들기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>정규화한 표 구현하기</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>테이블과 제약 조건 만들기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>정규화한 표 구현하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--왜-정규화인가--이상현상anomaly-3종">01 · 왜 정규화인가 · 이상현상(Anomaly) 3종</a></li>
-        <li><a href="#02--함수-종속--부분-종속--이행-종속--결정자">02 · 함수 종속 · 부분 종속 / 이행 종속 / 결정자</a></li>
-        <li><a href="#03--1차-정규화1nf--원자값">03 · 1차 정규화(1NF) · 원자값</a></li>
-        <li><a href="#04--2차-정규화2nf--부분-함수-종속-제거">04 · 2차 정규화(2NF) · 부분 함수 종속 제거</a></li>
-        <li><a href="#05--3차-정규화3nf--이행-함수-종속-제거">05 · 3차 정규화(3NF) · 이행 함수 종속 제거</a></li>
-        <li><a href="#06--정규화-정리--bcnf--4nf--5nf--역정규화">06 · 정규화 정리 · BCNF / 4NF / 5NF / 역정규화</a></li>
-        <li><a href="#07--공유킥보드-최종-db--4테이블-erd">07 · 공유킥보드 최종 DB · 4테이블 ERD</a></li>
-        <li><a href="#08--db-구현--mysql-설치-윈도우--맥--mysql-기준">08 · DB 구현 ① MySQL 설치 (윈도우 / 맥) ⚠ MySQL 기준</a></li>
-        <li><a href="#09--db-구현--데이터베이스-생성--mysql-기준">09 · DB 구현 ② 데이터베이스 생성 ⚠ MySQL 기준</a></li>
-        <li><a href="#10--db-구현--dcl--grant--revoke--mysql-기준">10 · DB 구현 ③ DCL · GRANT / REVOKE ⚠ MySQL 기준</a></li>
-        <li><a href="#11--db-구현--인덱스index--mysql-기준">11 · DB 구현 ④ 인덱스(Index) ⚠ MySQL 기준</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#빵-가격을-바꾸자-지난달-영수증까지-달라졌다">빵 가격을 바꾸자 지난달 영수증까지 달라졌다</a></li>
+    <li><a href="#한-줄-안에서-무엇이-무엇을-결정할까">한 줄 안에서 무엇이 무엇을 결정할까</a></li>
+    <li><a href="#새-주소를-입력했을-때-바뀌어야-하는-것">새 주소를 입력했을 때 바뀌어야 하는 것</a></li>
+    <li><a href="#1nf-2nf-3nf라는-이름을-만나면">1NF, 2NF, 3NF라는 이름을 만나면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -1,83 +1,92 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이 노트로 공부하는 법 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/guide/">
-<meta name="description" content="처음부터 모든 글을 읽을 필요는 없습니다. 이번 주에 직접 만들고 싶은 결과 하나를 고르세요.">
+<meta name="description" content="휴대폰으로 처음 코드를 돌려 보거나, 예전에 공부한 내용을 찾거나, 실습 과정을 기록할 때 필요한 글을 모았습니다.">
 <meta property="og:title" content="이 노트로 공부하는 법 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/guide/">
-<meta property="og:description" content="처음부터 모든 글을 읽을 필요는 없습니다. 이번 주에 직접 만들고 싶은 결과 하나를 고르세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/guide.jpg">
+<meta property="og:description" content="휴대폰으로 처음 코드를 돌려 보거나, 예전에 공부한 내용을 찾거나, 실습 과정을 기록할 때 필요한 글을 모았습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/guide.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/guide.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="이 노트로 공부하는 법 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/guide.jpg"><meta name="twitter:title" content="이 노트로 공부하는 법 · 이어드림 노트"><meta name="twitter:description" content="처음부터 모든 글을 읽을 필요는 없습니다. 이번 주에 직접 만들고 싶은 결과 하나를 고르세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/guide.jpg"><meta name="twitter:image:alt" content="이 노트로 공부하는 법 · 이어드림 노트"><meta name="twitter:title" content="이 노트로 공부하는 법 · 이어드림 노트"><meta name="twitter:description" content="휴대폰으로 처음 코드를 돌려 보거나, 예전에 공부한 내용을 찾거나, 실습 과정을 기록할 때 필요한 글을 모았습니다.">
+
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="guide">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 안내</div>
-<h1>이 노트로 공부하는 법</h1><p class="entry">처음부터 모든 글을 읽을 필요는 없습니다. 이번 주에 직접 만들고 싶은 결과 하나를 고르세요.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>이 노트로 공부하는 법</h1><p class="entry">휴대폰으로 처음 코드를 돌려 보거나, 예전에 공부한 내용을 찾거나, 실습 과정을 기록할 때 필요한 글을 모았습니다.</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#처음-공부하는-사흘">처음 공부하는 사흘</a></li>
-    <li><a href="#작은-프로젝트-하나를-끝내고-싶다면">작은 프로젝트 하나를 끝내고 싶다면</a></li>
-    <li><a href="#6기가-공부한-순서">6기가 공부한 순서</a></li>
-    <li><a href="#무슨-도구를-써야-할지-막힐-때">무슨 도구를 써야 할지 막힐 때</a></li>
-    <li><a href="#팀-프로젝트를-넘길-때">팀 프로젝트를 넘길 때</a></li>
-    <li><a href="#이-블로그에서-할-수-있는-일">이 블로그에서 할 수 있는 일</a></li>
+    <li><a href="#오늘-처음-코드를-쓴다면">오늘 처음 코드를 쓴다면</a></li>
+    <li><a href="#전에-본-내용이-생각나지-않을-때">전에 본 내용이 생각나지 않을 때</a></li>
+    <li><a href="#내-손으로-한-가지-만들기">내 손으로 한 가지 만들기</a></li>
+    <li><a href="#인터넷-없이-다시-읽고-싶을-때">인터넷 없이 다시 읽고 싶을 때</a></li>
+    <li><a href="#이-기록이-시작된-곳">이 기록이 시작된 곳</a></li>
   </ul>
 </nav></details>
-<div class="prose"><h2 id="처음-공부하는-사흘">처음 공부하는 사흘</h2>
-<p>파일, 브라우저, 터미널이라는 말이 낯설다면 <a href="/begin/">코딩을 시작하기 전에</a>부터 읽으세요. 이미 파이썬을 써 봤다면 아래에서 필요한 실습을 골라도 됩니다.</p>
+
+<div class="prose"><h2 id="오늘-처음-코드를-쓴다면">오늘 처음 코드를 쓴다면</h2>
+<p>컴퓨터에서 <a href="/begin/">어디에 입력해야 하는지</a>부터 확인합니다. 지금 휴대폰으로 읽고 있다면 <a href="/lab/strings/">주문 두 건 더하기</a>를 바로 열어도 됩니다.</p>
 <ol>
-<li>첫날은 <a href="/first/">승하차 계산</a>에서 숫자를 바꾸고 왜 출력이 달라졌는지 한 줄로 씁니다.</li>
-<li>둘째 날은 <a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">SQL</a>에서 표의 한 행이 무엇인지 설명해 보세요.</li>
-<li>셋째 날은 <a href="/read-data/">표를 읽는 연습</a>에서 0인 칸과 빈칸에 왜 다른 표시를 해야 하는지 직접 설명해 보세요.</li>
+<li>‘직접 실습’을 열고 ‘실행’을 누릅니다. 먼저 답을 예상했다가 결과와 맞춰 보세요.</li>
+<li>코드에서 따옴표로 둘러싼 <code>&quot;2&quot;</code>를 숫자 <code>2</code>로, <code>&quot;3&quot;</code>도 <code>3</code>으로 고쳐서 다시 실행합니다. 한쪽만 고쳤을 때 어떤 메시지가 나오는지도 봅니다.</li>
+<li><a href="/errors/">오류 메시지 읽기</a>에서 같은 이름을 찾습니다. 실습 옆에 ‘원래 코드로’가 있으면 처음 코드로 돌려놓을 수 있습니다.</li>
 </ol>
-<h2 id="작은-프로젝트-하나를-끝내고-싶다면">작은 프로젝트 하나를 끝내고 싶다면</h2>
-<p><a href="/yd/board/">시간대별 안내판</a>에서 출근과 퇴근을 바꿔 보세요. 같은 화면을 세 단계로 만듭니다.</p>
-<ol>
-<li><a href="/lab/station/">SQL로 승하차 집계하기</a>에서 0명과 기록이 없는 역을 구분합니다.</li>
-<li><a href="/lab/board/">자바스크립트로 시간대 바꾸기</a>에서 뒤로 가기를 눌러도 선택이 맞는지 확인합니다.</li>
-<li><a href="/lab/notice/">파이썬으로 최신 공지 찾기</a>에서 같은 질문에 날짜마다 다른 답을 돌려줍니다.</li>
-</ol>
-<p><a href="/yd/station-kit.zip">원본 코드와 단원별 연습 문제</a>를 받으면 인터넷 연결 없이 기본 안내판을 열 수 있습니다. React 버전은 첫 빌드에 패키지 설치가 필요합니다. 이 실습은 6기 학습 주제에 맞춰 새로 만들었고, 수업의 평가 문제는 포함하지 않았습니다.</p>
-<p>코드 옆에 <strong>직접 실습</strong>이 보이면 편집하고 실행할 수 있습니다. Python과 SQL은 처음 실행할 때 약 13MB를 받습니다. 각 칸은 새로 시작하며 수정한 코드는 페이지를 벗어나면 사라질 수 있습니다. 필요한 부분은 복사해 두세요. 시간이 오래 걸리는 반복문은 6초 뒤 멈춥니다. 개인정보나 인증 키는 입력하지 마세요.</p>
-<h2 id="6기가-공부한-순서">6기가 공부한 순서</h2>
-<p>2026년 5월 26일 컴퓨터 기초에서 시작해 6월 파이썬과 SQL, 통계, 지하철 분석으로 이어졌습니다. 6월 29일 타이타닉을 다루고 7월에는 수학과 전처리, 회귀와 분류, 군집화, 의사결정나무를 공부했습니다. 7월 중순부터는 퍼셉트론과 딥러닝 학습, 양극 소재 분석을 다뤘습니다.</p>
-<p>이후에 남은 실습 기록을 바탕으로 <a href="/#step6">웹 개발과 AI 서비스</a>를 묶었습니다. 엘리스의 개발자 과정에서 확인한 웹 기초, React, 서버, 검색 증강 생성 등을 새 예제로 풀었습니다. <a href="/#step7">캐글과 프로젝트</a>는 개인 실험과 팀 작업을 함께 소개합니다. 수업 영상, 평가 문제, 팀 데이터는 배포하지 않습니다.</p>
-<p>주제별로 묶은 순서는 누구나 참고할 수 있습니다. 수강생이라면 실제 일정과 제출 규칙은 해당 기수 공지를 확인하세요.</p>
-<h2 id="무슨-도구를-써야-할지-막힐-때">무슨 도구를 써야 할지 막힐 때</h2>
+<p>직접 실습은 각 칸을 독립적으로 실행합니다. 앞 칸에서 적은 이름이나 값을 다른 칸으로 가져오지 않습니다. 파이썬과 SQL의 첫 실행 때 약 13MB를 내려받을 수 있습니다. 실행 시간이 6초를 넘으면 멈춥니다. 직접 고친 코드는 페이지를 떠나기 전에 따로 복사하세요. 개인 정보나 인증 키를 입력할 필요가 없습니다.</p>
+<h2 id="전에-본-내용이-생각나지-않을-때">전에 본 내용이 생각나지 않을 때</h2>
 <ul>
-<li><a href="/yd/practice.ipynb">Python 실습 노트북</a>을 저장한 다음 <a href="https://colab.research.google.com/">Colab</a>에서 파일 → 노트 업로드를 선택합니다. 각 셀의 왼쪽 실행 버튼을 누르세요. Jupyter에서도 열 수 있습니다.</li>
-<li><a href="/yd/kaggle-lab.zip">캐글 연습 꾸러미</a>는 Python 3만 있으면 됩니다. 압축을 풀고 안내문부터 읽으세요.</li>
-<li><a href="/yd/notes.zip">옵시디언 공부 노트</a>는 압축을 풀고 해당 폴더를 보관함으로 엽니다. 첫 문서는 ‘이어드림 시작하기’입니다. 플러그인 없이도 읽을 수 있습니다.</li>
+<li><strong class="compact">단어가 어렵다면</strong> <a href="/terms/">처음 만나는 용어</a>를 열어 보세요. 단어 이름을 누르면 예제까지 이어집니다.</li>
+<li><strong>코드 한 줄이 기억난다면</strong> 위쪽 검색에 <code>group by</code>를 입력하고 코드로 범위를 좁힙니다. ‘정밀도 재현율’처럼 두 단어를 함께 써도 됩니다.</li>
+<li><strong>수업 순서로 찾으려면</strong> <a href="/course/">주차별 목차</a>에서 분야를 고릅니다. <a href="/yd/lessons.html">학습 자료 대조표</a>에서는 단원별 연습 문제와 풀이까지 검색할 수 있습니다.</li>
+<li><strong>같은 글의 다른 위치라면</strong> ‘이 글 찾기’에서 화살표로 옮겨 다니세요. 컴퓨터에서는 <code>/</code> 키로 전체 검색을 열고 <code>Esc</code> 키로 닫습니다.</li>
 </ul>
-<h2 id="팀-프로젝트를-넘길-때">팀 프로젝트를 넘길 때</h2>
-<p><a href="/yd/handoff.md">기록 양식 내려받기</a>에 질문, 데이터 한 행의 뜻, 실행 순서와 실패 사례를 채우세요. 다른 팀원이 빈 폴더에서 같은 결과를 낼 수 있는지 확인합니다. 데이터를 재배포하기 어렵다면 입수 경로와 가상 샘플을 남깁니다.</p>
-<h2 id="이-블로그에서-할-수-있는-일">이 블로그에서 할 수 있는 일</h2>
-<p>검색창에서 제목·본문·코드를 골라 찾을 수 있습니다. 가령 본문에서 ‘정밀도 재현율’을 검색하면 두 단어가 함께 나오는 글을 볼 수 있습니다. 글 안에서는 화살표로 다음 위치를 찾고 닫기를 누르면 강조 표시가 사라집니다. 컴퓨터에서는 / 키로 검색을 열고 Esc로 닫습니다. 복습 완료 표시는 지금 사용하는 브라우저에만 남습니다. 브라우저 데이터를 지우면 사라지고 다른 기기와 동기화되지 않습니다.</p>
+<h2 id="내-손으로-한-가지-만들기">내 손으로 한 가지 만들기</h2>
+<p><a href="/yd/bakery/">빵집 계산대</a>에서 빵 두 개씩을 두 번 담고 할인 규칙을 바꿔 봅니다. 어떤 규칙을 고르면 네 개를 사도 세 개 가격이 되는지 확인하세요. <a href="/lab/jsvalues/">폼에 입력한 글자</a>가 <a href="/lab/array/">주문 금액</a>이 되고 <a href="/lab/http/">서버의 응답</a>이 돌아오기까지 차례로 읽습니다. <a href="/yd/bakery-kit.zip">계산대 코드</a>에는 브라우저에서 바로 여는 화면과 서버 예제가 함께 있습니다.</p>
+<p>표를 좋아한다면 <a href="/lab/crosstab/">취소율을 구할 때 분모 찾기</a>를 먼저 읽습니다. 숫자에 필요한 설명을 한 문장으로 적고 <a href="/lab/points/">빵 가격과 판매량 그래프</a>에서 묶는 방법을 바꿨을 때 무엇이 달라지는지 살펴보세요.</p>
+<h2 id="인터넷-없이-다시-읽고-싶을-때">인터넷 없이 다시 읽고 싶을 때</h2>
+<p>학습 자료를 한 번에 모으려면 <a href="/yd/study-pack.zip">학습 꾸러미</a>를 받으세요. 폴더 전체의 압축을 풀고 ‘먼저 읽기’를 엽니다. 따로 받을 때는 아래에서 필요한 자료만 고릅니다.</p>
+<ul>
+<li><a href="/yd/notes.zip">옵시디언 노트</a>의 압축을 풀고 폴더를 보관함으로 열면 됩니다. 첫 문서는 ‘이어드림 시작하기’입니다. 글과 해설을 읽는 데 별도 플러그인은 필요 없습니다.</li>
+<li><a href="/yd/review.html">코딩 복습장</a>에서 ‘기록 내려받기’를 누르면 적은 답과 완료 표시를 문서로 남길 수 있습니다. 다른 기기에서 복습하던 상태로 돌아가려면 ‘다른 기기에서 이어 풀기’를 열어 전용 파일을 저장합니다.</li>
+<li><a href="/yd/practice.ipynb">파이썬과 SQL 노트북</a>을 주피터에서 열거나 <a href="https://colab.research.google.com/">Colab</a>에서 ‘파일 → 노트 업로드’를 고릅니다. 한 칸을 선택해 Shift와 Enter를 함께 누르면 실행됩니다.</li>
+<li><a href="/yd/first-steps.zip">처음 배우는 코드</a>, <a href="/yd/experiments.zip">데이터와 모델 실험</a>, <a href="/yd/kaggle-lab.zip">첫 캐글 제출 연습</a>에는 각자 컴퓨터에서 바꿔 볼 수 있는 코드가 들어 있습니다. 추가 프로그램이 필요할 때는 압축을 푼 폴더의 안내문부터 읽으세요.</li>
+</ul>
+<p>홈의 ‘읽던 글’에는 마지막으로 연 글 하나가 보입니다. ‘기록 지우기’로 그 링크를 지울 수 있습니다. 블로그의 복습 표시와 복습장에 쓴 답은 현재 브라우저에 남습니다. 브라우저 데이터를 지우면 사라질 수 있고, 옵시디언 노트와 자동으로 동기화되지 않습니다.</p>
+<h2 id="이-기록이-시작된-곳">이 기록이 시작된 곳</h2>
+<p>2026년 5월 26일 이어드림스쿨 6기에서 컴퓨터 기초를 배우기 시작했습니다. 6월에는 파이썬과 SQL을 익히고 <a href="/lab/subway/">서울 지하철 자료</a>에서 승하차 횟수로 무엇을 알 수 있는지 따져 봤습니다. 7월에는 회귀와 분류, 신경망을 배웠고 이어서 웹 화면을 만들고 서버에 모델을 연결하는 과정을 공부했습니다.</p>
+<p>수업에서 나온 질문과 실습 중에 막힌 지점을 바탕으로, 혼자서도 다시 해 볼 수 있는 예제를 만들었습니다. 평가 문제나 수업 영상, 팀의 비공개 자료는 싣지 않았습니다. <a href="/projects/">프로젝트 기록</a>에서는 실제로 한 작업과 설명을 위해 작게 만든 예제를 구분했습니다. <a href="/yd/handoff.md">기록 양식</a>을 복사해 질문, 데이터 한 행의 뜻, 실패한 입력, 다시 실행하는 순서를 적어 두면 다른 사람이 그 지점부터 시작할 수 있습니다.</p>
 </div>
+
+
 
 
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#처음-공부하는-사흘">처음 공부하는 사흘</a></li>
-    <li><a href="#작은-프로젝트-하나를-끝내고-싶다면">작은 프로젝트 하나를 끝내고 싶다면</a></li>
-    <li><a href="#6기가-공부한-순서">6기가 공부한 순서</a></li>
-    <li><a href="#무슨-도구를-써야-할지-막힐-때">무슨 도구를 써야 할지 막힐 때</a></li>
-    <li><a href="#팀-프로젝트를-넘길-때">팀 프로젝트를 넘길 때</a></li>
-    <li><a href="#이-블로그에서-할-수-있는-일">이 블로그에서 할 수 있는 일</a></li>
+    <li><a href="#오늘-처음-코드를-쓴다면">오늘 처음 코드를 쓴다면</a></li>
+    <li><a href="#전에-본-내용이-생각나지-않을-때">전에 본 내용이 생각나지 않을 때</a></li>
+    <li><a href="#내-손으로-한-가지-만들기">내 손으로 한 가지 만들기</a></li>
+    <li><a href="#인터넷-없이-다시-읽고-싶을-때">인터넷 없이 다시 읽고 싶을 때</a></li>
+    <li><a href="#이-기록이-시작된-곳">이 기록이 시작된 곳</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

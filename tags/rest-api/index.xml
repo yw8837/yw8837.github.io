@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>REST API on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/rest-api/</link>
+		<description>Recent content in REST API on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/rest-api/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</title>
+				<link>https://yw8837.github.io/lab/http/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/http/</guid>
+				<description>&lt;h2 id=&#34;서버가-알아보는-조합&#34;&gt;서버가 알아보는 조합&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;02-server&lt;/code&gt;에는 빵값을 계산하는 작은 프로그램이 있습니다. 프로그램을 실행하지 않아도 요청부터 종이에 적어 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;메서드&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;물어볼 내용&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;GET&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/menu&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;메뉴와 가격 알려 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;POST&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/estimate&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;이 수량을 넣어서 금액을 계산해 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;메서드는 요청에서 하려는 일, 경로는 그 일을 부탁할 위치입니다. 서버가 특정 요청을 받는 접점을 흔히 &lt;strong&gt;엔드포인트&lt;/strong&gt;라고 부릅니다.&lt;/p&gt;&#xA;&lt;p&gt;브라우저 주소창에 &lt;code&gt;/estimate&lt;/code&gt;를 입력하면 보통 GET으로 갑니다. 이 연습 서버에는 같은 경로의 POST 처리만 만들었으므로 기본 처리로 넘어가 404가 나옵니다. 다른 서버에서는 지원하지 않는 메서드를 뜻하는 405를 줄 수도 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>주문 수량 8과 “8”에 다르게 답하는 서버</title>
+				<link>https://yw8837.github.io/lab/express/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/express/</guid>
+				<description>&lt;h2 id=&#34;서버를-내-컴퓨터에서만-열기&#34;&gt;서버를 내 컴퓨터에서만 열기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;빵집 실습 꾸러미&lt;/a&gt;를 모두 풀고 &lt;code&gt;02-server&lt;/code&gt; 폴더에서 터미널을 엽니다. Node.js와 npm이 있어야 합니다. 패키지를 받을 때 인터넷에 연결합니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm ci --ignore-scripts&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm test&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm start&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;검사 두 개가 통과하고 서버가 켜지면 주소창에 &lt;code&gt;http://127.0.0.1:8123/menu&lt;/code&gt;를 입력합니다. 빵값 800과 무료 기준 4가 보입니다. 이 주소의 127.0.0.1은 지금 쓰는 컴퓨터입니다. 실습은 컴퓨터 밖에서 받을 수 없게 이 주소에만 연결했습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;명령-창을-하나-더-열기&#34;&gt;명령 창을 하나 더 열기&lt;/h2&gt;&#xA;&lt;p&gt;Windows PowerShell에서 이 명령을 실행합니다. 수량이 8이고 금액이 4800인지 대조해 보세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

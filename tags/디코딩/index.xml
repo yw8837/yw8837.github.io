@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>디코딩 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%94%94%EC%BD%94%EB%94%A9/</link>
+		<description>Recent content in 디코딩 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%94%94%EC%BD%94%EB%94%A9/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>한글 한 글자가 두 번에 나뉘어 도착하면</title>
+				<link>https://yw8837.github.io/lab/utf8/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/utf8/</guid>
+				<description>&lt;h2 id=&#34;같은-문장을-다른-위치에서-잘라-보기&#34;&gt;같은 문장을 다른 위치에서 잘라 보기&lt;/h2&gt;&#xA;&lt;p&gt;아래는 서버에서 답이 두 번에 나뉘어 도착한 상황을 파이썬으로 재현한 예입니다. &lt;strong&gt;바이트&lt;/strong&gt;는 컴퓨터가 데이터를 담는 작은 단위입니다. 글자를 바이트로 옮기는 규칙 가운데 하나가 UTF-8입니다. 이 규칙으로 ‘한’을 적으면 세 바이트가 필요합니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;data &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;한&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;encode(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;utf-8&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(list(data))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(data[:&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;]&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;decode(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;utf-8&amp;#34;&lt;/span&gt;, errors&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;replace&amp;#34;&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(data[&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;:]&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;decode(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;utf-8&amp;#34;&lt;/span&gt;, errors&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;replace&amp;#34;&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄에는 &lt;code&gt;[237, 149, 156]&lt;/code&gt;이 나옵니다. 첫 묶음에는 237만 있고 다음 묶음은 149부터 시작합니다. 각각을 완성된 글자로 읽으려다 실패합니다. &lt;code&gt;errors=&amp;quot;replace&amp;quot;&lt;/code&gt;는 읽을 수 없는 부분을 대체 문자 &lt;code&gt;U+FFFD&lt;/code&gt;로 표시합니다. 이렇게 바꾼 두 문자열을 나중에 붙여도 ‘한’으로 돌아오지 않습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

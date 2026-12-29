@@ -6,289 +6,114 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">
 <meta property="og:description" content="터미널에서는 실행되는데 노트북에서는 패키지가 안 보일 때 확인할 항목을 짚습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice2.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬 실행 환경 준비하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice2.jpg"><meta name="twitter:title" content="파이썬 실행 환경 준비하기 · 이어드림 노트"><meta name="twitter:description" content="터미널에서는 실행되는데 노트북에서는 패키지가 안 보일 때 확인할 항목을 짚습니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice2.jpg"><meta name="twitter:image:alt" content="파이썬 실행 환경 준비하기 · 이어드림 노트"><meta name="twitter:title" content="파이썬 실행 환경 준비하기 · 이어드림 노트"><meta name="twitter:description" content="터미널에서는 실행되는데 노트북에서는 패키지가 안 보일 때 확인할 항목을 짚습니다.">
+<meta property="article:published_time" content="2026-05-29T08:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice2">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-first">파이썬</a> / 실습</span><time datetime="2026-05-29"><span class="sr-only">기록일 </span>2026. 5. 29.</time></div>
 <h1>파이썬 실행 환경 준비하기</h1><p class="entry">터미널에서는 실행되는데 노트북에서는 패키지가 안 보일 때 확인할 항목을 짚습니다.</p>
-<div class="tools"><span>약 5분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#uv가-뭔가요">uv가 뭔가요?</a></li>
-        <li><a href="#1-uv-설치하기">1. uv 설치하기</a></li>
-        <li><a href="#2-설치-잘-됐는지-확인">2. 설치 잘 됐는지 확인</a></li>
-        <li><a href="#3-프로젝트-설정-파일-준비">3. 프로젝트 설정 파일 준비</a></li>
-        <li><a href="#4-의존성-설치--uv-sync">4. 의존성 설치 · <code>uv sync</code></a></li>
-        <li><a href="#5-환경-확인--check_envpy-실행">5. 환경 확인 · <code>check_env.py</code> 실행</a></li>
-        <li><a href="#6-jupyterlab-실행">6. JupyterLab 실행</a></li>
-        <li><a href="#7-안-될-때--windows-보안-차단-해결">7. ⚠안 될 때 · Windows 보안 차단 해결</a></li>
-        <li><a href="#8-google-colab으로-바로-실습하기">8. Google Colab으로 바로 실습하기</a></li>
-        <li><a href="#자주-쓰는-uv-명령-정리">자주 쓰는 uv 명령 정리</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#첫-실행은-이-페이지에서">첫 실행은 이 페이지에서</a></li>
+    <li><a href="#코드-한-줄을-내-파일로-옮기기">코드 한 줄을 내 파일로 옮기기</a></li>
+    <li><a href="#편집기에서는-왜-모듈을-못-찾을까">편집기에서는 왜 모듈을 못 찾을까</a></li>
+    <li><a href="#프로젝트마다-환경-하나씩-만들기">프로젝트마다 환경 하나씩 만들기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>파이썬 실행 파일의 위치는 어떻게 확인하나요?</summary>import sys 다음에 print(sys.executable)을 실행합니다. 노트북과 터미널의 결과를 비교하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="첫-실행은-이-페이지에서">첫 실행은 이 페이지에서</h2>
+<p>파이썬은 글로 적은 명령을 읽어 실행하는 프로그램입니다. 아래 블록 오른쪽의 <strong class="compact">직접 실습</strong>을 누르고 <strong class="compact">실행</strong>을 누릅니다. 처음에는 실행에 필요한 파일을 한 번 내려받습니다. 결과에 <code>오늘 3개</code>가 나오면 3을 4로 바꿔 한 번 더 실행해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;오늘&#34;</span>, count, <span style="color:#a5d6ff">&#34;개&#34;</span>)
+</span></span></code></pre></div><p>코드를 쓴 곳이 달라지면 같은 버튼을 눌러도 다른 파이썬이 일할 수 있습니다. 블로그 예제는 브라우저 안에서만 실행됩니다. 휴대폰에서도 쓸 수 있습니다. 이곳에서 프로그램을 실행했다고 내 컴퓨터의 터미널에 파이썬이 설치되지는 않습니다.</p>
+<h2 id="코드-한-줄을-내-파일로-옮기기">코드 한 줄을 내 파일로 옮기기</h2>
+<p>먼저 <a href="/begin/">파일 이름과 확장자</a>를 확인합니다. 편집기에서 새 폴더를 열고 위 두 줄을 <code>order.py</code>에 저장합니다. 정리하기 쉬운 빈 연습 폴더를 권합니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>보이는 표시</th>
+					<th>어떤 창인가</th>
+					<th>적을 내용</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>PowerShell의 PS, Bash의 $ 등</td>
+					<td>운영체제 명령을 입력하는 터미널</td>
+					<td><code>python order.py</code> 또는 <code>python3 order.py</code></td>
+			</tr>
+			<tr>
+					<td><code>&gt;&gt;&gt;</code></td>
+					<td>파이썬 대화형 창</td>
+					<td><code>print(&quot;오늘&quot;, 3, &quot;개&quot;)</code></td>
+			</tr>
+			<tr>
+					<td>실행 버튼이 붙은 직사각형 칸</td>
+					<td>주피터나 코랩의 코드 셀</td>
+					<td>위쪽 코드 두 줄</td>
+			</tr>
+	</tbody>
+</table>
+<p>표시 자체는 따라 치지 않습니다. 파이썬이 설치된 컴퓨터에서 터미널로 <code>python --version</code>을 입력하면 버전이 나옵니다. 명령을 찾지 못한다면 어떤 시스템에서 작업하는지 먼저 확인하세요. <a href="https://www.python.org/downloads/">파이썬 설치 안내</a>가 있습니다. 설치 권한이 없어도 이 페이지의 첫 실습은 계속할 수 있습니다.</p>
+<h2 id="편집기에서는-왜-모듈을-못-찾을까">편집기에서는 왜 모듈을 못 찾을까</h2>
+<p>아래 두 줄을 <strong>문제가 생긴 파일과 같은 환경</strong>에서 실행합니다. 내 컴퓨터와 주피터에서 한 번씩 비교해 보세요. 경로에는 개인 폴더 이름이 있을 수 있으니 공유할 땐 가립니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">sys</span>
+</span></span><span style="display:flex;"><span>print(sys<span style="color:#ff7b72;font-weight:bold">.</span>executable)
+</span></span></code></pre></div><p>한쪽이 <code>.../a/python</code>이고 다른 쪽이 <code>.../b/python</code>이면 별도의 환경을 쓰고 있을 수 있습니다. 주피터에서 셀을 실행하는 프로그램을 <strong class="compact">커널</strong>이라고 합니다. 편집기에서 선택한 파이썬과 노트북에서 선택한 커널을 각각 확인합니다. 아래쪽 셀만 다시 실행하면 위쪽에서 만든 값이 남아 있는 경우도 있습니다. 새로 시작한 뒤 위에서부터 실행했을 때도 같은 값이 나오는지 보세요.</p>
+<details><summary>파이썬 실행 파일의 위치는 어떻게 확인하나요?</summary>import sys 다음에 print(sys.executable)을 실행합니다. 노트북과 터미널의 결과를 비교하세요.</details>
+
+<h2 id="프로젝트마다-환경-하나씩-만들기">프로젝트마다 환경 하나씩 만들기</h2>
+<p>내 컴퓨터에 파이썬이 있다면 연습 폴더에서 가상 환경을 만들 수 있습니다. 아직 <code>.venv</code>가 없는 새 폴더에서 시도합니다. 첫 줄은 Windows PowerShell, 둘째 줄은 새 환경으로 파일 실행입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>python -m venv .<span style="color:#79c0ff">venv</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> order.<span style="color:#79c0ff">py</span>
+</span></span></code></pre></div><p>macOS와 Linux라면 아래처럼 경로가 달라집니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv .venv
+</span></span><span style="display:flex;"><span>.venv/bin/python order.py
+</span></span></code></pre></div><p>어느 환경을 골랐는지 커맨드에 경로를 적었으니 따로 활성화하지 않아도 됩니다. <a href="https://docs.python.org/ko/3/tutorial/venv.html">가상 환경 문서</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>터미널에는 /study/a/bin/python, 편집기에는 /study/b/bin/python이 표시됩니다. 어느 환경에서 코드를 실행했는지 확인할 단서를 찾아보세요.</p>
   <details><summary>결과와 풀이</summary><p>두 경로는 중간 폴더 이름이 다릅니다. 각 실행 창에서 import sys 다음 줄에 print(sys.executable)을 적고 두 결과를 비교하면 실행한 파이썬의 위치를 확인할 수 있습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　자기 컴퓨터에서는 두 결과가 같을 수도 있습니다. 같다면 다음으로 불러오려는 모듈의 철자를 확인합니다.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　자기 컴퓨터에서는 두 결과가 같을 수도 있습니다. 같다면 다음으로 불러오려는 모듈의 철자를 확인합니다.</p>
+  <p><a href="/yd/review.html#practice2">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>본격적으로 코딩을 시작하기 전에 <strong>개발 환경</strong>부터 갖춰야 합니다. 이번 과정에서는 <strong>uv</strong>라는 도구로 파이썬 환경을 세팅했어요. 설치부터 실행, 자주 막히는 부분까지 처음 하는 분도 따라올 수 있게 정리했습니다.</p>
-<blockquote>
-<p><strong>내 컴퓨터에서 설치할 때</strong>　1–7번은 uv로 환경을 준비하는 과정입니다. 처음 수업에서는 설치가 늦어진 경우 Colab으로 실습했습니다. 지금 첫 계산만 해 보고 싶다면 <a href="/first/">브라우저 실습</a>에서 바로 시작할 수 있습니다.</p>
-</blockquote>
-<blockquote>
-<p>⚠아래 경로에 나오는 <code>&lt;사용자명&gt;</code> 부분은 <strong>본인 컴퓨터마다 다릅니다.</strong> 예시를 그대로 복사하지 말고, <strong>화면에 출력된 본인 값</strong>을 사용하세요.</p>
-</blockquote>
-<hr>
-<h3 id="uv가-뭔가요">uv가 뭔가요?</h3>
-<p><strong>uv</strong>는 파이썬의 <strong>패키지·프로젝트 관리 도구</strong>입니다. 기존에 따로 쓰던 <code>pip</code>(패키지 설치) + <code>venv</code>(가상환경) + 버전 관리를 <strong>하나로 합쳐</strong> 놓은 것이라고 생각하면 됩니다. Rust로 만들어져서 <strong>설치·동기화가 매우 빠른</strong> 게 특징이에요.</p>
-<blockquote>
-<p><strong>가상환경?</strong> 프로젝트마다 필요한 라이브러리 버전이 다릅니다. 가상환경은 프로젝트별로 <strong>독립된 작업 공간</strong>을 만들어, 라이브러리가 서로 충돌하지 않게 해줍니다. uv가 이걸 자동으로 만들어 줍니다.</p>
-</blockquote>
-<p>공식 문서: <a href="https://docs.astral.sh/uv/">docs.astral.sh/uv</a></p>
-<hr>
-<h3 id="1-uv-설치하기">1. uv 설치하기</h3>
-<h4 id="windows">Windows</h4>
-<ol>
-<li><strong>PowerShell을 &ldquo;관리자 권한으로 실행&rdquo;</strong> 합니다. (시작 버튼 → PowerShell 우클릭 → 관리자 권한으로 실행)</li>
-<li>아래 명령어를 입력하고 Enter:</li>
-</ol>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>powershell -ExecutionPolicy ByPass -c <span style="color:#a5d6ff">&#34;irm https://astral.sh/uv/install.ps1 | iex&#34;</span>
-</span></span></code></pre></div><ol start="3">
-<li>설치가 끝나면 <code>uv.exe</code>, <code>uvx.exe</code>, <code>uvw.exe</code> 가 깔리고, <strong>PATH(경로)를 추가하라는 안내</strong>가 출력됩니다. 화면에 나온 아래 형태의 줄을 복사해서 실행하세요:</li>
-</ol>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#79c0ff">$env:Path</span> = <span style="color:#a5d6ff">&#34;C:\Users\&lt;사용자명&gt;\.local\bin;</span><span style="color:#79c0ff">$env:Path</span><span style="color:#a5d6ff">&#34;</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>이 줄은 사용자마다 경로가 다릅니다!</strong> 위 예시를 그대로 쓰지 말고, <strong>본인 화면에 출력된 줄</strong>을 복사하세요.
-PowerShell에서는 복사가 <code>Ctrl + Insert</code>, 붙여넣기가 <code>Shift + Insert</code> 입니다. (일반 Ctrl+C/V가 안 먹힐 때)</p>
-</blockquote>
-<blockquote>
-<p><strong>PATH가 뭐죠?</strong> 컴퓨터가 &ldquo;uv 명령어가 어느 폴더에 있는지&rdquo; 찾는 길 목록입니다. 여기에 uv 설치 폴더를 등록해야 어디서든 <code>uv</code> 명령을 쓸 수 있어요.</p>
-</blockquote>
-<h4 id="macos">macOS</h4>
-<p>터미널을 열고 아래를 실행합니다:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -LsSf https://astral.sh/uv/install.sh | sh
-</span></span></code></pre></div><blockquote>
-<p>공식 문서 Installation 페이지에서 OS 탭(macOS)을 선택하면 정확한 명령을 확인할 수 있습니다.</p>
-</blockquote>
-<hr>
-<h3 id="2-설치-잘-됐는지-확인">2. 설치 잘 됐는지 확인</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv --version
-</span></span></code></pre></div><p>아래처럼 버전이 출력되면 성공입니다.</p>
-<pre tabindex="0"><code>uv 0.11.16 (... x86_64-pc-windows-msvc)
-</code></pre><hr>
-<h3 id="3-프로젝트-설정-파일-준비">3. 프로젝트 설정 파일 준비</h3>
-<p>강의에서 제공한 <strong><code>uv_project_settings.zip</code></strong> 파일의 압축을 풉니다. 안에는 이런 파일들이 들어 있어요:</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">파일</th>
-					<th style="text-align: left">역할</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><code>pyproject.toml</code></td>
-					<td style="text-align: left">이 프로젝트에 필요한 <strong>패키지 목록</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>uv.lock</code></td>
-					<td style="text-align: left">패키지들의 <strong>정확한 버전 고정</strong> (누구나 똑같은 환경 재현)</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>check_env.py</code></td>
-					<td style="text-align: left">환경이 잘 깔렸는지 확인하는 스크립트</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>.gitignore</code>, <code>env.example</code> 등</td>
-					<td style="text-align: left">기타 설정</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><code>pyproject.toml</code> + <code>uv.lock</code> 덕분에, 팀원 누구나 <code>uv sync</code> 한 번이면 <strong>완전히 똑같은 환경</strong>을 만들 수 있습니다.</p>
-</blockquote>
-<blockquote>
-<p><strong>압축 푼 폴더 위치를 통일하세요.</strong> 경로가 사람마다 제각각(바탕화면/원드라이브 등)이면 다음 단계 <code>uv sync</code>에서 경로 문제가 자주 생깁니다.</p>
-<ul>
-<li><strong>Windows</strong>: <code>C:\</code> 바로 아래로 폴더를 옮겨 두기 (경로가 짧고 단순해짐)</li>
-<li><strong>macOS</strong>: 바탕화면(Desktop)에 복사</li>
-<li>폴더명은 강의에서 안내한 이름으로 통일하세요 (예: <code>yeardream6</code>). 경로 이동 후 그 폴더를 VS Code로 엽니다.</li>
-</ul>
-</blockquote>
-<hr>
-<h3 id="4-의존성-설치--uv-sync">4. 의존성 설치 · <code>uv sync</code></h3>
-<ol>
-<li><strong>VS Code를 관리자 권한으로 실행</strong>합니다.</li>
-<li>압축 푼 프로젝트 폴더를 열고, 터미널을 켭니다. (Windows: PowerShell / macOS: bash)</li>
-<li>아래를 실행:</li>
-</ol>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv sync
-</span></span></code></pre></div><p>그러면 <code>.venv</code> 라는 가상환경 폴더가 생기고, 필요한 패키지들이 좌르륵 설치됩니다.</p>
-<pre tabindex="0"><code>Creating virtual environment at: .venv
-Using CPython 3.13.2
-Resolved 117 packages
-Installed 114 packages
- + numpy==2.4.6
- + pandas==3.0.3
- + matplotlib==3.10.9
- ... (생략)
-</code></pre><p><strong><code>Installed N packages</code></strong> 가 <strong>에러 없이</strong> 나오면 성공입니다. 🎉</p>
-<hr>
-<h3 id="5-환경-확인--check_envpy-실행">5. 환경 확인 · <code>check_env.py</code> 실행</h3>
-<p>설치가 제대로 됐는지 확인하는 스크립트를 실행해 봅니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run python check_env.py
-</span></span></code></pre></div><blockquote>
-<p><code>uv run &lt;명령&gt;</code> 은 &ldquo;uv가 만든 가상환경 안에서 그 명령을 실행해줘&rdquo; 라는 뜻입니다. 가상환경을 따로 켤(activate) 필요가 없어서 편해요.</p>
-</blockquote>
-<p>정상이라면 아래처럼 라이브러리 버전이 출력됩니다.</p>
-<pre tabindex="0"><code>========================================
-        라이브러리 버전 확인
-========================================
-Python        3.13.2
-numpy         2.4.6
-pandas        3.0.3
-matplotlib    3.10.9
-seaborn       0.13.2
-plotly        6.7.0
-scipy         1.17.1
-sklearn       1.8.0
-statsmodels   0.14.6
-pyarrow       24.0.0
-openpyxl      3.1.5
-========================================
-</code></pre><p>이 라이브러리들이 앞으로 데이터 분석·시각화·머신러닝에 쓰일 도구들입니다.</p>
-<hr>
-<h3 id="6-jupyterlab-실행">6. JupyterLab 실행</h3>
-<p>실습은 주로 <strong>JupyterLab</strong>(주피터랩)에서 진행합니다. 아래 명령으로 실행하세요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run jupyter lab
-</span></span></code></pre></div><p>잠시 후 브라우저에서 JupyterLab이 자동으로 열립니다. 이제 코드를 셀 단위로 실행하며 실습할 수 있어요.</p>
-<blockquote>
-<p><strong>자동으로 안 열리면?</strong> 터미널에 출력된 <strong>로컬 주소(<code>http://localhost:8888/...</code> 토큰 포함)</strong> 를 복사해 브라우저 주소창에 붙여넣으면 됩니다.
-<strong>끝낼 때는</strong> 실행 중인 터미널에서 <code>Ctrl + C</code> 를 누르면 JupyterLab이 종료됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="7-안-될-때--windows-보안-차단-해결">7. ⚠안 될 때 · Windows 보안 차단 해결</h3>
-<p>Windows에서 <code>uv run</code> 을 했는데 아래 같은 에러가 나는 경우가 있습니다.</p>
-<pre tabindex="0"><code>error: Failed to spawn: `python`
-  Caused by: 애플리케이션 제어 정책에서 이 파일을 차단했습니다. (os error 4551)
-</code></pre><p>이건 <strong>Windows 보안 기능이 python 실행을 막아서</strong> 생기는 문제입니다.</p>
-<p><strong>해결 방법</strong></p>
-<ol>
-<li>작업표시줄 검색에서 <strong>&ldquo;Windows 보안&rdquo;</strong> 검색 → 실행</li>
-<li><strong>앱 및 브라우저 컨트롤</strong> 항목으로 이동</li>
-<li>차단하는 설정(평판 기반 보호 / 스마트 앱 컨트롤 등)을 <strong>잠시 해제</strong></li>
-<li>다시 <code>uv run python check_env.py</code> 실행</li>
-</ol>
-<blockquote>
-<p>⚠이건 컴퓨터를 지켜주는 <strong>보안 기능</strong>입니다. 설치·확인 작업이 끝나면 <strong>다시 켜두는 것</strong>을 권장합니다.</p>
-</blockquote>
-<hr>
-<h3 id="8-google-colab으로-바로-실습하기">8. Google Colab으로 바로 실습하기</h3>
-<p>로컬 uv 세팅이 아직이라면 <strong>Google Colab</strong>으로 먼저 실습을 시작할 수 있습니다. 설치가 전혀 필요 없고, 브라우저만 있으면 바로 파이썬을 칠 수 있어요. (첫 수업 당일 실습도 Colab으로 진행했습니다.)</p>
-<p><strong>접속 시 유의할 점</strong></p>
-<ul>
-<li><strong>본인 구글 계정으로 로그인</strong>한 상태여야 합니다.</li>
-<li><strong>시크릿(비공개) 모드는 피하세요.</strong> 구글 드라이브 연동이나 데이터 불러오기에서 문제가 생길 수 있습니다.</li>
-</ul>
-<p><strong>Drive 폴더 구조 만들기</strong></p>
-<p>Colab에서 새 노트를 만들어 저장하면 구글 드라이브에 <code>Colab Notebooks</code> 폴더가 생깁니다. 그 안에 주차/차시별로 정리해 두면 나중에 찾기 편해요. 예:</p>
-<pre tabindex="0"><code>Colab Notebooks/
-└── 2026/
-    └── 이어드림스쿨6기/
-        └── 1주차/
-            └── 04파이썬기본문법
-</code></pre><blockquote>
-<p><strong>폴더·파일 이름에 띄어쓰기는 피하세요.</strong> 필요하면 <code>_</code>(언더바)로 연결합니다 (예: <code>04_파이썬기본문법</code>).</p>
-</blockquote>
-<p><strong>런타임 세션 자동 종료</strong></p>
-<p>점심시간처럼 일정 시간 손을 안 대면 Colab의 <strong>런타임(세션)이 자동으로 끊깁니다.</strong> 보안·자원 보호를 위한 정책이라 이상한 게 아니에요. 끊기면 <strong>다시 연결</strong>만 하면 됩니다. (단, 다시 연결하면 메모리에 있던 변수는 초기화되니, 위쪽 셀부터 다시 실행하세요.)</p>
-<blockquote>
-<p><strong>행 번호 표시</strong>: 코드 셀에 줄 번호가 안 보이면 Colab 편집기 설정에서 켤 수 있습니다. 에러 위치(몇 번째 줄)를 찾을 때 편해요.</p>
-</blockquote>
-<hr>
-<h3 id="자주-쓰는-uv-명령-정리">자주 쓰는 uv 명령 정리</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">명령</th>
-					<th style="text-align: left">역할</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><code>uv --version</code></td>
-					<td style="text-align: left">uv 버전 확인</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>uv sync</code></td>
-					<td style="text-align: left"><code>pyproject.toml</code>·<code>uv.lock</code> 기준으로 패키지 설치</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>uv run &lt;명령&gt;</code></td>
-					<td style="text-align: left">가상환경 안에서 명령 실행 (<code>uv run python a.py</code>)</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>uv add &lt;패키지&gt;</code></td>
-					<td style="text-align: left">새 패키지 추가</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>터미널에서 선택한 파이썬 경로와 편집기의 실행 경로를 나란히 놓고 비교해 보세요. 한쪽에서만 모듈을 찾지 못하면 서로 다른 환경을 쓰는 경우가 많습니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">리눅스 기초 명령어</a> · 터미널(명령어) 사용이 처음이라면 먼저 보기</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">5/29 파이썬 실습 코드 노트</a> · 환경 세팅 후 첫 파이썬 실습</li>
-</ul>
+<p><a href="/errors/">오류 메시지에서 내가 쓴 줄 찾기</a> · <a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">문자열과 숫자, 조건문과 리스트</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>파이썬 첫 계산과 조건문</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">다음 글 →<strong>반복문과 함수로 중복 줄이기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/strings/">← 이전 글<strong>2와 3을 더했는데 왜 ‘23’이 나올까?</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>문자열과 숫자, 조건문과 리스트</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#uv가-뭔가요">uv가 뭔가요?</a></li>
-        <li><a href="#1-uv-설치하기">1. uv 설치하기</a></li>
-        <li><a href="#2-설치-잘-됐는지-확인">2. 설치 잘 됐는지 확인</a></li>
-        <li><a href="#3-프로젝트-설정-파일-준비">3. 프로젝트 설정 파일 준비</a></li>
-        <li><a href="#4-의존성-설치--uv-sync">4. 의존성 설치 · <code>uv sync</code></a></li>
-        <li><a href="#5-환경-확인--check_envpy-실행">5. 환경 확인 · <code>check_env.py</code> 실행</a></li>
-        <li><a href="#6-jupyterlab-실행">6. JupyterLab 실행</a></li>
-        <li><a href="#7-안-될-때--windows-보안-차단-해결">7. ⚠안 될 때 · Windows 보안 차단 해결</a></li>
-        <li><a href="#8-google-colab으로-바로-실습하기">8. Google Colab으로 바로 실습하기</a></li>
-        <li><a href="#자주-쓰는-uv-명령-정리">자주 쓰는 uv 명령 정리</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#첫-실행은-이-페이지에서">첫 실행은 이 페이지에서</a></li>
+    <li><a href="#코드-한-줄을-내-파일로-옮기기">코드 한 줄을 내 파일로 옮기기</a></li>
+    <li><a href="#편집기에서는-왜-모듈을-못-찾을까">편집기에서는 왜 모듈을 못 찾을까</a></li>
+    <li><a href="#프로젝트마다-환경-하나씩-만들기">프로젝트마다 환경 하나씩 만들기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

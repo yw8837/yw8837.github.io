@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>신청 확률은 두 배인데 오즈는 왜 3.5배일까 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/odds/">
+<meta name="description" content="신청자가 열 명 중 세 명에서 여섯 명으로 바뀌었습니다. 분모에 누구를 놓는지에 따라 모델의 계수를 읽는 말도 달라집니다.">
+<meta property="og:title" content="신청 확률은 두 배인데 오즈는 왜 3.5배일까 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/odds/">
+<meta property="og:description" content="신청자가 열 명 중 세 명에서 여섯 명으로 바뀌었습니다. 분모에 누구를 놓는지에 따라 모델의 계수를 읽는 말도 달라집니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/odds.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/odds.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="신청 확률은 두 배인데 오즈는 왜 3.5배일까 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/odds.jpg"><meta name="twitter:image:alt" content="신청 확률은 두 배인데 오즈는 왜 3.5배일까 · 이어드림 노트"><meta name="twitter:title" content="신청 확률은 두 배인데 오즈는 왜 3.5배일까 · 이어드림 노트"><meta name="twitter:description" content="신청자가 열 명 중 세 명에서 여섯 명으로 바뀌었습니다. 분모에 누구를 놓는지에 따라 모델의 계수를 읽는 말도 달라집니다.">
+<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="odds">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-classify">머신러닝</a> / 심화</span><time datetime="2026-12-30"><span class="sr-only">기록일 </span>2026. 12. 30.</time></div>
+<h1>신청 확률은 두 배인데 오즈는 왜 3.5배일까</h1><p class="entry">신청자가 열 명 중 세 명에서 여섯 명으로 바뀌었습니다. 분모에 누구를 놓는지에 따라 모델의 계수를 읽는 말도 달라집니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#계산에-들어갈-두-줄">계산에 들어갈 두 줄</a></li>
+    <li><a href="#로지스틱-회귀는-어디에-직선을-맞출까">로지스틱 회귀는 어디에 직선을 맞출까</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="계산에-들어갈-두-줄">계산에 들어갈 두 줄</h2>
+<p>스터디 두 반에 열 명씩 있습니다. 가 반에서 세 명, 나 반에서 여섯 명이 발표를 신청했습니다. 아래의 숫자는 설명을 위해 만든 예입니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>반</th>
+					<th style="text-align: right">신청</th>
+					<th style="text-align: right">미신청</th>
+					<th style="text-align: right">신청 비율</th>
+					<th style="text-align: right">신청 오즈</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>가</td>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">7</td>
+					<td style="text-align: right">3/10</td>
+					<td style="text-align: right">3/7</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">6/10</td>
+					<td style="text-align: right">6/4</td>
+			</tr>
+	</tbody>
+</table>
+<p>확률을 <code>p</code>라고 하면 <strong class="compact">오즈</strong>는 <code>p / (1 - p)</code>입니다. ‘신청자가 전체에서 차지하는 비율’과 ‘신청자 수를 미신청자 수에 견준 값’은 분자가 같고 분모가 다릅니다. 오즈는 1을 넘을 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">math</span> <span style="color:#ff7b72">import</span> log, exp
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>a, b <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">6</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>odds_a <span style="color:#ff7b72;font-weight:bold">=</span> a <span style="color:#ff7b72;font-weight:bold">/</span> (<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">-</span> a)
+</span></span><span style="display:flex;"><span>odds_b <span style="color:#ff7b72;font-weight:bold">=</span> b <span style="color:#ff7b72;font-weight:bold">/</span> (<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">-</span> b)
+</span></span><span style="display:flex;"><span>coefficient <span style="color:#ff7b72;font-weight:bold">=</span> log(odds_b) <span style="color:#ff7b72;font-weight:bold">-</span> log(odds_a)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;비율의 비&#34;</span>, b <span style="color:#ff7b72;font-weight:bold">/</span> a)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;오즈비&#34;</span>, round(odds_b <span style="color:#ff7b72;font-weight:bold">/</span> odds_a, <span style="color:#a5d6ff">2</span>))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;계수&#34;</span>, round(coefficient, <span style="color:#a5d6ff">4</span>))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;계수로 복원&#34;</span>, round(exp(coefficient), <span style="color:#a5d6ff">2</span>))
+</span></span></code></pre></div><p>출력에서 비율의 비는 2, 오즈비(odds ratio)는 3.5입니다. 각각 30%와 60%라는 사실은 같습니다.</p>
+<h2 id="로지스틱-회귀는-어디에-직선을-맞출까">로지스틱 회귀는 어디에 직선을 맞출까</h2>
+<p>가 반은 0, 나 반은 1로 적고 반 외에는 설명 변수가 없다고 가정합니다. 절편이 있고 별도 벌점이 없는 이 단순한 모형에서는 두 반의 <strong class="compact">로그 오즈</strong>를 잇는 직선을 생각할 수 있습니다. 가 반에서 나 반으로 한 칸 갈 때 늘어난 로그 오즈가 약 1.2528입니다.</p>
+<p><code>exp(1.2528)</code>을 계산하면 약 3.5입니다. 이것이 계수 한 개를 오즈비로 읽는 방법입니다. 다른 변수가 여럿인 모형은 그 변수들을 고정하고 한 단위 바뀌는 조건을 분명히 해야 합니다. 상호작용 항까지 있다면 그 조건에 따라 효과도 달라집니다.</p>
+<details><summary>기준을 나 반으로 바꿔 가 반을 비교하면 오즈비는 어떻게 될까요?</summary>분자와 분모가 뒤집힙니다. 1을 3.5로 나눈 약 0.286입니다. 어떤 범주를 0으로 놓았는지, 신청을 1로 두었는지부터 확인하세요.</details>
+
+<p>반을 옮기면 신청률이 두 배로 뛴다는 결론은 이 표만으로 뒷받침되지 않습니다. 각 반이 모인 경위와 발표 경험의 차이도 확인해야 합니다.</p>
+<p><a href="https://stats.oarc.ucla.edu/other/mult-pkg/faq/general/faq-how-do-i-interpret-odds-ratios-in-logistic-regression/">UCLA의 로지스틱 회귀 계수 해석</a> · <a href="/lab/threshold/">판정 기준선 움직이기</a></p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">← 이전 글<strong>로지스틱 회귀로 타이타닉 생존 분류하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>타이타닉 생존 분류 코드 따라가기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#계산에-들어갈-두-줄">계산에 들어갈 두 줄</a></li>
+    <li><a href="#로지스틱-회귀는-어디에-직선을-맞출까">로지스틱 회귀는 어디에 직선을 맞출까</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

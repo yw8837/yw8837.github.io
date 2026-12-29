@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>회귀 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%9A%8C%EA%B7%80/</link>
+		<description>Recent content in 회귀 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%9A%8C%EA%B7%80/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>여행비를 예측할까, 예산을 넘길지 맞힐까?</title>
+				<link>https://yw8837.github.io/lab/targets/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/targets/</guid>
+				<description>&lt;h2 id=&#34;같은-여행에-질문-두-개&#34;&gt;같은 여행에 질문 두 개&lt;/h2&gt;&#xA;&lt;p&gt;예산을 10만 원으로 정했습니다. 실제 지출은 10만 1천 원입니다. 예측 금액을 얼마로 내놓을지와 ‘예산을 넘기겠다’는 알림을 켤지는 서로 다른 결정입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;actual &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;101000&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;budget &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;100000&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; prediction &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;111000&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;99000&lt;/span&gt;]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    error &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; abs(prediction &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; actual)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    alert &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; prediction &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;&amp;gt;&lt;/span&gt; budget&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    correct &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; alert &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;==&lt;/span&gt; (actual &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;&amp;gt;&lt;/span&gt; budget)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(prediction, error, correct)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 1만 원 차이인데 알림이 맞습니다. 둘째 줄은 2천 원 차이지만 알림이 꺼져 있습니다. 기준 금액 바로 근처여서 작은 차이도 결정을 뒤집었습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>회귀식에 항을 더하면 언제 멈춰야 할까?</title>
+				<link>https://yw8837.github.io/lab/penalties/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/penalties/</guid>
+				<description>&lt;h2 id=&#34;정답-두-개에-모두-딱-맞는-식&#34;&gt;정답 두 개에 모두 딱 맞는 식&lt;/h2&gt;&#xA;&lt;p&gt;배달 거리와 추가 시간을 간단히 숫자로 적습니다. 1km에는 2분, 3km에는 6분이 걸렸습니다. 2km의 실제 시간은 4분입니다. 이 값은 식을 정할 때 쓰지 않습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;line&lt;/span&gt;(x):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;x&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;curve&lt;/span&gt;(x):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;(x&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;(x&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; (&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(x, line(x), curve(x))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;1과 3에서는 곱셈에 0이 끼어 두 식의 결과가 같습니다. 2에서만 직선은 4, 곡선은 1을 내놓습니다. 이 세 점만으로 항상 직선이 좋다고 말할 수는 없습니다. 보지 않은 사례에서 따로 확인하는 이유가 여기에 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>직선을 그었더니 양 끝에서 크게 틀렸다</title>
+				<link>https://yw8837.github.io/lab/curve/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/curve/</guid>
+				<description>&lt;p&gt;입력 0, 1, 2가 차례로 들어오면 정답이 2, 3, 6입니다. 입력 4, 5, 6에는 18, 27, 38이 대응합니다. 건너뛴 3과, 아직 보지 못한 7과 8의 값은 얼마일까요?&lt;/p&gt;&#xA;&lt;p&gt;이 문제는 일부러 &lt;strong&gt;입력의 제곱에 2를 더한 값&lt;/strong&gt;으로 만들었습니다. 정답은 11, 51, 66입니다. 입력이 1만큼 늘어날 때마다 늘어나는 양은 일정하지 않습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;새-열을-만들기-전에-직선의-실수부터-재기&#34;&gt;새 열을 만들기 전에 직선의 실수부터 재기&lt;/h2&gt;&#xA;&lt;p&gt;여섯 점에 직선을 맞추면 아래와 같은 예측값이 나옵니다. 반올림한 값이라 프로그램에서 계산한 결과와 끝자리는 다를 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>TensorFlow가 세 점을 보고 직선을 고치는 과정</title>
+				<link>https://yw8837.github.io/lab/tensorflow/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/tensorflow/</guid>
+				<description>&lt;p&gt;0을 넣으면 1, 1을 넣으면 3, 2를 넣으면 5입니다. 사람은 여기서 “두 배 해서 1을 더하네” 하고 규칙을 떠올릴 수 있습니다. 컴퓨터에는 입력과 정답만 건네고 &lt;code&gt;예측 = w × 입력 + b&lt;/code&gt;라는 틀에서 두 숫자를 찾게 하겠습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;첫-번째-계산은-손으로&#34;&gt;첫 번째 계산은 손으로&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;w&lt;/code&gt;와 &lt;code&gt;b&lt;/code&gt;를 둘 다 0에서 시작합니다. 예측이 전부 0입니다. 정답과의 차이를 각각 제곱해 평균을 내면 &lt;code&gt;(1 + 9 + 25) / 3&lt;/code&gt;, 약 11.67입니다. 이 값을 작게 만들려면 첫발을 어느 쪽으로 떼야 할까요?&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

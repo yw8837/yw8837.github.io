@@ -73,14 +73,14 @@ function frameMain(py, js) {
     };
     try {
       const isJS = job.lang === 'javascript';
-      const lines = isJS ? ['(', js.toString(), ')();\n',job.source,'\n;self.finishExample();'] : ['(', py.toString(), ')();'];
+      const lines = isJS ? ['(', js.toString(), ')();\n;(async function(){\n',job.source,'\n})().then(() => self.finishExample(), err => self.postMessage({state:"error",text:String(err)}));'] : ['(', py.toString(), ')();'];
       if (isJS) url = URL.createObjectURL(new Blob(lines, {type:'text/javascript'}));
       // A data URL only carries the fixed module loader, never edited code.
       worker = isJS ? new Worker(url) : new Worker('data:text/javascript;charset=utf-8,' + encodeURIComponent(lines.join('')), {type:'module', credentials:'omit'});
       worker.onerror = event => {
         event.preventDefault();
         const ln = event.lineno - js.toString().split('\n').length;
-        send(isJS?'error':'load', (isJS && ln>0 ? ln+'번째 줄 · ': '') + (event.message || '코드의 괄호와 따옴표, 변수 이름을 확인해 보세요.'));
+        send(isJS?'error':'load', (isJS && ln>1 ? (ln-1)+'번째 줄 · ': '') + (event.message || '코드의 괄호와 따옴표, 변수 이름을 확인해 보세요.'));
       };
       worker.onmessage = ({ data }) => {
         if (data && ['done','error','ready','load'].includes(data.state)) send(data.state,data.text);

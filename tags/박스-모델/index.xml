@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>박스 모델 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B0%95%EC%8A%A4-%EB%AA%A8%EB%8D%B8/</link>
+		<description>Recent content in 박스 모델 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B0%95%EC%8A%A4-%EB%AA%A8%EB%8D%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</title>
+				<link>https://yw8837.github.io/lab/layout/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/layout/</guid>
+				<description>&lt;h2 id=&#34;너비-100에-더해진-값&#34;&gt;너비 100%에 더해진 값&lt;/h2&gt;&#xA;&lt;p&gt;부모 상자의 안쪽 너비가 320px입니다. 기본적인 &lt;code&gt;content-box&lt;/code&gt; 규칙에서는 자식에게 준 너비가 내용 영역에만 적용됩니다. 여기에 좌우 여백 16px씩을 붙이면 352px이 됩니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; frame &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;320&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; padding &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;16&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;내용이 320이면&amp;#34;&lt;/span&gt;, frame &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; padding);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;전체가 320이면&amp;#34;&lt;/span&gt;, frame &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; padding);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;border-box&lt;/code&gt;를 쓰면 320px 안에 안쪽 여백과 테두리까지 들어갑니다. 바깥 여백인 &lt;code&gt;margin&lt;/code&gt;은 여전히 그 밖입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;화면에서-직접-비교하기&#34;&gt;화면에서 직접 비교하기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/lab/markup/&#34;&gt;수량 문서&lt;/a&gt;의 &lt;code&gt;&amp;lt;main&amp;gt;&lt;/code&gt; 앞에 아래 코드를 넣고 저장한 뒤 새로 고침합니다. 파란색은 내용과 안쪽 여백이 차지한 자리입니다. &lt;code&gt;content-box&lt;/code&gt;를 &lt;code&gt;border-box&lt;/code&gt;로 바꿔서 오른쪽 끝을 다시 보세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

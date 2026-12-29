@@ -1,91 +1,118 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/">
-<meta name="description" content="수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다.">
+<meta name="description" content="한 책의 재고를 다시 확인하면서 판매 상태와 남은 권수를 따로 기록해 봅니다.">
 <meta property="og:title" content="도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/">
-<meta property="og:description" content="수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/book4.jpg">
+<meta property="og:description" content="한 책의 재고를 다시 확인하면서 판매 상태와 남은 권수를 따로 기록해 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/book4.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/book4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/book4.jpg"><meta name="twitter:title" content="도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트"><meta name="twitter:description" content="수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/book4.jpg"><meta name="twitter:image:alt" content="도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트"><meta name="twitter:title" content="도서 수집 4 · 빈 칸과 실제 0을 구분하기 · 이어드림 노트"><meta name="twitter:description" content="한 책의 재고를 다시 확인하면서 판매 상태와 남은 권수를 따로 기록해 봅니다.">
+<meta property="article:published_time" content="2026-05-27T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="book4">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 실습</div>
-<h1>도서 수집 4 · 빈 칸과 실제 0을 구분하기</h1><p class="entry">수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-data">AI 서비스 개발</a> / 실습</span><time datetime="2026-05-27"><span class="sr-only">기록일 </span>2026. 5. 27.</time></div>
+<h1>도서 수집 4 · 빈 칸과 실제 0을 구분하기</h1><p class="entry">한 책의 재고를 다시 확인하면서 판매 상태와 남은 권수를 따로 기록해 봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#rip-it-up-and-start-again">Rip it Up and Start Again</a></li>
-    <li><a href="#수집-결과-확인하기">수집 결과 확인하기</a></li>
-    <li><a href="#-연관-노트">🔗 연관 노트</a></li>
+    <li><a href="#목록-화면과-상세-화면이-주는-정보">목록 화면과 상세 화면이 주는 정보</a></li>
+    <li><a href="#합계-앞에-한-줄-더-적기">합계 앞에 한 줄 더 적기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><h2 id="rip-it-up-and-start-again">Rip it Up and Start Again</h2>
+
+<div class="prose"><p>처음 만든 도서 목록을 다시 열어 보니 <em>Rip it Up and Start Again</em>의 재고에 ‘미수집’이라고 적혀 있었습니다. <a href="https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html">책의 상세 페이지</a>를 확인하니 <code>In stock (19 available)</code>이라고 나옵니다. 예전 표만 보고 이 책을 품절 목록에 넣었으면 한 권을 잘못 분류했을 겁니다.</p>
+<h2 id="목록-화면과-상세-화면이-주는-정보">목록 화면과 상세 화면이 주는 정보</h2>
 <table>
 	<thead>
 			<tr>
-					<th>항목</th>
-					<th>내용</th>
+					<th>읽은 문구</th>
+					<th>판매 상태</th>
+					<th>확인한 수량</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td><strong>제목</strong></td>
-					<td>Rip it Up and Start Again</td>
+					<td>In stock (19 available)</td>
+					<td>판매 중</td>
+					<td>19</td>
 			</tr>
 			<tr>
-					<td><strong>장르</strong></td>
-					<td>미수집</td>
+					<td>In stock</td>
+					<td>판매 중</td>
+					<td>알 수 없음</td>
 			</tr>
 			<tr>
-					<td><strong>가격</strong></td>
-					<td>£35.02</td>
+					<td>Out of stock</td>
+					<td>품절</td>
+					<td>0</td>
 			</tr>
 			<tr>
-					<td><strong>평점</strong></td>
-					<td>⭐⭐⭐⭐⭐ (5/5)</td>
-			</tr>
-			<tr>
-					<td><strong>재고</strong></td>
-					<td>미수집</td>
-			</tr>
-			<tr>
-					<td><strong>UPC</strong></td>
-					<td>미수집</td>
+					<td>빈칸</td>
+					<td>확인 필요</td>
+					<td>알 수 없음</td>
 			</tr>
 	</tbody>
 </table>
-<h2 id="수집-결과-확인하기">수집 결과 확인하기</h2>
-<p>수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다.</p>
-<p><a href="https://books.toscrape.com/catalogue/rip-it-up-and-start-again_986/index.html">원문 보기</a> · <a href="https://books.toscrape.com/">전체 목록</a></p>
-<hr>
-<h2 id="-연관-노트">🔗 연관 노트</h2>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">운영체제와 리눅스 기초</a> · 크롤링 개념 참고</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">IT 리터러시</a> · 크롤링·API 기초 개념</li>
-</ul>
+<p>‘살 수 있다’와 ‘몇 권이 남았다’는 다른 질문입니다. 열을 둘로 나누면 둘 중 하나만 답할 수도 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">parse_stock</span>(text):
+</span></span><span style="display:flex;"><span>    text <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34; &#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join((text <span style="color:#ff7b72;font-weight:bold">or</span> <span style="color:#a5d6ff">&#34;&#34;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>split())
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> text <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;Out of stock&#34;</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;품절&#34;</span>, <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> text <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;In stock&#34;</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;판매 중&#34;</span>, <span style="color:#79c0ff">None</span>
+</span></span><span style="display:flex;"><span>    found <span style="color:#ff7b72;font-weight:bold">=</span> re<span style="color:#ff7b72;font-weight:bold">.</span>fullmatch(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#34;In stock \(([0-9]+) available\)&#34;</span>, text)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> found <span style="color:#ff7b72;font-weight:bold">and</span> int(found[<span style="color:#a5d6ff">1</span>]) <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;판매 중&#34;</span>, int(found[<span style="color:#a5d6ff">1</span>])
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;확인 필요&#34;</span>, <span style="color:#79c0ff">None</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> value <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;In stock (19 available)&#34;</span>, <span style="color:#a5d6ff">&#34;In stock&#34;</span>,
+</span></span><span style="display:flex;"><span>              <span style="color:#a5d6ff">&#34;Out of stock&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>, <span style="color:#a5d6ff">&#34;In stock (0 available)&#34;</span>]:
+</span></span><span style="display:flex;"><span>    print(parse_stock(value))
+</span></span></code></pre></div><p>세 번째 줄에서만 0이 나옵니다. 마지막 문구는 ‘판매 중’이라고 쓰고 뒤에는 0을 적어 놓았습니다. 서로 어긋나는 정보가 있어 확인 대상으로 보냈습니다.</p>
+<p><code>re.fullmatch</code>는 주어진 문장 전체가 정해 둔 모양일 때만 결과를 줍니다. <code>[0-9]+</code>는 숫자 한 자리 이상을 찾고, 그 양쪽의 괄호는 나중에 숫자만 꺼낼 부분을 표시합니다.</p>
+<h2 id="합계-앞에-한-줄-더-적기">합계 앞에 한 줄 더 적기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">19</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#79c0ff">None</span>]
+</span></span><span style="display:flex;"><span>known <span style="color:#ff7b72;font-weight:bold">=</span> [n <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> counts <span style="color:#ff7b72">if</span> n <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#79c0ff">None</span>]
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;수량 확인&#34;</span>, len(known), <span style="color:#a5d6ff">&#34;/&#34;</span>, len(counts))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;확인한 수량&#34;</span>, sum(known))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;확인한 품절&#34;</span>, known<span style="color:#ff7b72;font-weight:bold">.</span>count(<span style="color:#a5d6ff">0</span>))
+</span></span></code></pre></div><p>합계 19 앞에 ‘네 종 중 두 종 확인’이라고 써야 나머지 두 종이 결과에 빠졌다는 사실이 보입니다.</p>
+<details><summary>if n으로만 거르면 어느 기록이 사라질까요?</summary>0도 거짓으로 판정되어 확인된 품절 기록이 빠집니다. 수량을 알고 있는지를 물을 때는 n is not None으로 비교합니다.</details>
+
+<p><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-5/">도서 수집 5 · 같은 책을 두 번 세지 않기</a> · <a href="/lab/inventory/">어제의 최저가와 오늘의 품절을 한 표에 놓으면</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-3/">← 이전 글<strong>도서 수집 3 · 별점의 문자 등급을 숫자로 바꾸기</strong></a><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-5/">다음 글 →<strong>도서 수집 5 · 같은 책을 두 번 세지 않기</strong></a></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-3/">← 이전 글<strong>도서 수집 3 · 별점의 문자 등급을 숫자로 바꾸기</strong></a><a href="/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-5/">다음 글 →<strong>도서 수집 5 · 같은 책을 두 번 세지 않기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#rip-it-up-and-start-again">Rip it Up and Start Again</a></li>
-    <li><a href="#수집-결과-확인하기">수집 결과 확인하기</a></li>
-    <li><a href="#-연관-노트">🔗 연관 노트</a></li>
+    <li><a href="#목록-화면과-상세-화면이-주는-정보">목록 화면과 상세 화면이 주는 정보</a></li>
+    <li><a href="#합계-앞에-한-줄-더-적기">합계 앞에 한 줄 더 적기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

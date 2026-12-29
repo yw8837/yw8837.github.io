@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/neighbours/">
+<meta name="description" content="다섯 개의 숫자로 표현한 점들을 종이 위에 그렸습니다. 가까웠던 네 점을 다시 찾아 번호를 대조합니다.">
+<meta property="og:title" content="t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/neighbours/">
+<meta property="og:description" content="다섯 개의 숫자로 표현한 점들을 종이 위에 그렸습니다. 가까웠던 네 점을 다시 찾아 번호를 대조합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/neighbours.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/neighbours.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/neighbours.jpg"><meta name="twitter:image:alt" content="t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까 · 이어드림 노트"><meta name="twitter:title" content="t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까 · 이어드림 노트"><meta name="twitter:description" content="다섯 개의 숫자로 표현한 점들을 종이 위에 그렸습니다. 가까웠던 네 점을 다시 찾아 번호를 대조합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="neighbours">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-many">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까</h1><p class="entry">다섯 개의 숫자로 표현한 점들을 종이 위에 그렸습니다. 가까웠던 네 점을 다시 찾아 번호를 대조합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#한-점의-이웃-명단-두-개">한 점의 이웃 명단 두 개</a></li>
+    <li><a href="#실제로-두-좌표로-줄이기">실제로 두 좌표로 줄이기</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>비슷한 주문을 지도로 그려 봅시다. 빵, 우유, 사과, 물, 봉투의 수량을 적으면 주문 하나마다 숫자가 다섯 개입니다. 종이에 점을 찍으려면 가로와 세로 두 개로 줄여야 합니다. 그 과정에서 원래 가까웠던 주문들이 멀어질 수 있습니다.</p>
+<h2 id="한-점의-이웃-명단-두-개">한 점의 이웃 명단 두 개</h2>
+<p>원래 자료에서 0번과 가까운 주문 넷을 찾았습니다. 그다음 점들을 종이에 옮겨 놓고 다시 네 개를 찾았습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>before <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">13</span>]
+</span></span><span style="display:flex;"><span>after <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">13</span>]
+</span></span><span style="display:flex;"><span>same <span style="color:#ff7b72;font-weight:bold">=</span> set(before) <span style="color:#ff7b72;font-weight:bold">&amp;</span> set(after)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;남은 번호&#34;</span>, sorted(same))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;빠진 번호&#34;</span>, sorted(set(before) <span style="color:#ff7b72;font-weight:bold">-</span> same))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;비율&#34;</span>, len(same) <span style="color:#ff7b72;font-weight:bold">/</span> len(before))
+</span></span></code></pre></div><p>2번, 12번, 13번은 남았습니다. 7번은 사라지고 3번이 새로 들어와 비율은 0.75입니다. <code>after</code>의 순서만 거꾸로 바꿔도 결과는 같습니다. 이 검사는 순위까지 맞는지는 묻지 않기 때문입니다.</p>
+<h2 id="실제로-두-좌표로-줄이기">실제로 두 좌표로 줄이기</h2>
+<p><a href="/yd/experiments.zip">실험 파일</a>의 <code>02-model/neighbours.py</code>에서는 가상 숫자 다섯 개씩으로 이루어진 자료 45줄을 만듭니다. 실제 주문 자료를 쓰지 않고도 이웃을 찾는 계산을 따라갈 수 있습니다.</p>
+<ol>
+<li>모든 점 사이의 거리를 재고 자신과의 거리는 아주 큰 값으로 바꿉니다. 자기 자신이 이웃으로 뽑히는 걸 막습니다.</li>
+<li>가장 가까운 점을 네 개씩 기록합니다.</li>
+<li><code>TSNE</code>로 한 행마다 두 좌표를 얻은 다음 그 좌표로 다시 이웃을 고릅니다.</li>
+</ol>
+<p><code>perplexity</code>는 이웃을 어느 정도 넓게 고려할지에 영향을 주는 값입니다. 여기서는 5와 15를 넣어 봤습니다. 숫자가 점의 개수보다 작아야 합니다. 위에서 네 명을 고른 것은 별도로 정한 <strong class="compact">평가 규칙</strong>입니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>설정</th>
+					<th>0번의 이웃 네 개</th>
+					<th style="text-align: right">전체 45줄에서 평균 몇 개가 남았나</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>원래 다섯 좌표</td>
+					<td>2, 12, 7, 13</td>
+					<td style="text-align: right">4</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>2, 12, 3, 13</td>
+					<td style="text-align: right">2.82</td>
+			</tr>
+			<tr>
+					<td>15</td>
+					<td>2, 12, 7, 1</td>
+					<td style="text-align: right">2.84</td>
+			</tr>
+	</tbody>
+</table>
+<p>실습 환경에서 얻은 한 번의 결과입니다. 라이브러리 버전이나 초기값을 바꾸면 좌표와 순서도 달라질 수 있습니다. 근소한 평균 차이로 설정을 확정하기 전에 특히 자주 떨어져 나가는 점이 어떤 자료인지 열어 보세요.</p>
+<details><summary>두 그림의 섬 사이 거리가 두 배면 실제 자료도 두 배 더 멀까요?</summary>그렇게 해석할 수 없습니다. t-SNE는 가까운 점의 관계를 표현하는 데 초점을 둡니다. 두 그룹의 원래 값과 거리를 다시 확인하세요.</details>
+
+<p><a href="https://scikit-learn.org/stable/modules/manifold.html#t-distributed-stochastic-neighbor-embedding-t-sne">scikit-learn의 t-SNE 설명</a> · <a href="/lab/pca/">PCA와 비교하기</a></p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/softcluster/">← 이전 글<strong>두 무리의 한가운데 놓인 점은 누구 편일까?</strong></a><a href="/lab/perceptron/">다음 글 →<strong>퍼셉트론으로 두 조건을 함께 판정하기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#한-점의-이웃-명단-두-개">한 점의 이웃 명단 두 개</a></li>
+    <li><a href="#실제로-두-좌표로-줄이기">실제로 두 좌표로 줄이기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

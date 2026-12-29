@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/resample/">
+<meta name="description" content="점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다.">
+<meta property="og:title" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/resample/">
+<meta property="og:description" content="점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/resample.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/resample.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/resample.jpg"><meta name="twitter:image:alt" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트"><meta name="twitter:title" content="드문 사례를 복사하기 전에 표부터 나누기 · 이어드림 노트"><meta name="twitter:description" content="점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="resample">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-classify">머신러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>드문 사례를 복사하기 전에 표부터 나누기</h1><p class="entry">점 아홉 개에서 경계에 맞닿은 한 쌍을 찾고, 두 점 사이에 새 값을 넣었을 때 생기는 문제를 봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#두-점이-서로를-가장-가깝다고-하면">두 점이 서로를 가장 가깝다고 하면</a></li>
+    <li><a href="#같은-네모-두-개-사이에-점을-넣는다면">같은 네모 두 개 사이에 점을 넣는다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>분류기 연습용 점 아홉 개가 일렬로 놓여 있습니다. 동그라미가 여섯 개, 네모가 세 개입니다. 네모를 전부 놓쳐도 아홉 개 중 여섯 개를 맞힐 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>위치   0   1   2   3   4   6   7   10   14
+</span></span><span style="display:flex;"><span>종류   ○   ○   ○   ○   ○   ○   ■    ■    ■
+</span></span></code></pre></div><p>동그라미를 좀 줄이거나 네모를 더 만들어 보고 싶습니다. 그러기 <strong class="compact">전에</strong> 검증 자료를 따로 둡니다. 이 아홉 점은 학습용으로만 쓰겠습니다.</p>
+<h2 id="두-점이-서로를-가장-가깝다고-하면">두 점이 서로를 가장 가깝다고 하면</h2>
+<p>6에서 가장 가까운 점은 7입니다. 7에서도 가장 가까운 점은 6입니다. 종류가 다르면서 서로 가장 가까운 이런 쌍을 <strong class="compact">토멕 링크</strong>라고 합니다. 경계의 혼란을 줄이려고 다수 쪽 점을 덜어 내는 방법이 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">14</span>]
+</span></span><span style="display:flex;"><span>y <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">nearest</span>(i):
+</span></span><span style="display:flex;"><span>    others <span style="color:#ff7b72;font-weight:bold">=</span> [j <span style="color:#ff7b72">for</span> j <span style="color:#ff7b72;font-weight:bold">in</span> range(len(x)) <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">!=</span> j]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> min(others, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> j: (abs(x[i] <span style="color:#ff7b72;font-weight:bold">-</span> x[j]), j))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(len(x)):
+</span></span><span style="display:flex;"><span>    j <span style="color:#ff7b72;font-weight:bold">=</span> nearest(i)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">&lt;</span> j <span style="color:#ff7b72;font-weight:bold">and</span> y[i] <span style="color:#ff7b72;font-weight:bold">!=</span> y[j] <span style="color:#ff7b72;font-weight:bold">and</span> nearest(j) <span style="color:#ff7b72;font-weight:bold">==</span> i:
+</span></span><span style="display:flex;"><span>        print(x[i], x[j])
+</span></span></code></pre></div><p>이 코드는 거리가 같은 후보가 있으면 앞 번호를 고릅니다. 6과 7을 찾았다고 6이 잘못된 기록으로 판명된 건 아닙니다. 경계 사례가 실제 업무에서 중요하다면 빼기 전과 후를 비교하세요.</p>
+<h2 id="같은-네모-두-개-사이에-점을-넣는다면">같은 네모 두 개 사이에 점을 넣는다면</h2>
+<p>가까운 두 소수 사례 사이의 값을 만들어 훈련 자료를 늘리는 방법 중 하나가 <strong class="compact">SMOTE</strong>입니다. 어느 점을 고를지는 이미 정했다고 두고, 새 점 하나를 만드는 계산만 해 보겠습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>left, right <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> fraction <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">0.25</span>, <span style="color:#a5d6ff">0.5</span>, <span style="color:#a5d6ff">0.75</span>]:
+</span></span><span style="display:flex;"><span>    new <span style="color:#ff7b72;font-weight:bold">=</span> left <span style="color:#ff7b72;font-weight:bold">+</span> fraction <span style="color:#ff7b72;font-weight:bold">*</span> (right <span style="color:#ff7b72;font-weight:bold">-</span> left)
+</span></span><span style="display:flex;"><span>    print(new)
+</span></span></code></pre></div><p>7.75, 8.5, 9.25가 생깁니다. 길이라면 가능한 값입니다. 반면 숫자가 상품 코드이면 8.5라는 상품이 존재할 이유가 없습니다. 값의 의미를 모르고 칸마다 중간 숫자를 만들면 이런 문제가 생깁니다.</p>
+<details><summary>복사한 네모를 검증 표에도 한 줄 넣으면 안 될까요?</summary>학습에서 본 기록과 같은 점을 시험하면 처음 만나는 사례에서의 능력을 가늠하기 어렵습니다. 교차 검증에서도 매 회차 학습 쪽에서만 표본을 조정하세요.</details>
+
+<p>시험할 때는 원래 비율을 유지하고 <a href="/lab/threshold/">정밀도와 재현율</a>을 함께 봅니다. <a href="https://imbalanced-learn.org/stable/under_sampling.html">줄이는 방법</a>과 <a href="https://imbalanced-learn.org/stable/over_sampling.html">늘리는 방법</a>에는 서로 다른 변형이 있습니다.</p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/imbalance/">← 이전 글<strong>99% 정확도에 가려진 한 건 찾기</strong></a><a href="/lab/bayes/">다음 글 →<strong>민원에 ‘정류장’이 보이면 어디로 보낼까?</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#두-점이-서로를-가장-가깝다고-하면">두 점이 서로를 가장 가깝다고 하면</a></li>
+    <li><a href="#같은-네모-두-개-사이에-점을-넣는다면">같은 네모 두 개 사이에 점을 넣는다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>기대도수 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B8%B0%EB%8C%80%EB%8F%84%EC%88%98/</link>
+		<description>Recent content in 기대도수 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B8%B0%EB%8C%80%EB%8F%84%EC%88%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>참석자 42명을 두 신청 경로에 나눠 보면</title>
+				<link>https://yw8837.github.io/lab/counts/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/counts/</guid>
+				<description>&lt;h2 id=&#34;세어-둔-인원부터-확인합니다&#34;&gt;세어 둔 인원부터 확인합니다&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;신청 경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;참석&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;불참&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;합계&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;현장&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;24&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;온라인&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;12&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;합계&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;42&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;60&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;각 사람은 한 경로로 한 번만 신청했고 사람끼리 서로 영향을 주지 않았다고 합시다. 실제 참석률은 80%와 60%입니다. 신청 경로와 참석 여부가 독립이라면 어느 쪽이든 전체 참석률 70%를 기준으로 인원을 예상해 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;첫 칸의 &lt;strong&gt;기대도수&lt;/strong&gt;는 &lt;code&gt;30 × 42 ÷ 60 = 21&lt;/code&gt;입니다. 첫 칸이 21로 정해지면 행 합계 30을 맞추려면 옆 칸은 9입니다. 열 합계 42를 맞추려면 아래는 21이고 마지막은 9입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

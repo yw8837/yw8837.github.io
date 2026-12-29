@@ -1,24 +1,2 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>정리 on 이어드림 노트</title>
-		<link>https://yw8837.github.io/tags/%EC%A0%95%EB%A6%AC/</link>
-		<description>Recent content in 정리 on 이어드림 노트</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://yw8837.github.io/tags/%EC%A0%95%EB%A6%AC/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>긴 메모를 계산할 수 있는 표로 바꾸기</title>
-				<link>https://yw8837.github.io/use/table/</link>
-				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/use/table/</guid>
-				<description>&lt;h2 id=&#34;한-행의-단위-정하기&#34;&gt;한 행의 단위 정하기&lt;/h2&gt;&#xA;&lt;p&gt;행 하나를 품목 한 종류로 정하고 단가와 수량을 다른 열로 둡니다. 모르는 단가를 0으로 적으면 무료였다는 뜻이 되므로 빈칸의 의미도 미리 정하세요.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모를 품목, 수량, 단가원 세 열의 CSV로 바꿔 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;숫자에는 통화 기호와 천 단위 쉼표를 빼고 모르는 단가는 비워 둬.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모: 물 두 병은 병당 900원. 사과 3개는 개당 1200원. 컵 1개는 가격 미확인.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;물은 2×900원, 사과는 3×1200원입니다. 확인한 금액의 합은 5,400원입니다. 컵값이 빠져 있으니 표 아래에는 ‘확인한 금액 소계’라고 적어야 합니다.&lt;/p&gt;</description>
-			</item>
-	</channel>
-</rss>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0"><channel><title>정리 · 이어드림 노트</title><link>https://yw8837.github.io/tags/%EC%A0%95%EB%A6%AC/</link><description>이전 분류에서 읽던 글을 모았습니다.</description><language>ko</language><ns0:link rel="self" type="application/rss+xml" href="https://yw8837.github.io/tags/%EC%A0%95%EB%A6%AC/index.xml" /><item><title>긴 메모를 계산할 수 있는 표로 바꾸기</title><link>https://yw8837.github.io/use/table/</link><guid>https://yw8837.github.io/use/table/</guid><description>물과 사과만 더하면 5,400원입니다. 아직 가격을 모르는 컵 한 개를 표에 어떻게 남길까요?</description></item></channel></rss>

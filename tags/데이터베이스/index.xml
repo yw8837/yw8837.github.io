@@ -10,43 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Tue, 16 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>SQL로 표에서 필요한 행 꺼내기</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/</link>
-				<pubDate>Mon, 08 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/</guid>
-				<description>열을 고르는 SELECT와 행을 거르는 WHERE부터 시작합니다.</description>
-			</item>
-			<item>
-				<title>데이터베이스와 제약 조건</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/</link>
-				<pubDate>Mon, 15 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/</guid>
-				<description>잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.</description>
-			</item>
-			<item>
-				<title>테이블과 제약 조건 만들기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Mon, 15 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>잘못된 참조 한 건을 넣어 표가 어떤 입력을 거부하는지 확인합니다.</description>
-			</item>
-			<item>
-				<title>정규화로 중복 줄이기</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84/</link>
-				<pubDate>Tue, 16 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84/</guid>
-				<description>배송지와 상품명이 매 주문에 반복될 때 어떤 변경이 위험한지 찾습니다.</description>
-			</item>
-			<item>
-				<title>정규화한 표 구현하기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Tue, 16 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>학생 한 명이 두 과목에 등록할 때 어디에 두 번째 행이 생기는지 찾아보세요.</description>
+				<title>인터넷에 주소를 입력한 뒤 일어나는 일</title>
+				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/</link>
+				<pubDate>Tue, 26 May 2026 18:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/</guid>
+				<description>브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.</description>
 			</item>
 	</channel>
 </rss>

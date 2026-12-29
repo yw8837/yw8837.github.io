@@ -1,49 +1,99 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">
-<meta name="description" content="확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다.">
+<meta name="description" content="네 명 중 세 명을 맞힌 두 결과를 나란히 놓고, 어느 사람의 판정이 달라졌는지 읽습니다.">
 <meta property="og:title" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">
-<meta property="og:description" content="확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note22.jpg">
+<meta property="og:description" content="네 명 중 세 명을 맞힌 두 결과를 나란히 놓고, 어느 사람의 판정이 달라졌는지 읽습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note22.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note22.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note22.jpg"><meta name="twitter:title" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트"><meta name="twitter:description" content="확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note22.jpg"><meta name="twitter:image:alt" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트"><meta name="twitter:title" content="로지스틱 회귀로 타이타닉 생존 분류하기 · 이어드림 노트"><meta name="twitter:description" content="네 명 중 세 명을 맞힌 두 결과를 나란히 놓고, 어느 사람의 판정이 달라졌는지 읽습니다.">
+<meta property="article:published_time" content="2026-06-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note22">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step4">머신러닝</a> / 강의</div>
-<h1>로지스틱 회귀로 타이타닉 생존 분류하기</h1><p class="entry">확률을 구하는 일과 그 확률을 보고 분류를 결정하는 일을 나눠 봅니다.</p>
-<div class="tools"><span>약 9분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기 ↗</a></div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-classify">머신러닝</a> / 강의</span><time datetime="2026-06-29"><span class="sr-only">기록일 </span>2026. 6. 29.</time></div>
+<h1>로지스틱 회귀로 타이타닉 생존 분류하기</h1><p class="entry">네 명 중 세 명을 맞힌 두 결과를 나란히 놓고, 어느 사람의 판정이 달라졌는지 읽습니다.</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--왜-로지스틱-회귀인가--선형회귀로-분류하면-안-되는-이유-개념-보강">01 · 왜 로지스틱 회귀인가 · 선형회귀로 분류하면 안 되는 이유 [개념 보강]</a></li>
-        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</a></li>
-        <li><a href="#03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#점수를-0과-1-사이로-옮기기">점수를 0과 1 사이로 옮기기</a></li>
+    <li><a href="#네-사람-중-누가-바뀔까">네 사람 중 누가 바뀔까</a></li>
+    <li><a href="#다음-실습">다음 실습</a></li>
+    <li><a href="#05보다-큰-값을-몇-배라고-설명하려면">0.5보다 큰 값을 몇 배라고 설명하려면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>양성 기준을 0.5에서 0.8로 올리면 양성 예측 수가 늘어날까요?</summary>늘어나지 않습니다. 같은 점수에서 기준을 올리면 통과하는 대상은 같거나 줄어듭니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><p>모델이 한 승객의 생존 확률을 0.43으로 추정했습니다. 결과표에는 0과 1 중 하나만 적을 수 있어요. 어떤 수를 쓰시겠어요?</p>
+<p><a href="https://www.kaggle.com/competitions/titanic/overview">Kaggle 타이타닉 연습 대회</a>에서 1은 생존, 0은 사망을 뜻합니다. 여기서는 숫자 네 개로 판정 규칙부터 시험합니다. 가상 승객에게 붙인 연습용 점수라서 실제 사건의 생존율과는 관계가 없습니다.</p>
+<h2 id="점수를-0과-1-사이로-옮기기">점수를 0과 1 사이로 옮기기</h2>
+<p>나이와 요금에 각각 계수를 곱해 더하고, 상수 한 개를 더한 값을 <code>z</code>라고 할게요. 선형회귀처럼 이 값을 그대로 답으로 쓰면 −2나 3이 나올 수도 있습니다. 확률로 읽기에는 범위를 벗어나죠.</p>
+<p>로지스틱 회귀는 <strong class="compact">시그모이드</strong>라는 함수를 거칩니다. 숫자 세 개를 넣어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">math</span> <span style="color:#ff7b72">import</span> exp
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> z <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">2</span>]:
+</span></span><span style="display:flex;"><span>    p <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">/</span> (<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">+</span> exp(<span style="color:#ff7b72;font-weight:bold">-</span>z))
+</span></span><span style="display:flex;"><span>    print(z, round(p, <span style="color:#a5d6ff">3</span>))
+</span></span></code></pre></div><p>값은 차례로 0.119, 0.5, 0.881입니다. <code>z</code>가 0이면 딱 가운데에 놓이고, 커질수록 1에 다가갑니다. 학습할 때는 정답이 있는 사례들을 보며 계수와 상수를 정합니다.</p>
+<p>0.8이라는 예측을 받으면 생존 쪽에 더 높은 확률을 매겼다고 읽습니다. 이 값이 실제 비율과 잘 맞는지 살피려면 0.8 근처로 예측한 사례를 많이 모아서 정말 열 명 중 여덟 명꼴로 생존했는지 확인해야 합니다.</p>
+<h2 id="네-사람-중-누가-바뀔까">네 사람 중 누가 바뀔까</h2>
+<p>‘이 값 이상이면 1’로 정하는 선을 <strong class="compact">임곗값</strong>이라고 합니다. 세 번째 사람의 점수를 눈여겨보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0.246</span>, <span style="color:#a5d6ff">0.904</span>, <span style="color:#a5d6ff">0.307</span>, <span style="color:#a5d6ff">0.434</span>]
+</span></span><span style="display:flex;"><span>truth <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> cut <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">0.5</span>, <span style="color:#a5d6ff">0.3</span>]:
+</span></span><span style="display:flex;"><span>    guess <span style="color:#ff7b72;font-weight:bold">=</span> [int(p <span style="color:#ff7b72;font-weight:bold">&gt;=</span> cut) <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> scores]
+</span></span><span style="display:flex;"><span>    missed <span style="color:#ff7b72;font-weight:bold">=</span> [i <span style="color:#ff7b72">for</span> i, (a, b) <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(zip(guess, truth), <span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>              <span style="color:#ff7b72">if</span> a <span style="color:#ff7b72;font-weight:bold">!=</span> b]
+</span></span><span style="display:flex;"><span>    print(cut, guess, missed)
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>기준</th>
+					<th>1로 예측한 승객</th>
+					<th>실제로 생존한 사람을 놓친 경우</th>
+					<th>사망한 사람을 생존으로 예측한 경우</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.5</td>
+					<td>2번</td>
+					<td>3번</td>
+					<td>없음</td>
+			</tr>
+			<tr>
+					<td>0.3</td>
+					<td>2번, 3번, 4번</td>
+					<td>없음</td>
+					<td>4번</td>
+			</tr>
+	</tbody>
+</table>
+<p>두 번 모두 넷 중 셋이 맞았습니다. 첫 판정은 한 사람을 놓쳤고, 두 번째 판정은 한 사람을 잘못 포함했습니다. <strong class="compact">정확도</strong>만 보면 이 차이가 사라집니다. 실제 값과 예측값을 두 축으로 놓고 네 칸에 건수를 세면 <strong class="compact">혼동행렬</strong>이 됩니다.</p>
+<p>기준을 정할 때는 어느 실수의 비용이 더 큰지 먼저 따져 보세요. 기준을 고른 표와 최종 성능을 재는 표도 나눠 둡니다.</p>
+<details><summary>양성 기준을 0.5에서 0.8로 올리면 양성 예측 수가 늘어날까요?</summary>늘어나지 않습니다. 같은 점수에서 기준을 올리면 통과하는 대상은 같거나 줄어듭니다.</details>
+
+<h2 id="다음-실습">다음 실습</h2>
+<p>점수 네 개가 나온 과정을 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">타이타닉 생존 분류 코드 따라가기</a>에서 재현합니다. <a href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression">scikit-learn의 로지스틱 회귀 설명</a>에서는 같은 식에 계수가 어떻게 들어가는지도 볼 수 있습니다.</p>
+<h2 id="05보다-큰-값을-몇-배라고-설명하려면">0.5보다 큰 값을 몇 배라고 설명하려면</h2>
+<p>예측 확률을 그대로 두 배로 읽을 수 있는지, 모델의 계수를 보고 말하는지 확인합니다. <a href="/lab/odds/">신청자가 세 명에서 여섯 명으로 늘어난 예</a>에서 확률, 오즈, 오즈비를 같은 표로 계산합니다. 타이타닉(Titanic) 기록에서도 어느 값을 1로 정했는지에 따라 해석이 뒤집힙니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>점수가 기준 이상인 사람을 양성으로 표시합니다. 기준과 정확히 같은 점수는 어떻게 될까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0.20</span>, <span style="color:#a5d6ff">0.50</span>, <span style="color:#a5d6ff">0.80</span>, <span style="color:#a5d6ff">0.95</span>]
@@ -52,406 +102,26 @@
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">3
 2</code></pre><p>비교 기호가 크거나 같음이므로 0.50과 0.80은 각각 자기 기준을 통과합니다. 기준을 높이면 양성으로 고른 수는 같거나 줄어듭니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　기호를 &gt;로 바꾼 뒤 두 숫자가 각각 얼마만큼 줄었는지 세어 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　기호를 &gt;로 바꾼 뒤 두 숫자가 각각 얼마만큼 줄었는지 세어 보세요.</p>
+  <p><a href="/yd/review.html#note22">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>수업에서 다룬 타이타닉 사례를 학습용으로 재구성했습니다. 결측값 처리는 학습 데이터에서만 기준을 구하도록 고쳤습니다. 모델 성능 수치는 실행 환경과 분할에 따라 달라집니다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>앞에서는 평균과 상관계수로 데이터를 요약했습니다. 이번에는 승객 정보를 바탕으로 생존할 확률을 구하고 기준선을 정해 두 집단으로 나눕니다. 직접 혼동행렬을 그려 보면 정확도만 봤을 때 놓치는 사례가 보입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[ 오늘의 흐름 ]
-</span></span><span style="display:flex;"><span>01. 왜 로지스틱 회귀인가 — 선형회귀로 분류하면 안 되는 이유
-</span></span><span style="display:flex;"><span>02. 시그모이드 — 직선을 0~1 확률로 눌러 담기
-</span></span><span style="display:flex;"><span>03. 오즈 · 오즈비 · 의사결정경계 — 계수를 &#34;몇 배&#34;로 읽는 법
-</span></span><span style="display:flex;"><span>04. 실습 준비 — titanic 6특성 → survived, NumPy 80:20 분할
-</span></span><span style="display:flex;"><span>05. 모델 적합 &amp; 계수 해석 4지표 — 계수·표준오차·p-value·오즈비
-</span></span><span style="display:flex;"><span>06. 모델 평가 — 정확도만으론 왜 부족한가 → 혼동행렬·정밀도·재현율·F1
-</span></span><span style="display:flex;"><span>07. 특성 중요도 — 계수 절댓값으로 &#34;무엇이 생존을 갈랐나&#34;
-</span></span></code></pre></div><blockquote>
-<p><strong>데이터셋.</strong> titanic <code>train.csv</code> · 승객 한 명이 한 행이다. 오늘 쓰는 특성 6개: <code>pclass</code>(객실 등급 1·2·3), <code>sex</code>(성별), <code>age</code>(나이), <code>sibsp</code>(동승한 형제·배우자 수), <code>parch</code>(동승한 부모·자녀 수), <code>fare</code>(요금). 목표(맞힐 값): <code>survived</code>(1=생존, 0=사망).</p>
-</blockquote>
-<hr>
-<h3 id="01--왜-로지스틱-회귀인가--선형회귀로-분류하면-안-되는-이유-개념-보강">01 · 왜 로지스틱 회귀인가 · 선형회귀로 분류하면 안 되는 이유 [개념 보강]</h3>
-<p>우리가 맞히려는 값 <code>survived</code>는 <strong>0 아니면 1</strong> · 중간이 없는 <strong>이진(binary) 값</strong>이다. 이런 걸 예측하는 걸 <strong>이진 분류(binary classification)</strong> 라고 한다. 그런데 지난 시간에 배운 <strong>선형회귀</strong>(직선 <code>y = β₀ + β₁x</code>)를 그대로 쓰면 문제가 생긴다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>문제</th>
-					<th>선형회귀를 분류에 쓰면</th>
-					<th>왜 곤란한가</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>범위</strong></td>
-					<td>예측값이 −∞ ~ +∞로 튄다</td>
-					<td>&ldquo;생존 확률 1.7&rdquo; 또는 &ldquo;−0.3&rdquo; 같은 <strong>말이 안 되는 값</strong>이 나온다</td>
-			</tr>
-			<tr>
-					<td><strong>해석</strong></td>
-					<td>출력이 &ldquo;확률&quot;이 아니다</td>
-					<td>0–1 사이 확률로 읽고 싶은데 그게 보장 안 된다</td>
-			</tr>
-			<tr>
-					<td><strong>극단값 취약</strong></td>
-					<td>멀리 있는 점 하나에 직선이 휘청</td>
-					<td>경계가 엉뚱하게 밀린다</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>로지스틱 회귀의 아이디어:</strong> 선형결합 <code>z = β₀ + β₁x₁ + … + βₖxₖ</code>까지는 똑같이 만들되, 그 결과를 <strong>시그모이드 함수에 통과시켜 0–1 사이 확률로 &ldquo;눌러 담는다&rdquo;.</strong> 그러면 출력이 항상 0–1이라 <strong>&ldquo;양성(생존)일 확률&rdquo;</strong> 로 자연스럽게 읽힌다.</p>
-<blockquote>
-<p><strong>한 줄 직관.</strong> 선형회귀는 &ldquo;값을 예측&quot;하고, 로지스틱 회귀는 <strong>&ldquo;확률을 예측&rdquo;</strong> 한다. 키·집값처럼 연속된 숫자를 맞힐 땐 선형회귀, <strong>생존/사망·합격/불합격처럼 둘 중 하나</strong>를 맞힐 땐 로지스틱 회귀다.</p>
-</blockquote>
-<hr>
-<h3 id="02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</h3>
-<p>로지스틱 회귀의 심장은 <strong>시그모이드(sigmoid) 함수</strong>다. 어떤 실수 <code>z</code>가 들어와도 <strong>0–1 사이 값</strong>으로 바꿔준다.</p>
-
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z) = \frac{1}{1 + e^{-z}}</annotation></semantics></math></span>
-<ul>
-<li><code>z</code>가 아주 크면(+방향) → σ(z)는 <strong>1에 가까움</strong>(생존 확률 높음)</li>
-<li><code>z</code>가 아주 작으면(−방향) → σ(z)는 <strong>0에 가까움</strong>(생존 확률 낮음)</li>
-<li><code>z = 0</code>이면 → σ(z) = <strong>0.5</strong>(반반)</li>
-</ul>
-<p>이걸 로지스틱 회귀 식으로 쓰면, &ldquo;특성 x가 주어졌을 때 생존(y=1)일 확률&quot;은 다음과 같다.</p>
-
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(y=1 \mid x) = \sigma(\beta_0 + \beta_1 x_1 + \cdots + \beta_k x_k)</annotation></semantics></math></span>
-<table>
-	<thead>
-			<tr>
-					<th>이름</th>
-					<th>식</th>
-					<th>하는 일</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>선형결합</strong> 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>
-</td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><mo>∑</mo><msub><mi>β</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\beta_0 + \sum \beta_i x_i</annotation></semantics></math></span>
-</td>
-					<td>특성들을 가중합 (선형회귀와 동일한 부분)</td>
-			</tr>
-			<tr>
-					<td><strong>시그모이드</strong> 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma(z)</annotation></semantics></math></span>
-</td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(1+e^{-z})</annotation></semantics></math></span>
-</td>
-					<td>그 값을 <strong>0–1 확률로 변환</strong></td>
-			</tr>
-			<tr>
-					<td><strong>분류 규칙</strong></td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0.5</mn><mo>⇒</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma(z) \ge 0.5 \Rightarrow 1</annotation></semantics></math></span>
-</td>
-					<td>확률이 절반 넘으면 생존으로 판정</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>&ldquo;S자 곡선&quot;이라 시그모이드다.</strong> 그래프를 그리면 완만한 S자 모양이다. 가운데(z=0 근처)에서는 z가 조금만 바뀌어도 확률이 크게 출렁이고, 양 끝(아주 크거나 작은 z)에서는 z가 많이 바뀌어도 확률이 0이나 1에 붙어 거의 안 움직인다. 이 &ldquo;눌러 담기&rdquo; 덕분에 출력이 절대 0–1을 벗어나지 않는다.</p>
-</blockquote>
-<hr>
-<h3 id="03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</h3>
-<p>로지스틱 회귀에서 가장 헷갈리는 부분이 <strong>&ldquo;계수 βᵢ를 어떻게 읽느냐&rdquo;</strong> 다. 선형회귀는 &ldquo;x가 1 늘면 y가 βᵢ만큼 는다&quot;로 끝나지만, 로지스틱은 시그모이드를 거치기 때문에 그렇게 단순하지 않다. 여기서 <strong>오즈(odds)</strong> 라는 개념이 등장한다.</p>
-<p><strong>오즈(odds)</strong> = 사건이 <strong>일어날 확률 ÷ 안 일어날 확률</strong>.</p>
-
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>odds</mtext><mo>=</mo><mfrac><mi>P</mi><mrow><mn>1</mn><mo>−</mo><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{odds} = \frac{P}{1 - P}</annotation></semantics></math></span>
-<ul>
-<li>생존 확률 P=0.5면 오즈 = 0.5/0.5 = <strong>1</strong> (반반, &ldquo;1대1&rdquo;)</li>
-<li>생존 확률 P=0.8면 오즈 = 0.8/0.2 = <strong>4</strong> (&ldquo;살 가능성이 죽을 가능성의 4배&rdquo;)</li>
-<li>생존 확률 P=0.2면 오즈 = 0.2/0.8 = <strong>0.25</strong></li>
-</ul>
-<p><strong>오즈비(odds ratio)</strong> = 특성이 1단위 늘 때 <strong>오즈가 몇 배가 되는가</strong>. 로지스틱 회귀에서는 계수 βᵢ에 지수를 씌운 값 <strong>exp(βᵢ)</strong> 가 정확히 오즈비다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>계수 βᵢ</th>
-					<th>오즈비 exp(βᵢ)</th>
-					<th>뜻</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>βᵢ &gt; 0</strong></td>
-					<td><strong>&gt; 1</strong></td>
-					<td>그 특성이 늘면 생존 오즈 <strong>증가</strong> (생존에 유리)</td>
-			</tr>
-			<tr>
-					<td><strong>βᵢ = 0</strong></td>
-					<td><strong>= 1</strong></td>
-					<td>오즈 변화 없음 (영향 없음)</td>
-			</tr>
-			<tr>
-					<td><strong>βᵢ &lt; 0</strong></td>
-					<td><strong>&lt; 1</strong></td>
-					<td>그 특성이 늘면 생존 오즈 <strong>감소</strong> (생존에 불리)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>왜 &ldquo;오즈비&quot;로 말하나.</strong> 계수 β 자체는 &ldquo;로그 오즈(log-odds)의 변화량&quot;이라 직관이 안 온다. 하지만 exp를 씌운 오즈비는 <strong>&ldquo;몇 배&rdquo;</strong> 라는 일상 언어로 읽힌다. 예를 들어 어떤 특성의 오즈비가 2.5라면 &ldquo;그 특성이 1 늘 때마다 생존 오즈가 2.5배가 된다&quot;고 말할 수 있다. 오늘 실습 코드에도 <code>np.exp(result.params)  # exp(계수) = 오즈비</code> 한 줄이 정확히 이걸 계산한다.</p>
-</blockquote>
-<h4 id="의사결정경계decision-boundary">의사결정경계(decision boundary)</h4>
-<p>모델은 확률을 출력합니다. 그 값을 기준으로 두 집단을 나눌 때 경계가 생깁니다. 보통 <strong>확률 0.5</strong>를 임계값(threshold)으로 삼는다.</p>
-<ul>
-<li>예측 확률 <strong>≥ 0.5</strong> → <strong>1(생존)</strong> 로 판정</li>
-<li>예측 확률 <strong>&lt; 0.5</strong> → <strong>0(사망)</strong> 으로 판정</li>
-</ul>
-<p>확률 0.5는 시그모이드에서 <code>z = 0</code>인 지점이므로, <code>β₀ + Σβᵢxᵢ = 0</code>이 되는 특성들의 경계면이 곧 의사결정경계다.</p>
-<blockquote>
-<p>실제 양성을 놓치는 비용이 크다면 기준을 0.5보다 낮춰 검증해 보세요. 0.3으로 낮춰도 모든 양성을 찾는다는 보장은 없습니다.</p>
-</blockquote>
-<hr>
-<p>오늘은 sklearn의 <code>train_test_split</code>을 <strong>쓰지 않고 NumPy로</strong> 나눈다. <code>np.random.seed(42)</code>로 재현성을 잡고(누가 돌려도 같은 결과) → 인덱스를 섞은 뒤 → 앞 80%는 학습, 뒤 20%는 검증으로 자른다. 이어서 특성 6개와 목표 <code>survived</code>를 분리한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 재현성을 위한 난수 시드</span>
-</span></span><span style="display:flex;"><span>np<span style="color:#ff7b72;font-weight:bold">.</span>random<span style="color:#ff7b72;font-weight:bold">.</span>seed(<span style="color:#a5d6ff">42</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 셔플된 인덱스 배열 생성</span>
-</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> len(df_model)
-</span></span><span style="display:flex;"><span>indices <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(n)
-</span></span><span style="display:flex;"><span>np<span style="color:#ff7b72;font-weight:bold">.</span>random<span style="color:#ff7b72;font-weight:bold">.</span>shuffle(indices)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 학습 80%, 검증 20%</span>
-</span></span><span style="display:flex;"><span>train_size <span style="color:#ff7b72;font-weight:bold">=</span> int(<span style="color:#a5d6ff">0.8</span> <span style="color:#ff7b72;font-weight:bold">*</span> n)
-</span></span><span style="display:flex;"><span>train_idx <span style="color:#ff7b72;font-weight:bold">=</span> indices[:train_size]
-</span></span><span style="display:flex;"><span>test_idx <span style="color:#ff7b72;font-weight:bold">=</span> indices[train_size:]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 특성(X)과 목표(y) 분리</span>
-</span></span><span style="display:flex;"><span>feature_cols <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;pclass&#39;</span>, <span style="color:#a5d6ff">&#39;sex&#39;</span>, <span style="color:#a5d6ff">&#39;age&#39;</span>, <span style="color:#a5d6ff">&#39;sibsp&#39;</span>, <span style="color:#a5d6ff">&#39;parch&#39;</span>, <span style="color:#a5d6ff">&#39;fare&#39;</span>]
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 검증 자료의 분포가 학습에 섞이지 않도록 학습 자료만 사용한다.</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> column <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#39;age&#39;</span>, <span style="color:#a5d6ff">&#39;fare&#39;</span>]:
-</span></span><span style="display:flex;"><span>    median <span style="color:#ff7b72;font-weight:bold">=</span> train_df[column]<span style="color:#ff7b72;font-weight:bold">.</span>median()
-</span></span><span style="display:flex;"><span>    train_df[column] <span style="color:#ff7b72;font-weight:bold">=</span> train_df[column]<span style="color:#ff7b72;font-weight:bold">.</span>fillna(median)
-</span></span><span style="display:flex;"><span>    test_df[column] <span style="color:#ff7b72;font-weight:bold">=</span> test_df[column]<span style="color:#ff7b72;font-weight:bold">.</span>fillna(median)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>X_train <span style="color:#ff7b72;font-weight:bold">=</span> train_df[feature_cols]<span style="color:#ff7b72;font-weight:bold">.</span>values
-</span></span><span style="display:flex;"><span>y_train <span style="color:#ff7b72;font-weight:bold">=</span> train_df[<span style="color:#a5d6ff">&#39;survived&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>values
-</span></span></code></pre></div><ul>
-<li><code>seed(42)</code> · 난수를 고정해 <strong>매번 같은 분할</strong>이 나오게 한다(실험 재현성).</li>
-<li><code>shuffle(indices)</code> · 순서대로 자르면 데이터가 특정 패턴으로 쏠릴 수 있어, <strong>먼저 섞고</strong> 자른다.</li>
-<li><code>feature_cols</code> · 6개 특성을 골라 <code>.values</code>로 NumPy 배열화한다.</li>
-</ul>
-<hr>
-<p>데이터가 준비되면 <strong>statsmodels</strong>로 로지스틱 회귀를 적합(fit)해 계수를 뽑는다. 적합 결과 객체 <code>result</code>에서 특성별로 <strong>네 가지 지표</strong>를 한 표로 모아 해석한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 4단계: 계수 해석</span>
-</span></span><span style="display:flex;"><span>feature_names <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;const (intercept)&#39;</span>] <span style="color:#ff7b72;font-weight:bold">+</span> feature_cols
-</span></span><span style="display:flex;"><span>coef_df <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;Feature&#39;</span>: feature_names,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;Coefficient&#39;</span>: result<span style="color:#ff7b72;font-weight:bold">.</span>params,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;Std Error&#39;</span>: result<span style="color:#ff7b72;font-weight:bold">.</span>bse,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;p-value&#39;</span>: result<span style="color:#ff7b72;font-weight:bold">.</span>pvalues,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;Odds Ratio&#39;</span>: np<span style="color:#ff7b72;font-weight:bold">.</span>exp(result<span style="color:#ff7b72;font-weight:bold">.</span>params)   <span style="color:#8b949e;font-style:italic"># exp(계수) = 오즈비</span>
-</span></span><span style="display:flex;"><span>})
-</span></span></code></pre></div><p>네 지표가 각각 무엇을 말하는지 정리하면(정의는 표준 개념 보강):</p>
-<table>
-	<thead>
-			<tr>
-					<th>지표</th>
-					<th>코드</th>
-					<th>무엇을 말하나</th>
-					<th>어떻게 읽나</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>계수(Coefficient) β</strong></td>
-					<td><code>result.params</code></td>
-					<td>특성이 생존에 주는 방향·크기</td>
-					<td>다른 특성을 고정했을 때 +면 추정 확률이 높아지고 −면 낮아짐</td>
-			</tr>
-			<tr>
-					<td><strong>표준오차(Std Error)</strong></td>
-					<td><code>result.bse</code></td>
-					<td>계수 추정의 <strong>불확실성</strong></td>
-					<td>작을수록 추정이 안정적</td>
-			</tr>
-			<tr>
-					<td><strong>p-value</strong></td>
-					<td><code>result.pvalues</code></td>
-					<td>계수가 0이라는 가정 아래 관측한 것만큼 또는 더 극단적인 검정통계량을 얻을 확률</td>
-					<td>보통 <strong>&lt; 0.05</strong>면 통계적으로 유의</td>
-			</tr>
-			<tr>
-					<td><strong>오즈비(Odds Ratio)</strong></td>
-					<td><code>np.exp(result.params)</code></td>
-					<td>특성 1↑ 시 오즈 <strong>배수</strong></td>
-					<td><strong>&gt;1 생존 오즈↑ / &lt;1 오즈↓</strong> (§03)</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>- Coefficient &gt; 0: 생존 확률에 양(+)의 효과
-</span></span><span style="display:flex;"><span>- Coefficient &lt; 0: 생존 확률에 음(-)의 효과
-</span></span><span style="display:flex;"><span>- Odds Ratio &gt; 1: 생존 오즈 증가
-</span></span><span style="display:flex;"><span>- Odds Ratio &lt; 1: 생존 오즈 감소
-</span></span></code></pre></div><blockquote>
-<p>계수의 방향과 크기는 변수의 단위와 함께 읽으세요. p값이 작아도 실제 효과가 크다는 보장은 없습니다. 추정의 불확실성은 표준오차와 신뢰구간을 함께 보며 판단합니다.</p>
-</blockquote>
-<hr>
-<p>모델을 만들었으면 <strong>&ldquo;얼마나 잘 맞히나&rdquo;</strong> 를 재야 한다. 가장 먼저 떠오르는 건 <strong>정확도(accuracy)</strong> · 전체 중 맞힌 비율이다. 오늘은 이것도 sklearn 없이 NumPy로 직접 잰다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># NumPy로 정확도 직접 계산</span>
-</span></span><span style="display:flex;"><span>accuracy <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>mean(y_pred <span style="color:#ff7b72;font-weight:bold">==</span> y_test)
-</span></span></code></pre></div><p><code>y_pred == y_test</code>는 &ldquo;맞혔으면 True(1), 틀렸으면 False(0)&ldquo;인 배열이고, 그 평균이 곧 맞힌 비율이다.</p>
-<h4 id="왜-정확도만으론-부족한가">왜 정확도만으론 부족한가</h4>
-<p>정확도는 함정이 있다. <strong>데이터가 한쪽으로 치우쳐 있으면(불균형)</strong> 정확도가 높아도 쓸모없을 수 있다.</p>
-<blockquote>
-<p><strong>극단적 예 · &ldquo;무조건 사망&quot;이라 찍어도 정확도 62%.</strong> titanic에서 사망자가 62%, 생존자가 38%라고 하자. 모델이 아무것도 안 배우고 <strong>모두 &ldquo;사망(0)&ldquo;으로만 찍어도</strong> 정확도는 62%가 나온다. 숫자만 보면 그럴듯하지만, 이 모델은 <strong>생존자를 단 한 명도 못 맞힌다.</strong> 그래서 정확도 하나로는 &ldquo;생존자를 얼마나 잘 찾았나&quot;를 알 수 없다. 이때 필요한 게 <strong>혼동행렬</strong>이다.</p>
-</blockquote>
-<h4 id="혼동행렬confusion-matrix">혼동행렬(Confusion Matrix)</h4>
-<p>예측과 실제를 2×2로 교차해 <strong>네 칸</strong>으로 나눈다. 오늘은 이것도 NumPy 불리언 마스크로 직접 센다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>TP <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum((y_pred <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (y_test <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1</span>))   <span style="color:#8b949e;font-style:italic"># 생존을 생존으로 맞힘</span>
-</span></span><span style="display:flex;"><span>TN <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum((y_pred <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (y_test <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>))   <span style="color:#8b949e;font-style:italic"># 사망을 사망으로 맞힘</span>
-</span></span><span style="display:flex;"><span>FP <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum((y_pred <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (y_test <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>))   <span style="color:#8b949e;font-style:italic"># 사망을 생존으로 잘못 예측</span>
-</span></span><span style="display:flex;"><span>FN <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum((y_pred <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (y_test <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1</span>))   <span style="color:#8b949e;font-style:italic"># 생존을 사망으로 놓침</span>
-</span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th>약자</th>
-					<th>이름</th>
-					<th>실제</th>
-					<th>예측</th>
-					<th>뜻</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>TP</strong></td>
-					<td>True Positive</td>
-					<td>1(생존)</td>
-					<td>1</td>
-					<td>생존자를 <strong>제대로 맞힘</strong></td>
-			</tr>
-			<tr>
-					<td><strong>TN</strong></td>
-					<td>True Negative</td>
-					<td>0(사망)</td>
-					<td>0</td>
-					<td>사망자를 <strong>제대로 맞힘</strong></td>
-			</tr>
-			<tr>
-					<td><strong>FP</strong></td>
-					<td>False Positive</td>
-					<td>0(사망)</td>
-					<td>1</td>
-					<td>사망자를 생존이라 <strong>잘못 판정</strong>(거짓 경보)</td>
-			</tr>
-			<tr>
-					<td><strong>FN</strong></td>
-					<td>False Negative</td>
-					<td>1(생존)</td>
-					<td>0</td>
-					<td>생존자를 사망이라 <strong>놓침</strong>(가장 뼈아픈 실수)</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="정밀도--재현율--f1">정밀도 · 재현율 · F1</h4>
-<p>혼동행렬 네 칸으로 세 지표를 손계산한다(공식은 표준 보강).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>precision <span style="color:#ff7b72;font-weight:bold">=</span> TP <span style="color:#ff7b72;font-weight:bold">/</span> (TP <span style="color:#ff7b72;font-weight:bold">+</span> FP)          <span style="color:#8b949e;font-style:italic"># 정밀도</span>
-</span></span><span style="display:flex;"><span>recall    <span style="color:#ff7b72;font-weight:bold">=</span> TP <span style="color:#ff7b72;font-weight:bold">/</span> (TP <span style="color:#ff7b72;font-weight:bold">+</span> FN)          <span style="color:#8b949e;font-style:italic"># 재현율</span>
-</span></span><span style="display:flex;"><span>f1        <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">*</span> precision <span style="color:#ff7b72;font-weight:bold">*</span> recall <span style="color:#ff7b72;font-weight:bold">/</span> (precision <span style="color:#ff7b72;font-weight:bold">+</span> recall)   <span style="color:#8b949e;font-style:italic"># F1</span>
-</span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th>지표</th>
-					<th>공식</th>
-					<th>질문</th>
-					<th>언제 중요한가</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>정밀도</strong>(Precision)</td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TP}{TP+FP}</annotation></semantics></math></span>
-</td>
-					<td>&ldquo;생존이라 <strong>예측한 것 중</strong> 진짜 생존은?&rdquo;</td>
-					<td>잘못된 양성(FP)의 비용이 클 때 (스팸 오분류 등)</td>
-			</tr>
-			<tr>
-					<td><strong>재현율</strong>(Recall)</td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TP}{TP+FN}</annotation></semantics></math></span>
-</td>
-					<td>&ldquo;<strong>실제 생존자 중</strong> 찾아낸 비율은?&rdquo;</td>
-					<td>놓치면 안 될 때 (암 진단·생존자 구조 등)</td>
-			</tr>
-			<tr>
-					<td><strong>F1-Score</strong></td>
-					<td>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mo>⋅</mo><mi>P</mi><mo>⋅</mo><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{2 \cdot P \cdot R}{P + R}</annotation></semantics></math></span>
-</td>
-					<td>정밀도와 재현율의 <strong>조화평균</strong></td>
-					<td>둘의 균형을 하나로 요약할 때</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>기준을 낮추면 양성으로 고르는 건수가 늘거나 그대로입니다. 실제 양성 중 찾아낸 비율인 재현율은 줄지 않습니다. 정밀도는 새로 포함된 사례 중 정답이 얼마나 많은지에 따라 오르거나 내릴 수 있습니다. <a href="/lab/threshold/">직접 기준선 바꾸기</a></p>
-</blockquote>
-<hr>
-<p>마지막으로 <strong>&ldquo;어떤 특성이 생존에 가장 큰 영향을 줬나&rdquo;</strong> 를 본다. 로지스틱 회귀에서는 <strong>계수의 절댓값</strong>이 클수록 영향이 크다고 본다(부호는 방향, 크기는 세기). 절편(const)은 특성이 아니라 기준값이므로 제외한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 계수 크기 기반 특성 중요도 (절편 제외)</span>
-</span></span><span style="display:flex;"><span>coef_vals <span style="color:#ff7b72;font-weight:bold">=</span> result<span style="color:#ff7b72;font-weight:bold">.</span>params[<span style="color:#a5d6ff">1</span>:]                       <span style="color:#8b949e;font-style:italic"># 절편 제외</span>
-</span></span><span style="display:flex;"><span>sorted_idx <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>argsort(np<span style="color:#ff7b72;font-weight:bold">.</span>abs(coef_vals))[::<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]     <span style="color:#8b949e;font-style:italic"># 절댓값 큰 순 정렬</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>colors <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;steelblue&#39;</span> <span style="color:#ff7b72">if</span> c <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span> <span style="color:#ff7b72">else</span> <span style="color:#a5d6ff">&#39;salmon&#39;</span> <span style="color:#ff7b72">for</span> c <span style="color:#ff7b72;font-weight:bold">in</span> coef_vals[sorted_idx]]
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>barh(
-</span></span><span style="display:flex;"><span>    [feature_labels[i] <span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> sorted_idx],
-</span></span><span style="display:flex;"><span>    coef_vals[sorted_idx],
-</span></span><span style="display:flex;"><span>    color<span style="color:#ff7b72;font-weight:bold">=</span>colors
-</span></span><span style="display:flex;"><span>)   <span style="color:#8b949e;font-style:italic"># 양의 계수=파랑(생존↑), 음의 계수=빨강(생존↓)</span>
-</span></span></code></pre></div><ul>
-<li><code>np.abs(coef_vals)</code> · 방향과 무관하게 <strong>영향의 세기</strong>만 보려고 절댓값을 취한다.</li>
-<li><code>argsort(...)[::-1]</code> · 절댓값 <strong>큰 것부터</strong> 위에서 아래로 정렬.</li>
-<li><strong>색 구분</strong> · 계수가 +면 파랑(생존에 유리), −면 빨강(생존에 불리)으로 방향을 한눈에.</li>
-</ul>
-<blockquote>
-<p><strong>주의 · 계수 절댓값을 그대로 중요도로 쓸 땐 스케일에 주의.</strong> <code>fare</code>(수십–수백)와 <code>sibsp</code>(0–8)처럼 <strong>특성마다 단위 크기가 다르면</strong>, 표준화하지 않은 계수는 단위에 휘둘려 크기 비교가 왜곡될 수 있다. 정확히 비교하려면 특성을 표준화(평균 0·표준편차 1)한 뒤 계수를 봐야 한다. 오늘 코드는 표준화 여부를 명시하지 않았으니, 이 그래프는 &ldquo;방향(부호·색)&ldquo;을 읽는 용도로는 안전하지만 &ldquo;크기 순위&quot;는 참고만 하는 게 좋다. <em>(이 주의는 표준 개념 보강이며 노션에 없던 내용이다.)</em></p>
-</blockquote>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li><strong>로지스틱 회귀 / 시그모이드 · 표준 개념:</strong> 선형결합을 시그모이드로 0–1 확률에 사상하는 이진 분류 모델. §01–02 이론의 근거.</li>
-<li><strong>오즈비(odds ratio) = exp(β):</strong> 계수의 지수가 오즈비라는 로지스틱 회귀의 핵심 해석 규칙. §03의 근거이며, 노션 코드 <code>np.exp(result.params)</code>가 이를 계산한다.</li>
-<li><strong><a href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.Logit.html">statsmodels · Logit</a>:</strong> §05 계수·표준오차·p-value·오즈비를 뽑는 <code>result</code> 객체의 출처.</li>
-<li><strong>혼동행렬·정밀도·재현율·F1 · 표준 정의:</strong> §06 평가지표 공식(정밀도 TP/(TP+FP), 재현율 TP/(TP+FN), F1 조화평균)의 근거.</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>같은 모델도 기준선을 옮기면 놓치는 승객 수가 달라집니다. 어떤 실수를 더 줄여야 하는지 정한 뒤 기준을 비교하세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">가상 승객 500명으로 실행하는 분류 실습</a></li>
-<li><a href="/lab/threshold/">기준선을 움직이며 정밀도와 재현율 비교하기</a></li>
-</ul>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>검정 방법을 고르고 결과 읽기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>타이타닉 생존 분류 코드 따라가기</strong></a></div>
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/pca/">← 이전 글<strong>PCA로 두 열을 한 축에 비춰 보기</strong></a><a href="/lab/odds/">다음 글 →<strong>신청 확률은 두 배인데 오즈는 왜 3.5배일까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--왜-로지스틱-회귀인가--선형회귀로-분류하면-안-되는-이유-개념-보강">01 · 왜 로지스틱 회귀인가 · 선형회귀로 분류하면 안 되는 이유 [개념 보강]</a></li>
-        <li><a href="#02--시그모이드--직선을-01-확률로-눌러-담기-개념-보강">02 · 시그모이드 · 직선을 0–1 확률로 눌러 담기 [개념 보강]</a></li>
-        <li><a href="#03--오즈--오즈비--의사결정경계--계수를-몇-배로-읽는-법-개념-보강">03 · 오즈 · 오즈비 · 의사결정경계 · 계수를 &ldquo;몇 배&quot;로 읽는 법 [개념 보강]</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#점수를-0과-1-사이로-옮기기">점수를 0과 1 사이로 옮기기</a></li>
+    <li><a href="#네-사람-중-누가-바뀔까">네 사람 중 누가 바뀔까</a></li>
+    <li><a href="#다음-실습">다음 실습</a></li>
+    <li><a href="#05보다-큰-값을-몇-배라고-설명하려면">0.5보다 큰 값을 몇 배라고 설명하려면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

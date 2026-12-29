@@ -6,70 +6,68 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/relu/">
 <meta property="og:description" content="두 번 곱하면 더 복잡해질 것 같지만 곱셈과 덧셈만으로는 한 줄로 합쳐집니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/relu.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/relu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="신경망에 비선형 함수가 필요한 이유 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/relu.jpg"><meta name="twitter:title" content="신경망에 비선형 함수가 필요한 이유 · 이어드림 노트"><meta name="twitter:description" content="두 번 곱하면 더 복잡해질 것 같지만 곱셈과 덧셈만으로는 한 줄로 합쳐집니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/relu.jpg"><meta name="twitter:image:alt" content="신경망에 비선형 함수가 필요한 이유 · 이어드림 노트"><meta name="twitter:title" content="신경망에 비선형 함수가 필요한 이유 · 이어드림 노트"><meta name="twitter:description" content="두 번 곱하면 더 복잡해질 것 같지만 곱셈과 덧셈만으로는 한 줄로 합쳐집니다.">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="relu">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step5">딥러닝</a> / 심화</div>
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-network">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>신경망에 비선형 함수가 필요한 이유</h1><p class="entry">두 번 곱하면 더 복잡해질 것 같지만 곱셈과 덧셈만으로는 한 줄로 합쳐집니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기 ↗</a></div>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#중간에-꺾이는-지점-만들기">중간에 꺾이는 지점 만들기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#음수에서만-두-결과가-달라지는-이유">음수에서만 두 결과가 달라지는 이유</a></li>
   </ul>
 </nav></details>
+
 <div class="prose"><h2 id="중간에-꺾이는-지점-만들기">중간에 꺾이는 지점 만들기</h2>
 <p>첫 층이 2x+1, 둘째 층이 입력의 3배라면 전체는 6x+3입니다. 중간에 음수를 0으로 바꾸는 ReLU를 넣으면 음수 영역에서 결과가 달라집니다.</p>
 <p>은닉층은 출력 전에 특징을 새로 조합하는 층입니다. 아래 예에서 같은 가중치를 두고 가운데 활성화 함수만 바꿔 어떤 입력이 사라지는지 확인하세요.</p>
-<h2 id="직접-계산하기">직접 계산하기</h2>
-<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<h2 id="음수에서만-두-결과가-달라지는-이유">음수에서만 두 결과가 달라지는 이유</h2>
+<p>첫 열은 입력입니다. 둘째 열은 중간 계산값을 그대로 세 배 하고, 셋째 열은 중간 계산값과 0 중 큰 쪽을 세 배 합니다. 입력 −2를 먼저 넣어 비교해 보세요.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> x <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">0</span>,<span style="color:#a5d6ff">2</span>]:
 </span></span><span style="display:flex;"><span>    h <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span><span style="color:#ff7b72;font-weight:bold">*</span>x<span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>    print(x, <span style="color:#a5d6ff">3</span><span style="color:#ff7b72;font-weight:bold">*</span>h, <span style="color:#a5d6ff">3</span><span style="color:#ff7b72;font-weight:bold">*</span>max(<span style="color:#a5d6ff">0</span>,h))
-</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+</span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-2 -9 0
 </span></span><span style="display:flex;"><span>0 3 3
 </span></span><span style="display:flex;"><span>2 15 15
 </span></span></code></pre></div><p>첫 입력에서만 두 결과가 갈립니다. 모든 입력이 음수인 상태에 머무는 유닛은 기울기가 0이어서 학습이 어려울 수 있습니다.</p>
-<h2 id="스스로-확인하기">스스로 확인하기</h2>
-<p>ReLU를 쌓으면 무엇이 달라지나요?</p>
-<details><summary>풀이 보기</summary>여러 개의 꺾이는 지점을 만들 수 있습니다. 층을 늘렸다고 검증 성능이 자동으로 좋아지는 것은 아닙니다.</details>
+<details><summary>ReLU를 쌓으면 무엇이 달라지나요?</summary>여러 개의 꺾이는 지점을 만들 수 있습니다. 층을 늘렸다고 검증 성능이 자동으로 좋아지는 것은 아닙니다.</details>
 
-<h2 id="참고자료">참고자료</h2>
-<p><a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch 학습 루프</a></p>
-<h2 id="연관-노트">연관 노트</h2>
-<ul>
-<li><a href="/lab/batch/">TensorFlow 학습 로그의 epoch와 batch 읽기</a></li>
-<li><a href="/#step5">딥러닝 학습 순서</a></li>
-</ul>
+<hr>
+<p><a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch 학습 루프</a> · <a href="/lab/perceptron/">퍼셉트론으로 두 조건을 함께 판정하기</a></p>
 </div>
 
-<div class="next"><a href="/lab/perceptron/">← 이전 글<strong>퍼셉트론으로 두 조건을 함께 판정하기</strong></a><a href="/lab/batch/">다음 글 →<strong>TensorFlow 학습 로그의 epoch와 batch 읽기</strong></a></div>
+<div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/xor/">← 이전 글<strong>스위치 하나만 켜졌을 때 불이 들어오게 하기</strong></a><a href="/lab/backward/">다음 글 →<strong>예측은 2인데 정답은 6, 어느 숫자를 고칠까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#중간에-꺾이는-지점-만들기">중간에 꺾이는 지점 만들기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#음수에서만-두-결과가-달라지는-이유">음수에서만 두 결과가 달라지는 이유</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

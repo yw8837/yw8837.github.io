@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>증류 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%A6%9D%EB%A5%98/</link>
+		<description>Recent content in 증류 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%A6%9D%EB%A5%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>4비트 모델은 메모리를 얼마나 쓸까?</title>
+				<link>https://yw8837.github.io/lab/compact/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/compact/</guid>
+				<description>&lt;h2 id=&#34;상자에-넣을-숫자가-70억-개라면&#34;&gt;상자에 넣을 숫자가 70억 개라면&lt;/h2&gt;&#xA;&lt;p&gt;모델 이름의 7B는 대략 70억 개의 파라미터를 가리킵니다. 파라미터는 모델이 학습해서 갖게 된 숫자입니다. 여기서는 모두 같은 크기로 저장한다고 가정합니다. 8비트가 1바이트이고, 이 예의 1GB는 10억 바이트입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;count &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;7_000_000_000&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; bits &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;16&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    size &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; count &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; bits &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(bits, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;비트&amp;#34;&lt;/span&gt;, size &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;1_000_000_000&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;GB&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;16비트는 14GB, 8비트는 7GB, 4비트는 3.5GB입니다. 이 숫자는 &lt;strong&gt;가중치만&lt;/strong&gt; 셉니다. 같은 범위의 수를 더 적은 단계로 표현하는 양자화 과정에서 값이 조금씩 달라집니다. 실제로는 값을 복원하는 데 필요한 정보가 붙고, 일부 층은 높은 정밀도로 남겨 둘 수도 있습니다. &lt;a href=&#34;https://huggingface.co/docs/transformers/en/quantization/overview&#34;&gt;양자화 개요&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

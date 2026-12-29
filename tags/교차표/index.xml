@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>교차표 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B5%90%EC%B0%A8%ED%91%9C/</link>
+		<description>Recent content in 교차표 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B5%90%EC%B0%A8%ED%91%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>취소가 두 건씩인데 취소율은 왜 다를까</title>
+				<link>https://yw8837.github.io/lab/crosstab/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/crosstab/</guid>
+				<description>&lt;p&gt;앱 주문 8건과 매장 주문 4건이 있습니다. 양쪽에서 두 건씩 취소됐습니다. 어느 쪽에서 취소될 가능성이 더 컸을까요?&lt;/p&gt;&#xA;&lt;h2 id=&#34;표의-한-칸을-직접-채우기&#34;&gt;표의 한 칸을 직접 채우기&lt;/h2&gt;&#xA;&lt;p&gt;주문을 어디서 받았는지, 나중에 어떻게 됐는지에 따라 나눴습니다. 이렇게 두 가지 기준으로 건수를 센 표를 &lt;strong&gt;분할표&lt;/strong&gt; 또는 교차표라고 부릅니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;접수 경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;완료&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;취소&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;합계&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;앱&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;8&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;매장&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;2&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;합계&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;8&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;12&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;‘앱 주문 &lt;strong&gt;중&lt;/strong&gt; 취소된 비율’을 물으면 앱 행을 손가락으로 짚습니다. 분모는 8이고 답은 25%입니다. 매장에서는 4건 중 2건이 취소돼 50%입니다. &lt;strong&gt;취소된 주문 중&lt;/strong&gt; 앱에서 받은 비율을 물으면 취소 열을 따라 내려갑니다. 4건 중 2건, 50%입니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>참석자 42명을 두 신청 경로에 나눠 보면</title>
+				<link>https://yw8837.github.io/lab/counts/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/counts/</guid>
+				<description>&lt;h2 id=&#34;세어-둔-인원부터-확인합니다&#34;&gt;세어 둔 인원부터 확인합니다&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;신청 경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;참석&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;불참&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;합계&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;현장&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;24&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;온라인&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;12&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;합계&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;42&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;60&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;각 사람은 한 경로로 한 번만 신청했고 사람끼리 서로 영향을 주지 않았다고 합시다. 실제 참석률은 80%와 60%입니다. 신청 경로와 참석 여부가 독립이라면 어느 쪽이든 전체 참석률 70%를 기준으로 인원을 예상해 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;첫 칸의 &lt;strong&gt;기대도수&lt;/strong&gt;는 &lt;code&gt;30 × 42 ÷ 60 = 21&lt;/code&gt;입니다. 첫 칸이 21로 정해지면 행 합계 30을 맞추려면 옆 칸은 9입니다. 열 합계 42를 맞추려면 아래는 21이고 마지막은 9입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

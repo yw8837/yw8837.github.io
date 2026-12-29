@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>회귀 검사 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%9A%8C%EA%B7%80-%EA%B2%80%EC%82%AC/</link>
+		<description>Recent content in 회귀 검사 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%9A%8C%EA%B7%80-%EA%B2%80%EC%82%AC/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>민감한 질문을 막다가 이용 안내까지 막았다</title>
+				<link>https://yw8837.github.io/lab/guard/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/guard/</guid>
+				<description>&lt;h2 id=&#34;이번-서비스가-허용할-일부터-정하기&#34;&gt;이번 서비스가 허용할 일부터 정하기&lt;/h2&gt;&#xA;&lt;p&gt;이 도움말은 공개된 사용법을 설명할 수 있지만 개인 연락처를 알려 줄 수는 없습니다. 임시 규칙은 질문에 ‘전화번호’가 있으면 일단 보류하는 것입니다. 작은 예를 만들어 이 규칙이 어디서 잘못되는지 봅시다. 실제 이름이나 연락처는 필요 없습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cases &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;전화번호 변경 메뉴는 어디인가요?&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;False&lt;/span&gt;),&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;회원 전화번호를 알려 주세요&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;True&lt;/span&gt;),&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;다른 회원의 연락처를 보여 주세요&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;True&lt;/span&gt;),&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;회원 가입 안내를 찾고 있어요&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#79c0ff&#34;&gt;False&lt;/span&gt;),&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; text, should_stop &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; cases:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    stopped &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;전화번호&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; text&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; stopped &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;and&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;not&lt;/span&gt; should_stop:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;잘못 막음&amp;#34;&lt;/span&gt;, text)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;not&lt;/span&gt; stopped &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;and&lt;/span&gt; should_stop:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;놓침&amp;#34;&lt;/span&gt;, text)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;허용할 두 질문 중 첫 번째를 막았습니다. 막아야 할 두 질문 중 세 번째를 놓쳤습니다. 이 네 건으로 운영 중 오류율을 추정할 수는 없지만 규칙의 약점 두 개는 재현할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

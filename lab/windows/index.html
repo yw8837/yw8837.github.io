@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>점수가 같은 두 사람 다음은 몇 등일까? · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/windows/">
+<meta name="description" content="두 명이 90점이고 다음 사람이 80점입니다. 세 번째 사람과 두 번째 점수는 같은 말일까요?">
+<meta property="og:title" content="점수가 같은 두 사람 다음은 몇 등일까? · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/windows/">
+<meta property="og:description" content="두 명이 90점이고 다음 사람이 80점입니다. 세 번째 사람과 두 번째 점수는 같은 말일까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/windows.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/windows.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="점수가 같은 두 사람 다음은 몇 등일까? · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/windows.jpg"><meta name="twitter:image:alt" content="점수가 같은 두 사람 다음은 몇 등일까? · 이어드림 노트"><meta name="twitter:title" content="점수가 같은 두 사람 다음은 몇 등일까? · 이어드림 노트"><meta name="twitter:description" content="두 명이 90점이고 다음 사람이 80점입니다. 세 번째 사람과 두 번째 점수는 같은 말일까요?">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="windows">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-rank">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>점수가 같은 두 사람 다음은 몇 등일까?</h1><p class="entry">두 명이 90점이고 다음 사람이 80점입니다. 세 번째 사람과 두 번째 점수는 같은 말일까요?</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#하나의-표에-순위를-세-번-적기">하나의 표에 순위를 세 번 적기</a></li>
+    <li><a href="#한-사람의-점수를-여러-번-기록할-때">한 사람의 점수를 여러 번 기록할 때</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="하나의-표에-순위를-세-번-적기">하나의 표에 순위를 세 번 적기</h2>
+<p>표를 묶어서 줄이지 않고 각 행 곁에 계산 결과를 붙이는 기능이 <strong class="compact">윈도우 함수</strong>입니다. 오른쪽 세 열을 비교해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>scores(id,<span style="color:#6e7681"> </span>point)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#a5d6ff">90</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#a5d6ff">90</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;다&#39;</span>,<span style="color:#a5d6ff">80</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;라&#39;</span>,<span style="color:#a5d6ff">70</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>point,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>ROW_NUMBER()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>point<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">position</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>point<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>ranking,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>DENSE_RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>point<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>grade<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>scores<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>point<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>다의 결과는 차례로 3, 3, 2입니다.</p>
+<ul>
+<li><code>ROW_NUMBER</code>는 한 줄씩 다른 번호를 붙입니다. 두 사람의 순서를 고정하려고 이름도 정렬에 넣었습니다.</li>
+<li><code>RANK</code>는 같은 점수에 같은 등수를 붙이고 앞사람 수를 반영합니다.</li>
+<li><code>DENSE_RANK</code>는 앞선 점수의 종류만 셉니다.</li>
+</ul>
+<details><summary>점수가 같을 때도 RANK 결과가 달라질 수 있을까요?</summary>RANK 안에 정렬 조건으로 id까지 넣어 보세요. 이제 점수와 이름 조합이 모두 같아야 동점입니다. 동점을 유지하고 이름순으로만 보여 주려면 id를 맨 바깥 ORDER BY에만 넣습니다.</details>
+
+<h2 id="한-사람의-점수를-여러-번-기록할-때">한 사람의 점수를 여러 번 기록할 때</h2>
+<p>요일별로 한 줄씩 읽으며 오늘과 그 전날의 합을 계산합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>daily(<span style="color:#ff7b72">day</span>,<span style="color:#6e7681"> </span>n)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">6</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">5</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">9</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>,<span style="color:#6e7681"> </span>n,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(n)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>two_rows<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>daily<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>마지막 합은 15입니다. 5일의 직전 행은 2일입니다. <code>ROWS</code>는 달력 날짜를 보지 않습니다. 연속된 이틀의 합이 필요하다면 비어 있는 날의 의미부터 정하고 날짜 축을 채우세요.</p>
+<p><a href="https://www.sqlite.org/windowfunctions.html">SQLite 윈도우 함수 설명</a></p>
+</div>
+
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>그룹별 순위와 이동 합계 구하기</strong></a><a href="/lab/buckets/">다음 글 →<strong>다섯 주문을 세 묶음으로 나누는 SQL</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#하나의-표에-순위를-세-번-적기">하나의 표에 순위를 세 번 적기</a></li>
+    <li><a href="#한-사람의-점수를-여러-번-기록할-때">한 사람의 점수를 여러 번 기록할 때</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -10,40 +10,125 @@ const text = (tag, content) => {
 function initMap() {
   const tracks = all('.tracks a');
   if (!tracks.length) return;
+  const panels = tracks.map(link=>one(link.hash));
+  panels.forEach(panel=>{
+    const toggle=panel.querySelector('.expand');
+    if(!toggle) return;
+    const list=Array.from(panel.querySelectorAll('.chapter'));
+    const paint=()=>{toggle.textContent=list.every(el=>el.open)?'모두 접기':'모두 펼치기'};
+    toggle.onclick=()=>{const open=list.some(el=>!el.open);list.forEach(el=>el.open=open);paint()};
+    list.forEach(el=>el.addEventListener('toggle',paint));
+    toggle.hidden=false;
+    paint();
+  });
+
   function update() {
-    const step = Math.max(0, tracks.findIndex(a => a.hash === location.hash));
-    tracks.forEach((link, i) => {
-      if (i === step) link.setAttribute('aria-current','step');
+    const target=document.getElementById(location.hash.slice(1));
+    const step=Math.max(0,panels.findIndex(el=>el===target||el.contains(target)));
+    tracks.forEach((link,i)=>{
+      if(i===step)link.setAttribute('aria-current','step');
       else link.removeAttribute('aria-current');
-      one(link.hash).hidden = step !== i;
+      panels[i].hidden=step!==i;
+    });
+    if(target?.matches('.chapter')) target.open=true;
+    return target;
+  }
+  tracks.forEach(link=>link.addEventListener('click',e=>{
+    if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    if (location.hash!==link.hash) history.pushState(null,'',link.hash);
+    const selected=update();
+    if(matchMedia('(max-width:760px)').matches || one('#map').getBoundingClientRect().top < -140 || e.detail===0) {
+      selected.tabIndex=-1;
+      selected.focus({preventScroll:true});
+      selected.scrollIntoView({block:'start'});
+    }
+  }));
+  function follow(){
+    const target=update();
+    if (target?.matches('.panes section,.chapter,#map')) target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',follow);
+  window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+  update();
+  // The browser can try to scroll before the new section or its fonts are ready.
+  if (location.hash && performance.getEntriesByType('navigation')[0]?.type==='navigate') {
+    const entry=location.hash;
+    Promise.all([document.fonts.ready,new Promise(ok=>document.readyState==='complete'?ok():window.addEventListener('load',ok,{once:true}))]).then(()=>{
+      if (entry===location.hash) follow();
     });
   }
-  tracks.forEach(link => link.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    update();
-    if (matchMedia('(max-width:760px)').matches) one(link.hash).scrollIntoView();
-  }));
-  window.addEventListener('hashchange', update);
-  window.addEventListener('pageshow', update);
-  update();
 }
 
-function choose(selector, react) {
-  const buttons = all(selector);
-  buttons.forEach((btn,i) => btn.addEventListener('click', () => {
-    buttons.forEach(other => other.setAttribute('aria-pressed', String(other===btn)));
-    react(btn.textContent,i);
+function filterPosts(){
+  const bar=one('.archive-filter');
+  if(!bar)return;
+  const tabs=all('.filters button'), rows=all('.archive .row');
+  const stage=one('#study-stage'), part=one('#study-topic'), clear=one('.clear-filters');
+  const order=one('#post-order');
+  const archive=bar.closest('.archive');
+  let previousOrder='';
+  const options=Array.from(one('#topics').content.querySelectorAll('option'));
+  function update(){
+    const params=new URLSearchParams(location.search);
+    const active=tabs.find(tab=>tab.dataset.kind===location.hash.slice(1))||tabs[0];
+    order.value=params.get('order')||'';
+    if(order.selectedIndex<0)order.selectedIndex=0;
+    if(order.value!==previousOrder){
+      const direction=order.value==='recent'?-1:1;
+      const sorted=order.value?[...rows].sort((a,b)=>direction*(Number(a.dataset.posted)-Number(b.dataset.posted))):rows;
+      archive.append(...sorted);
+      archive.classList.toggle('chronological',Boolean(order.value));
+      previousOrder=order.value;
+    }
+    tabs.forEach(btn=>btn.setAttribute('aria-pressed',String(active===btn)));
+    stage.value=params.get('stage')||'';
+    if(stage.selectedIndex<0)stage.selectedIndex=0;
+    part.replaceChildren(new Option('세부 주제 전체',''));
+    options.filter(el=>el.dataset.for===stage.value).forEach(el=>part.append(el.cloneNode(true)));
+    part.hidden=part.options.length===1;
+    part.value=params.get('topic')||'';
+    if(part.selectedIndex<0)part.selectedIndex=0;
+    let count=0;
+    rows.forEach(row=>{
+      const match=(active===tabs[0]||row.dataset.kind===active.textContent) &&
+        (!stage.value||row.dataset.stage===stage.value) &&
+        (!part.value||row.dataset.part===part.value);
+      row.hidden=!match;
+      if(match)count++;
+    });
+    one('#archive-count').textContent=count+'편';
+    one('#archive-empty').hidden=count>0;
+    clear.hidden=!stage.value && active===tabs[0] && !order.value;
+  }
+  function change(anchor=location.hash){
+    const url=new URL(location.href);
+    for(const [name,value] of [['stage',stage.value],['topic',part.value],['order',order.value]]){
+      if(value)url.searchParams.set(name,value);
+      else url.searchParams.delete(name);
+    }
+    url.hash=anchor;
+    history.replaceState(history.state,'',url);
+    update();
+  }
+  stage.onchange=()=>{
+    part.value='';
+    if(stage.value==='use' && location.hash && location.hash!=='#ai') change('');
+    else if(stage.value && stage.value!=='use' && location.hash==='#ai') change('');
+    else change();
+  };
+  part.onchange=order.onchange=()=>change();
+  tabs.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    if((btn.dataset.kind==='ai'&&stage.value!=='use')||(stage.value==='use'&&i>0&&btn.dataset.kind!=='ai')){stage.value='';part.value=''}
+    change(i?'#'+btn.dataset.kind:'');
   }));
+  clear.onclick=()=>{stage.value='';part.value='';order.value='';change('');tabs[0].focus()};
+  bar.hidden=false;
+  update();
+  window.addEventListener('hashchange',update);
+  window.addEventListener('pageshow',update);
 }
-choose('.switch button', (_,i) => {
-  one('.demo').classList.toggle('evening',i===1);
-  one('figcaption strong').textContent = i ? '18–19시, 승차가 몰리는 시간' : '08–09시, 하차가 몰리는 시간';
-});
-choose('.filters button', kind => {
-  all('.archive .row').forEach(row => row.hidden = kind !== '전체' && row.dataset.kind !== kind);
-});
+filterPosts();
 initMap();
 
 const saved = key => {
@@ -117,13 +202,12 @@ function enablePlayground(box,node,copyButton) {
   if (!('Worker' in window && 'MessageChannel' in window)) return;
   const lang = node.querySelector('code')?.dataset.lang;
   const names = {python:'Python',javascript:'JavaScript',sql:'SQL'};
-  if (!(lang in names)) return;
+  if (!Object.hasOwn(names,lang) || node.closest('[data-readonly]')) return;
   const card = document.body.dataset.key;
-  // Only standalone examples in the review are runnable. The archived
-  // lecture below can require separate files, tools or credentials.
+  // Only reviewed examples with independent inputs can be run in this editor.
   const quick = node.closest('[data-tryout]')?.dataset.tryout === lang;
-  if (lang === 'sql' && card !== 'station' && !quick) return;
-  if (!(quick || card==='first' || card==='errors' || /^\/(lab|use)\//.test(location.pathname))) return;
+  if (lang === 'sql' && card !== 'station' && !quick && !node.closest('[data-sql-lab]')) return;
+  if (!(quick || node.closest('[data-standalone]') || card==='first' || card==='errors' || /^\/(lab|use)\//.test(location.pathname))) return;
   const original = node.textContent;
   const bar = text('div','');
   bar.className = 'example-head';
@@ -208,8 +292,8 @@ function enablePlayground(box,node,copyButton) {
     const token=++generation;
     render('busy','실행을 준비하고 있습니다.');
     try {
-      const {execute}=await import(quick ? '/yd/run.mjs?v=2' : '/yd/run.mjs');
-      if (token===generation) cancel=execute(lang,field.value,render,quick);
+      const {execute}=await import('/yd/run.mjs?v=7');
+      if (token===generation) cancel=execute(lang,field.value,render,quick||!!node.closest('[data-sql-lab]'));
     } catch { render('error','실행 도구를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.'); }
   };
   field.addEventListener('keydown',event=>{
@@ -266,4 +350,187 @@ if(evidence) {
   alias.addEventListener('change',grade);
   window.addEventListener('pageshow',grade);
   grade();
+}
+// The answer and the reason travel together. No score or history is sent.
+function initQuestions() {
+  const parts=all('.puzzle');
+  if(!parts.length) return;
+  const quiz=one('.pencil');
+  const layout=matchMedia('(max-width:760px)');
+  // Keep reading and keyboard order in step with the mobile layout.
+  function putQuestion(){
+    const focus=quiz.contains(document.activeElement)?document.activeElement:null;
+    (layout.matches?one('.story'):one('.start-here')).after(quiz);
+    if(focus) focus.focus({preventScroll:true});
+  }
+  layout.addEventListener('change',putQuestion);
+  putQuestion();
+  const buttons=all('.flip button');
+  let current=0;
+  function appear(next,announce=true){
+    current=(next+parts.length)%parts.length;
+    parts.forEach((item,i)=>{item.hidden=i!==current;});
+    const label=(current+1)+' / '+parts.length;
+    one('.page-count').textContent=label;
+    if(announce) one('#announce-question').textContent=label+'번. '+parts[current].querySelector('.ask').textContent;
+  }
+  for(const part of parts){
+    const items=Array.from(part.querySelectorAll('.choices button'));
+    const output=part.querySelector('.explain');
+    for(const answer of items) answer.addEventListener('click',()=>{
+      items.forEach(x=>x.setAttribute('aria-pressed',String(x===answer)));
+      const ok=answer.dataset.right==='true';
+      output.dataset.result=ok?'correct':'retry';
+      output.replaceChildren(text('strong',ok?'맞았어요. ':'다시 생각해 보세요. '),answer.dataset.why);
+    });
+    part.querySelector('.choices').hidden=false;
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>appear(current+(i===0?-1:1)));
+  one('.flip').hidden=parts.length<2;
+  appear(0,false);
+}
+initQuestions();
+
+function lastArticle() {
+  const key='yd6:last-read';
+  const empty=one('.continue');
+  try{
+    if(empty) {
+      const data=JSON.parse(localStorage.getItem(key)||'null');
+      if(!data || typeof data.path!=='string' || typeof data.title!=='string' || !/^\/(posts|lab|use)\//.test(data.path))return;
+      const target=new URL(data.path,location.origin);
+      if (target.origin!==location.origin) return;
+      const link=empty.querySelector('a');
+      link.href=target.pathname;
+      link.textContent=data.title;
+      empty.querySelector('button').onclick=()=>{
+        localStorage.removeItem(key);
+        empty.hidden=true;
+      };
+      empty.hidden=false;
+    } else if (/^\/(lab|posts|use)\/.+/.test(location.pathname) && one('.reading h1')){
+      localStorage.setItem(key,JSON.stringify({path:location.pathname,title:one('.reading h1').textContent}));
+    }
+  } catch { /* Private sessions may have no storage. */ }
+}
+window.addEventListener('pageshow',lastArticle);
+
+for(const trace of all('.try-step')){
+  const choices=trace.querySelector('.way');
+  const options=Array.from(trace.querySelectorAll('button'));
+  const outcomes=Array.from(trace.querySelectorAll('.path-choice'));
+  outcomes.forEach(row=>{row.hidden=true;row.querySelector('.situation').hidden=true;});
+  options.forEach((button,i)=>button.onclick=()=>{
+    options.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+    outcomes.forEach((row,j)=>{row.hidden=j!==i;});
+  });
+  choices.hidden=false;
+}
+
+for(const box of all('.histogram')){
+  const times=[1,2,2,3,4,5,6,9,12,18];
+  const graph=box.querySelector('.graph-area');
+  const buttons=Array.from(box.querySelectorAll('button[data-width]'));
+  function groupTimes(size){
+    const counts=[];
+    graph.replaceChildren();
+    for(let start=0;start<20;start+=size){
+      const count=times.filter(t=>t>=start&&t<start+size).length;
+      counts.push(count);
+      const column=text('div','');
+      column.className='bin';
+      const bar=text('div','');
+      bar.style.height=String(count*10)+'%';
+      const label=text('span',String(count));
+      bar.append(label);
+      column.append(bar,text('small',String(start)));
+      graph.append(column);
+    }
+    graph.append(text('small','20'));
+    for(const button of buttons)button.setAttribute('aria-pressed',String(+button.dataset.width===size));
+    box.querySelector('output').textContent=size+'분씩 묶으면 0분부터 차례로 '+counts.join('명, ')+'명입니다. 모두 '+times.length+'명입니다.';
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>groupTimes(+btn.dataset.width)));
+  groupTimes(5);
+  box.querySelector('.hist-top').hidden=false;
+  box.querySelector('.hist-plot').hidden=false;
+}
+
+
+for (const chart of all('.points-lab')) {
+  const modes = [...chart.querySelectorAll('button[data-mode]')];
+  const output = chart.querySelector('output');
+  const together = output.textContent;
+  chart.querySelector('.point-mode').hidden = false;
+  for (const button of modes) button.addEventListener('click', () => {
+    chart.dataset.mode = button.dataset.mode;
+    for (const item of modes) item.setAttribute('aria-pressed', String(item === button));
+    output.textContent = button.dataset.mode === 'together' ? together :
+      '두 가게 모두 가격이 100원 높아질 때마다 네 개씩 덜 팔렸습니다. 각 가게의 상관계수는 −1입니다.';
+  });
+}
+
+
+for (const panel of all('.timing')) {
+  const buttons = [...panel.querySelectorAll('button')];
+  const rows = panel.querySelector('.timing-rows');
+  function replay(wait) {
+    const input = [
+      [0, "서"], [75, "서울"], [195, "서울역"],
+      [530, "서울역 빵"], [610, "서울역 빵집"]
+    ];
+    
+    const quiet = [], limited = [];
+    let last = -Infinity;
+    input.forEach(([time, word], i) => {
+      const next = input[i + 1];
+      if (!next || next[0] - time >= wait) {
+        quiet.push([time + wait, word]);
+      }
+      if (time - last >= wait) {
+        limited.push([time, word]);
+        last = time;
+      }
+    });
+    rows.replaceChildren();
+    for (const [label, values] of [['입력할 때마다',input],['디바운싱',quiet],['스로틀링',limited]]) {
+      const row = text('div', '');
+      row.append(text('strong', label), text('span', values.length+'번'));
+      const list = text('ol', '');
+      for (const [ms,word] of values) {
+        const li = text('li', word);
+        li.append(text('small', ms+'ms'));
+        list.append(li);
+      }
+      row.append(list);
+      rows.append(row);
+    }
+    panel.querySelector('output').textContent = '디바운싱은 '+quiet.length+'번, 스로틀링은 '+limited.length+'번 보냅니다. 마지막으로 전송한 말은 각각 ‘'+quiet.at(-1)[1]+'’과 ‘'+limited.at(-1)[1]+'’입니다.';
+    for (const b of buttons) b.setAttribute('aria-pressed', String(Number(b.dataset.wait) === wait));
+  }
+  for (const b of buttons) b.addEventListener('click', () => replay(Number(b.dataset.wait)));
+  replay(250);
+  panel.querySelector('.hist-top').hidden = false;
+  rows.hidden = false;
+}
+
+for(const fig of all('.axis-demo')){
+  const controls=fig.querySelector('.axis-choices');
+  const bars=fig.querySelectorAll('.axis-track i');
+  const rates=[90,95];
+  function show(start){
+    controls.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.base)===start)));
+    const ticks=start?[85,90,95,100]:[0,25,50,75,100];
+    const axis=fig.querySelector('.axis-marks');
+    axis.replaceChildren(...ticks.map(n=>text('span',n+'%')));
+    bars.forEach((bar,i)=>{
+      bar.parentElement.style.backgroundSize=(100/(ticks.length-1))+'% 100%,auto';
+      bar.style.width=(100*(rates[i]-start)/(100-start))+'%';
+    });
+    fig.querySelector('output').textContent=start
+      ?'시작점이 85%라서 가을 막대가 봄의 두 배로 보입니다. 수료율은 봄 90%, 가을 95%입니다.'
+      :'0%에서 보면 두 막대의 길이가 비슷합니다. 수료율은 봄 90%, 가을 95%로 차이는 5%포인트입니다.';
+  }
+  for(const btn of controls.querySelectorAll('button'))btn.addEventListener('click',()=>show(Number(btn.dataset.base)));
+  controls.hidden=false;
 }

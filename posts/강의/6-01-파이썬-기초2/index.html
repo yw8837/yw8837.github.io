@@ -6,50 +6,74 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">
 <meta property="og:description" content="하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note5.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note5.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 중복 줄이기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note5.jpg"><meta name="twitter:title" content="반복문과 함수로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note5.jpg"><meta name="twitter:image:alt" content="반복문과 함수로 중복 줄이기 · 이어드림 노트"><meta name="twitter:title" content="반복문과 함수로 중복 줄이기 · 이어드림 노트"><meta name="twitter:description" content="하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.">
+<meta property="article:published_time" content="2026-06-01T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note5">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 강의</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 강의</span><time datetime="2026-06-01"><span class="sr-only">기록일 </span>2026. 6. 1.</time></div>
 <h1>반복문과 함수로 중복 줄이기</h1><p class="entry">하루 승차 인원 세 개를 더한 뒤, 다음 날에도 쓸 수 있게 함수로 묶어 봅니다.</p>
-<div class="tools"><span>약 7분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--문자열리스트-메서드">01 · 문자열·리스트 메서드</a></li>
-        <li><a href="#02--튜플-tuple--바뀌지-않는-묶음">02 · 튜플 (Tuple) · 바뀌지 않는 묶음</a></li>
-        <li><a href="#03--딕셔너리-dictionary--이름표가-붙은-데이터">03 · 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</a></li>
-        <li><a href="#04--반복문-loop">04 · 반복문 (Loop)</a></li>
-        <li><a href="#05--함수와-메서드">05 · 함수와 메서드</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#타입-힌트-type-hint">타입 힌트 (Type Hint)</a></li>
-        <li><a href="#독스트링-docstring">독스트링 (Docstring)</a></li>
-        <li><a href="#반복을-더-편하게--enumerate--zip">반복을 더 편하게 · <code>enumerate</code> · <code>zip</code></a></li>
-        <li><a href="#break-의-짝--continue"><code>break</code> 의 짝 · <code>continue</code></a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#하루치-기록에서-빠뜨린-마지막-시간">하루치 기록에서 빠뜨린 마지막 시간</a></li>
+    <li><a href="#다음-날에도-쓰려면-입력에-이름을-붙인다">다음 날에도 쓰려면 입력에 이름을 붙인다</a></li>
+    <li><a href="#for와-while-중-어느-쪽으로-쓸까">for와 while 중 어느 쪽으로 쓸까</a></li>
+    <li><a href="#정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>함수 안에서 print만 호출하고 return을 생략하면 무엇이 돌아올까요?</summary>None입니다. 화면에 표시하는 일과 다음 계산에 값을 넘기는 일은 다릅니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="하루치-기록에서-빠뜨린-마지막-시간">하루치 기록에서 빠뜨린 마지막 시간</h2>
+<p>오전과 점심, 저녁 승차 기록이 각각 8건, 12건, 5건입니다. 값이 세 개일 때는 더하기 기호 두 개로 끝납니다. 내일부터 한 시간 간격으로 기록을 받는다면 더하는 코드를 계속 바꿔야 할까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">5</span>]
+</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> counts:
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> total <span style="color:#ff7b72;font-weight:bold">+</span> n
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;이번 값&#34;</span>, n, <span style="color:#a5d6ff">&#34;지금까지&#34;</span>, total)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;하루 합계&#34;</span>, total)
+</span></span></code></pre></div><p>반복할 때마다 <code>n</code>은 8, 12, 5로 바뀝니다. <code>total</code>은 0에서 출발해 8, 20, 25가 됩니다. 누적한 값을 다음 계산에 쓰기 때문에 <code>total = 0</code>을 반복문 바깥에 둡니다. 안으로 옮기면 마지막 값 5만 남습니다.</p>
+<h2 id="다음-날에도-쓰려면-입력에-이름을-붙인다">다음 날에도 쓰려면 입력에 이름을 붙인다</h2>
+<p><code>def</code>로 동작을 정의하고, 괄호 안에 받을 자료의 이름을 적습니다. 함수를 호출할 때마다 그날의 목록이 <code>counts</code> 자리에 들어갑니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">daily</span>(counts):
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> counts:
+</span></span><span style="display:flex;"><span>        total <span style="color:#ff7b72;font-weight:bold">+=</span> n
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> total
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>monday <span style="color:#ff7b72;font-weight:bold">=</span> daily([<span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">5</span>])
+</span></span><span style="display:flex;"><span>tuesday <span style="color:#ff7b72;font-weight:bold">=</span> daily([<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">10</span>])
+</span></span><span style="display:flex;"><span>print(monday, tuesday, monday <span style="color:#ff7b72;font-weight:bold">+</span> tuesday)
+</span></span></code></pre></div><p><code>+=</code>는 여기서 앞의 덧셈과 같은 역할입니다. <code>return</code>이 내보내는 숫자를 두 날짜에 각각 저장해 뒀다가 마지막에 합칩니다. 화면에는 <code>25 16 41</code>이 나옵니다. <code>return total</code>을 한 단계 들여쓰기하면 첫 항목에서 함수가 끝납니다.</p>
+<details><summary>함수 안에서 print만 호출하고 return을 생략하면 무엇이 돌아올까요?</summary>None입니다. 화면에 표시하는 일과 다음 계산에 값을 넘기는 일은 다릅니다.</details>
+
+<h2 id="for와-while-중-어느-쪽으로-쓸까">for와 while 중 어느 쪽으로 쓸까</h2>
+<p>가지고 있는 자료를 하나씩 볼 때는 <code>for</code>가 잘 맞습니다. 특정 조건을 만족할 때까지 계속하려면 <code>while</code>로 쓸 수 있습니다. 버스 한 대가 10명까지 태우고 23명이 기다리고 있다고 가정해 봅시다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>waiting <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">23</span>
+</span></span><span style="display:flex;"><span>trip <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> waiting <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:
+</span></span><span style="display:flex;"><span>    boarded <span style="color:#ff7b72;font-weight:bold">=</span> min(waiting, <span style="color:#a5d6ff">10</span>)
+</span></span><span style="display:flex;"><span>    waiting <span style="color:#ff7b72;font-weight:bold">-=</span> boarded
+</span></span><span style="display:flex;"><span>    trip <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>    print(trip, boarded, waiting)
+</span></span></code></pre></div><p>세 번째 줄의 조건을 다시 볼 때마다 남은 인원이 줄어듭니다. 맨 마지막 버스에는 3명이 탑니다. <code>waiting</code>이 줄어드는 줄이 없다면 반복을 끝낼 수 없습니다. 중간에 답을 찾아 반복 자체를 마칠 때는 <code>break</code>, 이번 항목만 건너뛸 때는 <code>continue</code>를 씁니다.</p>
+<h2 id="정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</h2>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>정거장마다 승차 수와 하차 수를 더합니다. 마지막 줄까지 계산하려면 함수가 무엇을 돌려줘야 할까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">trips</span>(on, off):
@@ -58,286 +82,27 @@
 </span></span><span style="display:flex;"><span>print(trips(<span style="color:#a5d6ff">18</span>, <span style="color:#a5d6ff">32</span>) <span style="color:#ff7b72;font-weight:bold">+</span> trips(<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>))</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">60</code></pre><p>덧셈에 쓸 숫자를 돌려줘야 합니다. 함수 안에서 출력만 하고 끝내면 다음 덧셈에 쓰이는 값은 None이 됩니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　두 번째 역의 하차 수를 6에서 7로 올리면 합계가 얼마가 될까요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　두 번째 역의 하차 수를 6에서 7로 올리면 합계가 얼마가 될까요?</p>
+  <p><a href="/yd/review.html#note5">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>이어드림스쿨 AI 과정 <strong>파이썬 두 번째 시간</strong> 정리입니다.
-지난 시간(자료형·조건문·리스트) 위에 · <strong>튜플·딕셔너리로 묶고, 반복문(for·while)으로 처리하고, 함수로 재사용</strong>하는 도구를 더합니다.</p>
-</blockquote>
-<blockquote>
-<p><strong>오늘의 큰 그림.</strong> 문법을 외우는 것보다 <strong>&ldquo;언제 어떤 도구가 필요한지 판단하는 로직(논리) 설계&rdquo;</strong> 가 핵심입니다. AI가 코드를 대신 써주는 시대일수록, <em>어떤 상황에 반복문·조건문이 필요한지</em> 알아채는 능력이 중요해요. 그 출발점은 거창한 게 아니라 <strong>&ldquo;일상·업무에서 반복되는 귀찮은 일&quot;을 발견하는 것</strong> 입니다.</p>
-</blockquote>
-<hr>
-<h2 id="수업-내용">수업 내용</h2>
-<h3 id="01--문자열리스트-메서드">01 · 문자열·리스트 메서드</h3>
-<h4 id="pop--꺼내면서-삭제"><code>pop()</code> · 꺼내면서 삭제</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_list <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">11</span>]
-</span></span><span style="display:flex;"><span>print(my_list<span style="color:#ff7b72;font-weight:bold">.</span>pop(<span style="color:#a5d6ff">0</span>))   <span style="color:#8b949e;font-style:italic"># 2    인덱스 0을 꺼내고 삭제</span>
-</span></span><span style="display:flex;"><span>print(my_list<span style="color:#ff7b72;font-weight:bold">.</span>pop())    <span style="color:#8b949e;font-style:italic"># 11   괄호 비우면 마지막</span>
-</span></span><span style="display:flex;"><span>print(my_list)          <span style="color:#8b949e;font-style:italic"># [3, 5, 7]</span>
-</span></span></code></pre></div><blockquote>
-<p><code>remove</code>는 지우기만, <code>pop</code>은 <strong>지우면서 그 값을 돌려줍니다.</strong></p>
-</blockquote>
-<h4 id="count--split--join"><code>count</code> · <code>split</code> · <code>join</code></h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;elice and alice&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>count(<span style="color:#a5d6ff">&#34;e&#34;</span>)   <span style="color:#8b949e;font-style:italic"># 3   특정 값 개수</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;1 2 3&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>split()         <span style="color:#8b949e;font-style:italic"># [&#39;1&#39;,&#39;2&#39;,&#39;3&#39;]   문자열 → 리스트 (공백 기준)</span>
-</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;Na,Mg,Al&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>split(<span style="color:#a5d6ff">&#34;,&#34;</span>)   <span style="color:#8b949e;font-style:italic"># [&#39;Na&#39;,&#39;Mg&#39;,&#39;Al&#39;]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join([<span style="color:#a5d6ff">&#34;e&#34;</span>,<span style="color:#a5d6ff">&#34;l&#34;</span>,<span style="color:#a5d6ff">&#34;i&#34;</span>,<span style="color:#a5d6ff">&#34;c&#34;</span>,<span style="color:#a5d6ff">&#34;e&#34;</span>])   <span style="color:#8b949e;font-style:italic"># &#34;elice&#34;        리스트 → 문자열</span>
-</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;→&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join([<span style="color:#a5d6ff">&#34;서울&#34;</span>,<span style="color:#a5d6ff">&#34;대전&#34;</span>,<span style="color:#a5d6ff">&#34;대구&#34;</span>]) <span style="color:#8b949e;font-style:italic"># &#34;서울→대전→대구&#34;</span>
-</span></span></code></pre></div><blockquote>
-<p><code>split</code> ↔ <code>join</code>은 한 쌍 (쪼개기 ↔ 합치기). <code>join</code>은 <code>&quot;구분자&quot;.join(리스트)</code> 순서 주의. 단어를 가공해 다시 한 문장으로 만들 땐, <strong>리스트에 먼저 누적해 두고 마지막에 한 번 <code>join</code></strong> 하는 흐름이 깔끔합니다.</p>
-</blockquote>
-<hr>
-<h3 id="02--튜플-tuple--바뀌지-않는-묶음">02 · 튜플 (Tuple) · 바뀌지 않는 묶음</h3>
-<p>리스트와 거의 같지만 <strong>한 번 만들면 값을 못 바꾸는(불변)</strong> 자료형. 소괄호 <code>()</code>로 만듭니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>t <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>)
-</span></span><span style="display:flex;"><span>print(t[<span style="color:#a5d6ff">2</span>])       <span style="color:#8b949e;font-style:italic"># 3        인덱싱·슬라이싱·in·len·+·* 가능</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">in</span> t)     <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span><span style="display:flex;"><span>t[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">99</span>         <span style="color:#8b949e;font-style:italic"># TypeError — 수정 불가</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠원소 1개 튜플은 쉼표 필수: <code>(1,)</code>은 튜플, <code>(1)</code>은 그냥 정수.</p>
-</blockquote>
-<p><strong>언제 쓰나?</strong> 좌표·날짜처럼 바뀌면 안 되는 데이터, 딕셔너리 Key, 함수가 여러 값을 반환할 때.</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">자료형</th>
-					<th style="text-align: left">표현</th>
-					<th style="text-align: center">수정</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">리스트</td>
-					<td style="text-align: left"><code>[1, 2, 3]</code></td>
-					<td style="text-align: center">가능</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">튜플</td>
-					<td style="text-align: left"><code>(1, 2, 3)</code></td>
-					<td style="text-align: center"><strong>불가(안전)</strong></td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>&ldquo;억지로 바꾸지 마세요.&rdquo;</strong> 튜플을 수정하려고 <em>리스트로 바꿨다가 다시 튜플로</em> 되돌리는 방식은 권장하지 않습니다. 그렇게 자주 바꿔야 한다면 <strong>처음부터 리스트를 쓰는 게</strong> 맞아요. 튜플은 &ldquo;바뀌면 안 되는 것&quot;을 담는 자료형입니다.</p>
-</blockquote>
-<hr>
-<h3 id="03--딕셔너리-dictionary--이름표가-붙은-데이터">03 · 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</h3>
-<p><strong>키(key)와 값(value)을 짝지어</strong> 저장. 번호가 아니라 <strong>이름(키)</strong> 으로 값을 꺼냅니다. 중괄호 <code>{}</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>person <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Rabbit&#34;</span>, <span style="color:#a5d6ff">&#34;age&#34;</span>: <span style="color:#a5d6ff">22</span>}
-</span></span><span style="display:flex;"><span>print(person[<span style="color:#a5d6ff">&#34;name&#34;</span>])               <span style="color:#8b949e;font-style:italic"># Rabbit (키로 접근)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>person[<span style="color:#a5d6ff">&#34;mail&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;rabbit@elice.com&#34;</span> <span style="color:#8b949e;font-style:italic"># 추가</span>
-</span></span><span style="display:flex;"><span>person[<span style="color:#a5d6ff">&#34;age&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">23</span>                  <span style="color:#8b949e;font-style:italic"># 수정 (추가와 문법 동일)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">del</span> person[<span style="color:#a5d6ff">&#34;age&#34;</span>]                   <span style="color:#8b949e;font-style:italic"># 삭제</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>person<span style="color:#ff7b72;font-weight:bold">.</span>keys()    <span style="color:#8b949e;font-style:italic"># 키 전체</span>
-</span></span><span style="display:flex;"><span>person<span style="color:#ff7b72;font-weight:bold">.</span>values()  <span style="color:#8b949e;font-style:italic"># 값 전체</span>
-</span></span><span style="display:flex;"><span>person<span style="color:#ff7b72;font-weight:bold">.</span>items()   <span style="color:#8b949e;font-style:italic"># (키, 값) 쌍 전체</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>키 규칙</strong>: 바뀌지 않는 자료형만 가능 (문자열·숫자·튜플 OK / 리스트 ❌).</p>
-</blockquote>
-<blockquote>
-<p><code>keys()</code>·<code>values()</code>·<code>items()</code>의 결과는 리스트처럼 보이지만 <strong>리스트가 아니라 &ldquo;뷰(view) 객체&rdquo;</strong> 입니다. 원본 딕셔너리를 들여다보는 창 같은 것이라, 진짜 리스트가 필요하면 <code>list(person.items())</code>처럼 <strong>형변환</strong>해서 씁니다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># for문과 조합 (가장 많이 쓰는 패턴)</span>
-</span></span><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;수학&#34;</span>: <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">&#34;영어&#34;</span>: <span style="color:#a5d6ff">88</span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> 과목, 점수 <span style="color:#ff7b72;font-weight:bold">in</span> scores<span style="color:#ff7b72;font-weight:bold">.</span>items():
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>과목<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">: </span><span style="color:#a5d6ff">{</span>점수<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">점&#34;</span>)
-</span></span></code></pre></div><blockquote>
-<p><code>items()</code>는 <code>(키, 값)</code> 쌍을 내놓기 때문에 위처럼 <strong>변수 두 개로 받아 풀어쓰는(언패킹)</strong> 게 정석입니다. 만약 <code>for x in scores.items():</code>처럼 <strong>하나로만 받으면</strong> <code>x</code>는 <code>(키, 값)</code> 튜플이 되어, 값을 쓰려면 <code>x[1]</code>처럼 인덱싱해야 해요. 그래서 보통 <code>for 과목, 점수 in ...</code> 형태를 씁니다.</p>
-</blockquote>
-<blockquote>
-<p>웹에서 데이터를 주고받는 <strong>JSON</strong>이 딕셔너리와 똑같이 생겼습니다. 앞으로 API 다룰 때 매일 만납니다.</p>
-</blockquote>
-<hr>
-<h3 id="04--반복문-loop">04 · 반복문 (Loop)</h3>
-<h4 id="for-문--range">for 문 · range()</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> fruit <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;사과&#34;</span>, <span style="color:#a5d6ff">&#34;바나나&#34;</span>]:   <span style="color:#8b949e;font-style:italic"># 목록을 하나씩 꺼내 반복</span>
-</span></span><span style="display:flex;"><span>    print(fruit)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">10</span>):             <span style="color:#8b949e;font-style:italic"># 1~9 (끝 미포함)</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;3 x </span><span style="color:#a5d6ff">{</span>i<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> = </span><span style="color:#a5d6ff">{</span><span style="color:#a5d6ff">3</span> <span style="color:#ff7b72;font-weight:bold">*</span> i<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)    <span style="color:#8b949e;font-style:italic"># 구구단 3단</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<code>range(1, 10)</code>은 10 직전까지. 끝 숫자는 포함하지 않습니다(슬라이싱과 같은 규칙).</p>
-</blockquote>
-<blockquote>
-<p>평균을 구할 때 <strong>사람 수 같은 개수를 숫자로 직접 쓰지 말고 <code>len(scores)</code></strong> 를 쓰세요. 나중에 데이터가 늘거나 줄어도 코드를 안 고쳐도 됩니다.</p>
-</blockquote>
-<h4 id="while-문--break">while 문 · break</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>i <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">5</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> i <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:        <span style="color:#8b949e;font-style:italic"># 조건이 참인 동안 반복</span>
-</span></span><span style="display:flex;"><span>    print(i)
-</span></span><span style="display:flex;"><span>    i <span style="color:#ff7b72;font-weight:bold">-=</span> <span style="color:#a5d6ff">1</span>          <span style="color:#8b949e;font-style:italic"># 이 줄이 없으면 무한루프!</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;발사!&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> fruit <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;사과&#34;</span>, <span style="color:#a5d6ff">&#34;망고&#34;</span>, <span style="color:#a5d6ff">&#34;딸기&#34;</span>]:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> fruit <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;망고&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>       <span style="color:#8b949e;font-style:italic"># 망고를 만나면 반복 종료</span>
-</span></span><span style="display:flex;"><span>    print(fruit)
-</span></span></code></pre></div><blockquote>
-<p><strong>for</strong> → 횟수·범위가 정해질 때 / <strong>while</strong> → 조건으로 끝날 때. 무한루프 시 <code>Ctrl + C</code>. <code>while</code>은 무한루프 위험이 있어 <strong><code>break</code>로 빠져나오는 패턴이 거의 기본</strong> 처럼 쓰입니다.</p>
-</blockquote>
-<blockquote>
-<p><strong>실무 한 줄.</strong> <code>while</code>은 (특별한 종료 조건이 없으면 계속 돌아야 하는) 프로그램 개발에선 필수지만, <strong>데이터 분석 업무에선 쓸 일이 적습니다.</strong> 분석 데이터는 범위가 정해져 있어 보통 <strong><code>for</code>가 더 적합</strong>해요.</p>
-</blockquote>
-<hr>
-<h3 id="05--함수와-메서드">05 · 함수와 메서드</h3>
-<p>함수는 <strong>작업하는 코드 묶음에 이름을 붙여</strong> 재사용하는 것. 기본 틀은 <strong>입력 → 처리 → 출력</strong>.</p>
-<h4 id="내장-함수--사용자-정의-함수">내장 함수 · 사용자 정의 함수</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>len([<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">3</span>])     <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span><span style="display:flex;"><span>sum([<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">3</span>])     <span style="color:#8b949e;font-style:italic"># 6</span>
-</span></span><span style="display:flex;"><span>max([<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">3</span>])     <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">plus_double</span>(a, b):     <span style="color:#8b949e;font-style:italic"># def 이름(매개변수):</span>
-</span></span><span style="display:flex;"><span>    c <span style="color:#ff7b72;font-weight:bold">=</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">*</span> c           <span style="color:#8b949e;font-style:italic"># return으로 결과 반환</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(plus_double(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>))   <span style="color:#8b949e;font-style:italic"># 14</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<code>return</code>이 없으면 결과는 <code>None</code>. 화면에 <code>print</code>만 하는 것과, 값을 <code>return</code>해 다른 곳에 쓰는 것은 다릅니다. <strong>테스트·확인용이면 <code>print</code>, 결과를 다시 활용하려면 <code>return</code></strong> · 함수의 목적에 따라 고릅니다.</p>
-</blockquote>
-<blockquote>
-<p>⚠<strong><code>sum</code>, <code>list</code>, <code>max</code> 같은 내장 함수 이름을 변수명으로 쓰지 마세요.</strong> 예: <code>sum = 10</code> 이라고 하면, 그 뒤부터 <code>sum([1,2,3])</code>이 안 먹힙니다(이름을 덮어써 버려서). 흔하지만 찾기 어려운 실수예요.</p>
-</blockquote>
-<h4 id="매개변수-에러-메시지-읽기">매개변수 에러 메시지 읽기</h4>
-<p>함수에 인자를 잘못 넘기면 파이썬이 친절히 알려줍니다. 에러 메시지를 읽을 줄 알면 디버깅이 빨라져요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(a, b):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>add(<span style="color:#a5d6ff">1</span>)          <span style="color:#8b949e;font-style:italic"># TypeError: ... missing 1 required positional argument: &#39;b&#39;</span>
-</span></span><span style="display:flex;"><span>add(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>)    <span style="color:#8b949e;font-style:italic"># TypeError: add() takes 2 positional arguments but 3 were given</span>
-</span></span></code></pre></div><blockquote>
-<p><code>missing required positional argument</code> → <strong>필수 인자를 빠뜨림</strong>. <code>takes N positional arguments but M were given</code> → <strong>인자를 너무 많이 넘김</strong>. 둘 다 &ldquo;개수가 안 맞다&quot;는 신호입니다.</p>
-</blockquote>
-<h4 id="좋은-매개변수-설계--필수는-최소-나머지는-기본값">좋은 매개변수 설계 · 필수는 최소, 나머지는 기본값</h4>
-<p>여러 사람이 쓰는 함수일수록 <strong>꼭 필요한 입력은 최소(보통 1개)</strong> 로 두고, 나머지는 <strong>기본값(default)을 줘서 &ldquo;옵션&rdquo;</strong> 으로 만듭니다. 그래야 쓰는 사람이 편해요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># path는 필수, 나머지는 기본값 → 간단히도, 자세히도 호출 가능</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">read_data</span>(path, sep<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;,&#34;</span>, header<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72;font-weight:bold">...</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>read_data(<span style="color:#a5d6ff">&#34;data.csv&#34;</span>)                     <span style="color:#8b949e;font-style:italic"># 필수 1개만으로 동작</span>
-</span></span><span style="display:flex;"><span>read_data(<span style="color:#a5d6ff">&#34;data.csv&#34;</span>, sep<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">\t</span><span style="color:#a5d6ff">&#34;</span>, header<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)  <span style="color:#8b949e;font-style:italic"># 필요하면 옵션 조정</span>
-</span></span></code></pre></div><blockquote>
-<p>실제 <code>pandas.read_csv()</code>가 이렇게 설계돼 있습니다. 매개변수는 수십 개지만 <strong>필수는 사실상 경로(path) 하나</strong> 이고 나머지는 전부 기본값이라, <code>pd.read_csv(&quot;data.csv&quot;)</code> 한 줄이면 동작해요. <strong>사용자 편의를 최우선</strong>으로 둔 설계입니다.</p>
-</blockquote>
-<h4 id="전역-변수-vs-지역-변수">전역 변수 vs 지역 변수</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;전역&#34;</span>          <span style="color:#8b949e;font-style:italic"># 어디서든 접근</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">my_func</span>():
-</span></span><span style="display:flex;"><span>    y <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;지역&#34;</span>      <span style="color:#8b949e;font-style:italic"># 이 함수 안에서만 존재</span>
-</span></span><span style="display:flex;"><span>    print(x)        <span style="color:#8b949e;font-style:italic"># 전역변수 읽기 OK</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>my_func()
-</span></span><span style="display:flex;"><span>print(y)            <span style="color:#8b949e;font-style:italic"># NameError! — 함수 밖엔 y 없음</span>
-</span></span></code></pre></div><blockquote>
-<p><strong>이 부분은 다음 시간에 더 자세히.</strong> 변수의 범위(전역/지역)는 <strong>클래스(Class)와 함께 다음 수업에서 깊게</strong> 다룰 예정입니다. 지금은 &ldquo;함수 안에서 만든 변수는 밖에서 못 쓴다&quot;는 감만 잡고 넘어가도 충분해요.</p>
-</blockquote>
-<h4 id="함수-vs-메서드">함수 vs 메서드</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">함수</th>
-					<th style="text-align: left">메서드</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">호출</td>
-					<td style="text-align: left"><code>함수명(자료)</code></td>
-					<td style="text-align: left"><code>자료.메서드명()</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">예시</td>
-					<td style="text-align: left"><code>len(my_list)</code></td>
-					<td style="text-align: left"><code>my_list.append(4)</code></td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<blockquote>
-<p>수업 마지막에 다룬 실무 관행 + 알아두면 좋은 내용을 <a href="https://docs.python.org/ko/3/">Python 공식 문서</a>에서 보충했습니다.</p>
-</blockquote>
-<h3 id="타입-힌트-type-hint">타입 힌트 (Type Hint)</h3>
-<p>매개변수·반환값의 <strong>자료형을 명시</strong>합니다. 강제는 아니지만(어겨도 에러 안 남) 가독성·협업에 도움이 됩니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(a: int, b: int) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> int:   <span style="color:#8b949e;font-style:italic"># int 둘을 받아 int 반환</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">log</span>(msg: str) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> <span style="color:#79c0ff">None</span>:        <span style="color:#8b949e;font-style:italic"># 반환값 없으면 -&gt; None</span>
-</span></span><span style="display:flex;"><span>    print(msg)
-</span></span></code></pre></div><blockquote>
-<p>출처: <a href="https://docs.python.org/ko/3/library/typing.html">typing · 형 힌트 지원</a></p>
-</blockquote>
-<h3 id="독스트링-docstring">독스트링 (Docstring)</h3>
-<p>함수 첫 줄에 <code>&quot;&quot;&quot;설명&quot;&quot;&quot;</code>을 적으면 함수의 설명서가 됩니다. <code>help(함수명)</code>으로 보고, 라이브러리 공식 문서도 대부분 여기서 자동 생성됩니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">c_to_f</span>(c: float) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> float:
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;섭씨를 화씨로 변환한다.&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> c <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">9</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">32</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>help(c_to_f)   <span style="color:#8b949e;font-style:italic"># 위 설명이 출력됨</span>
-</span></span></code></pre></div><h3 id="반복을-더-편하게--enumerate--zip">반복을 더 편하게 · <code>enumerate</code> · <code>zip</code></h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># enumerate: 인덱스와 값을 동시에</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i, fruit <span style="color:#ff7b72;font-weight:bold">in</span> enumerate([<span style="color:#a5d6ff">&#34;사과&#34;</span>, <span style="color:#a5d6ff">&#34;배&#34;</span>]):
-</span></span><span style="display:flex;"><span>    print(i, fruit)        <span style="color:#8b949e;font-style:italic"># 0 사과 / 1 배</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># zip: 두 리스트를 나란히 묶기</span>
-</span></span><span style="display:flex;"><span>names, ages <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;철수&#34;</span>, <span style="color:#a5d6ff">&#34;영희&#34;</span>], [<span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">22</span>]
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name, age <span style="color:#ff7b72;font-weight:bold">in</span> zip(names, ages):
-</span></span><span style="display:flex;"><span>    print(name, age)       <span style="color:#8b949e;font-style:italic"># 철수 20 / 영희 22</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>dict(zip(names, ages))     <span style="color:#8b949e;font-style:italic"># {&#39;철수&#39;: 20, &#39;영희&#39;: 22}</span>
-</span></span></code></pre></div><h3 id="break-의-짝--continue"><code>break</code> 의 짝 · <code>continue</code></h3>
-<p><code>break</code>는 반복을 완전히 탈출, <code>continue</code>는 <strong>이번 회차만 건너뛰고</strong> 다음으로 진행합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">3</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">continue</span>       <span style="color:#8b949e;font-style:italic"># 3만 건너뜀</span>
-</span></span><span style="display:flex;"><span>    print(i)           <span style="color:#8b949e;font-style:italic"># 1 2 4 5</span>
-</span></span></code></pre></div><hr>
-<h3 id="마무리">마무리</h3>
-<p>코드를 두 번 복사했다면 서로 다른 값에 밑줄을 그어 보세요. 그 값을 함수의 입력으로 받고, 다음 계산에 필요한 결과를 돌려주도록 고칩니다. 같은 입력으로 바꾸기 전후의 결과를 비교하세요.</p>
-<p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 기초 II 수업 자료 (Elice)</em></p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">6/1 파이썬 실습2 (코드 노트)</a> · 오늘 실습 코드 전체 + 공식 문서 레퍼런스</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">6/1 Git·GitHub 첫 실습</a> · 같은 날 진행한 git/github 실습</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">5/29 파이썬 기초</a> · 자료형·변수·조건문·리스트 (오늘의 전제)</li>
-</ul>
+<p><a href="https://docs.python.org/ko/3/tutorial/controlflow.html">제어 흐름과 함수 문서</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">반복문과 함수로 목록 다루기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">← 이전 글<strong>파이썬 실행 환경 준비하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">다음 글 →<strong>반복문과 함수로 목록 다루기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/slices/">← 이전 글<strong>목록에서 세 번째 것부터 두 개만 꺼내려면</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">다음 글 →<strong>반복문과 함수로 목록 다루기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--문자열리스트-메서드">01 · 문자열·리스트 메서드</a></li>
-        <li><a href="#02--튜플-tuple--바뀌지-않는-묶음">02 · 튜플 (Tuple) · 바뀌지 않는 묶음</a></li>
-        <li><a href="#03--딕셔너리-dictionary--이름표가-붙은-데이터">03 · 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</a></li>
-        <li><a href="#04--반복문-loop">04 · 반복문 (Loop)</a></li>
-        <li><a href="#05--함수와-메서드">05 · 함수와 메서드</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#타입-힌트-type-hint">타입 힌트 (Type Hint)</a></li>
-        <li><a href="#독스트링-docstring">독스트링 (Docstring)</a></li>
-        <li><a href="#반복을-더-편하게--enumerate--zip">반복을 더 편하게 · <code>enumerate</code> · <code>zip</code></a></li>
-        <li><a href="#break-의-짝--continue"><code>break</code> 의 짝 · <code>continue</code></a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#하루치-기록에서-빠뜨린-마지막-시간">하루치 기록에서 빠뜨린 마지막 시간</a></li>
+    <li><a href="#다음-날에도-쓰려면-입력에-이름을-붙인다">다음 날에도 쓰려면 입력에 이름을 붙인다</a></li>
+    <li><a href="#for와-while-중-어느-쪽으로-쓸까">for와 while 중 어느 쪽으로 쓸까</a></li>
+    <li><a href="#정거장별로-승하차-건수-계산하기">정거장별로 승하차 건수 계산하기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Validate on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/validate/</link>
+		<description>Recent content in Validate on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/validate/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>가격표를 붙였더니 주문이 한 건 늘었다</title>
+				<link>https://yw8837.github.io/lab/pricelist/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/pricelist/</guid>
+				<description>&lt;p&gt;상품 01은 두 번 팔렸고 상품 02와 03은 한 번씩 팔렸습니다. 주문은 전부 네 줄입니다. 옆에 단가 한 칸을 붙였을 뿐인데 줄 수가 늘면, 장부를 어디부터 봐야 할까요?&lt;/p&gt;&#xA;&lt;h2 id=&#34;작은-표에서-같은-번호를-두-번-찾아-보기&#34;&gt;작은 표에서 같은 번호를 두 번 찾아 보기&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;orders &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;01&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;01&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;02&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;03&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;)]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;prices &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;01&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;800&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;02&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;500&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;02&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;600&lt;/span&gt;)]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; code, qty &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; orders:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    matches &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [p &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; key, p &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; prices &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; code &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;==&lt;/span&gt; key]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(code, qty, matches)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;마지막 두 줄이 문제입니다. 02번은 단가를 두 개 찾았고 03번은 하나도 못 찾았습니다. 모든 주문을 남기면서 짝을 붙이면 첫 두 주문이 한 줄씩, 02번이 두 줄, 03번이 한 줄로 &lt;strong&gt;다섯 줄&lt;/strong&gt;이 됩니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

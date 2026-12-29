@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>먼저 적은 줄이 나중에 출력되는 이유 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/promises/">
+<meta name="description" content="주문을 접수한 뒤 빵이 다 됐다는 알림을 예약합니다. 이미 준비가 끝난 주문이어도 다음 줄보다 알림이 먼저 찍히지는 않습니다.">
+<meta property="og:title" content="먼저 적은 줄이 나중에 출력되는 이유 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/promises/">
+<meta property="og:description" content="주문을 접수한 뒤 빵이 다 됐다는 알림을 예약합니다. 이미 준비가 끝난 주문이어도 다음 줄보다 알림이 먼저 찍히지는 않습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/promises.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/promises.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="먼저 적은 줄이 나중에 출력되는 이유 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/promises.jpg"><meta name="twitter:image:alt" content="먼저 적은 줄이 나중에 출력되는 이유 · 이어드림 노트"><meta name="twitter:title" content="먼저 적은 줄이 나중에 출력되는 이유 · 이어드림 노트"><meta name="twitter:description" content="주문을 접수한 뒤 빵이 다 됐다는 알림을 예약합니다. 이미 준비가 끝난 주문이어도 다음 줄보다 알림이 먼저 찍히지는 않습니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="promises">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-async">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>먼저 적은 줄이 나중에 출력되는 이유</h1><p class="entry">주문을 접수한 뒤 빵이 다 됐다는 알림을 예약합니다. 이미 준비가 끝난 주문이어도 다음 줄보다 알림이 먼저 찍히지는 않습니다.</p>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#순서를-종이에-먼저-쓰기">순서를 종이에 먼저 쓰기</a></li>
+    <li><a href="#영수증에-결과가-꼭-필요하다면">영수증에 결과가 꼭 필요하다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="순서를-종이에-먼저-쓰기">순서를 종이에 먼저 쓰기</h2>
+<p><code>Promise</code>는 나중에 얻게 될 결과나 실패를 다루는 객체입니다. <code>Promise.resolve</code>에 일반 값을 넣으면 이미 성공한 상태가 됩니다. 그런데 성공 뒤 실행할 함수는 잠시 기다립니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>console.log(<span style="color:#a5d6ff">&#34;접수&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> bread <span style="color:#ff7b72;font-weight:bold">=</span> Promise.resolve(<span style="color:#a5d6ff">&#34;빵 나왔습니다&#34;</span>);
+</span></span><span style="display:flex;"><span>bread.then(message =&gt; console.log(message));
+</span></span><span style="display:flex;"><span>console.log(<span style="color:#a5d6ff">&#34;주문표 출력&#34;</span>);
+</span></span></code></pre></div><p>실제 출력은 ‘접수’, ‘주문표 출력’, ‘빵 나왔습니다’입니다. <code>then</code>에 건넨 함수는 현재 실행 중인 코드가 끝난 뒤 실행 대기 목록에서 차례를 얻습니다. 이 목록을 마이크로태스크 큐라고 합니다.</p>
+<h2 id="영수증에-결과가-꼭-필요하다면">영수증에 결과가 꼭 필요하다면</h2>
+<p>아래에서 <code>await</code>는 해당 약속의 결과가 필요해 그다음 계산을 잠시 미루는 표시입니다. 브라우저 전체를 멈추는 명령이 아닙니다. 이 페이지의 실습은 각 예제를 비동기 함수 안에서 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">async</span> <span style="color:#ff7b72">function</span> price(n) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (n <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72">throw</span> <span style="color:#ff7b72">new</span> Error(<span style="color:#a5d6ff">&#34;수량 확인&#34;</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> n <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">800</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> n <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>]) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">try</span> {
+</span></span><span style="display:flex;"><span>    console.log(<span style="color:#ff7b72">await</span> price(n));
+</span></span><span style="display:flex;"><span>  } <span style="color:#ff7b72">catch</span> (error) {
+</span></span><span style="display:flex;"><span>    console.log(error.message);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>1600, 수량 확인, 2400 순서입니다. 실패를 처리하는 코드가 반복 안에 있어 다음 주문까지 받을 수 있습니다.</p>
+<details><summary>세 주문 중 하나라도 실패하면 전부 멈춰야 한다면?</summary>반복문 전체를 try 안에 넣습니다. 둘째 주문에서 예외가 생기면 반복문을 벗어나므로 셋째 주문을 계산하지 않습니다. 앞서 실행한 작업까지 자동으로 취소되진 않습니다.</details>
+
+<p>별개의 요청이 서로 다른 시각에 끝났을 때는 <a href="/lab/async/">늦게 도착한 응답</a>도 확인하세요. <a href="https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise">Promise가 작업을 예약하는 방법</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/objects/">← 이전 글<strong>장바구니 두 개가 빵을 나눠 가진 까닭</strong></a><a href="/lab/timing/">다음 글 →<strong>검색 요청을 줄였더니 마지막 글자가 사라졌다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#순서를-종이에-먼저-쓰기">순서를 종이에 먼저 쓰기</a></li>
+    <li><a href="#영수증에-결과가-꼭-필요하다면">영수증에 결과가 꼭 필요하다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

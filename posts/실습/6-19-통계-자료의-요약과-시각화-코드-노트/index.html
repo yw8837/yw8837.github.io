@@ -6,524 +6,110 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice19.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice19.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="통계량과 분포 그리기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice19.jpg"><meta name="twitter:title" content="통계량과 분포 그리기 · 이어드림 노트"><meta name="twitter:description" content="히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice19.jpg"><meta name="twitter:image:alt" content="통계량과 분포 그리기 · 이어드림 노트"><meta name="twitter:title" content="통계량과 분포 그리기 · 이어드림 노트"><meta name="twitter:description" content="히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.">
+<meta property="article:published_time" content="2026-06-19T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice19">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step3">데이터 분석과 통계</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-06-19"><span class="sr-only">기록일 </span>2026. 6. 19.</time></div>
 <h1>통계량과 분포 그리기</h1><p class="entry">히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.</p>
-<div class="tools"><span>약 14분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</a></li>
-        <li><a href="#01--자료형-분류--tips-컬럼을-형태별로">01 · 자료형 분류 · tips 컬럼을 형태별로</a></li>
-        <li><a href="#02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</a></li>
-        <li><a href="#03--원형--막대그래프">03 · 원형 + 막대그래프</a></li>
-        <li><a href="#04--수치형-도수분포표sturges--히스토그램도수다각형">04 · 수치형 도수분포표(Sturges) + 히스토그램·도수다각형</a></li>
-        <li><a href="#05--산점도--두-연속형-변수의-관계">05 · 산점도 · 두 연속형 변수의 관계</a></li>
-        <li><a href="#06--중심위치-측도-mean--median--mode">06 · 중심위치 측도 (mean · median · mode)</a></li>
-        <li><a href="#07--산포-측도-var--std--range--iqr--cv">07 · 산포 측도 (var · std · range · IQR · CV)</a></li>
-        <li><a href="#08--백분위수-percentile">08 · 백분위수 (Percentile)</a></li>
-        <li><a href="#09--상자그림-boxplot">09 · 상자그림 (boxplot)</a></li>
-        <li><a href="#10--도수분포표-기반-요약-midpoint-가정">10 · 도수분포표 기반 요약 (midpoint 가정)</a></li>
-        <li><a href="#11--분할표-요일--식사시간">11 · 분할표 (요일 × 식사시간)</a></li>
-        <li><a href="#12--공분산--상관계수-r--06757">12 · 공분산 · 상관계수 (r = 0.6757)</a></li>
-        <li><a href="#13--matplotlib--fig-ax-객체지향-방식">13 · matplotlib · <code>fig, ax</code> 객체지향 방식</a></li>
-        <li><a href="#-14--후속심화-서버군수품-11종-고급-차트">⏩ 14 · (후속/심화) 서버·군수품 11종+ 고급 차트</a></li>
-        <li><a href="#15--당일-라이브-보충-categorical-fillna-에러--astypeobject">15 · (당일 라이브 보충) Categorical fillna 에러 → astype(&lsquo;object&rsquo;)</a></li>
-        <li><a href="#16--당일-라이브-보충-assign-파생변수--문제47">16 · (당일 라이브 보충) assign 파생변수 · 문제47</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#기다린-사람은-열-명-그대로">기다린 사람은 열 명 그대로</a></li>
+    <li><a href="#같은-표를-코드로-만들기">같은 표를 코드로 만들기</a></li>
+    <li><a href="#발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</a></li>
+    <li><a href="#그림의-종류를-고르는-기준">그림의 종류를 고르는 기준</a></li>
+    <li><a href="#같은-10명을-다른-폭으로-묶으면">같은 10명을 다른 폭으로 묶으면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>구간을 잘게 나누면 표본도 늘어날까요?</summary>관측값 수는 같습니다. 빈 구간이 늘어날 수 있어 여러 구간 폭으로 비교하는 편이 좋습니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="기다린-사람은-열-명-그대로">기다린 사람은 열 명 그대로</h2>
+<p>열 명이 각각 1, 2, 2, 3, 4, 5, 6, 9, 12, 18분을 기다렸습니다. 기록을 하나씩 읽는 대신 비슷한 시간끼리 묶어 볼까요? 먼저 <strong class="compact">5분을 기다린 사람</strong>을 어디에 넣을지 정합니다.</p>
+<p>이 글에서는 분 단위의 정수를 기록했습니다. 왼쪽 끝은 포함하고 오른쪽 끝은 빼는 규칙입니다. 0분 이상 5분 미만은 0~4분입니다. 정확히 5분을 기다린 사람은 그다음 구간에 들어갑니다.</p>
+<section class="histogram" aria-label="대기 시간 구간 바꾸기">
+  <div class="hist-top" hidden><strong class="compact">한 구간의 폭</strong>
+    <div role="group" aria-label="시간 간격"><button type="button" data-width="2" aria-pressed="false">2분</button><button type="button" data-width="5" aria-pressed="true">5분</button><button type="button" data-width="10" aria-pressed="false">10분</button></div>
+  </div>
+  <div class="hist-plot" aria-hidden="true" hidden>
+    <span class="people">명</span>
+    <span class="scale"><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></span>
+    <div class="graph-area"></div>
+    <span class="minute">대기 시간(분)</span>
+  </div>
+  <output aria-live="polite">5분씩 묶으면 0분부터 차례로 5명, 3명, 1명, 1명입니다. 모두 10명입니다.</output>
+</section>
+
+<p>폭을 10분으로 잡으면 10분 전에 들어간 사람 여덟 명이 막대 하나로 묶입니다. 9분을 기다린 사람이 있었는지 알기 어렵습니다. 2분씩 묶으면 기다린 사람이 없는 구간도 생깁니다. 조사 대상은 그대로입니다.</p>
+<details><summary>구간을 잘게 나누면 표본도 늘어날까요?</summary>관측값 수는 같습니다. 빈 구간이 늘어날 수 있어 여러 구간 폭으로 비교하는 편이 좋습니다.</details>
+
+<h2 id="같은-표를-코드로-만들기">같은 표를 코드로 만들기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>times <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">18</span>]
+</span></span><span style="display:flex;"><span>width <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">5</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> start <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">20</span>, width):
+</span></span><span style="display:flex;"><span>    count <span style="color:#ff7b72;font-weight:bold">=</span> sum(start <span style="color:#ff7b72;font-weight:bold">&lt;=</span> t <span style="color:#ff7b72;font-weight:bold">&lt;</span> start <span style="color:#ff7b72;font-weight:bold">+</span> width <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> times)
+</span></span><span style="display:flex;"><span>    print(start, <span style="color:#a5d6ff">&#34;분 이상&#34;</span>, start <span style="color:#ff7b72;font-weight:bold">+</span> width, <span style="color:#a5d6ff">&#34;분 미만&#34;</span>, count, <span style="color:#a5d6ff">&#34;명&#34;</span>)
+</span></span></code></pre></div><p>위에서부터 5명, 3명, 1명, 1명입니다. 각 구간에 든 횟수를 <strong class="compact">도수</strong>라고 합니다. 도수를 전체 10명으로 나누면 상대도수입니다. 첫 구간의 상대도수는 <code>5 / 10 = 0.5</code>입니다. <code>width</code>를 2와 10으로 바꿔 위 그림과 비교해 보세요.</p>
+<h2 id="발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</h2>
+<p>컴퓨터에서 <a href="/yd/first-steps.zip">처음 배우는 코드 묶음</a>의 <code>03-table</code> 예제를 실행하면 같은 숫자를 Matplotlib으로 그려 볼 수 있습니다. 파일로 저장하려면 마지막에 <code>fig.savefig(&quot;wait.png&quot;)</code>를 씁니다. 같은 이름의 파일이 이미 있으면 새 이름을 고르세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>times <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">18</span>]
+</span></span><span style="display:flex;"><span>fig, ax <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots()
+</span></span><span style="display:flex;"><span>ax<span style="color:#ff7b72;font-weight:bold">.</span>hist(times, bins<span style="color:#ff7b72;font-weight:bold">=</span>[<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">15</span>, <span style="color:#a5d6ff">20</span>], edgecolor<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;white&#34;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#ff7b72;font-weight:bold">.</span>set(xlabel<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;Minutes&#34;</span>, ylabel<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;People&#34;</span>)
+</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
+</span></span></code></pre></div><p><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.hist.html">Matplotlib 히스토그램</a>은 마지막 구간의 오른쪽 끝을 포함합니다. 예를 들어 20분 대기자가 추가되면 위의 파이썬 반복문에서는 빠지지만 이 그림에는 들어갑니다. 두 결과가 다르면 경계값을 먼저 확인하세요.</p>
+<h2 id="그림의-종류를-고르는-기준">그림의 종류를 고르는 기준</h2>
+<p>가게 이름처럼 순서를 바꿔도 뜻이 유지되는 범주는 항목별 막대로, 대기 시간처럼 이어지는 수치는 구간을 붙인 히스토그램으로 나타냅니다. 여러 가게의 중앙값과 퍼진 정도를 함께 비교하려면 상자그림도 유용합니다. 색의 진하기로 값을 보여 주는 히트맵은 색상 범례의 단위가 무엇인지 함께 적습니다.</p>
+<h2 id="같은-10명을-다른-폭으로-묶으면">같은 10명을 다른 폭으로 묶으면</h2>
+<p>구간별 건수를 행으로 적은 표가 <strong class="compact">도수분포표</strong>입니다. 예를 들어 0분 이상 5분 미만의 도수가 5라면 해당 구간에는 다섯 명이 있습니다. 각 구간의 가운데 위치에 도수를 찍고 선으로 이으면 <strong class="compact">도수다각형</strong>을 그릴 수 있습니다.</p>
+<p>구간 수를 고르기 어렵다면 Sturges 규칙의 <code>1 + log₂(자료 수)</code>를 시작점으로 삼을 수 있습니다. 열 건이면 약 4.32입니다. 이 수를 올려 다섯 구간으로 해 볼 수 있지만 꼭 다섯이어야 할 이유는 없습니다. 같은 폭을 두 배로 늘렸을 때 묻던 질문에 여전히 답할 수 있는지 비교하세요. 그래프 모양이 달라져도 사람 수의 합은 열 명이어야 합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>대기 시간 다섯 개를 0분 이상 5분 미만과 5분 이상 두 구간으로 나눕니다. 정확히 5분인 사람은 어느 쪽일까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>]
 </span></span><span style="display:flex;"><span>print(sum(t <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> x), sum(t <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> x))</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">2 3</code></pre><p>5분은 두 번째 구간입니다. 두 구간의 인원을 더하면 원래 관측한 다섯 명이 됩니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　경계를 6분으로 바꿀 때 두 조건을 함께 고치세요. 합이 여전히 5인지 확인합니다.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　경계를 6분으로 바꿀 때 두 조건을 함께 고치세요. 합이 여전히 5인지 확인합니다.</p>
+  <p><a href="/yd/review.html#practice19">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p><strong>코드 출처 안내.</strong> 아래 코드는 강사 배포 노트북 <strong><code>viz_basic_01.ipynb</code>(코드 16셀)</strong> 과 <strong><code>matplotlib 시각화 원칙.ipynb</code></strong> 에서 <strong>그대로</strong> 가져왔고, 출력 수치도 노트북 실측값이다. 원본 코드는 변경하지 않았으며, 누락 import 등 보완은 <code># 보완:</code> 주석으로 명시했다. 셀 번호는 노트북의 실제 셀 인덱스다.</p>
-<p>데이터는 seaborn 내장 <strong><code>tips</code>(244행 × 7열)</strong> · 식당 영수증 244건. 차트 PNG 출력은 지면 관계상 <code>[출력 생략: 차트]</code>로 표기하고, 수치 출력은 그대로 싣는다.</p>
-<p>⏩ <strong>§10(고급 차트)은 라이브 진행 증거가 없는 후속/심화(자료 제공)분</strong>이라 별도 라벨로 묶었다. §11–12는 6/18 pandas의 당일 라이브 보충이다.</p>
-</blockquote>
-<h2 id="실습-노트">실습 노트</h2>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>00. 실습 환경설정 — Colab 한글폰트 설치 + 런타임 재시작 ★먼저 읽기
-</span></span><span style="display:flex;"><span>01. 자료형 분류 (수치형/범주형)                 [cell 6]
-</span></span><span style="display:flex;"><span>02. 도수분포표 · 교차표 (value_counts · crosstab) [cell 8]
-</span></span><span style="display:flex;"><span>03. 원형 + 막대그래프                            [cell 10]
-</span></span><span style="display:flex;"><span>04. 수치형 도수분포표 (Sturges) + 히스토그램·도수다각형 [cell 12·14·16]
-</span></span><span style="display:flex;"><span>05. 산점도                                       [cell 18]
-</span></span><span style="display:flex;"><span>06. 중심위치 측도 (mean·median·mode)             [cell 21]
-</span></span><span style="display:flex;"><span>   └ ⚠ 치우친 분포 평균–중앙값: 봉우리 vs 꼬리 두 관례
-</span></span><span style="display:flex;"><span>07. 산포 측도 (var·std·range·IQR·CV)             [cell 23]
-</span></span><span style="display:flex;"><span>08. 백분위수                                     [cell 25]
-</span></span><span style="display:flex;"><span>09. 상자그림 (boxplot)                           [cell 27]
-</span></span><span style="display:flex;"><span>10. 도수분포표 기반 요약 (midpoint)              [cell 29]
-</span></span><span style="display:flex;"><span>11. 분할표 (요일 × 식사시간)                     [cell 31]
-</span></span><span style="display:flex;"><span>12. 공분산 · 상관계수 (r=0.6757)                 [cell 33]
-</span></span><span style="display:flex;"><span>13. matplotlib — fig, ax 객체지향               [matplotlib 시각화 원칙.ipynb]
-</span></span><span style="display:flex;"><span>─────────────────────────────────────────────
-</span></span><span style="display:flex;"><span>⏩ 14. (후속/심화) 서버·군수품 11종+ 고급 차트   [viz_advanced_01.ipynb]
-</span></span><span style="display:flex;"><span>─────────────────────────────────────────────
-</span></span><span style="display:flex;"><span>15. (당일 라이브 보충) Categorical fillna 에러 → astype(object)
-</span></span><span style="display:flex;"><span>16. (당일 라이브 보충) assign 파생변수 — 문제47
-</span></span></code></pre></div><blockquote>
-<p><strong>실행 순서.</strong> <strong>§00(폰트) → 셋업 셀</strong>을 먼저 돌려 <code>tips</code>를 메모리에 올려야 §01 이후가 동작한다. Colab(리눅스)은 한글 폰트가 없어 §00에서 설치 + <strong>런타임 재시작</strong>이 필수다.</p>
-</blockquote>
-<hr>
-<h3 id="00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</h3>
-<p>① Colab(리눅스)은 기본 한글 폰트가 없어 차트의 한글이 네모로 깨진다. 나눔폰트를 설치하고 <strong>런타임을 재시작</strong>해야 적용된다. <em>(로컬 Windows는 Malgun Gothic이 있어 생략 가능.)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Colab 최초 1회만 — 설치 후 [런타임 &gt; 세션 다시 시작] 필수</span>
-</span></span><span style="display:flex;"><span><span style="color:#f85149">!</span>sudo apt<span style="color:#ff7b72;font-weight:bold">-</span>get install <span style="color:#ff7b72;font-weight:bold">-</span>y <span style="color:#ff7b72;font-weight:bold">-</span>qq fonts<span style="color:#ff7b72;font-weight:bold">-</span>nanum
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">google.colab</span> <span style="color:#ff7b72">import</span> drive
-</span></span><span style="display:flex;"><span>drive<span style="color:#ff7b72;font-weight:bold">.</span>mount(<span style="color:#a5d6ff">&#34;/content/drive&#34;</span>)   <span style="color:#8b949e;font-style:italic"># 데이터·산출물 경로용</span>
-</span></span></code></pre></div><p>④ <code>apt-get</code>으로 나눔폰트를 설치한다. seaborn <code>tips</code>는 인터넷에서 받으므로 <code>drive.mount</code>가 필수는 아니지만, 노트북은 산출물 저장 등을 위해 마운트한다.
-⑤ <strong>설치만 하고 런타임을 재시작하지 않으면 여전히 깨진다.</strong> 폰트 캐시는 런타임 시작 시 한 번 읽히기 때문 · 설치 → <strong>세션 다시 시작</strong> → 폰트 적용 셀 순서를 지킨다. 어제 pandas 실습에서도 똑같이 강조된 포인트다.</p>
-<p>② matplotlib에 한글 폰트를 적용하고, 마이너스 기호 깨짐을 막는다. <em>(출처: <code>viz_basic_01.ipynb</code> 셋업 셀 · <code>set_nanum_gothic()</code>)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">platform</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">matplotlib</span> <span style="color:#ff7b72">import</span> font_manager
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">set_nanum_gothic</span>():
-</span></span><span style="display:flex;"><span>    plt<span style="color:#ff7b72;font-weight:bold">.</span>rcParams[<span style="color:#a5d6ff">&#34;axes.unicode_minus&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">False</span>     <span style="color:#8b949e;font-style:italic"># 음수 축 라벨의 - 깨짐 방지</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> platform<span style="color:#ff7b72;font-weight:bold">.</span>system() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;Windows&#34;</span>:
-</span></span><span style="display:flex;"><span>        plt<span style="color:#ff7b72;font-weight:bold">.</span>rcParams[<span style="color:#a5d6ff">&#34;font.family&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Malgun Gothic&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#8b949e;font-style:italic"># Linux(Colab): 설치된 NanumGothic 탐색·등록</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> font_manager<span style="color:#ff7b72;font-weight:bold">.</span>findSystemFonts():
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> <span style="color:#a5d6ff">&#34;Nanum&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> p:
-</span></span><span style="display:flex;"><span>                font_manager<span style="color:#ff7b72;font-weight:bold">.</span>fontManager<span style="color:#ff7b72;font-weight:bold">.</span>addfont(p)
-</span></span><span style="display:flex;"><span>        plt<span style="color:#ff7b72;font-weight:bold">.</span>rcParams[<span style="color:#a5d6ff">&#34;font.family&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;NanumGothic&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>set_nanum_gothic()
-</span></span></code></pre></div><p>③ 출력 (Colab 기준):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>적용 폰트: NanumGothicCoding
-</span></span></code></pre></div><p>⑤ <code>axes.unicode_minus = False</code>를 빼면 음수 축 라벨의 마이너스가 네모로 깨진다 · 산포·편차를 다루는 오늘 같은 통계 차트에서 특히 잘 보인다.</p>
-<p>② 데이터를 올리고 dtype을 확인한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 3)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">seaborn</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">sns</span>
-</span></span><span style="display:flex;"><span>tips <span style="color:#ff7b72;font-weight:bold">=</span> sns<span style="color:#ff7b72;font-weight:bold">.</span>load_dataset(<span style="color:#a5d6ff">&#34;tips&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;shape:&#34;</span>, tips<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(tips<span style="color:#ff7b72;font-weight:bold">.</span>dtypes)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>shape: (244, 7)
-</span></span><span style="display:flex;"><span>total_bill     float64
-</span></span><span style="display:flex;"><span>tip            float64
-</span></span><span style="display:flex;"><span>sex            category
-</span></span><span style="display:flex;"><span>smoker         category
-</span></span><span style="display:flex;"><span>day            category
-</span></span><span style="display:flex;"><span>time           category
-</span></span><span style="display:flex;"><span>size              int64
-</span></span></code></pre></div><p>④ <code>tips</code>는 244행 × 7열. <code>total_bill</code>·<code>tip</code>은 연속형(float64), <code>size</code>는 이산형(int64), 나머지 넷은 범주형(category)이다.
-⑤ <strong>dtype이 <code>category</code>인 점을 기억해 두자</strong> · §15에서 category 컬럼에 <code>fillna</code>하면 에러가 나는 이슈가 바로 이 타입 때문이다.</p>
-<hr>
-<h3 id="01--자료형-분류--tips-컬럼을-형태별로">01 · 자료형 분류 · tips 컬럼을 형태별로</h3>
-<p>① §강의 이론(수치형/범주형)을 <code>tips</code> 컬럼에 직접 대응시킨다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 6)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 연속형 / 이산형 / 명목형 / 순위형으로 분류</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;day  :&#34;</span>, tips[<span style="color:#a5d6ff">&#39;day&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>cat<span style="color:#ff7b72;font-weight:bold">.</span>categories<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;time :&#34;</span>, tips[<span style="color:#a5d6ff">&#39;time&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>cat<span style="color:#ff7b72;font-weight:bold">.</span>categories<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>day  : [&#39;Thur&#39;, &#39;Fri&#39;, &#39;Sat&#39;, &#39;Sun&#39;]
-</span></span><span style="display:flex;"><span>time : [&#39;Lunch&#39;, &#39;Dinner&#39;]
-</span></span></code></pre></div><p>④ 분류 결과 · <strong>연속형</strong>(<code>total_bill</code>, <code>tip</code>), <strong>이산형</strong>(<code>size</code> 1–6명), <strong>명목형</strong>(<code>sex</code>, <code>smoker</code>, <code>time</code>), <strong>순위형</strong>(<code>day</code>: Thur&lt;Fri&lt;Sat&lt;Sun, 요일 순서가 의미 있음).
-⑤ 같은 &ldquo;범주형&quot;이라도 <code>day</code>처럼 <strong>순서가 있으면 순위형</strong>, <code>sex</code>처럼 순서가 없으면 명목형이다. 순서 정보는 정렬·구간화에서 쓸모가 있어 구분해 둔다.</p>
-<hr>
-<h3 id="02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</h3>
-<p>① 범주형은 개수(도수)와 비율(상대도수)로 요약한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 8)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>tips[<span style="color:#a5d6ff">&#39;day&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()                  <span style="color:#8b949e;font-style:italic"># 요일별 도수</span>
-</span></span><span style="display:flex;"><span>tips[<span style="color:#a5d6ff">&#39;day&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>value_counts(normalize<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)    <span style="color:#8b949e;font-style:italic"># 요일별 상대도수(비율)</span>
-</span></span><span style="display:flex;"><span>pd<span style="color:#ff7b72;font-weight:bold">.</span>crosstab(index<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;day&#39;</span>], columns<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;smoker&#39;</span>])   <span style="color:#8b949e;font-style:italic"># 요일 × 흡연 교차표</span>
-</span></span></code></pre></div><p>③ 출력 (요일별 도수 / 상대도수):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>day
-</span></span><span style="display:flex;"><span>Sat     87
-</span></span><span style="display:flex;"><span>Sun     76
-</span></span><span style="display:flex;"><span>Thur    62
-</span></span><span style="display:flex;"><span>Fri     19
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Sat     0.357
-</span></span><span style="display:flex;"><span>Sun     0.311
-</span></span><span style="display:flex;"><span>Thur    0.254
-</span></span><span style="display:flex;"><span>Fri     0.078
-</span></span></code></pre></div><p>④ <code>value_counts()</code>는 도수(개수), <code>normalize=True</code>는 상대도수(전체 대비 비율)다. <code>pd.crosstab</code>은 두 범주를 가로·세로로 교차해, 셀마다 &ldquo;두 범주를 동시에 만족하는 건수&quot;를 센다(요일×흡연: Sat 흡연42/비흡연45 등).
-⑤ <strong>상대도수의 합은 항상 1.0</strong>(=100%)이다. 표본 크기가 다른 그룹을 비교할 땐 도수(개수)보다 상대도수(비율)가 공정하다.</p>
-<hr>
-<h3 id="03--원형--막대그래프">03 · 원형 + 막대그래프</h3>
-<p>① 같은 요일 도수를 원형(비율)과 막대(크기)로 나란히 그려 차이를 본다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 10)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, axes <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> tips[<span style="color:#a5d6ff">&#39;day&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()
-</span></span><span style="display:flex;"><span>axes[<span style="color:#a5d6ff">0</span>]<span style="color:#ff7b72;font-weight:bold">.</span>pie(counts<span style="color:#ff7b72;font-weight:bold">.</span>values, labels<span style="color:#ff7b72;font-weight:bold">=</span>counts<span style="color:#ff7b72;font-weight:bold">.</span>index, autopct<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">%1.1f%%</span><span style="color:#a5d6ff">&#34;</span>)   <span style="color:#8b949e;font-style:italic"># 원형: 비율</span>
-</span></span><span style="display:flex;"><span>axes[<span style="color:#a5d6ff">1</span>]<span style="color:#ff7b72;font-weight:bold">.</span>bar(counts<span style="color:#ff7b72;font-weight:bold">.</span>index<span style="color:#ff7b72;font-weight:bold">.</span>astype(str), counts<span style="color:#ff7b72;font-weight:bold">.</span>values)                 <span style="color:#8b949e;font-style:italic"># 막대: 크기</span>
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 2분할 차트 · 좌 원형(요일 비율), 우 막대(요일 도수)]</code>
-④ 왼쪽 원형은 <code>autopct</code>로 비율(%)을 표시, 오른쪽 막대는 도수(개수)를 높이로 표시한다. <strong>같은 데이터인데 원형은 &ldquo;비율&rdquo;, 막대는 &ldquo;크기 비교&quot;가 잘 보인다.</strong>
-⑤ 처음부터 <code>fig, axes = plt.subplots(1, 2)</code>로 <strong>그릴 칸 2개를 명시적으로 잡고</strong> <code>axes[0]</code>·<code>axes[1]</code>에 따로 그린다 · §13에서 설명할 객체지향 방식이다.</p>
-<hr>
-<h3 id="04--수치형-도수분포표sturges--히스토그램도수다각형">04 · 수치형 도수분포표(Sturges) + 히스토그램·도수다각형</h3>
-<p>① 연속형(<code>total_bill</code>)은 값을 구간(계급)으로 묶어 분포를 본다. 계급 수는 <strong>Sturges 공식</strong> 
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">k=1+\log_2 n</annotation></semantics></math></span>
-으로 정한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 12)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> len(tips)
-</span></span><span style="display:flex;"><span>k <span style="color:#ff7b72;font-weight:bold">=</span> int(np<span style="color:#ff7b72;font-weight:bold">.</span>ceil(<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">+</span> np<span style="color:#ff7b72;font-weight:bold">.</span>log2(n)))              <span style="color:#8b949e;font-style:italic"># Sturges: 계급 수(올림)</span>
-</span></span><span style="display:flex;"><span>rng <span style="color:#ff7b72;font-weight:bold">=</span> tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>max() <span style="color:#ff7b72;font-weight:bold">-</span> tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>min()   <span style="color:#8b949e;font-style:italic"># 범위</span>
-</span></span><span style="display:flex;"><span>width <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>ceil(rng <span style="color:#ff7b72;font-weight:bold">/</span> k)                       <span style="color:#8b949e;font-style:italic"># 계급폭</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;최소 </span><span style="color:#a5d6ff">{</span>tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>min()<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 최대 </span><span style="color:#a5d6ff">{</span>tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>max()<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 범위 </span><span style="color:#a5d6ff">{</span>rng<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;계급 수 </span><span style="color:#a5d6ff">{</span>k<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 계급폭 </span><span style="color:#a5d6ff">{</span>width<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>최소 3.07, 최대 50.81, 범위 47.74
-</span></span><span style="display:flex;"><span>계급 수 9, 계급폭 6.0
-</span></span></code></pre></div><p>도수분포표 (계급 / 도수):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>3~9 (10), 9~15 (67), 15~21 (78, 최다), 21~27 (41), 27~33 (24),
-</span></span><span style="display:flex;"><span>33~39 (12), 39~45 (7), 45~51 (4), 51~57 (1)
-</span></span></code></pre></div><p>④ <code>1+log2(244) ≈ 8.9 → 9</code>계급, 범위 47.74를 9로 나눠 올림하면 계급폭 6. 가장 도수가 많은 구간은 15–21(78건)이다.
-⑤ Sturges는 &ldquo;데이터 양에 맞춰 계급 수를 자동으로 정하는&rdquo; 경험식이다. 계급을 너무 잘게 쪼개면 들쭉날쭉하고, 너무 크게 묶으면 모양이 뭉개진다 · Sturges가 그 절충점을 준다.</p>
-<p>① 도수분포표를 히스토그램과 도수다각형으로 그린다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 14·16)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, ax <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>counts, bins, _ <span style="color:#ff7b72;font-weight:bold">=</span> ax<span style="color:#ff7b72;font-weight:bold">.</span>hist(tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>], bins<span style="color:#ff7b72;font-weight:bold">=</span>k)        <span style="color:#8b949e;font-style:italic"># 히스토그램</span>
-</span></span><span style="display:flex;"><span>bin_mids <span style="color:#ff7b72;font-weight:bold">=</span> (bins[:<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">+</span> bins[<span style="color:#a5d6ff">1</span>:]) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span>                        <span style="color:#8b949e;font-style:italic"># 각 계급 중앙</span>
-</span></span><span style="display:flex;"><span>ax<span style="color:#ff7b72;font-weight:bold">.</span>plot(bin_mids, counts, marker<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;o&#34;</span>)                       <span style="color:#8b949e;font-style:italic"># 도수다각형(꺾은선)</span>
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 히스토그램 막대 + 도수다각형 꺾은선 / cell 16은 흡연·비흡연 두 그룹 도수다각형 겹쳐 비교]</code>
-④ 히스토그램은 계급별 도수를 막대로, 도수다각형은 각 계급 <strong>중앙(<code>bin_mids</code>)</strong> 에 점을 찍어 직선으로 잇는다. cell 16은 흡연/비흡연 두 그룹의 도수다각형을 겹쳐 분포를 비교한다.
-⑤ <strong>여러 그룹 비교는 도수다각형이 유리하다</strong> · 막대(히스토그램)를 두 그룹 겹치면 서로 가리지만, 꺾은선은 겹쳐도 둘 다 보인다.</p>
-<hr>
-<h3 id="05--산점도--두-연속형-변수의-관계">05 · 산점도 · 두 연속형 변수의 관계</h3>
-<p>① <code>total_bill</code>과 <code>tip</code>의 관계를 점으로 본다(시간대별 색 구분). <em>(출처: <code>viz_basic_01.ipynb</code> cell 18)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, ax <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>scatterplot(data<span style="color:#ff7b72;font-weight:bold">=</span>tips, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;total_bill&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;tip&#34;</span>, hue<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;time&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>ax)
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 산점도 · total_bill↑일수록 tip↑ 경향, Lunch/Dinner 색 구분]</code>
-④ <code>sns.scatterplot</code>에 <code>ax=ax</code>로 <strong>그릴 칸을 지정</strong>한다(seaborn은 <code>ax=</code> 인자를 받는다 · 안 주면 레이아웃이 깨질 수 있다). <code>hue=&quot;time&quot;</code>은 식사시간으로 점 색을 나눈다.
-⑤ <strong>상관계수(§12)를 구하기 전에 항상 산점도부터</strong> 본다 · 점이 좌하→우상으로 퍼지면 양의 관계, 곡선이거나 이상값이 있으면 상관계수 숫자만 믿으면 안 된다(어제 앤스컴 콰르텟).</p>
-<hr>
-<h3 id="06--중심위치-측도-mean--median--mode">06 · 중심위치 측도 (mean · median · mode)</h3>
-<p>① 평균·중앙값·최빈값을 계산하고 axvline으로 표시한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 21)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">scipy</span> <span style="color:#ff7b72">import</span> stats
-</span></span><span style="display:flex;"><span>mean_v   <span style="color:#ff7b72;font-weight:bold">=</span> tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean()
-</span></span><span style="display:flex;"><span>median_v <span style="color:#ff7b72;font-weight:bold">=</span> tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>median()
-</span></span><span style="display:flex;"><span>mode_v   <span style="color:#ff7b72;font-weight:bold">=</span> stats<span style="color:#ff7b72;font-weight:bold">.</span>mode(tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>], keepdims<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>mode
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;평균 </span><span style="color:#a5d6ff">{</span>mean_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 중앙값 </span><span style="color:#a5d6ff">{</span>median_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 최빈값 </span><span style="color:#a5d6ff">{</span>mode_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># mean &gt; median → right-skewed(오른쪽 꼬리)   ← 코드 주석(영어 skew 기준)</span>
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>평균 19.79, 중앙값 17.80, 최빈값 13.42
-</span></span></code></pre></div><p>④ 평균은 모든 값을 반영(극단값에 민감), 중앙값은 정렬 후 가운데(강건), 최빈값은 가장 잦은 값이다. 세 값이 다르니 <code>total_bill</code>은 비대칭 분포다.
-⑤ ⚠ <strong>&ldquo;치우친 분포&rdquo; 라벨이 자료 안에서 충돌한다 · 두 관례로 분리한다.</strong></p>
-<blockquote>
-<ul>
-<li><strong>(A) 봉우리 기준</strong>(논리 PDF p19 슬라이드 + 노트북 마크다운): &ldquo;<strong>왼쪽으로 치우친 분포 → 평균 &gt; 중앙값</strong>&rdquo;.</li>
-<li><strong>(B) 꼬리 기준</strong>(위 코드 주석, 영어 skewness): &ldquo;<strong>오른쪽 꼬리(right-skewed) → 평균 &gt; 중앙값</strong>&rdquo;.</li>
-</ul>
-<p>두 관례는 <em>&ldquo;치우쳤다&quot;의 방향</em>을 반대로 정의한다(봉우리 왼쪽 = 꼬리 오른쪽). 그래서 <strong>&ldquo;평균(19.79) &gt; 중앙값(17.80)&ldquo;이라는 수치 관계 자체는 둘 다 동일</strong>하고, 같은 분포를 (A)는 &ldquo;왼쪽 치우침&rdquo;, (B)는 &ldquo;right-skewed&quot;라 부를 뿐이다. 혼동을 피하려면 방향 라벨 대신 <strong>&ldquo;평균 &gt; 중앙값&quot;이라는 수치 관계로</strong> 말하는 게 안전하다. <em>(원천 자료가 두 라벨을 오가므로 강사 확인 필요 · 지어내지 않는다.)</em></p>
-</blockquote>
-<hr>
-<h3 id="07--산포-측도-var--std--range--iqr--cv">07 · 산포 측도 (var · std · range · IQR · CV)</h3>
-<p>① 퍼진 정도를 다섯 가지로 잰다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 23)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>]
-</span></span><span style="display:flex;"><span>var_v   <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>var(ddof<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)                 <span style="color:#8b949e;font-style:italic"># 표본분산 (n-1)</span>
-</span></span><span style="display:flex;"><span>std_v   <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>std(ddof<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)                 <span style="color:#8b949e;font-style:italic"># 표본표준편차</span>
-</span></span><span style="display:flex;"><span>range_v <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>max() <span style="color:#ff7b72;font-weight:bold">-</span> x<span style="color:#ff7b72;font-weight:bold">.</span>min()             <span style="color:#8b949e;font-style:italic"># 범위</span>
-</span></span><span style="display:flex;"><span>Q1, Q3  <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>quantile(<span style="color:#a5d6ff">0.25</span>), x<span style="color:#ff7b72;font-weight:bold">.</span>quantile(<span style="color:#a5d6ff">0.75</span>)
-</span></span><span style="display:flex;"><span>iqr_v   <span style="color:#ff7b72;font-weight:bold">=</span> Q3 <span style="color:#ff7b72;font-weight:bold">-</span> Q1                        <span style="color:#8b949e;font-style:italic"># IQR = Q3 - Q1</span>
-</span></span><span style="display:flex;"><span>cv_v    <span style="color:#ff7b72;font-weight:bold">=</span> std_v <span style="color:#ff7b72;font-weight:bold">/</span> x<span style="color:#ff7b72;font-weight:bold">.</span>mean() <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">100</span>         <span style="color:#8b949e;font-style:italic"># 변동계수(%)</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;분산 </span><span style="color:#a5d6ff">{</span>var_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 표준편차 </span><span style="color:#a5d6ff">{</span>std_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 범위 </span><span style="color:#a5d6ff">{</span>range_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;IQR </span><span style="color:#a5d6ff">{</span>iqr_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> (Q1 </span><span style="color:#a5d6ff">{</span>Q1<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, Q3 </span><span style="color:#a5d6ff">{</span>Q3<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">), 변동계수 </span><span style="color:#a5d6ff">{</span>cv_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">%&#34;</span>)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>분산 79.25, 표준편차 8.90, 범위 47.74
-</span></span><span style="display:flex;"><span>IQR 10.78 (Q1 13.35, Q3 24.13), 변동계수 45.0%
-</span></span></code></pre></div><p>④ <code>ddof=1</code>은 <strong>표본분산(n−1로 나눔, 불편추정량)</strong>. IQR은 Q3−Q1로 가운데 50%의 폭이라 극단값 영향이 없다. 변동계수는 표준편차÷평균×100(%)으로 단위가 없다.
-⑤ 노트북 실행 시 <code>FutureWarning: groupby observed=False ... deprecated</code>가 뜰 수 있다 · 동작에는 문제없고, 향후 버전 대비 <code>groupby(..., observed=True)</code> 명시를 권장한다는 경고다.</p>
-<hr>
-<h3 id="08--백분위수-percentile">08 · 백분위수 (Percentile)</h3>
-<p>① 하위 p% 지점의 값을 구한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 25)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ps <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">75</span>, <span style="color:#a5d6ff">90</span>]
-</span></span><span style="display:flex;"><span>vals <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>percentile(tips[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>], ps)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> p, v <span style="color:#ff7b72;font-weight:bold">in</span> zip(ps, vals):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;P</span><span style="color:#a5d6ff">{</span>p<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> = </span><span style="color:#a5d6ff">{</span>v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>P10 = 10.34
-</span></span><span style="display:flex;"><span>P25 = 13.35
-</span></span><span style="display:flex;"><span>P50 = 17.80
-</span></span><span style="display:flex;"><span>P75 = 24.13
-</span></span><span style="display:flex;"><span>P90 = 32.24
-</span></span></code></pre></div><p>④ P25·P50·P75는 각각 Q1·중앙값·Q3와 같다. IQR(Q1–Q3) 구간을 음영으로 표시하면 &ldquo;가운데 50%가 어디에 모여 있나&quot;가 보인다.
-⑤ 백분위수는 사분위수(25·50·75)의 일반화다 · P10·P90까지 보면 양 끝 꼬리가 얼마나 멀리 있는지 가늠된다.</p>
-<hr>
-<h3 id="09--상자그림-boxplot">09 · 상자그림 (boxplot)</h3>
-<p>① 상자그림으로 중앙값, 가운데 절반이 놓인 범위, 다른 값에서 멀리 떨어진 관측값을 봅니다. (수업 예제 파일의 27번 셀)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>fig, axes <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>boxplot(data<span style="color:#ff7b72;font-weight:bold">=</span>tips, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;day&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;total_bill&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>axes[<span style="color:#a5d6ff">0</span>])   <span style="color:#8b949e;font-style:italic"># 요일별 결제액</span>
-</span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>boxplot(data<span style="color:#ff7b72;font-weight:bold">=</span>tips, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;smoker&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;tip&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>axes[<span style="color:#a5d6ff">1</span>])       <span style="color:#8b949e;font-style:italic"># 흡연별 팁</span>
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 2분할 상자그림 · 좌 요일별 total_bill, 우 흡연별 tip]</code>
-④ 상자는 Q1부터 Q3까지, 가운데 선은 중앙값입니다. 기본 설정일 때 수염 끝은 Q1 − 1.5×IQR과 Q3 + 1.5×IQR 사이에서 가장 바깥쪽에 있는 실제 관측값입니다. 수염 밖에 점이 찍혀도 기록 오류라고 단정하지 말고 원래 행부터 확인합니다.
-⑤ <strong>상자그림 전에 히스토그램으로 분포 모양을 먼저 본다</strong> · 봉우리가 둘인 분포(다봉형)도 상자그림에선 멀쩡한 상자 하나로 보여 오해를 부르기 때문이다.</p>
-<hr>
-<h3 id="10--도수분포표-기반-요약-midpoint-가정">10 · 도수분포표 기반 요약 (midpoint 가정)</h3>
-<p>① 원 자료 대신 도수분포표만 있다고 보고, 각 계급의 <strong>중간값(midpoint)</strong> 으로 평균·표준편차를 근사한다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 29)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># §04에서 만든 계급(counts, bins) 재사용</span>
-</span></span><span style="display:flex;"><span>mids <span style="color:#ff7b72;font-weight:bold">=</span> (bins[:<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">+</span> bins[<span style="color:#a5d6ff">1</span>:]) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span>                 <span style="color:#8b949e;font-style:italic"># 계급 중간값</span>
-</span></span><span style="display:flex;"><span>grp_mean <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sum(mids <span style="color:#ff7b72;font-weight:bold">*</span> counts) <span style="color:#ff7b72;font-weight:bold">/</span> counts<span style="color:#ff7b72;font-weight:bold">.</span>sum()   <span style="color:#8b949e;font-style:italic"># 그룹 평균 = Σ(중간값×도수)/n</span>
-</span></span><span style="display:flex;"><span>grp_std  <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sqrt(np<span style="color:#ff7b72;font-weight:bold">.</span>sum((mids <span style="color:#ff7b72;font-weight:bold">-</span> grp_mean)<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">*</span> counts) <span style="color:#ff7b72;font-weight:bold">/</span> (counts<span style="color:#ff7b72;font-weight:bold">.</span>sum() <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>))
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;그룹 평균 </span><span style="color:#a5d6ff">{</span>grp_mean<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> (원자료 19.79)&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;그룹 표준편차 </span><span style="color:#a5d6ff">{</span>grp_std<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> (원자료 8.90)&#34;</span>)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>그룹 평균 19.66 (원자료 19.79)
-</span></span><span style="display:flex;"><span>그룹 표준편차 8.95 (원자료 8.90)
-</span></span></code></pre></div><p>④ 그룹화하면 구간 안의 세밀한 값이 중간값 하나로 뭉뚱그려진다. 그래서 그룹 평균(19.66)이 원자료 평균(19.79)과 미세하게 어긋난다.
-⑤ <strong>이 차이가 &ldquo;정보 손실&quot;의 증거다.</strong> 원 자료를 쓸 수 있으면 항상 원 자료로, 도수분포표 요약은 원 자료가 없을 때의 차선이다.</p>
-<hr>
-<h3 id="11--분할표-요일--식사시간">11 · 분할표 (요일 × 식사시간)</h3>
-<p>① 두 범주형 변수를 교차한 도수표와 행 기준 비율을 본다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 31)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>pd<span style="color:#ff7b72;font-weight:bold">.</span>crosstab(index<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;day&#39;</span>], columns<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;time&#39;</span>])                       <span style="color:#8b949e;font-style:italic"># 도수</span>
-</span></span><span style="display:flex;"><span>pd<span style="color:#ff7b72;font-weight:bold">.</span>crosstab(index<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;day&#39;</span>], columns<span style="color:#ff7b72;font-weight:bold">=</span>tips[<span style="color:#a5d6ff">&#39;time&#39;</span>], normalize<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;index&#34;</span>)    <span style="color:#8b949e;font-style:italic"># 행 기준 비율</span>
-</span></span></code></pre></div><p>③ 출력 (도수 / 행 기준 비율 %):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>time   Lunch  Dinner          time   Lunch   Dinner
-</span></span><span style="display:flex;"><span>day                           day
-</span></span><span style="display:flex;"><span>Thur      61       1          Thur    98.4      1.6
-</span></span><span style="display:flex;"><span>Fri        7      12          Fri     36.8     63.2
-</span></span><span style="display:flex;"><span>Sat        0      87          Sat      0.0    100.0
-</span></span><span style="display:flex;"><span>Sun        0      76          Sun      0.0    100.0
-</span></span></code></pre></div><p>④ <code>normalize=&quot;index&quot;</code>는 <strong>행(요일)별 합을 100%로</strong> 환산한다. Sat·Sun은 전부 Dinner, Thur는 거의 Lunch · 요일과 식사시간이 강하게 엮여 있다.
-⑤ 분할표는 도수분포표를 2차원으로 확장한 것 · 두 범주형 변수의 &ldquo;함께 나타나는 패턴&quot;을 본다. <code>normalize=&quot;columns&quot;</code>로 바꾸면 열(식사시간) 기준 비율이 된다.</p>
-<hr>
-<h3 id="12--공분산--상관계수-r--06757">12 · 공분산 · 상관계수 (r = 0.6757)</h3>
-<p>① 두 연속형 변수의 관계 강도를 수치로 잰다. <em>(출처: <code>viz_basic_01.ipynb</code> cell 33)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>cov_v <span style="color:#ff7b72;font-weight:bold">=</span> tips[[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>,<span style="color:#a5d6ff">&#39;tip&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>cov()<span style="color:#ff7b72;font-weight:bold">.</span>iloc[<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>]    <span style="color:#8b949e;font-style:italic"># 공분산</span>
-</span></span><span style="display:flex;"><span>r     <span style="color:#ff7b72;font-weight:bold">=</span> tips[[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>,<span style="color:#a5d6ff">&#39;tip&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>corr()<span style="color:#ff7b72;font-weight:bold">.</span>iloc[<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>]   <span style="color:#8b949e;font-style:italic"># 피어슨 상관계수</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;공분산 </span><span style="color:#a5d6ff">{</span>cov_v<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.4f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 상관계수 r = </span><span style="color:#a5d6ff">{</span>r<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.4f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>tips[[<span style="color:#a5d6ff">&#39;total_bill&#39;</span>,<span style="color:#a5d6ff">&#39;tip&#39;</span>,<span style="color:#a5d6ff">&#39;size&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>corr()               <span style="color:#8b949e;font-style:italic"># 상관행렬</span>
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>공분산 8.3235, 상관계수 r = 0.6757
-</span></span><span style="display:flex;"><span># 상관행렬
-</span></span><span style="display:flex;"><span>              total_bill    tip   size
-</span></span><span style="display:flex;"><span>total_bill         1.000  0.676  0.598
-</span></span><span style="display:flex;"><span>tip                0.676  1.000  0.489
-</span></span><span style="display:flex;"><span>size               0.598  0.489  1.000
-</span></span></code></pre></div><p>④ 공분산은 단위가 있어 크기 해석이 어렵지만, 상관계수 r은 <strong>−1–1로 표준화</strong>돼 비교가 쉽다. <code>total_bill</code>–<code>tip</code> r=0.68(양의 상관) · 결제액이 클수록 팁도 느는 경향.
-⑤ ⚠ <strong>&ldquo;상관계수 높음 ≠ 인과관계&rdquo;</strong> · 노트북 캡션이 강조한 그대로다. r이 커도 산점도(§05)로 모양을 먼저 확인하고, 숨은 공통 원인(교란 변수)을 의심해야 한다. 상관계수는 <strong>직선 관계만</strong> 재므로 곡선 관계는 r≈0이 나올 수 있다.</p>
-<hr>
-<h3 id="13--matplotlib--fig-ax-객체지향-방식">13 · matplotlib · <code>fig, ax</code> 객체지향 방식</h3>
-<p>① 같은 그림을 두 방식으로 그려 비교한다. <em>(출처: <code>matplotlib 시각화 원칙.ipynb</code> cell 2 #1 / cell 4 #2)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방식 1 — plt 직접 호출 (암묵적)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>figure(figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>plot([<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>])
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>title(<span style="color:#a5d6ff">&#34;title&#34;</span>); plt<span style="color:#ff7b72;font-weight:bold">.</span>xlabel(<span style="color:#a5d6ff">&#34;x-axis&#34;</span>)
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방식 2 — fig, ax 명시적 (객체지향) ✅</span>
-</span></span><span style="display:flex;"><span>fig, ax <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>ax<span style="color:#ff7b72;font-weight:bold">.</span>plot([<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>])
-</span></span><span style="display:flex;"><span>ax<span style="color:#ff7b72;font-weight:bold">.</span>set_title(<span style="color:#a5d6ff">&#34;title&#34;</span>); ax<span style="color:#ff7b72;font-weight:bold">.</span>set_xlabel(<span style="color:#a5d6ff">&#34;x-axis&#34;</span>)
-</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
-</span></span></code></pre></div><p>③ 출력: <code>[출력 생략: 두 방식 모두 동일한 선 그래프 / cell 7은 2×3 subplots iris 데모 · scatter·violin·hist·box·bar(±std)·regression]</code>
-④ 두 그림은 결과가 같지만, 방식 2는 그림판 <code>fig</code>와 그릴 칸 <code>ax</code>를 변수로 쥐고 <code>ax.plot()</code>·<code>ax.set_title()</code>로 그린다.
-⑤ <strong><code>plt</code> 직접 호출을 피하는 이유(노트북 cell 7 마크다운, 7가지):</strong> ① 전역 상태 의존(조용히 바뀜) ② 반복문·함수 안 오작동(<code>gca()</code>가 엉뚱한 axes) ③ 함수 재사용 불가 ④ subplot 독립 제어 불가 ⑤ <code>fig.suptitle()</code> 등 Figure 수준 옵션 불가 ⑥ seaborn(<code>ax=</code>)과 충돌 ⑦ 셀 실행 순서에 결과가 좌우됨. → <strong>처음부터 <code>fig, ax</code>를 손에 익혀라.</strong></p>
-<p>② Okabe-Ito 색 팔레트 셋업 · 노트북 전체에서 같은 범주에 같은 색을 쓰기 위한 공통 정의. <em>(출처: <code>viz_basic_01.ipynb</code> 셋업 셀)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>PALETTE_OI <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;#E69F00&#34;</span>,<span style="color:#a5d6ff">&#34;#56B4E9&#34;</span>,<span style="color:#a5d6ff">&#34;#009E73&#34;</span>,<span style="color:#a5d6ff">&#34;#F0E442&#34;</span>,
-</span></span><span style="display:flex;"><span>              <span style="color:#a5d6ff">&#34;#0072B2&#34;</span>,<span style="color:#a5d6ff">&#34;#D55E00&#34;</span>,<span style="color:#a5d6ff">&#34;#CC79A7&#34;</span>,<span style="color:#a5d6ff">&#34;#000000&#34;</span>]   <span style="color:#8b949e;font-style:italic"># Okabe-Ito (색각이상 안전)</span>
-</span></span><span style="display:flex;"><span>COLOR_SEQ <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;#0072B2&#34;</span>        <span style="color:#8b949e;font-style:italic"># 연속형·분포 = 단일 청색</span>
-</span></span><span style="display:flex;"><span>COLOR_EMPHASIS <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;#D55E00&#34;</span>   <span style="color:#8b949e;font-style:italic"># 강조 = vermillion (한 그래프에 하나만)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">stable_cat_colors</span>(values, palette<span style="color:#ff7b72;font-weight:bold">=</span>PALETTE_OI):
-</span></span><span style="display:flex;"><span>    cats <span style="color:#ff7b72;font-weight:bold">=</span> sorted(pd<span style="color:#ff7b72;font-weight:bold">.</span>Series(values)<span style="color:#ff7b72;font-weight:bold">.</span>dropna()<span style="color:#ff7b72;font-weight:bold">.</span>unique())
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> {c: palette[i <span style="color:#ff7b72;font-weight:bold">%</span> len(palette)] <span style="color:#ff7b72">for</span> i, c <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(cats)}
-</span></span></code></pre></div><p>⑤ <code>stable_cat_colors()</code>는 <strong>범주를 정렬해 팔레트에 1:1 매핑</strong>한다 · 차트가 바뀌어도 &ldquo;흡연자=항상 같은 색&quot;이 유지돼, 여러 차트를 색만 보고 넘나들며 읽을 수 있다.</p>
-<hr>
-<h3 id="-14--후속심화-서버군수품-11종-고급-차트">⏩ 14 · (후속/심화) 서버·군수품 11종+ 고급 차트</h3>
-<blockquote>
-<p><strong>라이브 진행 증거가 없는 자료 제공/후속 심화분</strong>(<code>viz_advanced_01.ipynb</code>, 코드 17셀). 어제 군 데이터(서버·군수품 각 11,000행)로 고급 차트 11종+를 그린다. 핵심 메시지는 §13의 색 규칙(<strong>동일 범주=동일 색, 차트 간 매핑 공유</strong>)을 끝까지 적용하는 것. 코드는 원본 노트북을 참조하고, 여기서는 차트별 한 줄 요약만 싣는다(라이브 미진행이라 기반 편집 생략).</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>cell</th>
-					<th>차트</th>
-					<th>한 줄 요약</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>6</td>
-					<td>barh</td>
-					<td>이슈 유형별 건수 · 중립 회색 + <strong>최다만 vermillion 강조</strong></td>
-			</tr>
-			<tr>
-					<td>8</td>
-					<td>bar</td>
-					<td>점검 유형별 건수 · 막대 색=점검 유형(차트 16과 동일 키)</td>
-			</tr>
-			<tr>
-					<td>10</td>
-					<td>histplot</td>
-					<td>cpu_usage 분포 · 단일 청색, bins=35</td>
-			</tr>
-			<tr>
-					<td>12</td>
-					<td>kdeplot</td>
-					<td>memory_usage 밀도 · 차트 10과 동일 청색</td>
-			</tr>
-			<tr>
-					<td>14</td>
-					<td>boxplot</td>
-					<td>이슈유형별 cpu_usage · <code>COLOR_BY_ISSUE</code>(차트 24와 동일)</td>
-			</tr>
-			<tr>
-					<td>16</td>
-					<td>violinplot</td>
-					<td>점검유형별 disk_usage · inner=&ldquo;quart&rdquo;</td>
-			</tr>
-			<tr>
-					<td>18</td>
-					<td>hexbin</td>
-					<td>CPU×메모리 2D 밀도 · 미탐지(Blues)/탐지(Oranges) 2패널</td>
-			</tr>
-			<tr>
-					<td>20</td>
-					<td>lineplot</td>
-					<td>월별 건수 추이 · 단일 시계열 단색</td>
-			</tr>
-			<tr>
-					<td>22</td>
-					<td>heatmap</td>
-					<td>상관행렬 · <code>vlag</code> diverging, center=0, annot &ldquo;.2f&rdquo;</td>
-			</tr>
-			<tr>
-					<td>24</td>
-					<td>pie/도넛</td>
-					<td>이슈유형 구성비 · width=0.45 도넛</td>
-			</tr>
-			<tr>
-					<td>26</td>
-					<td>waterfall</td>
-					<td>월별 fix_duration 전월 대비 · 증가 녹색·감소 vermillion·기준 회색</td>
-			</tr>
-			<tr>
-					<td>28</td>
-					<td>scatter</td>
-					<td>군수품 청구량×일평균사용 · 샘플 5000(overplotting 방지)</td>
-			</tr>
-			<tr>
-					<td>30</td>
-					<td>scatter(2×6)</td>
-					<td>군수품 월별 상/하반월 · GridSpec, inferno cmap</td>
-			</tr>
-			<tr>
-					<td>32</td>
-					<td>streamgraph+bump</td>
-					<td>품목군 5범주 주간 · 구성 변화 + 순위 변화</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>차트가 11개로 늘면 <strong>색 일관성</strong>이 진짜 무기다 · 같은 &ldquo;이슈 유형&quot;이 boxplot·pie·hexbin에서 모두 같은 색이어야 독자가 차트를 넘나들며 읽는다.</p>
-</blockquote>
-<hr>
-<h3 id="15--당일-라이브-보충-categorical-fillna-에러--astypeobject">15 · (당일 라이브 보충) Categorical fillna 에러 → astype(&lsquo;object&rsquo;)</h3>
-<blockquote>
-<p>출처: 6/19 라이브 노션 메모(<code>_notion_0619.md</code>). 6/18 pandas 실습의 당일 보충. <em>(노션 원본은 코드 언어를 <code>javascript</code>로 표기했으나 실제 Python이다.)</em></p>
-</blockquote>
-<p>① <code>category</code> dtype 컬럼에 <strong>새 카테고리</strong>로 <code>fillna</code>하면 에러가 난다. object로 바꾼 뒤 채워야 한다. <em>(출처: <code>_notion_0619.md</code>)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df <span style="color:#ff7b72;font-weight:bold">=</span> titanic<span style="color:#ff7b72;font-weight:bold">.</span>copy()
-</span></span><span style="display:flex;"><span>print(df<span style="color:#ff7b72;font-weight:bold">.</span>info())
-</span></span><span style="display:flex;"><span>df[<span style="color:#a5d6ff">&#39;deck&#39;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> df[<span style="color:#a5d6ff">&#39;deck&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>astype(<span style="color:#a5d6ff">&#39;object&#39;</span>)   <span style="color:#8b949e;font-style:italic"># category → object 변환</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;---변경---&#34;</span>)
-</span></span><span style="display:flex;"><span>print(df<span style="color:#ff7b72;font-weight:bold">.</span>info())
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># df[&#39;deck&#39;] = df[&#39;deck&#39;].fillna(&#39;ABC&#39;)     # object로 바꾼 뒤엔 OK</span>
-</span></span></code></pre></div><p>③ 변환 전 <code>fillna('ABC')</code>를 시도하면 나는 에러:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TypeError: Cannot setitem on a Categorical with a new category (ABC), set the categories first
-</span></span></code></pre></div><p>④ <code>category</code> dtype은 미리 정해진 카테고리 집합만 허용한다. 거기 없는 새 값(&lsquo;ABC&rsquo;)을 넣으려니 거부한다. <code>astype('object')</code>로 일반 문자열 컬럼으로 바꾸면 자유롭게 채울 수 있다.
-⑤ <strong>강사 정리</strong> · 방법1=카테고리를 먼저 등록(복잡해서 잘 안 씀) / <strong>방법2=dtype을 object로 변경(권장)</strong>. §00에서 <code>tips</code>의 <code>sex</code>/<code>smoker</code>/<code>day</code>/<code>time</code>이 전부 category였던 것을 떠올리면, 이 에러가 왜 흔한지 보인다.</p>
-<hr>
-<h3 id="16--당일-라이브-보충-assign-파생변수--문제47">16 · (당일 라이브 보충) assign 파생변수 · 문제47</h3>
-<p>① <code>assign</code>으로 cpu/memory/disk 사용량을 합한 파생변수를 만든다. <em>(출처: <code>_notion_0619.md</code>)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>dr_srv<span style="color:#ff7b72;font-weight:bold">.</span>assign(usage_sum <span style="color:#ff7b72;font-weight:bold">=</span> dr_srv[<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>] <span style="color:#ff7b72;font-weight:bold">+</span> dr_srv[<span style="color:#a5d6ff">&#39;memory_usage&#39;</span>] <span style="color:#ff7b72;font-weight:bold">+</span> dr_srv[<span style="color:#a5d6ff">&#39;disk_usage&#39;</span>])[[<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>, <span style="color:#a5d6ff">&#39;disk_usage&#39;</span>, <span style="color:#a5d6ff">&#39;memory_usage&#39;</span>, <span style="color:#a5d6ff">&#39;usage_sum&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>④ <code>assign(새컬럼 = 식)</code>은 원본을 건드리지 않고 <strong>새 컬럼이 추가된 복사본</strong>을 반환한다. 뒤의 <code>[[...]]</code>로 확인할 컬럼만 골라 <code>head()</code>로 본다.
-⑤ 강사는 &ldquo;개인적으로는 비추&quot;라고 했다 · <code>df['usage_sum'] = ...</code> 직접 대입이 더 직관적이라는 취지. 다만 <code>assign</code>은 <strong>메서드 체이닝</strong>(<code>.assign().query().groupby()</code>처럼 끊김 없이 잇기)에 유리해 상황에 따라 쓴다.</p>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>실습 노트북: <code>viz_basic_01.ipynb</code>(코드 16셀, tips로 통계요약 전 과정) · <code>matplotlib 시각화 원칙.ipynb</code>(fig/ax 객체지향) · <code>viz_advanced_01.ipynb</code>(후속 심화) · 본 노트는 핵심 셀을 기반 편집 수록, 차트 PNG는 생략.</li>
-<li>슬라이드 교안: <code>[수업자료] 논리적인 자료의 요약.pdf</code> · <code>[수업자료] 시각화를 통한 자료의 요약.pdf</code> · §06–12 이론의 근거.</li>
-<li><a href="https://seaborn.pydata.org/">seaborn <code>tips</code> dataset</a> · §00–12 실습 데이터(244건 식사 기록).</li>
-<li><a href="https://matplotlib.org/stable/users/explain/quick_start.html">matplotlib · Quick start (pyplot vs OO interface)</a> · §13 <code>fig, ax</code> 객체지향 근거.</li>
-<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html">pandas · <code>crosstab</code></a> · <a href="https://pandas.pydata.org/docs/user_guide/categorical.html">Categorical data</a> · §02·11 교차표, §15 Categorical fillna 에러.</li>
-<li><strong>Okabe &amp; Ito 색각이상 안전 팔레트</strong> · §13 <code>PALETTE_OI</code>의 출처.</li>
-</ul>
-<blockquote>
-<p><strong>노트북 미커버 항목.</strong> 점도표(dot diagram)·줄기-잎그림(stem-leaf)·&ldquo;분포의 모양&quot;은 시각화 PDF 교안에만 있고 <code>viz_basic_01</code>에는 코드 구현이 없어 본 코드 노트에서도 다루지 않는다(강의정리에 이론으로만 소개). 히스토그램·도수다각형은 §04에 구현되어 있다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>같은 자료로 히스토그램의 구간 수를 바꿔 그려 보세요. 봉우리 모양이 바뀌어도 표본은 같습니다. 그래프 아래에 자료의 개수와 구간을 정한 기준을 적어 두세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">6/19 통계 자료의 요약 &amp; 시각화</a> · 오늘 코드의 개념 정리(자료의 형태·도수분포표·중심위치·산포·상자그림·공분산/상관계수·상관≠인과, matplotlib 객체지향·Wilke 색 원칙)</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/18 pandas &amp; 데이터 시각화 코드 노트</a> · 어제 pandas 실습(로드·loc/iloc·필터링·groupby). 오늘 §15·16 라이브 보충(Categorical fillna·assign)이 그 연장이다</li>
-</ul>
+<p><a href="/lab/waiting/">대기 시간 평균이 가린 것</a> · <a href="/lab/sampling/">표본에서 빠진 사람 찾기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">← 이전 글<strong>평균과 중앙값을 고르는 기준</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">다음 글 →<strong>표본에서 모집단을 추론하는 법</strong></a></div>
+<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/percentile/">← 이전 글<strong>아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</strong></a><a href="/lab/crosstab/">다음 글 →<strong>취소가 두 건씩인데 취소율은 왜 다를까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--실습-환경설정--colab-한글폰트-먼저-읽기">00 · 실습 환경설정 · Colab 한글폰트 먼저 읽기</a></li>
-        <li><a href="#01--자료형-분류--tips-컬럼을-형태별로">01 · 자료형 분류 · tips 컬럼을 형태별로</a></li>
-        <li><a href="#02--도수분포표--교차표-value_counts--crosstab">02 · 도수분포표 · 교차표 (value_counts · crosstab)</a></li>
-        <li><a href="#03--원형--막대그래프">03 · 원형 + 막대그래프</a></li>
-        <li><a href="#04--수치형-도수분포표sturges--히스토그램도수다각형">04 · 수치형 도수분포표(Sturges) + 히스토그램·도수다각형</a></li>
-        <li><a href="#05--산점도--두-연속형-변수의-관계">05 · 산점도 · 두 연속형 변수의 관계</a></li>
-        <li><a href="#06--중심위치-측도-mean--median--mode">06 · 중심위치 측도 (mean · median · mode)</a></li>
-        <li><a href="#07--산포-측도-var--std--range--iqr--cv">07 · 산포 측도 (var · std · range · IQR · CV)</a></li>
-        <li><a href="#08--백분위수-percentile">08 · 백분위수 (Percentile)</a></li>
-        <li><a href="#09--상자그림-boxplot">09 · 상자그림 (boxplot)</a></li>
-        <li><a href="#10--도수분포표-기반-요약-midpoint-가정">10 · 도수분포표 기반 요약 (midpoint 가정)</a></li>
-        <li><a href="#11--분할표-요일--식사시간">11 · 분할표 (요일 × 식사시간)</a></li>
-        <li><a href="#12--공분산--상관계수-r--06757">12 · 공분산 · 상관계수 (r = 0.6757)</a></li>
-        <li><a href="#13--matplotlib--fig-ax-객체지향-방식">13 · matplotlib · <code>fig, ax</code> 객체지향 방식</a></li>
-        <li><a href="#-14--후속심화-서버군수품-11종-고급-차트">⏩ 14 · (후속/심화) 서버·군수품 11종+ 고급 차트</a></li>
-        <li><a href="#15--당일-라이브-보충-categorical-fillna-에러--astypeobject">15 · (당일 라이브 보충) Categorical fillna 에러 → astype(&lsquo;object&rsquo;)</a></li>
-        <li><a href="#16--당일-라이브-보충-assign-파생변수--문제47">16 · (당일 라이브 보충) assign 파생변수 · 문제47</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#기다린-사람은-열-명-그대로">기다린 사람은 열 명 그대로</a></li>
+    <li><a href="#같은-표를-코드로-만들기">같은 표를 코드로 만들기</a></li>
+    <li><a href="#발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</a></li>
+    <li><a href="#그림의-종류를-고르는-기준">그림의 종류를 고르는 기준</a></li>
+    <li><a href="#같은-10명을-다른-폭으로-묶으면">같은 10명을 다른 폭으로 묶으면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

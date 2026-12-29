@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서버를 바꿔도 주문 장부가 남으려면 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/aws/">
+<meta name="description" content="빵 사진, 주문 한 건, 작업 중인 파일을 각각 어디에 둘지 정합니다. 계정을 만들거나 서버를 빌리지 않고 구조만 그리는 연습입니다.">
+<meta property="og:title" content="서버를 바꿔도 주문 장부가 남으려면 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/aws/">
+<meta property="og:description" content="빵 사진, 주문 한 건, 작업 중인 파일을 각각 어디에 둘지 정합니다. 계정을 만들거나 서버를 빌리지 않고 구조만 그리는 연습입니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/aws.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/aws.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="서버를 바꿔도 주문 장부가 남으려면 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/aws.jpg"><meta name="twitter:image:alt" content="서버를 바꿔도 주문 장부가 남으려면 · 이어드림 노트"><meta name="twitter:title" content="서버를 바꿔도 주문 장부가 남으려면 · 이어드림 노트"><meta name="twitter:description" content="빵 사진, 주문 한 건, 작업 중인 파일을 각각 어디에 둘지 정합니다. 계정을 만들거나 서버를 빌리지 않고 구조만 그리는 연습입니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="aws">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-cloud">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>서버를 바꿔도 주문 장부가 남으려면</h1><p class="entry">빵 사진, 주문 한 건, 작업 중인 파일을 각각 어디에 둘지 정합니다. 계정을 만들거나 서버를 빌리지 않고 구조만 그리는 연습입니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</a></li>
+    <li><a href="#주문-한-건이-지나는-길">주문 한 건이 지나는 길</a></li>
+    <li><a href="#계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</h2>
+<p>점심 주문이 몰려 서버를 한 대 더 늘리기로 했습니다. 추가한 서버에서도 같은 사진을 보여 주고 같은 주문을 찾을 수 있어야 합니다. 무엇을 어디에 둘지 자료의 용도부터 적어 봅니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>자료</th>
+					<th>떠올릴 서비스</th>
+					<th>고른 이유</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>한 서버에서 편집 중인 작업 파일</td>
+					<td><a href="https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html">EBS</a></td>
+					<td>디스크처럼 연결하는 블록 저장소</td>
+			</tr>
+			<tr>
+					<td>여러 리눅스 서버가 함께 쓸 폴더</td>
+					<td><a href="https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html">EFS</a></td>
+					<td>여러 곳에서 열어 쓰는 파일 시스템</td>
+			</tr>
+			<tr>
+					<td>메뉴 사진과 안내 파일</td>
+					<td><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">S3</a></td>
+					<td>각 파일을 이름표가 붙은 객체로 저장</td>
+			</tr>
+			<tr>
+					<td>주문 번호, 품목, 결제 상태</td>
+					<td><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html">RDS</a></td>
+					<td>관계형 데이터베이스를 관리형으로 운영</td>
+			</tr>
+	</tbody>
+</table>
+<p>이 표는 한 가지 설계 예입니다. 실제 소규모 가게가 네 서비스를 전부 써야 한다는 뜻은 아닙니다. 선택한 저장소가 서버 종료 후 남는 조건과 백업에서 되살리는 순서도 따로 확인합니다.</p>
+<h2 id="주문-한-건이-지나는-길">주문 한 건이 지나는 길</h2>
+<ol>
+<li>손님이 주소를 입력하면 DNS가 서비스에 연결할 곳을 알려 줍니다. AWS의 DNS 서비스가 Route 53입니다.</li>
+<li>요청이 앞단의 분배 장치를 거쳐 <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html">EC2</a> 가상 서버 중 하나에 도착합니다. 부하에 따라 서버 수를 조정하는 일을 <a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html">오토 스케일링</a>에 맡길 수 있습니다.</li>
+<li>서버는 내부 네트워크인 VPC 안에서 장부를 찾습니다. 외부에서 직접 접속을 받지 않는 서버가 외부로 요청을 보낼 때는 구성에 따라 <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html">NAT 게이트웨이</a>를 이용할 수 있습니다.</li>
+</ol>
+<h2 id="계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</h2>
+<p>콘솔은 웹 관리 화면이고 CLI는 명령으로 같은 자원을 다루는 도구입니다. 둘 다 사용할 계정과 리전, 허용된 동작을 확인합니다. 주문을 조회하는 프로그램에 장부를 통째로 지울 권한까지 줄 필요는 없습니다. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">IAM 권한 관리 원칙</a></p>
+<details><summary>실습을 마치고 가상 서버만 중지했습니다. 정리가 끝났을까요?</summary>남겨 둔 디스크와 백업, 데이터베이스, 네트워크 장치 등이 있습니다. 만든 자원과 리전을 적어 두고 관리 화면에서 상태와 비용을 확인합니다. 다른 사람이 쓰는 자원과 보존할 자료는 먼저 구분합니다.</details>
+
+<p><a href="/lab/cache/">사진을 바꿔도 예전 사진이 보일 때</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/cloud/">← 이전 글<strong>노트북을 닫아도 주문 페이지를 열어 두려면</strong></a><a href="/lab/cache/">다음 글 →<strong>메뉴 사진을 교체했는데 예전 가격이 보인다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</a></li>
+    <li><a href="#주문-한-건이-지나는-길">주문 한 건이 지나는 길</a></li>
+    <li><a href="#계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

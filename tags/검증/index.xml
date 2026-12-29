@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>검증 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B2%80%EC%A6%9D/</link>
+		<description>Recent content in 검증 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B2%80%EC%A6%9D/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>생성형 AI의 답을 검증하는 법</title>
+				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/</link>
+				<pubDate>Fri, 05 Jun 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/</guid>
+				<description>공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다.</description>
+			</item>
+			<item>
+				<title>타이타닉 생존 분류 코드 따라가기</title>
+				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
+				<pubDate>Mon, 29 Jun 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
+				<description>가상 승객 16명의 표에서 나이와 요금을 채우고, 학습에서 빼 둔 네 명의 결과를 한 줄씩 확인합니다.</description>
+			</item>
+			<item>
+				<title>시료 A를 세 번 재면 데이터가 세 배일까?</title>
+				<link>https://yw8837.github.io/lab/specimens/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/specimens/</guid>
+				<description>&lt;h2 id=&#34;측정-번호와-시료-번호&#34;&gt;측정 번호와 시료 번호&lt;/h2&gt;&#xA;&lt;p&gt;아래는 양극재 분석을 공부할 때 만난 &lt;strong&gt;반복 측정&lt;/strong&gt; 문제를 설명하려고 만든 가상 표입니다. 층상과 스피넬은 여기서 정답 이름으로만 씁니다. 실험 수치를 제시하거나 소재의 물성을 추정하는 자료로 쓸 수 없습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;시료&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;측정 횟수&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;맞힌 횟수&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;A&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;B&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;C&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;h2 id=&#34;성적표-두-장-만들기&#34;&gt;성적표 두 장 만들기&lt;/h2&gt;&#xA;&lt;p&gt;한 행에 한 번의 측정 결과가 들어 있습니다. &lt;code&gt;1&lt;/code&gt;은 정답, &lt;code&gt;0&lt;/code&gt;은 오답입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rows &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;A&amp;#34;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;A&amp;#34;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;A&amp;#34;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;B&amp;#34;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;C&amp;#34;&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;)]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;by_sample &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {}&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; name, ok &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; rows:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    by_sample&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;setdefault(name, [])&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;append(ok)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rates &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [sum(v)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt;len(v) &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; v &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; by_sample&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;values()]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(round(sum(ok &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; name, ok &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; rows) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; len(rows), &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(round(sum(rates) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; len(rates), &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;모든 측정을 같은 비중으로 보면 0.8입니다. 시료별로 맞힌 비율을 구한 다음 시료에 같은 비중을 주면 약 0.667입니다. A의 측정을 열 번 복제해도 새로운 시료가 열 개 생기지는 않습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>주문 수량 8과 “8”에 다르게 답하는 서버</title>
+				<link>https://yw8837.github.io/lab/express/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/express/</guid>
+				<description>&lt;h2 id=&#34;서버를-내-컴퓨터에서만-열기&#34;&gt;서버를 내 컴퓨터에서만 열기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;빵집 실습 꾸러미&lt;/a&gt;를 모두 풀고 &lt;code&gt;02-server&lt;/code&gt; 폴더에서 터미널을 엽니다. Node.js와 npm이 있어야 합니다. 패키지를 받을 때 인터넷에 연결합니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm ci --ignore-scripts&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm test&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm start&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;검사 두 개가 통과하고 서버가 켜지면 주소창에 &lt;code&gt;http://127.0.0.1:8123/menu&lt;/code&gt;를 입력합니다. 빵값 800과 무료 기준 4가 보입니다. 이 주소의 127.0.0.1은 지금 쓰는 컴퓨터입니다. 실습은 컴퓨터 밖에서 받을 수 없게 이 주소에만 연결했습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;명령-창을-하나-더-열기&#34;&gt;명령 창을 하나 더 열기&lt;/h2&gt;&#xA;&lt;p&gt;Windows PowerShell에서 이 명령을 실행합니다. 수량이 8이고 금액이 4800인지 대조해 보세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

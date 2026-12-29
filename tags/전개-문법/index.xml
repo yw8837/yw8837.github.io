@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>전개 문법 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%A0%84%EA%B0%9C-%EB%AC%B8%EB%B2%95/</link>
+		<description>Recent content in 전개 문법 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%A0%84%EA%B0%9C-%EB%AC%B8%EB%B2%95/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>장바구니 두 개가 빵을 나눠 가진 까닭</title>
+				<link>https://yw8837.github.io/lab/objects/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/objects/</guid>
+				<description>&lt;h2 id=&#34;손님은-둘-목록은-하나&#34;&gt;손님은 둘, 목록은 하나&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; original &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {items&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; []};&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {...original};&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; {...original};&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a.items.push(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;식빵&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;===&lt;/span&gt; b);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(a.items &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;===&lt;/span&gt; b.items);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(b.items.join(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;, &amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;바깥 객체는 서로 달라서 첫 줄은 &lt;code&gt;false&lt;/code&gt;입니다. 안의 배열은 같은 곳을 가리켜 다음 줄이 &lt;code&gt;true&lt;/code&gt;입니다. 최종 결과에 식빵도 보입니다. 전개 문법 &lt;code&gt;...&lt;/code&gt;은 첫 단계의 속성을 옮겼을 뿐 안쪽 배열을 새로 만들지 않았습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;바구니를-만들-때마다-새-목록-준비하기&#34;&gt;바구니를 만들 때마다 새 목록 준비하기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;class&lt;/code&gt;는 같은 동작을 가진 물건을 만들 때 쓰는 틀입니다. &lt;code&gt;new Cart()&lt;/code&gt;로 하나를 만들 때마다 &lt;code&gt;constructor&lt;/code&gt;가 실행됩니다. 이때 빈 목록을 하나씩 준비하면 됩니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

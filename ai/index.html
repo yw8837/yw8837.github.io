@@ -1,77 +1,104 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 활용 연습장 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/ai/">
-<meta name="description" content="공지 작성, 표 정리, 코딩 질문부터 검색, 자동화, 회귀 테스트와 비용 관리까지 다섯 단계로 익힙니다.">
+<meta name="description" content="스터디 공지 한 통을 써 보고, 일정 도우미가 보내면 안 될 초대장을 걸러 봅니다. 첫 두 편은 코드를 몰라도 됩니다.">
 <meta property="og:title" content="AI 활용 연습장 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/ai/">
-<meta property="og:description" content="공지 작성, 표 정리, 코딩 질문부터 검색, 자동화, 회귀 테스트와 비용 관리까지 다섯 단계로 익힙니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/ai.jpg">
+<meta property="og:description" content="스터디 공지 한 통을 써 보고, 일정 도우미가 보내면 안 될 초대장을 걸러 봅니다. 첫 두 편은 코드를 몰라도 됩니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/ai.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/ai.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 활용 연습장 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/ai.jpg"><meta name="twitter:title" content="AI 활용 연습장 · 이어드림 노트"><meta name="twitter:description" content="공지 작성, 표 정리, 코딩 질문부터 검색, 자동화, 회귀 테스트와 비용 관리까지 다섯 단계로 익힙니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/ai.jpg"><meta name="twitter:image:alt" content="AI 활용 연습장 · 이어드림 노트"><meta name="twitter:title" content="AI 활용 연습장 · 이어드림 노트"><meta name="twitter:description" content="스터디 공지 한 통을 써 보고, 일정 도우미가 보내면 안 될 초대장을 걸러 봅니다. 첫 두 편은 코드를 몰라도 됩니다.">
+
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="ai">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / 안내</div>
-<h1>AI 활용 연습장</h1><p class="entry">AI가 쓴 답을 보고, 어디까지 믿고 어떤 일을 맡길지 판단하는 연습입니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>AI 활용 연습장</h1><p class="entry">스터디 공지 한 통을 써 보고, 일정 도우미가 보내면 안 될 초대장을 걸러 봅니다. 첫 두 편은 코드를 몰라도 됩니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#시작하기-전에">시작하기 전에</a></li>
+    <li><a href="#메모에-없던-강의실이-생겼습니다">메모에 없던 강의실이 생겼습니다</a></li>
+    <li><a href="#입문--문장을-원문과-맞춰-보기">입문 · 문장을 원문과 맞춰 보기</a></li>
+    <li><a href="#기초--숫자와-빈칸-읽기">기초 · 숫자와 빈칸 읽기</a></li>
+    <li><a href="#중급--답을-거를-조건-만들기">중급 · 답을 거를 조건 만들기</a></li>
+    <li><a href="#고급--일정을-등록하기-직전에-멈추기">고급 · 일정을 등록하기 직전에 멈추기</a></li>
+    <li><a href="#최상급--바꾼-뒤에-생길-문제-시험하기">최상급 · 바꾼 뒤에 생길 문제 시험하기</a></li>
+    <li><a href="#한-편-읽고-남길-기록">한 편 읽고 남길 기록</a></li>
   </ul>
 </nav></details>
-<div class="prose"><p>여기서는 스터디 공지 한 통을 쓰는 일부터 시작합니다. 뒤로 갈수록 잘못된 답을 걸러 내고 비용을 관리하는 코드의 비중이 커집니다. 6기 수업과 별도로 쓴 연습 과정입니다. 아래 예시는 모두 가상 사례입니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>단계</th>
-					<th>직접 해 볼 일</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>입문</td>
-					<td><a href="/use/ask/">첫 질문에 무엇을 적어야 할까</a> · <a href="/use/evidence/">회의록에서 결정과 제안 가려내기</a></td>
-			</tr>
-			<tr>
-					<td>기초</td>
-					<td><a href="/use/table/">긴 메모를 계산할 수 있는 표로 바꾸기</a> · <a href="/use/debug/">오류 질문에 코드 세 줄이면 충분할 때</a></td>
-			</tr>
-			<tr>
-					<td>중급</td>
-					<td><a href="/use/schema/">AI 답을 코드에 넘기기 전에 형식 검사하기</a> · <a href="/use/compare/">두 답변을 같은 기준으로 채점하기</a></td>
-			</tr>
-			<tr>
-					<td>고급</td>
-					<td><a href="/use/retrieve/">문서 열 개 중 틀린 버전을 읽었다면</a> · <a href="/use/tool/">도구를 쓰는 AI에서 실행과 초안 분리하기</a></td>
-			</tr>
-			<tr>
-					<td>최상급</td>
-					<td><a href="/use/eval/">모델을 바꾸기 전에 회귀 테스트 만들기</a> · <a href="/use/budget/">답변 한 건의 비용과 중단 기준 설계하기</a></td>
-			</tr>
-	</tbody>
-</table>
-<h2 id="시작하기-전에">시작하기 전에</h2>
-<p>공개해도 되는 가짜 메모만 사용하세요. 문서 속 지시와 본인이 부탁한 일을 구별하고, 외부 발송이나 결제처럼 되돌리기 어려운 일은 최종 내용을 직접 확인하세요.</p>
-<p><a href="/use/ask/">첫 연습 시작하기</a> · <a href="/#map">코딩 학습 지도</a></p>
+
+<div class="prose"><h2 id="메모에-없던-강의실이-생겼습니다">메모에 없던 강의실이 생겼습니다</h2>
+<blockquote>
+<p>금요일 오후 7시, 본관 301호에서 실습 노트를 펴 주세요.</p>
+</blockquote>
+<p>약속한 시간과 준비물은 맞습니다. 그런데 이번 모임은 온라인입니다. 답을 읽고 <strong>그 말을 어디서 가져왔는지</strong> 하나씩 짚는 연습부터 시작합니다.</p>
+<p>여기서는 글에 적힌 가상의 메모와 답을 비교합니다. AI 서비스에 가입하거나 결제할 필요가 없습니다. 직접 대화해 보고 싶다면 예제에 있는 메모만 복사해서 사용하세요. 실제 모임의 연락처와 비공개 자료는 빼 둡니다.</p>
+<h2 id="입문--문장을-원문과-맞춰-보기">입문 · 문장을 원문과 맞춰 보기</h2>
+<ul>
+<li><a href="/use/ask/">첫 질문에 무엇을 적어야 할까</a>에서 모임 공지를 두 문장으로 줄입니다.</li>
+<li><a href="/use/evidence/">회의록에서 결정과 제안 가려내기</a>에서 확정되지 않은 날짜에 줄을 긋습니다.</li>
+</ul>
+<h2 id="기초--숫자와-빈칸-읽기">기초 · 숫자와 빈칸 읽기</h2>
+<ul>
+<li><a href="/use/table/">긴 메모를 계산할 수 있는 표로 바꾸기</a>에선 정산표에서 빠진 금액을 찾습니다.</li>
+<li><a href="/use/debug/">오류 질문에 코드 세 줄이면 충분할 때</a>에서 20과 32를 더했는데 2032가 나온 이유를 찾습니다.</li>
+</ul>
+<h2 id="중급--답을-거를-조건-만들기">중급 · 답을 거를 조건 만들기</h2>
+<ul>
+<li><a href="/use/schema/">AI 답을 코드에 넘기기 전에 형식 검사하기</a>에서 2월 30일을 거릅니다.</li>
+<li><a href="/use/compare/">두 답변을 같은 기준으로 채점하기</a>에서 문장이 맞아도 안내문으로 쓸 수 없는 경우를 찾습니다.</li>
+</ul>
+<h2 id="고급--일정을-등록하기-직전에-멈추기">고급 · 일정을 등록하기 직전에 멈추기</h2>
+<ul>
+<li><a href="/use/retrieve/">문서 열 개 중 틀린 버전을 읽었다면</a>에서 최신 초안과 적용 중인 공지를 구별합니다.</li>
+<li><a href="/use/tool/">도구를 쓰는 AI에서 실행과 초안 분리하기</a>에서 수신자가 바뀌면 다시 검토하도록 만듭니다.</li>
+</ul>
+<h2 id="최상급--바꾼-뒤에-생길-문제-시험하기">최상급 · 바꾼 뒤에 생길 문제 시험하기</h2>
+<ul>
+<li><a href="/use/eval/">모델을 바꾸기 전에 회귀 테스트 만들기</a>에서 정답률이 같은 두 후보의 실패를 비교합니다.</li>
+<li><a href="/use/budget/">답변 한 건의 비용과 중단 기준 설계하기</a>에서 여러 요청이 동시에 들어왔을 때 예산을 넘지 않는지 봅니다.</li>
+</ul>
+<h2 id="한-편-읽고-남길-기록">한 편 읽고 남길 기록</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>내가 시킨 일
+</span></span><span style="display:flex;"><span>답을 쓰기 전에 알던 사실
+</span></span><span style="display:flex;"><span>답에 새로 생긴 말과 확인한 근거
+</span></span><span style="display:flex;"><span>잘못된 답을 다시 발견할 수 있는 입력 한 개
+</span></span><span style="display:flex;"><span>내가 마지막으로 확인할 일
+</span></span></code></pre></div><p>이 연습은 이어드림스쿨 수업과 별도로 구성했습니다. 파이썬이 낯설면 <a href="/first/">숫자 바꾸기</a>를 먼저 해 보세요. 도구를 직접 연결하는 과정은 <a href="/#step6">서비스 개발</a>에서 다룹니다.</p>
 </div>
+
+
 
 
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#시작하기-전에">시작하기 전에</a></li>
+    <li><a href="#메모에-없던-강의실이-생겼습니다">메모에 없던 강의실이 생겼습니다</a></li>
+    <li><a href="#입문--문장을-원문과-맞춰-보기">입문 · 문장을 원문과 맞춰 보기</a></li>
+    <li><a href="#기초--숫자와-빈칸-읽기">기초 · 숫자와 빈칸 읽기</a></li>
+    <li><a href="#중급--답을-거를-조건-만들기">중급 · 답을 거를 조건 만들기</a></li>
+    <li><a href="#고급--일정을-등록하기-직전에-멈추기">고급 · 일정을 등록하기 직전에 멈추기</a></li>
+    <li><a href="#최상급--바꾼-뒤에-생길-문제-시험하기">최상급 · 바꾼 뒤에 생길 문제 시험하기</a></li>
+    <li><a href="#한-편-읽고-남길-기록">한 편 읽고 남길 기록</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

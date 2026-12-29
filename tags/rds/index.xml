@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>RDS on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/rds/</link>
+		<description>Recent content in RDS on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/rds/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>서버를 바꿔도 주문 장부가 남으려면</title>
+				<link>https://yw8837.github.io/lab/aws/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/aws/</guid>
+				<description>&lt;h2 id=&#34;매장에-있는-네-가지-자료&#34;&gt;매장에 있는 네 가지 자료&lt;/h2&gt;&#xA;&lt;p&gt;점심 주문이 몰려 서버를 한 대 더 늘리기로 했습니다. 추가한 서버에서도 같은 사진을 보여 주고 같은 주문을 찾을 수 있어야 합니다. 무엇을 어디에 둘지 자료의 용도부터 적어 봅니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;자료&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;떠올릴 서비스&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;고른 이유&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;한 서버에서 편집 중인 작업 파일&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;a href=&#34;https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html&#34;&gt;EBS&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;디스크처럼 연결하는 블록 저장소&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;여러 리눅스 서버가 함께 쓸 폴더&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;a href=&#34;https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html&#34;&gt;EFS&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;여러 곳에서 열어 쓰는 파일 시스템&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;메뉴 사진과 안내 파일&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;a href=&#34;https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html&#34;&gt;S3&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;각 파일을 이름표가 붙은 객체로 저장&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;주문 번호, 품목, 결제 상태&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;a href=&#34;https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html&#34;&gt;RDS&lt;/a&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;관계형 데이터베이스를 관리형으로 운영&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;이 표는 한 가지 설계 예입니다. 실제 소규모 가게가 네 서비스를 전부 써야 한다는 뜻은 아닙니다. 선택한 저장소가 서버 종료 후 남는 조건과 백업에서 되살리는 순서도 따로 확인합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

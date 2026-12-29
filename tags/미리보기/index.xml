@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>미리보기 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0/</link>
+		<description>Recent content in 미리보기 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>메뉴 사진을 교체했는데 예전 가격이 보인다</title>
+				<link>https://yw8837.github.io/lab/cache/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/cache/</guid>
+				<description>&lt;h2 id=&#34;열두-시에-저장한-사진&#34;&gt;열두 시에 저장한 사진&lt;/h2&gt;&#xA;&lt;p&gt;한 손님이 정오에 &lt;code&gt;menu.jpg&lt;/code&gt;를 처음 봤습니다. 서버가 같은 주소의 사진은 10분 동안 다시 확인하지 않아도 된다고 알려 줍니다. 주인은 12시 3분에 그 주소의 파일을 바꿨습니다. 손님이 12시 5분에 다시 들어오면 어떤 사진을 볼까요?&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;캐시&lt;/strong&gt;는 다시 요청할 때 쓰려고 잠시 보관한 사본입니다. 아래는 정오에 받은 사본 하나가 아직 유효한지만 따지는 예입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lifetime &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;600&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; minute &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;9&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;10&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;11&lt;/span&gt;]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    age &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; minute &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;60&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    action &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;사본 사용 가능&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; age &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;&amp;lt;&lt;/span&gt; lifetime &lt;span style=&#34;color:#ff7b72&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;원본에 확인&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(minute, action)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;5분이 지나도 300초입니다. 이전 파일이 유효한 시간 안이라서 새 사진을 받지 않을 수 있습니다. 10분째에는 600초와 같으므로 이 규칙으로는 사본을 바로 쓸 수 없습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

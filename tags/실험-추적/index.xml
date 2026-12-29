@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>실험 추적 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%8B%A4%ED%97%98-%EC%B6%94%EC%A0%81/</link>
+		<description>Recent content in 실험 추적 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%8B%A4%ED%97%98-%EC%B6%94%EC%A0%81/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>실험 이름은 남았는데 무엇을 바꿨는지 모르겠다</title>
+				<link>https://yw8837.github.io/lab/opik/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/opik/</guid>
+				<description>&lt;h2 id=&#34;실험-하나에-기록할-것&#34;&gt;실험 하나에 기록할 것&lt;/h2&gt;&#xA;&lt;p&gt;‘오늘 수정본’이라고 쓰면 내일 비슷한 이름의 파일이 또 생깁니다. 질문 묶음에는 &lt;code&gt;notice-set-2&lt;/code&gt;, 근거를 고르는 규칙에는 &lt;code&gt;rule-1&lt;/code&gt;, 답변 지시문에는 &lt;code&gt;prompt-3&lt;/code&gt;처럼 각각 버전을 붙입니다. 세 가지 중 하나를 바꿨을 때 바뀐 결과를 찾을 수 있어야 합니다.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://www.comet.com/docs/opik/evaluation/overview&#34;&gt;Opik의 평가 흐름&lt;/a&gt;을 따라 읽을 때는 다음 네 가지를 구분합니다.&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;데이터셋&lt;/strong&gt;에 질문, 참고할 근거, 기대하는 결과를 넣습니다. 답을 내는 함수에는 허용한 입력만 건넵니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;작업 함수&lt;/strong&gt;는 입력을 받아 답과 인용한 공지 번호를 돌려줍니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;평가 함수&lt;/strong&gt;는 답이 나온 다음 기대값과 비교해 판정과 이유를 기록합니다.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;실험&lt;/strong&gt; 한 번에 사용한 설정과 질문별 결과를 묶습니다. &lt;a href=&#34;https://www.comet.com/docs/opik/tracing/concepts&#34;&gt;실행 기록&lt;/a&gt;에서 해당 질문을 골라 어떤 문서를 찾았는지 따라갑니다.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;순서가-뒤집힌-결과끼리-맞춰-보기&#34;&gt;순서가 뒤집힌 결과끼리 맞춰 보기&lt;/h2&gt;&#xA;&lt;p&gt;다음 코드는 외부 서비스에 자료를 보내지 않고 두 실험의 인용 번호만 비교합니다. 각 표에서 질문 번호가 한 번씩만 나온다고 가정합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

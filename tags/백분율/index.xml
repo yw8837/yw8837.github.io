@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>백분율 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B0%B1%EB%B6%84%EC%9C%A8/</link>
+		<description>Recent content in 백분율 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B0%B1%EB%B6%84%EC%9C%A8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</title>
+				<link>https://yw8837.github.io/lab/bars/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/bars/</guid>
+				<description>&lt;h2 id=&#34;두-배처럼-보이는-쪽은-어느-쪽인가요&#34;&gt;두 배처럼 보이는 쪽은 어느 쪽인가요?&lt;/h2&gt;&#xA;&lt;p&gt;봄 학기의 파란 막대를 손으로 짚어 보세요. 가을 막대는 그 길이의 몇 배인가요? 먼저 답을 적고 &lt;strong&gt;0%부터&lt;/strong&gt;를 눌러 보세요. 수강생 수와 수료한 사람 수는 그대로 둡니다.&lt;/p&gt;&#xA;&lt;figure class=&#34;axis-demo&#34; aria-labelledby=&#34;axis-cap&#34;&gt;&#xA;  &lt;figcaption id=&#34;axis-cap&#34;&gt;신청한 100명 중 수업을 마친 비율&lt;/figcaption&gt;&#xA;  &lt;div class=&#34;axis-choices&#34; role=&#34;group&#34; aria-label=&#34;눈금의 시작점&#34; hidden&gt;&#xA;    &lt;button type=&#34;button&#34; data-base=&#34;85&#34; aria-pressed=&#34;true&#34;&gt;85%부터&lt;/button&gt;&#xA;    &lt;button type=&#34;button&#34; data-base=&#34;0&#34; aria-pressed=&#34;false&#34;&gt;0%부터&lt;/button&gt;&#xA;  &lt;/div&gt;&#xA;  &lt;div class=&#34;axis-grid&#34; aria-hidden=&#34;true&#34;&gt;&#xA;    &lt;div class=&#34;axis-marks&#34;&gt;&lt;span&gt;85%&lt;/span&gt;&lt;span&gt;90%&lt;/span&gt;&lt;span&gt;95%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;&#xA;    &lt;span&gt;봄&lt;/span&gt;&lt;div class=&#34;axis-track&#34;&gt;&lt;i style=&#34;width:33.333333%&#34;&gt;&lt;/i&gt;&lt;/div&gt;&lt;strong&gt;90%&lt;/strong&gt;&#xA;    &lt;span&gt;가을&lt;/span&gt;&lt;div class=&#34;axis-track&#34;&gt;&lt;i style=&#34;width:66.666667%&#34;&gt;&lt;/i&gt;&lt;/div&gt;&lt;strong&gt;95%&lt;/strong&gt;&#xA;  &lt;/div&gt;&#xA;  &lt;output aria-live=&#34;polite&#34;&gt;시작점이 85%라서 가을 막대가 봄의 두 배로 보입니다. 수료율은 봄 90%, 가을 95%입니다.&lt;/output&gt;&#xA;&lt;/figure&gt;&#xD;&#xA;&#xA;&lt;p&gt;85에서 시작하면 봄 막대의 길이는 &lt;code&gt;90 - 85 = 5&lt;/code&gt;, 가을은 &lt;code&gt;95 - 85 = 10&lt;/code&gt;이 됩니다. 그림에서 두 배가 된 것은 &lt;strong&gt;85%를 넘어선 부분&lt;/strong&gt;입니다. 수료한 사람은 다섯 명 늘었습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

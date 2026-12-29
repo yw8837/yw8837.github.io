@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>병렬 처리 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B3%91%EB%A0%AC-%EC%B2%98%EB%A6%AC/</link>
+		<description>Recent content in 병렬 처리 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B3%91%EB%A0%AC-%EC%B2%98%EB%A6%AC/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>0.7초와 0.5초를 더했는데 왜 0.8초일까?</title>
+				<link>https://yw8837.github.io/lab/spans/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/spans/</guid>
+				<description>&lt;h2 id=&#34;스톱워치를-언제-눌렀나&#34;&gt;스톱워치를 언제 눌렀나&lt;/h2&gt;&#xA;&lt;p&gt;안내문 검색은 0초에 시작해 0.7초에 끝납니다. 메뉴 조회는 0.3초에 시작해 0.8초에 끝납니다. 두 작업이 모두 끝나자 답변을 만들기 시작했습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;일&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;시작&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;끝&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;걸린 시간&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;안내문 검색&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.7&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.7초&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;메뉴 조회&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.8&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.5초&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;답변 작성&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.8&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1.6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;0.8초&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;작업 시간은 모두 2초지만 사용자가 기다린 시간은 이 표의 첫 시작부터 마지막 끝까지 1.6초입니다. 검색과 조회가 0.4초 동안 겹칩니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# 단위는 밀리초입니다. 1000밀리초가 1초입니다.&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a, b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; (&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;700&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;300&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;800&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;overlap &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; max(&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;, min(a[&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;], b[&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;]) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; max(a[&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;], b[&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;겹친 시간&amp;#34;&lt;/span&gt;, overlap)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;둘 다 끝난 시각&amp;#34;&lt;/span&gt;, max(a[&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;], b[&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;]))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;뒤에서 시작한 쪽의 시작과 먼저 끝난 쪽의 끝만 비교합니다. &lt;code&gt;b&lt;/code&gt;를 &lt;code&gt;(800, 1300)&lt;/code&gt;으로 바꾸면 사이가 100밀리초 비고 겹친 시간은 0이 됩니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

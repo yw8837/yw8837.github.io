@@ -1,89 +1,104 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/schema/">
-<meta name="description" content="답에 ‘내일’이라는 글자가 있으면 달력은 어느 날짜를 저장해야 할까요? 날짜를 알 수 없는 경우부터 정합니다.">
+<meta name="description" content="달력에 ‘2월 30일’이 들어오는 걸 막아 봅시다. 달력에 실제로 있는 날짜라도 원문에 없다면 어떻게 해야 할까요?">
 <meta property="og:title" content="AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/schema/">
-<meta property="og:description" content="답에 ‘내일’이라는 글자가 있으면 달력은 어느 날짜를 저장해야 할까요? 날짜를 알 수 없는 경우부터 정합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-schema.jpg">
+<meta property="og:description" content="달력에 ‘2월 30일’이 들어오는 걸 막아 봅시다. 달력에 실제로 있는 날짜라도 원문에 없다면 어떻게 해야 할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-schema.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-schema.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-schema.jpg"><meta name="twitter:title" content="AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트"><meta name="twitter:description" content="답에 ‘내일’이라는 글자가 있으면 달력은 어느 날짜를 저장해야 할까요? 날짜를 알 수 없는 경우부터 정합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-schema.jpg"><meta name="twitter:image:alt" content="AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트"><meta name="twitter:title" content="AI 답을 코드에 넘기기 전에 형식 검사하기 · 이어드림 노트"><meta name="twitter:description" content="달력에 ‘2월 30일’이 들어오는 걸 막아 봅시다. 달력에 실제로 있는 날짜라도 원문에 없다면 어떻게 해야 할까요?">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T23:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="use-schema">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/ai/">AI 활용 연습장</a> / 중급 / AI 활용</div>
-<h1>AI 답을 코드에 넘기기 전에 형식 검사하기</h1><p class="entry">답에 ‘내일’이라는 글자가 있으면 달력은 어느 날짜를 저장해야 할까요? 날짜를 알 수 없는 경우부터 정합니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-
+<div class="reading"><article><div class="crumb"><span><a href="/ai/">AI 활용 연습장</a> / 중급</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>AI 답을 코드에 넘기기 전에 형식 검사하기</h1><p class="entry">달력에 ‘2월 30일’이 들어오는 걸 막아 봅시다. 달력에 실제로 있는 날짜라도 원문에 없다면 어떻게 해야 할까요?</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#비어-있어도-되는-값-정하기">비어 있어도 되는 값 정하기</a></li>
-    <li><a href="#연습용-요청문">연습용 요청문</a></li>
-    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
-    <li><a href="#파이썬으로-확인하기">파이썬으로 확인하기</a></li>
-    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
-    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+    <li><a href="#값이-없다는-말을-어떻게-적을까">값이 없다는 말을 어떻게 적을까</a></li>
+    <li><a href="#세-가지-검사를-순서대로-해-보기">세 가지 검사를 순서대로 해 보기</a></li>
+    <li><a href="#입력을-하나-더-만들어-보기">입력을 하나 더 만들어 보기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><h2 id="비어-있어도-되는-값-정하기">비어 있어도 되는 값 정하기</h2>
-<p>일정 후보만 추출하는 작업에서 제목은 문자열, 날짜는 연월일 또는 null로 정합니다. 실제 일정 등록은 별도 단계로 남겨 둡니다. 형식을 맞춰 달라는 문장만으로는 잘못된 날짜를 막을 수 없습니다.</p>
-<h2 id="연습용-요청문">연습용 요청문</h2>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>메모에서 일정 후보 하나를 JSON 객체로 추출해 줘.
-</span></span><span style="display:flex;"><span>키는 title과 date만 사용해. 날짜가 없거나 기준일이 없으면 date는 null이야.
-</span></span><span style="display:flex;"><span>메모: 다음에 SQL 복습 모임을 열자.
-</span></span></code></pre></div><h2 id="답에서-확인할-부분">답에서 확인할 부분</h2>
-<p>기대하는 값은 {&ldquo;title&rdquo;:&ldquo;SQL 복습 모임&rdquo;,&ldquo;date&rdquo;:null}입니다. null과 &ldquo;null&quot;은 다릅니다. 아래 검사는 문자열로 받은 잘못된 날짜도 거릅니다.</p>
-<h2 id="파이썬으로-확인하기">파이썬으로 확인하기</h2>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">datetime</span> <span style="color:#ff7b72">import</span> date
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">valid</span>(item):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> set(item) <span style="color:#ff7b72;font-weight:bold">!=</span> {<span style="color:#a5d6ff">&#39;title&#39;</span>, <span style="color:#a5d6ff">&#39;date&#39;</span>}:
+
+<div class="prose"><h2 id="값이-없다는-말을-어떻게-적을까">값이 없다는 말을 어떻게 적을까</h2>
+<blockquote>
+<p>다음에 SQL 복습 모임을 열자.</p>
+</blockquote>
+<p>이 문장에는 제목이 있지만 날짜는 없습니다. 사람은 ‘미정’이라고 써도 뜻이 통합니다. 일정 프로그램은 어떤 값이 ‘아직 모름’을 뜻하는지 정해 줘야 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>메모에서 일정 후보 하나를 JSON 객체로 정리해 줘.
+</span></span><span style="display:flex;"><span>title은 모임 이름, date는 연도-월-일 순서의 날짜 또는 null이야.
+</span></span><span style="display:flex;"><span>이 둘 외에 다른 항목은 넣지 마.
+</span></span><span style="display:flex;"><span>기준일 없이 ‘내일’이라고만 적혀 있거나 날짜가 없으면 null을 써 줘.
+</span></span></code></pre></div><p><code>{&quot;title&quot;:&quot;SQL 복습 모임&quot;,&quot;date&quot;:null}</code>이 예시입니다. <strong class="compact">JSON</strong>은 이름과 값을 짝지어 주고받을 때 자주 쓰는 형식입니다. <code>null</code>은 값이 없다는 표시입니다. <code>&quot;null&quot;</code>에는 따옴표가 있어서 네 글자로 된 문자열입니다. 필드마다 받을 값과 형식을 정리한 규칙을 <strong class="compact">스키마</strong>라고 부릅니다.</p>
+<h2 id="세-가지-검사를-순서대로-해-보기">세 가지 검사를 순서대로 해 보기</h2>
+<p>문자열을 읽을 수 있는가, 약속한 항목만 있는가, 달력에 가능한 날인가를 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">json</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">datetime</span> <span style="color:#ff7b72">import</span> date
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">valid</span>(raw):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">try</span>:
+</span></span><span style="display:flex;"><span>        item <span style="color:#ff7b72;font-weight:bold">=</span> json<span style="color:#ff7b72;font-weight:bold">.</span>loads(raw)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">except</span> (<span style="color:#f0883e;font-weight:bold">TypeError</span>, <span style="color:#f0883e;font-weight:bold">ValueError</span>):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">False</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> isinstance(item[<span style="color:#a5d6ff">&#39;title&#39;</span>], str) <span style="color:#ff7b72;font-weight:bold">or</span> <span style="color:#ff7b72;font-weight:bold">not</span> item[<span style="color:#a5d6ff">&#39;title&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>strip():
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> isinstance(item, dict) <span style="color:#ff7b72;font-weight:bold">or</span> set(item) <span style="color:#ff7b72;font-weight:bold">!=</span> {<span style="color:#a5d6ff">&#34;title&#34;</span>, <span style="color:#a5d6ff">&#34;date&#34;</span>}:
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">False</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> item[<span style="color:#a5d6ff">&#39;date&#39;</span>] <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> isinstance(item[<span style="color:#a5d6ff">&#34;title&#34;</span>], str) <span style="color:#ff7b72;font-weight:bold">or</span> <span style="color:#ff7b72;font-weight:bold">not</span> item[<span style="color:#a5d6ff">&#34;title&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>strip():
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">False</span>
+</span></span><span style="display:flex;"><span>    value <span style="color:#ff7b72;font-weight:bold">=</span> item[<span style="color:#a5d6ff">&#34;date&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> value <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span>:
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">True</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">try</span>:
-</span></span><span style="display:flex;"><span>        day <span style="color:#ff7b72;font-weight:bold">=</span> date<span style="color:#ff7b72;font-weight:bold">.</span>fromisoformat(item[<span style="color:#a5d6ff">&#39;date&#39;</span>])
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> day<span style="color:#ff7b72;font-weight:bold">.</span>isoformat() <span style="color:#ff7b72;font-weight:bold">==</span> item[<span style="color:#a5d6ff">&#39;date&#39;</span>]
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">except</span> (<span style="color:#f0883e;font-weight:bold">ValueError</span>, <span style="color:#f0883e;font-weight:bold">TypeError</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> date<span style="color:#ff7b72;font-weight:bold">.</span>fromisoformat(value)<span style="color:#ff7b72;font-weight:bold">.</span>isoformat() <span style="color:#ff7b72;font-weight:bold">==</span> value
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">except</span> (<span style="color:#f0883e;font-weight:bold">TypeError</span>, <span style="color:#f0883e;font-weight:bold">ValueError</span>):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">False</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> value <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">&#39;2026-02-30&#39;</span>, <span style="color:#a5d6ff">&#39;2026-02-28&#39;</span>]:
-</span></span><span style="display:flex;"><span>    print(valid({<span style="color:#a5d6ff">&#39;title&#39;</span>:<span style="color:#a5d6ff">&#39;SQL&#39;</span>, <span style="color:#a5d6ff">&#39;date&#39;</span>:value}))
-</span></span></code></pre></div><p>실행 결과</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>True
-</span></span><span style="display:flex;"><span>False
-</span></span><span style="display:flex;"><span>True
-</span></span></code></pre></div><h2 id="조건을-바꿔-보세요">조건을 바꿔 보세요</h2>
-<p>2026-02-30과 빈 제목을 차례로 넣으세요. 실제로 달력에 쓰기 전에는 날짜와 시간대를 사람에게 보여 주고 확인합니다.</p>
-<h2 id="이어서-읽기">이어서 읽기</h2>
-<ul>
-<li><a href="/use/compare/">두 답변을 같은 기준으로 채점하기</a></li>
-<li><a href="/ai/">AI 활용 전체 과정</a></li>
-</ul>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> raw <span style="color:#ff7b72;font-weight:bold">in</span> [
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;{&#34;title&#34;:&#34;SQL&#34;,&#34;date&#34;:null}&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;{&#34;title&#34;:&#34;SQL&#34;,&#34;date&#34;:&#34;null&#34;}&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;{&#34;title&#34;:&#34;SQL&#34;,&#34;date&#34;:&#34;2026-02-30&#34;}&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;{&#34;title&#34;:&#34;SQL&#34;,&#34;date&#34;:&#34;2026-02-28&#34;}&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#39;[&#34;title&#34;, &#34;date&#34;]&#39;</span>
+</span></span><span style="display:flex;"><span>]:
+</span></span><span style="display:flex;"><span>    print(valid(raw))
+</span></span></code></pre></div><p>첫째와 넷째만 통과합니다. <code>json.loads</code>가 JSON의 <code>null</code>을 파이썬의 <code>None</code>으로 읽습니다. 날짜는 읽은 뒤 다시 써 보아 <code>2026-02-28</code>과 같은 표기인지도 확인합니다. 마지막 줄은 목록이므로 정해 둔 두 칸을 가진 객체와 모양이 다릅니다. 이 예제에서는 일정 한 개만 받습니다.</p>
+<details><summary>원래 메모에 대해 넷째 답이 돌아오면 그대로 등록해도 될까요?</summary>2월 28일은 달력에 존재합니다. 하지만 메모에서 뽑아 낼 수 없는 날짜입니다. 이 메모에서는 날짜를 비워 둔 첫 번째 형식에 제목을 ‘SQL 복습 모임’으로 쓰는 것이 맞습니다.</details>
+
+<h2 id="입력을-하나-더-만들어-보기">입력을 하나 더 만들어 보기</h2>
+<p>한 줄을 복사해 제목을 띄어쓰기 두 칸으로 바꿔 봅니다. <code>strip()</code>이 가장자리의 공백을 지우면 빈 문자열이 됩니다. 그런 제목은 검사에서 빠집니다. 검사를 통과한 일정도 바로 등록하지 말고 원문과 나란히 보여 주세요.</p>
+<p><a href="/lab/fastapi/">요청 형식을 먼저 확인하는 서버</a> · <a href="/lab/chain/">값을 추출하는 과정</a></p>
 </div>
 
 
+
+<nav class="next" aria-label="앞뒤 글"><a href="/use/debug/">← 이전 글<strong>오류 질문에 코드 세 줄이면 충분할 때</strong></a><a href="/use/compare/">다음 글 →<strong>두 답변을 같은 기준으로 채점하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#비어-있어도-되는-값-정하기">비어 있어도 되는 값 정하기</a></li>
-    <li><a href="#연습용-요청문">연습용 요청문</a></li>
-    <li><a href="#답에서-확인할-부분">답에서 확인할 부분</a></li>
-    <li><a href="#파이썬으로-확인하기">파이썬으로 확인하기</a></li>
-    <li><a href="#조건을-바꿔-보세요">조건을 바꿔 보세요</a></li>
-    <li><a href="#이어서-읽기">이어서 읽기</a></li>
+    <li><a href="#값이-없다는-말을-어떻게-적을까">값이 없다는 말을 어떻게 적을까</a></li>
+    <li><a href="#세-가지-검사를-순서대로-해-보기">세 가지 검사를 순서대로 해 보기</a></li>
+    <li><a href="#입력을-하나-더-만들어-보기">입력을 하나 더 만들어 보기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

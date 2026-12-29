@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EC%9E%84%EB%B2%A0%EB%94%A9/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,13 @@
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/rag/</guid>
 				<description>&lt;h2 id=&#34;저녁-메뉴를-물었는데-수업-자료가-다섯-건-나왔다&#34;&gt;저녁 메뉴를 물었는데 수업 자료가 다섯 건 나왔다&lt;/h2&gt;&#xA;&lt;p&gt;로컬에서 LlamaIndex로 수업 자료를 검색하던 날, 문서와 관계없는 저녁 메뉴를 물었습니다. 결과가 비어 있을 거라는 예상과 달리 유사도 0.5를 넘는 문서가 다섯 건이나 나왔습니다. 그중 어느 문서도 저녁 메뉴를 알려 줄 근거가 되지 않았습니다.&lt;/p&gt;&#xA;&lt;p&gt;“비슷한 문서를 찾았는가?”와 “그 문서로 질문에 답할 수 있는가?”를 같은 테스트로 검사하면 이런 실패를 놓칩니다. 아래에서는 당시 자료 대신 가상의 공지로 문제를 다시 만들었습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;질문에서-근거까지-추적하기&#34;&gt;질문에서 근거까지 추적하기&lt;/h2&gt;&#xA;&lt;p&gt;검색 증강 생성은 관련 문단을 찾고 그 문단을 근거로 답을 쓰는 방식입니다. 문서를 적당히 자르고 문단마다 출처와 버전을 남깁니다. 임베딩은 문장의 특징을 숫자 목록으로 바꿔 비슷한 문단을 찾는 데 씁니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>검색 기준을 높이면 더 정확해질까?</title>
+				<link>https://yw8837.github.io/lab/retrieve/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/retrieve/</guid>
+				<description>&lt;h2 id=&#34;068점짜리-문서를-보여-줄까&#34;&gt;0.68점짜리 문서를 보여 줄까&lt;/h2&gt;&#xA;&lt;div class=&#34;try-step&#34; data-branch=&#34;cut&#34; role=&#34;group&#34; aria-label=&#34;자동 답변이 문서에서 찾은 점수는 0.68입니다.&#34;&gt;&#xA;&lt;p&gt;&lt;b&gt;자동 답변이 문서에서 찾은 점수는 0.68입니다.&lt;/b&gt;&lt;/p&gt;&#xA;&lt;p&gt;기준을 바꿨을 때 어떤 일이 생길까요?&lt;/p&gt;&#xA;&lt;div class=&#34;way&#34; hidden&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.60&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.68&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.70&lt;/button&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;paths&#34; aria-live=&#34;polite&#34; aria-atomic=&#34;true&#34;&gt;&#xA;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.60&lt;/p&gt;&lt;strong&gt;답변 후보로 통과합니다.&lt;/strong&gt;&lt;p&gt;0.68 ≥ 0.60입니다. 통과해도 문서가 질문에 실제로 답하는지는 따로 확인해야 합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.68&lt;/p&gt;&lt;strong&gt;경계값에서 통과합니다.&lt;/strong&gt;&lt;p&gt;이 예제는 기준 이상을 통과시킵니다. 초과만 허용했다면 이 질문의 처리 결과는 달라집니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.70&lt;/p&gt;&lt;strong&gt;답을 보류합니다.&lt;/strong&gt;&lt;p&gt;0.68은 0.70보다 작습니다. 점수만으로 보류하면 좋은 답도 놓칠 수 있어 여러 질문을 함께 점검합니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

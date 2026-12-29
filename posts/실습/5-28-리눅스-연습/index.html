@@ -6,740 +6,102 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">
 <meta property="og:description" content="현재 위치를 확인하고 파일을 옮긴 뒤 목록에서 다시 찾아보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice1.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice1.jpg"><meta name="twitter:title" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트"><meta name="twitter:description" content="현재 위치를 확인하고 파일을 옮긴 뒤 목록에서 다시 찾아보세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice1.jpg"><meta name="twitter:image:alt" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트"><meta name="twitter:title" content="리눅스에서 경로와 파일 확인하기 · 이어드림 노트"><meta name="twitter:description" content="현재 위치를 확인하고 파일을 옮긴 뒤 목록에서 다시 찾아보세요.">
+<meta property="article:published_time" content="2026-05-28T22:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice1">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step0">컴퓨터 기초</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step0">컴퓨터 기초</a> / 실습</span><time datetime="2026-05-28"><span class="sr-only">기록일 </span>2026. 5. 28.</time></div>
 <h1>리눅스에서 경로와 파일 확인하기</h1><p class="entry">현재 위치를 확인하고 파일을 옮긴 뒤 목록에서 다시 찾아보세요.</p>
-<div class="tools"><span>약 14분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#0-시작-전-준비--vs-code-설치와-개발환경-셋업">0. 시작 전 준비 · VS Code 설치와 개발환경 셋업</a></li>
-        <li><a href="#시작-전에--경로path가-뭔지-딱-한-번만-짚고-가자">시작 전에 · 경로(Path)가 뭔지 딱 한 번만 짚고 가자</a></li>
-        <li><a href="#1-지금-여기는-어디-나는-누구--위치계정-확인-및-이동">1. 지금 여기는 어디? 나는 누구? · 위치·계정 확인 및 이동</a></li>
-        <li><a href="#2-폴더디렉터리-만들기">2. 폴더(디렉터리) 만들기</a></li>
-        <li><a href="#3-파일-만들기-및-내용-확인">3. 파일 만들기 및 내용 확인</a></li>
-        <li><a href="#4-파일폴더-복사-이동-삭제">4. 파일·폴더 복사, 이동, 삭제</a></li>
-        <li><a href="#5-모르는-명령어가-생겼을-때--스스로-찾는-법">5. 모르는 명령어가 생겼을 때 · 스스로 찾는 법</a></li>
-        <li><a href="#6-sudo--관리자-권한으로-실행하기">6. <code>sudo</code> · 관리자 권한으로 실행하기</a></li>
-        <li><a href="#7-파일-권한permission-읽기">7. 파일 권한(Permission) 읽기</a></li>
-        <li><a href="#8-파일에서-원하는-내용-찾기--grep">8. 파일에서 원하는 내용 찾기 · <code>grep</code></a></li>
-        <li><a href="#9-명령어-연결하기---파이프-pipe">9. 명령어 연결하기 · <code>|</code> 파이프 (Pipe)</a></li>
-        <li><a href="#10-긴-파일-앞뒤만-보기--head--tail">10. 긴 파일 앞/뒤만 보기 · <code>head</code> / <code>tail</code></a></li>
-        <li><a href="#11-한-걸음-더--프로세스예약작업원격접속-개요">11. 한 걸음 더 · 프로세스·예약작업·원격접속 (개요)</a></li>
-        <li><a href="#12--왕초보를-위한-터미널-꿀팁-4가지">12. 🎁 왕초보를 위한 터미널 꿀팁 4가지</a></li>
-        <li><a href="#명령어-치트시트-quick-reference">명령어 치트시트 (Quick Reference)</a></li>
-        <li><a href="#실습-정리-꿀팁--마크다운으로-적고-notion에-모으기">실습 정리 꿀팁 · 마크다운으로 적고 Notion에 모으기</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#명령은-어느-창에-써야-할까">명령은 어느 창에 써야 할까</a></li>
+    <li><a href="#빈-연습-폴더에서만-해-보기">빈 연습 폴더에서만 해 보기</a></li>
+    <li><a href="#빵으로-시작하는-주문은-몇-줄일까">‘빵’으로 시작하는 주문은 몇 줄일까</a></li>
+    <li><a href="#읽을-수-있는-사람과-작업-번호">읽을 수 있는 사람과 작업 번호</a></li>
+    <li><a href="#연습을-마치면">연습을 마치면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>파일이 사라졌다면 가장 먼저 어떤 명령을 쓸까요?</summary>pwd로 지금 있는 폴더부터 확인하세요. 그런 다음 ls -a로 숨김 파일까지 봅니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="명령은-어느-창에-써야-할까">명령은 어느 창에 써야 할까</h2>
+<p>아래는 리눅스의 Bash 터미널에서 하는 연습입니다. 윈도우라면 이미 준비된 WSL의 리눅스 창을 사용할 수 있습니다. PowerShell과 파이썬의 <code>&gt;&gt;&gt;</code> 입력창에서는 문법이 다릅니다. 지금 준비된 창이 없다면 결과 예를 읽고 아래쪽 문제부터 풀어 보세요.</p>
+<p>첫 세 줄은 내 계정과 현재 위치, 여기에 있는 파일을 보여 줍니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>whoami
+</span></span><span style="display:flex;"><span>pwd
+</span></span><span style="display:flex;"><span>ls -la
+</span></span></code></pre></div><p><code>pwd</code>가 출력한 한 줄을 적어 둡니다. <code>/</code>에서 시작하는 경로는 기준이 정해진 절대 경로이고, <code>./notes</code>는 지금 폴더에 따라 달라지는 상대 경로입니다. <code>..</code>는 한 단계 위입니다. <code>ls</code>의 <code>-a</code> 옵션은 점으로 시작하는 이름까지 보여 줍니다.</p>
+<h2 id="빈-연습-폴더에서만-해-보기">빈 연습 폴더에서만 해 보기</h2>
+<p>아래 명령을 한 줄씩 실행합니다. <code>mktemp -d</code>는 새 디렉터리를 만들고 그 경로를 출력합니다. 그 값을 <code>work</code>에 받습니다. <code>cd</code>와 <code>pwd</code>까지 실행해 새 폴더에 들어왔는지 확인합니다. 중간에 오류가 보이면 다음 명령으로 넘어가지 않습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">work</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">$(</span>mktemp -d<span style="color:#ff7b72">)</span>
+</span></span><span style="display:flex;"><span>printf <span style="color:#a5d6ff">&#39;%s\n&#39;</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$work</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>cd -- <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$work</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>pwd
+</span></span></code></pre></div><p>새 폴더에서만 아래를 실행하세요. <code>&gt;</code>는 출력 내용을 파일에 씁니다. 같은 이름이 이미 있으면 이전 내용이 지워지므로 이 실습에선 빈 폴더를 씁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir copy
+</span></span><span style="display:flex;"><span>printf <span style="color:#a5d6ff">&#39;bread 2\ntea 1\nbread 3\n&#39;</span> &gt; orders.txt
+</span></span><span style="display:flex;"><span>cp orders.txt copy/original.txt
+</span></span><span style="display:flex;"><span>mv orders.txt today.txt
+</span></span><span style="display:flex;"><span>ls
+</span></span><span style="display:flex;"><span>cat today.txt
+</span></span></code></pre></div><p><code>ls</code>에는 <code>copy</code>와 <code>today.txt</code>가 있습니다. <code>cp</code>는 파일 하나를 더 만들었고 <code>mv</code>는 원본의 이름을 바꿨습니다. <code>cat copy/original.txt</code>를 실행하면 복사해 둔 세 줄도 남았습니다.</p>
+<h2 id="빵으로-시작하는-주문은-몇-줄일까">‘빵’으로 시작하는 주문은 몇 줄일까</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#39;^bread &#39;</span> today.txt
+</span></span><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#39;^bread &#39;</span> today.txt | wc -l
+</span></span><span style="display:flex;"><span>wc -l &lt; today.txt
+</span></span></code></pre></div><p>첫 명령은 <code>bread 2</code>와 <code>bread 3</code>을 보여 줍니다. 작은따옴표 안의 <code>^</code>는 줄 맨 앞을 뜻하는 정규표현식 기호입니다. 둘째 명령의 세로줄은 앞 명령의 출력을 뒤 명령의 입력으로 잇는 <strong class="compact">파이프</strong>입니다. 셋째 줄의 <code>&lt;</code>는 파일을 명령의 입력으로 엽니다.</p>
+<details><summary>둘째 줄에서 5가 나와야 할 것 같은데 2가 나왔습니다. 어디서 달라졌나요?</summary>wc -l은 줄바꿈의 수를 셉니다. 주문 두 줄에 적힌 빵은 다섯 개지만 두 줄이 맞습니다. 셋째 명령은 차 주문까지 포함해 세 줄을 읽습니다.</details>
+
+<h2 id="읽을-수-있는-사람과-작업-번호">읽을 수 있는 사람과 작업 번호</h2>
+<p><code>ls -l today.txt</code> 오른쪽에 파일 이름이, 왼쪽에 권한이 보입니다. <code>r</code>은 읽기, <code>w</code>는 쓰기, <code>x</code>는 실행 권한입니다. 이 연습 파일의 소유자만 읽고 쓰도록 지정하려면 새 폴더 안에서 <code>chmod 600 today.txt</code>를 사용합니다. 다른 파일에는 적용하지 않습니다.</p>
+<p><code>sleep 3 &amp;</code>를 실행하고 바로 <code>jobs</code>를 치면 잠시 기다리는 작업이 보입니다. 3초가 지나면 스스로 끝납니다. <code>ps</code>는 선택한 프로세스를 보여 줍니다. 앞에서 실행한 명령을 중간에 끊고 싶을 때는 해당 터미널에서 Ctrl+C를 누릅니다. 낯선 작업을 종료할 필요는 없습니다.</p>
+<details><summary>파일이 사라졌다면 가장 먼저 어떤 명령을 쓸까요?</summary>pwd로 지금 있는 폴더부터 확인하세요. 그런 다음 ls -a로 숨김 파일까지 봅니다.</details>
+
+<h2 id="연습을-마치면">연습을 마치면</h2>
+<p>같은 창에서 <code>cd -</code>로 이전 위치로 돌아갑니다. 폴더 정리가 필요하다면 처음 적어 둔 새 연습 폴더의 경로와 안의 파일을 다시 보고, 내가 만든 파일만 정리합니다. 빈 폴더는 <code>rmdir</code>로 없앨 수 있습니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>현재 폴더가 /study/code이고 읽으려는 파일은 /study/data/a.csv입니다. 현재 위치에서 출발하는 경로를 적어 보세요.</p>
   <details><summary>결과와 풀이</summary><p>위로 한 단계 올라가 data 폴더에 들어가므로 ../data/a.csv가 됩니다. 리눅스에서 pwd로 위치를 확인한 뒤 ls ../data로 파일 목록을 볼 수 있습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　현재 위치가 /study라면 같은 파일로 가는 상대 경로에서 어느 부분을 뺄까요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　현재 위치가 /study라면 같은 파일로 가는 상대 경로에서 어느 부분을 뺄까요?</p>
+  <p><a href="/yd/review.html#practice1">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>명령을 실행하기 전에 지금 어느 폴더에 있는지 살펴보세요. 같은 파일 이름을 적어도 위치에 따라 결과가 달라집니다.</p>
-<blockquote>
-<p><strong>이번 실습 폴더 안내</strong><br>
-수업에서는 바탕화면에 <code>0528</code> 폴더를 만들고, 그 안에 <code>linux_tutorial_01.md</code> 파일에 명령어와 결과를 함께 정리했습니다.<br>
-아래 예시 경로도 이 기준(<code>~/Desktop/0528</code>)으로 맞췄으니, 직접 따라 할 땐 본인 폴더 이름으로 바꿔서 쓰면 됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="0-시작-전-준비--vs-code-설치와-개발환경-셋업">0. 시작 전 준비 · VS Code 설치와 개발환경 셋업</h3>
-<p>명령어를 치기 전에, 먼저 <strong>글을 쓰고 터미널을 띄울 도구</strong>부터 갖춰야 합니다. 오늘 수업의 1교시는 사실상 이 환경설정이 핵심이었어요. 한 번만 제대로 해두면 앞으로 계속 편합니다.</p>
-<h4 id="-vs-code-설치--path-체크가-핵심">① VS Code 설치 · PATH 체크가 핵심</h4>
-<p><a href="https://code.visualstudio.com/Download">code.visualstudio.com/Download</a> 에서 내려받아 설치합니다. 설치 화면에서 <strong>반드시 체크해야 하는 옵션</strong>이 하나 있습니다.</p>
-<blockquote>
-<p><strong>&ldquo;PATH에 추가&rdquo; 옵션을 꼭 체크하세요!</strong><br>
-이걸 체크해야 나중에 터미널에서 <code>code .</code> 같은 명령으로 VS Code를 열 수 있습니다. (설치는 가급적 <strong>관리자 권한으로 실행</strong>하면 권한 문제를 줄일 수 있습니다.)</p>
-</blockquote>
-<h4 id="-path환경변수가-뭐길래">② PATH(환경변수)가 뭐길래?</h4>
-<p><strong>PATH</strong>는 컴퓨터에게 <em>&ldquo;명령어를 입력하면 이 폴더들에서 프로그램을 찾아 실행해&rdquo;</em> 라고 알려주는 일종의 <strong>주소록</strong>입니다.</p>
-<ul>
-<li>PATH에 VS Code가 등록돼 있으면 → 터미널에 <code>code</code> 만 쳐도 실행됨</li>
-<li>등록이 안 돼 있으면 → <code>command not found</code> (그런 명령 없음) 에러</li>
-</ul>
-<p>수업에서는 강사님이 일부러 PATH에서 항목을 지워서 <code>code</code> 명령이 안 먹히는 상태를 보여준 뒤, 다시 추가해 복구하는 시연을 했습니다.</p>
-<blockquote>
-<p>⚠PATH를 새로 추가했는데도 바로 안 먹힐 때가 있습니다. 이럴 땐 <strong>터미널(또는 컴퓨터)을 재시작</strong>하면 반영됩니다.<br>
-Windows에서 직접 확인하려면: <strong>&ldquo;시스템 환경변수&rdquo; 검색 → <code>Path</code> 선택 → &ldquo;편집&rdquo;</strong> 으로 들어가면 됩니다.</p>
-</blockquote>
-<h4 id="-작업-폴더-열고-터미널-연동하기">③ 작업 폴더 열고 터미널 연동하기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1) 바탕화면에 작업 폴더 만들기 (탐색기에서 만들어도 됨)</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">#    수업 기준 폴더 이름: 0528</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 2) 그 폴더에서 우클릭 → &#34;Open Git Bash here&#34; 로 터미널 열기</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 3) 터미널에서 현재 폴더를 VS Code로 열기</span>
-</span></span><span style="display:flex;"><span>$ code .
-</span></span></code></pre></div><ul>
-<li><code>code .</code> 에서 <code>.</code> 은 <strong>&ldquo;지금 이 폴더&rdquo;</strong> 라는 뜻입니다. 즉 &ldquo;현재 폴더를 VS Code로 열어줘&rdquo; 라는 명령이에요.</li>
-<li>정상이면 VS Code 좌측 탐색기에 <code>0528</code> 폴더가 뜹니다. (안 뜨면 ② PATH 설정을 다시 확인)</li>
-</ul>
-<h4 id="-vs-code-안에서-터미널-띄우기-git-bash-연동">④ VS Code 안에서 터미널 띄우기 (Git Bash 연동)</h4>
-<p>VS Code 밖에서 터미널을 따로 열 필요 없이, VS Code 안에서 바로 띄울 수 있습니다.</p>
-<ul>
-<li>상단 메뉴 <strong>Terminal → New Terminal</strong></li>
-<li>터미널 프로파일에서 <strong>Git Bash 선택</strong> (Windows 기준 / macOS는 기본 bash·zsh 사용)</li>
-</ul>
-<h4 id="-자동-저장-켜기--저장-깜빡-방지">⑤ 자동 저장 켜기 · 저장 깜빡 방지</h4>
-<pre tabindex="0"><code>Settings → Files: Auto Save → afterDelay
-</code></pre><p>이렇게 설정하면 잠깐 멈추는 순간 자동으로 저장돼서, <code>Ctrl+S</code> 를 깜빡해도 작업이 날아가지 않습니다.</p>
-<blockquote>
-<p><strong>실습 정리 습관:</strong> 앞으로 명령어와 그 결과를 <code>linux_tutorial_01.md</code> 같은 마크다운 파일에 함께 적어두세요. 나중에 이 글 마지막의 &ldquo;마크다운 → Notion 정리&rdquo; 흐름으로 차곡차곡 쌓으면 나만의 복습 노트가 됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="시작-전에--경로path가-뭔지-딱-한-번만-짚고-가자">시작 전에 · 경로(Path)가 뭔지 딱 한 번만 짚고 가자</h3>
-<p>리눅스를 처음 다루면 가장 먼저 헷갈리는 개념이 <strong>경로</strong>입니다.</p>
-<p>경로란 <strong>파일이나 폴더가 어디에 있는지 알려주는 주소</strong>예요.<br>
-윈도우로 치면 <code>C:\Users\student\Desktop\0528</code> 이런 것처럼, 리눅스도 폴더가 깊이 중첩된 구조로 되어 있습니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>표현</th>
-					<th>뜻</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>/</code></td>
-					<td>컴퓨터의 최상위 폴더 (뿌리)</td>
-			</tr>
-			<tr>
-					<td><code>~</code></td>
-					<td>내 홈 폴더 (시작 지점, 예: <code>/home/최용우</code>)</td>
-			</tr>
-			<tr>
-					<td><code>.</code></td>
-					<td>현재 내가 있는 폴더</td>
-			</tr>
-			<tr>
-					<td><code>..</code></td>
-					<td>현재 폴더의 바로 위 폴더 (상위 폴더)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>절대 경로 vs 상대 경로</strong></p>
-<ul>
-<li><strong>절대 경로</strong>: 뿌리(<code>/</code>)부터 전체 주소를 다 쓰는 것 → <code>/home/최용우/Desktop/0528</code></li>
-<li><strong>상대 경로</strong>: 현재 위치 기준으로 쓰는 것 → <code>../Desktop</code> (한 단계 위로 올라가서 Desktop 진입)</li>
-</ul>
-</blockquote>
-<hr>
-<h3 id="1-지금-여기는-어디-나는-누구--위치계정-확인-및-이동">1. 지금 여기는 어디? 나는 누구? · 위치·계정 확인 및 이동</h3>
-<p>탐색기를 열었을 때 &ldquo;지금 내가 어느 폴더에 들어와 있지?&rdquo; 를 확인하고, 다른 폴더로 이동하는 방법입니다.</p>
-<h4 id="pwd--내-현재-위치-확인하기"><code>pwd</code> · 내 현재 위치 확인하기</h4>
-<p>마우스로 탐색기 상단 경로를 확인하는 것과 같습니다.<br>
-내가 있는 곳의 절대 경로(전체 주소)를 출력해 줍니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ pwd
-</span></span><span style="display:flex;"><span>/c/Users/최용우/Desktop/0528
-</span></span></code></pre></div><h4 id="whoami--지금-로그인한-사용자-확인하기"><code>whoami</code> · 지금 로그인한 사용자 확인하기</h4>
-<p>지금 이 터미널을 <strong>누구 계정으로</strong> 쓰고 있는지 알려줍니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ whoami
-</span></span><span style="display:flex;"><span>최용우
-</span></span></code></pre></div><blockquote>
-<p><strong><code>whoami</code> vs <code>pwd</code> 헷갈리지 마세요</strong></p>
-<ul>
-<li><code>whoami</code> → <strong>&ldquo;나는 누구냐&rdquo;</strong> (계정/사용자 이름)</li>
-<li><code>pwd</code> → <strong>&ldquo;나는 어디냐&rdquo;</strong> (현재 폴더 경로)<br>
-서버에 여러 사람이 접속해 일할 때, 내가 어떤 계정으로 작업 중인지 확인하는 용도로 자주 씁니다.</li>
-</ul>
-</blockquote>
-<h4 id="cd--다른-폴더로-이동하기-change-directory"><code>cd</code> · 다른 폴더로 이동하기 (Change Directory)</h4>
-<p>원하는 폴더로 들어가는 명령어입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 바탕화면으로 이동</span>
-</span></span><span style="display:flex;"><span>$ cd ~/Desktop
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 작업 폴더로 이동</span>
-</span></span><span style="display:flex;"><span>$ cd <span style="color:#a5d6ff">0528</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 상위 폴더로 이동 (탐색기의 &#39;뒤로 가기&#39; 버튼)</span>
-</span></span><span style="display:flex;"><span>$ cd ..
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 홈 폴더로 바로 이동</span>
-</span></span><span style="display:flex;"><span>$ cd ~
-</span></span></code></pre></div><blockquote>
-<p><code>..</code> 은 &lsquo;한 단계 위 폴더&rsquo;를 뜻합니다. 탐색기의 뒤로 가기와 동일해요.</p>
-</blockquote>
-<h4 id="ls--현재-폴더-내용물-보기-list"><code>ls</code> · 현재 폴더 내용물 보기 (List)</h4>
-<p>현재 폴더 안에 어떤 파일과 폴더가 있는지 목록을 보여줍니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 기본 목록 보기</span>
-</span></span><span style="display:flex;"><span>$ ls
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 숨김 파일 포함 + 날짜·용량 등 상세 정보까지 보기</span>
-</span></span><span style="display:flex;"><span>$ ls -al
-</span></span></code></pre></div><blockquote>
-<p><code>-al</code> 에서 <code>-a</code>는 숨김 파일 포함(all), <code>-l</code>은 상세 정보(long) 입니다. 붙여서 <code>-al</code> 로 씁니다.</p>
-</blockquote>
-<blockquote>
-<p><strong>수업 강사님 강조 습관:</strong> 파일을 만들거나·복사·이동·삭제한 <strong>직후엔 항상 <code>ls</code> 로 결과를 확인</strong>하세요. &ldquo;내 명령이 진짜 먹혔나?&ldquo;를 눈으로 바로 확인하는 게 실수를 줄이는 가장 좋은 버릇입니다.</p>
-</blockquote>
-<hr>
-<h3 id="2-폴더디렉터리-만들기">2. 폴더(디렉터리) 만들기</h3>
-<p>윈도우에서 우클릭 → &lsquo;새 폴더&rsquo;를 만드는 작업을 터미널에서 하는 방법입니다.</p>
-<h4 id="mkdir--새-폴더-만들기-make-directory"><code>mkdir</code> · 새 폴더 만들기 (Make Directory)</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 현재 위치에 &#39;linux_practice&#39; 폴더 만들기</span>
-</span></span><span style="display:flex;"><span>$ mkdir linux_practice
-</span></span></code></pre></div><blockquote>
-<p><strong>응용 (<code>-p</code> 옵션)</strong> · 폴더 안에 폴더를 한 번에 여러 단계로 만들고 싶을 때</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ mkdir -p linux_practice/src/utils
-</span></span></code></pre></div><p>위 명령 한 줄이면 아래 구조가 한 번에 만들어집니다.</p>
-<pre tabindex="0"><code>linux_practice/
-└── src/
-    └── utils/
-</code></pre><hr>
-<h3 id="3-파일-만들기-및-내용-확인">3. 파일 만들기 및 내용 확인</h3>
-<p>메모장을 열고 글을 써서 저장하는 과정을 터미널에서 하는 방법입니다.</p>
-<h4 id="touch--빈-파일-만들기"><code>touch</code> · 빈 파일 만들기</h4>
-<p>우클릭 → &lsquo;새 텍스트 문서&rsquo;를 만드는 것과 같습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 작업 폴더로 이동한 뒤 빈 파일 생성</span>
-</span></span><span style="display:flex;"><span>$ cd ~/Desktop/0528
-</span></span><span style="display:flex;"><span>$ touch hello.txt
-</span></span></code></pre></div><h4 id="echo--파일에-내용-쓰기"><code>echo</code> · 파일에 내용 쓰기</h4>
-<p>파일을 열지 않고도 터미널에서 바로 내용을 밀어 넣을 수 있습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># hello.txt에 &#34;hello, linux!&#34; 쓰기 (덮어쓰기)</span>
-</span></span><span style="display:flex;"><span>$ echo <span style="color:#a5d6ff">&#34;hello, linux!&#34;</span> &gt; hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 기존 내용 아래에 한 줄 추가하기 (이어쓰기)</span>
-</span></span><span style="display:flex;"><span>$ echo <span style="color:#a5d6ff">&#34;두 번째 줄 추가&#34;</span> &gt;&gt; hello.txt
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>주의!</strong><br>
-<code>&gt;</code> 는 기존 내용을 <strong>싹 지우고 덮어씁니다</strong>.<br>
-<code>&gt;&gt;</code> 는 기존 내용 아래에 <strong>안전하게 이어 붙입니다</strong>.<br>
-실수로 중요한 데이터를 날릴 수 있으니 가급적 <code>&gt;&gt;</code> 를 사용하세요. 특히 <strong>서버 설정 파일</strong>에 <code>&gt;</code> 를 잘못 쓰면 설정이 통째로 날아가 치명적이니, 강사님이 거듭 강조한 부분입니다.</p>
-</blockquote>
-<h4 id="cat--파일-내용-확인하기"><code>cat</code> · 파일 내용 확인하기</h4>
-<p>파일을 더블클릭해서 내용을 확인하듯, 터미널 화면에 파일의 전체 내용을 출력합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ cat hello.txt
-</span></span></code></pre></div><h4 id="vi-편집기--터미널-안의-메모장"><code>vi</code> 편집기 · 터미널 안의 메모장</h4>
-<p>마우스 없이 키보드만으로 파일을 편집할 수 있는 리눅스 기본 편집기입니다.</p>
-<ul>
-<li>기획자·비전공자 → 알아두면 좋지만 <strong>필수는 아님</strong> (학습 과부하 방지)</li>
-<li>분석가 → 옵션 (알아두면 유리)</li>
-<li><strong>개발자 지망생</strong> → 서버 작업에 꼭 쓰게 되니 <strong>필수 역량으로 익혀두길 강력 추천</strong></li>
-</ul>
-<p>처음엔 &ldquo;어떻게 나가지?&rdquo; 로 당황하기 쉬우니, 이 6가지 키만 외워두세요.</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: center">키</th>
-					<th style="text-align: left">동작</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: center"><code>i</code></td>
-					<td style="text-align: left"><strong>삽입 모드 진입</strong> · 이 모드에서 글을 쓸 수 있음</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>ESC</code></td>
-					<td style="text-align: left"><strong>일반 모드 복귀</strong> · 글쓰기를 멈추고 명령 대기 상태로</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:w</code></td>
-					<td style="text-align: left"><strong>저장</strong> (Write)</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:q</code></td>
-					<td style="text-align: left"><strong>종료</strong> (Quit)</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:wq</code></td>
-					<td style="text-align: left"><strong>저장 후 종료</strong> ← 가장 많이 쓰는 콤보!</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:q!</code></td>
-					<td style="text-align: left"><strong>저장 없이 강제 종료</strong> ← 잘못 수정했을 때 탈출용</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>수업에서 한 실제 루틴 · &ldquo;열기 → 입력 → 저장 → 종료&rdquo;</strong></p>
-<p>처음엔 욕심내지 말고 이 순서를 그대로 반복해 보세요. (1교시엔 <code>vi memo.txt</code> 로 열고 <code>:q!</code> 로 나오는 것만, 오후엔 저장까지 연습했습니다.)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1) 파일 열기 (없으면 새로 만들어짐)</span>
-</span></span><span style="display:flex;"><span>$ vi hello.txt
-</span></span></code></pre></div><pre tabindex="0"><code># 2) i 를 누른다 → 화면 맨 아래에 -- INSERT -- 표시가 뜨면 입력 모드 진입 성공!
--- INSERT --
-
-# 3) 원하는 내용을 타이핑한다
-
-# 4) ESC 를 눌러 일반 모드로 빠져나온다 (-- INSERT -- 사라짐)
-
-# 5) :wq 입력 후 Enter → 저장하고 종료
-</code></pre><blockquote>
-<p>vi의 가장 큰 함정은 <strong>&ldquo;지금 입력 모드인지 일반 모드인지&rdquo;</strong> 헷갈리는 것입니다. 글이 안 써지면 당황 말고 <code>i</code> 를 눌러 화면 아래 <code>-- INSERT --</code> 가 떴는지부터 확인하세요. 반대로 명령(<code>:wq</code> 등)이 안 먹히면 먼저 <code>ESC</code> 를 눌러 일반 모드로 나와야 합니다.</p>
-</blockquote>
-<hr>
-<h3 id="4-파일폴더-복사-이동-삭제">4. 파일·폴더 복사, 이동, 삭제</h3>
-<h4 id="cp--복사해서-붙여넣기-copy"><code>cp</code> · 복사해서 붙여넣기 (Copy)</h4>
-<p><code>cp [원본] [복사본]</code> 형식으로 씁니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># hello.txt를 복사해서 hello_backup.txt 만들기</span>
-</span></span><span style="display:flex;"><span>$ cp hello.txt hello_backup.txt
-</span></span><span style="display:flex;"><span>$ ls    <span style="color:#8b949e;font-style:italic"># 복사됐는지 바로 확인!</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 폴더 전체를 통째로 복사할 때는 -r 옵션 필수</span>
-</span></span><span style="display:flex;"><span>$ cp -r linux_practice/ linux_practice_backup
-</span></span></code></pre></div><blockquote>
-<p><code>-r</code> 은 recursive(재귀)의 약자로, <strong>폴더 안의 하위 파일까지 모두</strong> 복사한다는 뜻입니다. 폴더를 복사할 땐 이 옵션이 없으면 안 됩니다.</p>
-</blockquote>
-<h4 id="mv--이동--이름-바꾸기-move"><code>mv</code> · 이동 / 이름 바꾸기 (Move)</h4>
-<p>잘라내기 후 붙여넣기와 같습니다. 같은 위치에서 사용하면 이름 변경 용도로 씁니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 이름 바꾸기 (hello_backup.txt → hello_copy.txt)</span>
-</span></span><span style="display:flex;"><span>$ mv hello_backup.txt hello_copy.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 폴더 만들고 파일 그 안으로 이동 (수업 미션 실습)</span>
-</span></span><span style="display:flex;"><span>$ mkdir archive
-</span></span><span style="display:flex;"><span>$ mv hello_copy.txt archive
-</span></span><span style="display:flex;"><span>$ ls          <span style="color:#8b949e;font-style:italic"># archive 폴더가 생기고 파일이 빠졌는지 확인</span>
-</span></span><span style="display:flex;"><span>$ cd archive
-</span></span><span style="display:flex;"><span>$ ls          <span style="color:#8b949e;font-style:italic"># 파일이 잘 들어왔는지 확인</span>
-</span></span></code></pre></div><blockquote>
-<p>리눅스에서는 <strong>이동과 이름 변경이 똑같은 <code>mv</code> 명령</strong>으로 처리됩니다. 목적지를 폴더로 주면 이동, 새 파일명을 주면 이름 변경이 되는 거예요.</p>
-</blockquote>
-<h4 id="rm--파일폴더-삭제하기-remove"><code>rm</code> · 파일·폴더 삭제하기 (Remove)</h4>
-<blockquote>
-<p>🚨 <strong>리눅스에서 삭제한 파일은 휴지통 없이 즉시 영구 삭제됩니다!</strong><br>
-복구가 불가능하니 항상 신중하게 사용하세요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 파일 삭제</span>
-</span></span><span style="display:flex;"><span>$ rm archive/hello_copy.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 폴더 전체 삭제 (-r 옵션)</span>
-</span></span><span style="display:flex;"><span>$ rm -r archive
-</span></span></code></pre></div><blockquote>
-<p>🚨 <strong><code>rm -rf</code> · 주의해서 쓰는 강제 삭제</strong><br>
-<code>-r</code>(폴더째로) + <code>-f</code>(묻지도 따지지도 않고 강제로) 가 합쳐진 명령어입니다.<br>
-경로를 잘못 적으면 시스템이 통째로 날아갈 수 있습니다. <strong>반드시 경로를 두 번, 세 번 확인하고</strong> 쓰세요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ rm -rf 폴더이름
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>자주 만나는 함정 · &ldquo;삭제가 안 돼요 (busy)&rdquo;</strong><br>
-VS Code 등에서 그 폴더를 <strong>열어둔 상태</strong>면 삭제가 막힙니다(파일이 사용 중이라 &ldquo;busy&rdquo; 비슷한 메시지가 뜸).<br>
-이럴 땐 <strong>그 폴더를 열고 있는 프로그램을 닫은 뒤 다시 삭제</strong>하면 됩니다. 수업 중에도 많은 분이 이걸로 막혔던 부분이에요.</p>
-</blockquote>
-<hr>
-<h3 id="5-모르는-명령어가-생겼을-때--스스로-찾는-법">5. 모르는 명령어가 생겼을 때 · 스스로 찾는 법</h3>
-<p>리눅스 명령어는 수백 개가 넘습니다. 전부 외울 필요 없어요.<br>
-&ldquo;이 명령어 옵션이 뭐가 있지?&rdquo; 싶을 때 스스로 찾는 법만 알면 됩니다.</p>
-<h4 id="--help--빠른-사용법-확인"><code>--help</code> · 빠른 사용법 확인</h4>
-<p>모든 명령어 뒤에 <code>--help</code>를 붙이면 간단한 사용법이 출력됩니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ ls --help
-</span></span><span style="display:flex;"><span>$ cp --help
-</span></span><span style="display:flex;"><span>$ rm --help
-</span></span></code></pre></div><h4 id="man--명령어-공식-설명서-보기-manual"><code>man</code> · 명령어 공식 설명서 보기 (Manual)</h4>
-<p>더 자세한 설명이 필요할 때는 <code>man</code> 을 씁니다. <code>q</code> 를 누르면 빠져나올 수 있습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ man ls
-</span></span></code></pre></div><blockquote>
-<p>영어라서 어렵게 느껴질 수 있지만, 옵션 설명을 확인할 때 유용합니다.</p>
-</blockquote>
-<hr>
-<h3 id="6-sudo--관리자-권한으로-실행하기">6. <code>sudo</code> · 관리자 권한으로 실행하기</h3>
-<p>리눅스를 쓰다 보면 이런 오류를 자주 만납니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Permission denied
-</span></span></code></pre></div><p>권한이 없어서 막힌 거예요. 이럴 때 명령어 앞에 <code>sudo</code> 를 붙이면 됩니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 예시: 권한이 필요한 패키지 설치</span>
-</span></span><span style="display:flex;"><span>$ sudo apt install 패키지명
-</span></span></code></pre></div><blockquote>
-<p>⚠<code>sudo</code> 는 <strong>S</strong>uper <strong>U</strong>ser <strong>DO</strong> 의 약자로, 관리자(root) 권한으로 실행하는 명령입니다.<br>
-강력한 만큼 잘못 쓰면 시스템에 영향을 줄 수 있으니, 확실히 필요할 때만 사용하세요.<br>
-비밀번호를 물어보면 내 컴퓨터 로그인 비밀번호를 입력하면 됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="7-파일-권한permission-읽기">7. 파일 권한(Permission) 읽기</h3>
-<p><code>ls -al</code> 을 실행하면 이런 게 보입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ ls -al
-</span></span><span style="display:flex;"><span>drwxr-xr-x  <span style="color:#a5d6ff">2</span> 최용우 staff   <span style="color:#a5d6ff">64</span> May <span style="color:#a5d6ff">28</span> 22:10 linux_practice
-</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#a5d6ff">1</span> 최용우 staff   <span style="color:#a5d6ff">28</span> May <span style="color:#a5d6ff">28</span> 22:10 hello.txt
-</span></span></code></pre></div><p>맨 앞의 <code>drwxr-xr-x</code> 가 뭔지 당황스럽죠? 규칙만 알면 읽을 수 있습니다.</p>
-<pre tabindex="0"><code>d  rwx  r-x  r-x
-│   │    │    │
-│   │    │    └── 다른 사용자(others) 권한
-│   │    └─────── 그룹(group) 권한
-│   └──────────── 소유자(owner) 권한
-└──────────────── d = 폴더 / - = 파일
-</code></pre><table>
-	<thead>
-			<tr>
-					<th style="text-align: center">문자</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: center"><code>r</code></td>
-					<td>read · 읽기 가능</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>w</code></td>
-					<td>write · 쓰기 가능</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>x</code></td>
-					<td>execute · 실행 가능</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>-</code></td>
-					<td>해당 권한 없음</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>예시: <code>-rw-r--r--</code> → 파일(<code>-</code>), 소유자는 읽기+쓰기(<code>rw-</code>), 나머지는 읽기만(<code>r--</code>)<br>
-권한은 <strong>소유자 / 그룹 / 그 외 사용자</strong> 세 묶음으로 나뉜다는 것만 우선 기억하세요. (숫자 표기 644 같은 건 지금 외울 필요 없습니다.)</p>
-</blockquote>
-<hr>
-<h3 id="8-파일에서-원하는-내용-찾기--grep">8. 파일에서 원하는 내용 찾기 · <code>grep</code></h3>
-<p>파일이 길어서 특정 단어가 어디 있는지 찾고 싶을 때 씁니다.<br>
-Ctrl+F 로 문서 내 검색하는 것과 같은 역할입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># hello.txt 파일에서 &#34;linux&#34; 라는 단어가 있는 줄 찾기</span>
-</span></span><span style="display:flex;"><span>$ grep <span style="color:#a5d6ff">&#34;linux&#34;</span> hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 대소문자 구분 없이 찾기 (-i 옵션)</span>
-</span></span><span style="display:flex;"><span>$ grep -i <span style="color:#a5d6ff">&#34;linux&#34;</span> hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 현재 폴더의 모든 파일에서 재귀 검색 (-r 옵션)</span>
-</span></span><span style="display:flex;"><span>$ grep -r <span style="color:#a5d6ff">&#34;linux&#34;</span> .
-</span></span></code></pre></div><blockquote>
-<p><code>grep</code> 은 <strong>정규표현식(패턴)</strong> 으로 더 정교하게 검색할 수도 있습니다. 복잡한 패턴은 굳이 외우지 말고 LLM(챗봇)에 &ldquo;이런 걸 찾는 grep 패턴 만들어줘&rdquo; 하고 물어보는 것도 좋은 방법입니다.</p>
-</blockquote>
-<hr>
-<h3 id="9-명령어-연결하기---파이프-pipe">9. 명령어 연결하기 · <code>|</code> 파이프 (Pipe)</h3>
-<p>리눅스의 강력한 기능 중 하나입니다.<br>
-<code>|</code> (파이프)를 쓰면 앞 명령어의 <strong>결과를 뒤 명령어의 입력으로</strong> 넘길 수 있습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># ls 결과 중 &#34;txt&#34; 가 들어간 항목만 필터링</span>
-</span></span><span style="display:flex;"><span>$ ls | grep <span style="color:#a5d6ff">&#34;txt&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 명령어 이력 중 &#34;cd&#34; 가 들어간 것만 보기</span>
-</span></span><span style="display:flex;"><span>$ history | grep <span style="color:#a5d6ff">&#34;cd&#34;</span>
-</span></span></code></pre></div><blockquote>
-<p>파이프는 레고 블록처럼 명령어들을 이어붙이는 개념입니다.<br>
-복잡한 작업도 간단한 명령어 조합으로 처리할 수 있어 실무에서 매우 자주 씁니다.</p>
-</blockquote>
-<hr>
-<h3 id="10-긴-파일-앞뒤만-보기--head--tail">10. 긴 파일 앞/뒤만 보기 · <code>head</code> / <code>tail</code></h3>
-<p>로그 파일처럼 내용이 수천 줄인 파일을 <code>cat</code> 으로 열면 화면이 넘쳐버립니다.<br>
-이럴 때 앞이나 뒤 일부만 확인할 수 있습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 파일의 앞 10줄만 보기 (기본값)</span>
-</span></span><span style="display:flex;"><span>$ head hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 파일의 앞 5줄만 보기</span>
-</span></span><span style="display:flex;"><span>$ head -n <span style="color:#a5d6ff">5</span> hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 파일의 마지막 10줄만 보기</span>
-</span></span><span style="display:flex;"><span>$ tail hello.txt
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 실시간으로 새로 추가되는 내용 계속 보기 (로그 모니터링)</span>
-</span></span><span style="display:flex;"><span>$ tail -f 로그파일.log
-</span></span></code></pre></div><blockquote>
-<p><code>tail -f</code> 는 서버 로그를 실시간으로 확인할 때 개발자들이 가장 많이 쓰는 명령어 중 하나입니다.</p>
-</blockquote>
-<hr>
-<h3 id="11-한-걸음-더--프로세스예약작업원격접속-개요">11. 한 걸음 더 · 프로세스·예약작업·원격접속 (개요)</h3>
-<p>여기부터는 수업에서 <strong>&ldquo;개념만 가볍게&rdquo;</strong> 짚고 넘어간 부분입니다. 지금 다 외울 필요는 없고, &ldquo;이런 게 있구나&rdquo; 정도로만 알아두면 나중에 서버를 다룰 때 큰 도움이 됩니다.</p>
-<h4 id="ps--kill--실행-중인-프로그램프로세스-다루기"><code>ps</code> / <code>kill</code> · 실행 중인 프로그램(프로세스) 다루기</h4>
-<p>컴퓨터에서 돌아가고 있는 프로그램 하나하나를 <strong>프로세스(Process)</strong> 라고 부르고, 각 프로세스는 <strong>PID(프로세스 번호)</strong> 라는 고유 번호를 가집니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 현재 실행 중인 프로세스 목록 보기 (출력은 환경마다 조금 다름)</span>
-</span></span><span style="display:flex;"><span>$ ps
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># PID 번호로 특정 프로세스 강제 종료</span>
-</span></span><span style="display:flex;"><span>$ kill <span style="color:#a5d6ff">1234</span>
-</span></span></code></pre></div><blockquote>
-<p>프로세스는 <strong>부모-자식</strong> 관계의 계층 구조로 이어져 있습니다. 서버에서 멈춰버린(응답 없는) 프로그램을 끌 때 <code>kill</code> 을 자주 쓰게 됩니다.</p>
-</blockquote>
-<h4 id="-at--cron--작업-예약하기-스케줄링">⏰ <code>at</code> / <code>cron</code> · 작업 예약하기 (스케줄링)</h4>
-<p>정해진 시간에 컴퓨터가 알아서 명령을 실행하게 예약할 수 있습니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>명령</th>
-					<th>용도</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>at</code></td>
-					<td><strong>한 번만</strong> 실행할 작업 예약 (예: 오늘 밤 11시에 한 번)</td>
-			</tr>
-			<tr>
-					<td><code>cron</code></td>
-					<td><strong>주기적으로 반복</strong> 실행할 작업 예약 (예: 매일 새벽 3시마다)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>예를 들어 &ldquo;매일 정해진 시간에 블로그 글을 자동 업로드&quot;하는 식의 반복 작업을 <code>cron</code> 으로 돌릴 수 있습니다. (백그라운드에서 알아서 돌아가게 하는 개념입니다.)</p>
-</blockquote>
-<h4 id="ssh--멀리-있는-서버에-접속하기"><code>ssh</code> · 멀리 있는 서버에 접속하기</h4>
-<p>내 컴퓨터에서 <strong>멀리 떨어진 원격 서버에 안전하게 접속</strong>할 때 쓰는 명령입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 사용자명@서버주소 형태로 접속</span>
-</span></span><span style="display:flex;"><span>$ ssh 사용자명@서버주소
-</span></span></code></pre></div><ul>
-<li>접속받는 <strong>원격 서버 쪽에 SSH 서버(OpenSSH 등)</strong> 가 설치·실행되어 있어야 합니다.</li>
-<li>macOS·Linux는 터미널에 <code>ssh</code> 가 <strong>기본 내장</strong>돼 있고, Windows는 <strong>PuTTY</strong> 같은 프로그램을 써도 됩니다.</li>
-</ul>
-<blockquote>
-<p>우리가 앞으로 클라우드 서버에 코드를 올리거나 AI 모델을 직접 돌리려면, 결국 그 서버에 접속해야 합니다. 그 <strong>첫 관문이 바로 SSH</strong> 예요. (네트워크 강의글의 <a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">SSH 개념</a> 부분과 함께 보면 좋습니다.)</p>
-</blockquote>
-<hr>
-<h3 id="12--왕초보를-위한-터미널-꿀팁-4가지">12. 🎁 왕초보를 위한 터미널 꿀팁 4가지</h3>
-<p>명령어를 일일이 치다 보면 오타도 나고 지치죠? 이 4가지만 손에 익히면 훨씬 편해집니다.</p>
-<p><strong>① <code>Tab</code> 키 · 자동 완성 마법 🪄</strong></p>
-<p>파일·폴더 이름의 앞 1–2글자만 치고 <code>Tab</code> 을 누르면 리눅스가 나머지를 자동으로 완성해 줍니다.<br>
-이름이 길어서 오타 걱정이 될 때 최고의 친구입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ cd 05<span style="color:#ff7b72;font-weight:bold">[</span>Tab<span style="color:#ff7b72;font-weight:bold">]</span> → cd <span style="color:#a5d6ff">0528</span>  <span style="color:#8b949e;font-style:italic"># 자동 완성!</span>
-</span></span></code></pre></div><p><strong>② <code>↑</code> <code>↓</code> 방향키 · 이전 명령어 불러오기 ⏪</strong></p>
-<p>이전에 입력했던 명령어를 다시 쓰고 싶을 때, <code>↑</code> 화살표를 누르면 하나씩 불러옵니다.<br>
-오타가 났을 때 처음부터 다시 타이핑하지 말고, <code>↑</code> 로 불러와서 틀린 부분만 수정하세요.</p>
-<p><strong>③ <code>history</code> · 내가 입력한 명령어 전체 목록 📜</strong></p>
-<p>&ldquo;아까 내가 뭐라고 쳤더라?&rdquo; 싶을 때 입력하면 번호와 함께 전체 이력이 나옵니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ history
-</span></span></code></pre></div><p><strong>④ <code>Ctrl + L</code> · 화면 청소 🧹</strong></p>
-<p>연습하다 보면 화면이 꽉 차서 어지러울 때가 있습니다.<br>
-<code>Ctrl + L</code> 을 누르면 0.1초 만에 화면이 깨끗해집니다. (<code>clear</code> 명령어와 동일)</p>
-<blockquote>
-<p><strong>터미널 입력 함정:</strong> 예시의 <code>$</code> 는 &ldquo;여기부터 명령어&quot;라는 표시(프롬프트)일 뿐, <strong>직접 타이핑하는 글자가 아닙니다.</strong> <code>$</code> 뒤의 명령어만 입력하세요. 또 명령어는 <strong>문서(편집기)가 아니라 터미널 창</strong>에 쳐야 실행됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="명령어-치트시트-quick-reference">명령어 치트시트 (Quick Reference)</h3>
-<table>
-	<thead>
-			<tr>
-					<th>명령어</th>
-					<th>역할</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>pwd</code></td>
-					<td>현재 위치 출력</td>
-					<td><code>pwd</code></td>
-			</tr>
-			<tr>
-					<td><code>whoami</code></td>
-					<td>현재 로그인 사용자 확인</td>
-					<td><code>whoami</code></td>
-			</tr>
-			<tr>
-					<td><code>cd [경로]</code></td>
-					<td>폴더 이동</td>
-					<td><code>cd ~/Desktop</code></td>
-			</tr>
-			<tr>
-					<td><code>cd ..</code></td>
-					<td>상위 폴더로 이동</td>
-					<td><code>cd ..</code></td>
-			</tr>
-			<tr>
-					<td><code>ls</code></td>
-					<td>파일·폴더 목록 보기</td>
-					<td><code>ls -al</code></td>
-			</tr>
-			<tr>
-					<td><code>mkdir [이름]</code></td>
-					<td>폴더 만들기</td>
-					<td><code>mkdir myfolder</code></td>
-			</tr>
-			<tr>
-					<td><code>mkdir -p [경로]</code></td>
-					<td>중첩 폴더 한 번에 만들기</td>
-					<td><code>mkdir -p a/b/c</code></td>
-			</tr>
-			<tr>
-					<td><code>touch [파일명]</code></td>
-					<td>빈 파일 만들기</td>
-					<td><code>touch hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>echo &quot;내용&quot; &gt; [파일]</code></td>
-					<td>파일에 내용 덮어쓰기</td>
-					<td><code>echo &quot;hi&quot; &gt; a.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>echo &quot;내용&quot; &gt;&gt; [파일]</code></td>
-					<td>파일에 내용 이어쓰기</td>
-					<td><code>echo &quot;hi&quot; &gt;&gt; a.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>cat [파일]</code></td>
-					<td>파일 내용 출력</td>
-					<td><code>cat hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>vi [파일]</code></td>
-					<td>vi 편집기로 파일 열기</td>
-					<td><code>vi hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>cp [원본] [사본]</code></td>
-					<td>파일 복사</td>
-					<td><code>cp a.txt b.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>cp -r [폴더] [사본]</code></td>
-					<td>폴더 통째로 복사</td>
-					<td><code>cp -r src/ src_bak</code></td>
-			</tr>
-			<tr>
-					<td><code>mv [원본] [대상]</code></td>
-					<td>파일·폴더 이동 또는 이름 변경</td>
-					<td><code>mv a.txt archive/</code></td>
-			</tr>
-			<tr>
-					<td><code>rm [파일]</code></td>
-					<td>파일 삭제</td>
-					<td><code>rm hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>rm -r [폴더]</code></td>
-					<td>폴더 통째로 삭제</td>
-					<td><code>rm -r archive</code></td>
-			</tr>
-			<tr>
-					<td><code>--help</code></td>
-					<td>명령어 사용법 보기</td>
-					<td><code>ls --help</code></td>
-			</tr>
-			<tr>
-					<td><code>man [명령어]</code></td>
-					<td>명령어 공식 설명서</td>
-					<td><code>man ls</code></td>
-			</tr>
-			<tr>
-					<td><code>sudo [명령어]</code></td>
-					<td>관리자 권한으로 실행</td>
-					<td><code>sudo apt install</code></td>
-			</tr>
-			<tr>
-					<td><code>grep &quot;단어&quot; [파일]</code></td>
-					<td>파일에서 단어 검색</td>
-					<td><code>grep &quot;hi&quot; a.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>grep -r &quot;단어&quot; .</code></td>
-					<td>현재 폴더 전체 검색</td>
-					<td><code>grep -r &quot;hi&quot; .</code></td>
-			</tr>
-			<tr>
-					<td><code>head [파일]</code></td>
-					<td>파일 앞 10줄 보기</td>
-					<td><code>head hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>tail [파일]</code></td>
-					<td>파일 마지막 10줄 보기</td>
-					<td><code>tail hello.txt</code></td>
-			</tr>
-			<tr>
-					<td><code>tail -f [파일]</code></td>
-					<td>파일 실시간 모니터링</td>
-					<td><code>tail -f app.log</code></td>
-			</tr>
-			<tr>
-					<td><code>ps</code></td>
-					<td>실행 중 프로세스 목록</td>
-					<td><code>ps</code></td>
-			</tr>
-			<tr>
-					<td><code>kill [PID]</code></td>
-					<td>프로세스 강제 종료</td>
-					<td><code>kill 1234</code></td>
-			</tr>
-			<tr>
-					<td><code>at</code> / <code>cron</code></td>
-					<td>작업 예약 (1회 / 반복)</td>
-					<td><code>cron</code></td>
-			</tr>
-			<tr>
-					<td><code>ssh [계정@서버]</code></td>
-					<td>원격 서버 접속</td>
-					<td><code>ssh user@host</code></td>
-			</tr>
-			<tr>
-					<td><code>history</code></td>
-					<td>명령어 이력 보기</td>
-					<td><code>history</code></td>
-			</tr>
-			<tr>
-					<td><code>명령어1 | 명령어2</code></td>
-					<td>명령어 결과 연결 (파이프)</td>
-					<td><code>ls | grep &quot;txt&quot;</code></td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="실습-정리-꿀팁--마크다운으로-적고-notion에-모으기">실습 정리 꿀팁 · 마크다운으로 적고 Notion에 모으기</h3>
-<p>오늘 친 명령어와 그 결과를 마크다운 파일(<code>linux_tutorial_01.md</code>) 하나에 <strong>명령어 + 결과를 함께</strong> 적어두세요. 그러면 그대로 나만의 복습 자료가 됩니다.</p>
-<ol>
-<li>VS Code에서 <code>linux_tutorial_01.md</code> 에 명령어와 결과를 정리한다. (코드는 <code>```bash</code> 블록으로 감싸면 깔끔)</li>
-<li>Notion에서 <strong>가져오기(Import)</strong> 기능으로 이 <code>.md</code> 파일을 불러오면, 제목·코드블록이 자동으로 구조화됩니다.</li>
-<li>날짜별로 계속 쌓으면 → 나만의 학습 아카이브 완성.</li>
-</ol>
-<blockquote>
-<p>마크다운은 LLM 시대의 사실상 문서 표준입니다. 프로젝트를 끝낼 때 <code>README.md</code> 형태로 정리해 GitHub에 올리면 온라인에서 깔끔하게 렌더링되니, 지금부터 마크다운으로 기록하는 습관을 들여두면 좋습니다.</p>
-</blockquote>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>지금 있는 폴더와 파일이 있는 폴더를 그려 보세요. 현재 위치를 확인하고 목록을 읽은 다음 원하는 파일로 가는 상대 경로를 적습니다. 길을 잃으면 다시 현재 위치부터 확인하세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">5/27 핵심 운영체제와 리눅스 기초</a> — 리눅스 학습 전 배경 개념</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">5/28 네트워크 개론</a> — 서버·네트워크 기초 + SSH 개념 연결</li>
-</ul>
+<p><a href="https://swcarpentry.github.io/shell-novice/02-filedir.html">명령으로 파일과 폴더 찾기</a> · <a href="https://swcarpentry.github.io/shell-novice/04-pipefilter.html">명령의 출력을 다음 명령에 넘기기</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">파이썬 실행 환경 준비하기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">← 이전 글<strong>운영체제와 리눅스가 맡는 일</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">다음 글 →<strong>네트워크에서 주소와 응답 구분하기</strong></a></div>
+<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/workspace/">← 이전 글<strong>어제 저장한 파일인데 왜 예전 답이 나올까</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">다음 글 →<strong>네트워크에서 주소와 응답 구분하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#0-시작-전-준비--vs-code-설치와-개발환경-셋업">0. 시작 전 준비 · VS Code 설치와 개발환경 셋업</a></li>
-        <li><a href="#시작-전에--경로path가-뭔지-딱-한-번만-짚고-가자">시작 전에 · 경로(Path)가 뭔지 딱 한 번만 짚고 가자</a></li>
-        <li><a href="#1-지금-여기는-어디-나는-누구--위치계정-확인-및-이동">1. 지금 여기는 어디? 나는 누구? · 위치·계정 확인 및 이동</a></li>
-        <li><a href="#2-폴더디렉터리-만들기">2. 폴더(디렉터리) 만들기</a></li>
-        <li><a href="#3-파일-만들기-및-내용-확인">3. 파일 만들기 및 내용 확인</a></li>
-        <li><a href="#4-파일폴더-복사-이동-삭제">4. 파일·폴더 복사, 이동, 삭제</a></li>
-        <li><a href="#5-모르는-명령어가-생겼을-때--스스로-찾는-법">5. 모르는 명령어가 생겼을 때 · 스스로 찾는 법</a></li>
-        <li><a href="#6-sudo--관리자-권한으로-실행하기">6. <code>sudo</code> · 관리자 권한으로 실행하기</a></li>
-        <li><a href="#7-파일-권한permission-읽기">7. 파일 권한(Permission) 읽기</a></li>
-        <li><a href="#8-파일에서-원하는-내용-찾기--grep">8. 파일에서 원하는 내용 찾기 · <code>grep</code></a></li>
-        <li><a href="#9-명령어-연결하기---파이프-pipe">9. 명령어 연결하기 · <code>|</code> 파이프 (Pipe)</a></li>
-        <li><a href="#10-긴-파일-앞뒤만-보기--head--tail">10. 긴 파일 앞/뒤만 보기 · <code>head</code> / <code>tail</code></a></li>
-        <li><a href="#11-한-걸음-더--프로세스예약작업원격접속-개요">11. 한 걸음 더 · 프로세스·예약작업·원격접속 (개요)</a></li>
-        <li><a href="#12--왕초보를-위한-터미널-꿀팁-4가지">12. 🎁 왕초보를 위한 터미널 꿀팁 4가지</a></li>
-        <li><a href="#명령어-치트시트-quick-reference">명령어 치트시트 (Quick Reference)</a></li>
-        <li><a href="#실습-정리-꿀팁--마크다운으로-적고-notion에-모으기">실습 정리 꿀팁 · 마크다운으로 적고 Notion에 모으기</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#명령은-어느-창에-써야-할까">명령은 어느 창에 써야 할까</a></li>
+    <li><a href="#빈-연습-폴더에서만-해-보기">빈 연습 폴더에서만 해 보기</a></li>
+    <li><a href="#빵으로-시작하는-주문은-몇-줄일까">‘빵’으로 시작하는 주문은 몇 줄일까</a></li>
+    <li><a href="#읽을-수-있는-사람과-작업-번호">읽을 수 있는 사람과 작업 번호</a></li>
+    <li><a href="#연습을-마치면">연습을 마치면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 15:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/rag/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>생성형 AI의 답을 검증하는 법</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/</link>
-				<pubDate>Fri, 05 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/</guid>
-				<description>출력에서 사실 주장과 해석을 분리합니다. 입력에는 가짜 예시를 씁니다.</description>
+				<title>문서 열 개 중 틀린 버전을 읽었다면</title>
+				<link>https://yw8837.github.io/use/retrieve/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/retrieve/</guid>
+				<description>&lt;h2 id=&#34;검색-결과에서-제목-옆에-붙은-말&#34;&gt;검색 결과에서 제목 옆에 붙은 말&lt;/h2&gt;&#xA;&lt;p&gt;서랍에서 안내문 열 장을 꺼냈습니다. 그중 여덟 장은 시간표와 준비물에 관한 내용입니다. 마감일이 있는 문서 두 장을 읽어 봅시다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;문서&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;대상&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;상태&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;적혀 있는 마감&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;A&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;봄반&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;확정&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;7월 1일&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;B&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;여름반&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;초안&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;7월 8일&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;질문은 “여름반에서 &lt;strong&gt;확정한&lt;/strong&gt; 신청 마감이 언제인가요?”입니다. A는 다른 반이고 B는 초안입니다. 이 두 장으로 답할 수 있는 말은 ‘확정된 마감일을 찾지 못했습니다’입니다. ‘마감일이 없습니다’라고 하면 실제로 기한이 없다고 오해할 수 있습니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>RAG에서 검색 실패와 답변 실패 나누기</title>
@@ -28,18 +28,25 @@
 				<description>&lt;h2 id=&#34;저녁-메뉴를-물었는데-수업-자료가-다섯-건-나왔다&#34;&gt;저녁 메뉴를 물었는데 수업 자료가 다섯 건 나왔다&lt;/h2&gt;&#xA;&lt;p&gt;로컬에서 LlamaIndex로 수업 자료를 검색하던 날, 문서와 관계없는 저녁 메뉴를 물었습니다. 결과가 비어 있을 거라는 예상과 달리 유사도 0.5를 넘는 문서가 다섯 건이나 나왔습니다. 그중 어느 문서도 저녁 메뉴를 알려 줄 근거가 되지 않았습니다.&lt;/p&gt;&#xA;&lt;p&gt;“비슷한 문서를 찾았는가?”와 “그 문서로 질문에 답할 수 있는가?”를 같은 테스트로 검사하면 이런 실패를 놓칩니다. 아래에서는 당시 자료 대신 가상의 공지로 문제를 다시 만들었습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;질문에서-근거까지-추적하기&#34;&gt;질문에서 근거까지 추적하기&lt;/h2&gt;&#xA;&lt;p&gt;검색 증강 생성은 관련 문단을 찾고 그 문단을 근거로 답을 쓰는 방식입니다. 문서를 적당히 자르고 문단마다 출처와 버전을 남깁니다. 임베딩은 문장의 특징을 숫자 목록으로 바꿔 비슷한 문단을 찾는 데 씁니다.&lt;/p&gt;</description>
 			</item>
 			<item>
+				<title>검색 기준을 높이면 더 정확해질까?</title>
+				<link>https://yw8837.github.io/lab/retrieve/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/retrieve/</guid>
+				<description>&lt;h2 id=&#34;068점짜리-문서를-보여-줄까&#34;&gt;0.68점짜리 문서를 보여 줄까&lt;/h2&gt;&#xA;&lt;div class=&#34;try-step&#34; data-branch=&#34;cut&#34; role=&#34;group&#34; aria-label=&#34;자동 답변이 문서에서 찾은 점수는 0.68입니다.&#34;&gt;&#xA;&lt;p&gt;&lt;b&gt;자동 답변이 문서에서 찾은 점수는 0.68입니다.&lt;/b&gt;&lt;/p&gt;&#xA;&lt;p&gt;기준을 바꿨을 때 어떤 일이 생길까요?&lt;/p&gt;&#xA;&lt;div class=&#34;way&#34; hidden&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.60&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.68&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.70&lt;/button&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;paths&#34; aria-live=&#34;polite&#34; aria-atomic=&#34;true&#34;&gt;&#xA;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.60&lt;/p&gt;&lt;strong&gt;답변 후보로 통과합니다.&lt;/strong&gt;&lt;p&gt;0.68 ≥ 0.60입니다. 통과해도 문서가 질문에 실제로 답하는지는 따로 확인해야 합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.68&lt;/p&gt;&lt;strong&gt;경계값에서 통과합니다.&lt;/strong&gt;&lt;p&gt;이 예제는 기준 이상을 통과시킵니다. 초과만 허용했다면 이 질문의 처리 결과는 달라집니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.70&lt;/p&gt;&lt;strong&gt;답을 보류합니다.&lt;/strong&gt;&lt;p&gt;0.68은 0.70보다 작습니다. 점수만으로 보류하면 좋은 답도 놓칠 수 있어 여러 질문을 함께 점검합니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>영업시간이 바뀔 때마다 다시 학습해야 할까?</title>
+				<link>https://yw8837.github.io/lab/finetune/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/finetune/</guid>
+				<description>&lt;h2 id=&#34;한-문장에-있는-오류-세-개&#34;&gt;한 문장에 있는 오류 세 개&lt;/h2&gt;&#xA;&lt;p&gt;안내문이 이렇게 바뀌었습니다.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;이번 주 토요일은 오전 10시에 엽니다. 식빵은 개당 800원입니다. 네 개마다 한 개 값을 빼 드립니다.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;자동 답변은 “오전 9시에 오세요. 여덟 개 가격은 5,600원이에요!”였습니다. 서비스가 요구한 근거 문장도 없습니다. 틀렸다는 표시 하나만 남기면 다음에 무엇을 고칠지 알기 어렵습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;관찰한 오류&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;먼저 볼 자료&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;바꾼 뒤 해 볼 검사&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;9시라고 답함&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;이전 공지와 이번 주 공지 중 무엇을 읽었나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;지난주와 이번 주를 따로 묻기&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;5,600원이라고 답함&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;할인 횟수를 구하는 식&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;3개, 4개, 7개, 8개 주문하기&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;공지를 붙이지 않음&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;지시문과 출력 형식, 표시 코드&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;날짜를 뒷받침하는 문장이 화면에 남나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;여덟 개면 두 개 값을 뺍니다. 6 × 800 = 4,800원입니다. &lt;a href=&#34;https://yw8837.github.io/yd/bakery/&#34;&gt;빵집 계산대&lt;/a&gt;에서 네 가지 주문을 검사할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>지하철 안내판 ③ 파이썬으로 최신 공지 찾기</title>
 				<link>https://yw8837.github.io/lab/notice/</link>
 				<pubDate>Tue, 29 Dec 2026 15:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/notice/</guid>
 				<description>&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/lab/board/&#34;&gt;안내판&lt;/a&gt;에 공지를 한 줄 넣어 달라는 요청을 받았습니다. “가역 2번 출구로 나갈 수 있나요?”라는 질문을 어제와 오늘 두 번 받았습니다. 시각에 따라 답이 달라야 합니다.&lt;/p&gt;&#xA;&lt;p&gt;아래 역과 공지는 가상입니다. 검색 증강 생성에서 모델에 넘길 근거를 고르는 단계만 구현합니다. 모델을 호출하지 않아도 날짜가 뒤섞이는 실수를 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;세-문장-중에서-하나-고르기&#34;&gt;세 문장 중에서 하나 고르기&lt;/h2&gt;&#xA;&lt;p&gt;표의 열은 공지 번호, 역, 주제, 적용 시작일, 공지 내용 순입니다. 여기서는 같은 역과 주제의 새 공지가 이전 공지를 대체한다고 정합니다. 날짜는 연도 네 자리, 월과 일은 두 자리로 맞춰 문자열 순서와 날짜 순서가 같습니다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>문서 열 개 중 틀린 버전을 읽었다면</title>
-				<link>https://yw8837.github.io/use/retrieve/</link>
-				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/use/retrieve/</guid>
-				<description>&lt;h2 id=&#34;검색-결과에서-초안-거르기&#34;&gt;검색 결과에서 초안 거르기&lt;/h2&gt;&#xA;&lt;p&gt;모델이 답하기 전 어떤 조각을 받았는지 기록합니다. 문서마다 기수, 시행일, 상태, 출처를 붙이고 검색 범위를 좁힙니다. 날짜가 최신이어도 초안이라면 확정본을 대체할 수 없습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;가상 문서 A는 6기 확정본으로 마감일이 7월 1일이다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;B는 7기 초안으로 7월 8일을 제안했다.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;7기 확정 마감일을 묻는 질문에 사용할 수 있는 문서만 고르고, 없으면 확인이 필요하다고 답해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;이 질문에는 쓸 수 있는 확정본이 없습니다. A는 기수가 다르고 B는 아직 초안입니다. 답이 7월 8일이면 검색 결과에 초안이 남았는지부터 확인하세요.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

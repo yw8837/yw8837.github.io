@@ -6,46 +6,67 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">
 <meta property="og:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note12.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계 함수와 서브쿼리 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta name="twitter:title" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note12.jpg"><meta name="twitter:image:alt" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:title" content="집계 함수와 서브쿼리 · 이어드림 노트"><meta name="twitter:description" content="전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.">
+<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note12">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-09"><span class="sr-only">기록일 </span>2026. 6. 9.</time></div>
 <h1>집계 함수와 서브쿼리</h1><p class="entry">전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.</p>
-<div class="tools"><span>약 8분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</a></li>
-        <li><a href="#02--group-by--having--그룹별로-묶어-집계하기">02 · GROUP BY / HAVING · 그룹별로 묶어 집계하기</a></li>
-        <li><a href="#03--join--흩어진-테이블을-연결하기">03 · JOIN · 흩어진 테이블을 연결하기</a></li>
-        <li><a href="#04--서브쿼리--쿼리-속의-쿼리">04 · 서브쿼리 · 쿼리 속의 쿼리</a></li>
-        <li><a href="#05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
+    <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
+    <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>COUNT(*)와 COUNT(price)는 언제 달라질까요?</summary>price에 NULL이 있으면 해당 행은 COUNT(price)에서 제외됩니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</h2>
+<p>주문이 네 건입니다. 한 건은 무료이고, 한 건은 아직 금액을 확인하지 못했습니다. 장부에 적힌 0은 가격을 아는 주문입니다. <code>NULL</code>은 이 표에서 금액을 모른다는 표시입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1600</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">4</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>rows_seen,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>known,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>subtotal,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">AVG</span>(amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>average<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>결과는 <code>4 | 3 | 2400 | 800.0</code>입니다. 행은 네 개입니다. 금액은 세 개만 적혀 있습니다. 합계 2,400을 전체 4가 아닌 3으로 나눴습니다. <code>AS</code> 뒤는 결과에 붙여 주는 열 이름입니다.</p>
+<details><summary>COUNT(*)와 COUNT(price)는 언제 달라질까요?</summary>price에 NULL이 있으면 해당 행은 COUNT(price)에서 제외됩니다.</details>
+
+<h2 id="평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</h2>
+<p>모르는 금액을 0이라고 놓으면 평균은 600으로 내려갑니다. 이 가게에서는 가격이 확인된 주문만 사용하기로 했습니다. 평균을 냈던 표에서 800보다 큰 주문을 골라 봅시다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1600</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">4</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>amount<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>amount<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>괄호 안에 다른 질문을 넣었습니다. 이런 질의를 <strong class="compact">서브쿼리</strong>라고 합니다. 여기서는 안쪽 질문이 숫자 하나를 돌려주고 바깥쪽에서 주문마다 그 값보다 큰지 따집니다. 결과는 2번 한 건입니다. <code>&gt;</code>를 <code>&gt;=</code>로 바꾸면 1번도 나옵니다.</p>
+<h2 id="가게별로-따로-계산할-때">가게별로 따로 계산할 때</h2>
+<p><strong class="compact">집계 함수</strong>는 여러 행을 모아 한 값을 냅니다. <code>GROUP BY shop</code>을 붙이면 가게마다 한 줄을 만들고, <code>HAVING COUNT(*) &gt;= 2</code>를 붙이면 그중 두 행 이상인 가게를 남길 수 있습니다.</p>
+<p><code>WHERE amount IS NOT NULL</code>은 집계에 들어갈 행 자체를 줄입니다. 모르는 금액을 찾을 때 <code>= NULL</code> 대신 <code>IS NULL</code>을 쓰는 이유도 여기 있습니다. 값이 알려지지 않았다면 같은 값인지 비교해도 참이라고 단정하지 못합니다.</p>
+<details><summary>합계가 2,400원이면 오늘 매출이 2,400원이라고 써도 될까요?</summary>확인된 세 건의 합계라고 표시합니다. 네 번째 주문이 유료인지, 취소된 주문인지 아직 확인하지 못했습니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가격을 모르는 한 건과 무료 한 건이 있습니다. 행 수와 가격을 아는 건수가 어떻게 다를까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -53,356 +74,26 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>),<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(price),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(price)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>t;</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">3 | 2 | 3.0</code></pre><p>NULL은 값이 없다는 표시입니다. 0은 알려진 가격입니다. 평균을 계산할 때는 가격을 아는 두 행만 씁니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　NULL을 0으로 바꾸면 평균의 분모는 얼마일까요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　NULL을 0으로 바꾸면 평균의 분모는 얼마일까요?</p>
+  <p><a href="/yd/review.html#note12">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>어제(6/8) <strong>SELECT</strong>로 데이터를 골라봤다면, 오늘은 그 위에 네 개의 무기를 얹었다 · <strong>집계함수</strong>(여러 행을 한 값으로 요약), <strong>GROUP BY</strong>(그룹별 집계), <strong>JOIN</strong>(여러 테이블 결합), <strong>서브쿼리</strong>(쿼리 속 쿼리). 난도가 확 올라가는 날이라, 강사님은 &ldquo;분할 → 각각 실행 → 합치기&quot;라는 학습법을 계속 강조했다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘의 흐름은 이렇다.</p>
-<ol>
-<li><strong>집계 함수</strong> · COUNT·SUM·AVG·MAX·MIN으로 여러 행을 한 값으로 요약</li>
-<li><strong>GROUP BY / HAVING</strong> · &ldquo;그룹별로 묶어서&rdquo; 집계하고, 그 결과에 조건 걸기</li>
-<li><strong>JOIN</strong> · 흩어진 여러 테이블을 키로 연결 (INNER·LEFT·RIGHT)</li>
-<li><strong>서브쿼리</strong> · 쿼리 안에 또 다른 쿼리를 넣어 &ldquo;모르는 기준&quot;으로 검색</li>
-</ol>
-<blockquote>
-<p><strong>실습 정답 출처:</strong> 6/9 실습 파일(<code>Day02_*</code>)은 문제 주석만 있고 정답 칸이 비어 있었으나, <strong>강사님 노션 답지(260609)에 핵심 문항(HAVING·JOIN·서브쿼리)의 실제 정답</strong>이 있어 그대로 반영했다. 노션에 없는 일부 문항만 슬라이드 문법 기반 <strong>재구성</strong>으로 표시했다(코드 노트에서 <code>실제 답지</code> / <code>⚠ 재구성</code>으로 구분).</p>
-</blockquote>
-<hr>
-<h3 id="01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</h3>
-<p>지금까지 SELECT는 행을 그대로 여러 줄 보여줬다. 집계 함수(Aggregate Function)는 여러 행을 <strong>하나의 요약값</strong>으로 만든다. 다섯 가지를 배웠다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>함수</th>
-					<th>하는 일</th>
-					<th>비유</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>COUNT</strong></td>
-					<td>개수 세기</td>
-					<td>&ldquo;몇 명?&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>SUM</strong></td>
-					<td>합계</td>
-					<td>&ldquo;다 더하면?&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>AVG</strong></td>
-					<td>평균</td>
-					<td>&ldquo;평균은?&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>MAX</strong></td>
-					<td>최댓값</td>
-					<td>&ldquo;제일 큰 값?&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>MIN</strong></td>
-					<td>최솟값</td>
-					<td>&ldquo;제일 작은 값?&rdquo;</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="count">COUNT</h4>
-<p><code>COUNT</code>는 검색 결과의 <strong>데이터 개수</strong>를 센다. 한 가지 중요한 특징 · <strong>NULL(빈 값)은 세지 않는다.</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- id 컬럼의 값 개수 (NULL 제외)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 전체 행 개수
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 전체 10행 중 어떤 컬럼에 NULL이 3개 있으면 <code>COUNT(그 컬럼)</code>은 <strong>7</strong>이 나온다. &ldquo;왜 개수가 적지?&rdquo; 싶으면 NULL을 의심하자. 그래서 행 전체를 셀 땐 <code>COUNT(*)</code>를 쓴다.</p>
-</blockquote>
-<h4 id="sum--avg--max--min">SUM · AVG · MAX · MIN</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(math)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">                          </span><span style="color:#8b949e;font-style:italic">-- 합계
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(korean),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(english),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(math)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681"> </span><span style="color:#8b949e;font-style:italic">-- 평균(여러 개 동시 가능)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(korean)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">                        </span><span style="color:#8b949e;font-style:italic">-- 최댓값
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MIN</span>(english)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">                       </span><span style="color:#8b949e;font-style:italic">-- 최솟값
-</span></span></span></code></pre></div><p><code>AVG</code>는 <code>SUM/COUNT</code>를 직접 안 써도 평균을 구해준다. <code>MAX</code>·<code>MIN</code>은 <strong>숫자뿐 아니라 문자형에도</strong> 쓸 수 있다(알파벳 순 최대/최소).</p>
-<h4 id="limit-다시-보기">LIMIT 다시 보기</h4>
-<p><code>LIMIT</code>는 출력 개수를 제한한다. 인덱스 시작이 <strong>0</strong>이라는 점이 포인트다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 앞에서 5개
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- 2번째부터 5개 (시작 인덱스 1 = 두 번째)
-</span></span></span></code></pre></div><blockquote>
-<p>팁: <code>LIMIT</code>는 DBMS마다 문법이 다르다. 예를 들어 Oracle은 문법이 상이하다. &ldquo;환경마다 다를 수 있다&quot;를 항상 기억하자.</p>
-</blockquote>
-<hr>
-<h3 id="02--group-by--having--그룹별로-묶어-집계하기">02 · GROUP BY / HAVING · 그룹별로 묶어 집계하기</h3>
-<p>집계 함수를 <strong>그룹별로</strong> 쓰고 싶을 때가 있다. &ldquo;<strong>나라별</strong> 고객 수&rdquo;, &ldquo;<strong>장르별</strong> 평균 재생시간&quot;처럼. 이때 <code>GROUP BY</code>를 쓴다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>user_id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>user_id;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- user_id가 같은 것끼리 묶어서 각 그룹의 개수
-</span></span></span></code></pre></div><p>기준 컬럼이 같은 행끼리 묶고, 그 그룹마다 집계 함수(COUNT/SUM/AVG/MAX/MIN)를 적용한다.</p>
-<blockquote>
-<p>팁: <strong>GROUP BY의 기준 컬럼은 SELECT 절에도 반드시 넣는 게 원칙</strong>이다. SQLite는 안 넣어도 동작하는 경우가 있지만, 결과의 의미가 불명확해지므로 <strong>정석 문법을 지키자</strong>.</p>
-</blockquote>
-<h4 id="having--그룹에-조건-걸기">HAVING · 그룹에 조건 걸기</h4>
-<p><code>WHERE</code>는 그룹으로 묶기 <strong>전</strong> 개별 행을 거르고, <code>HAVING</code>은 그룹으로 묶은 <strong>후</strong> 그룹을 거른다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>user_id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>user_id<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(user_id)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 묶은 결과 중 개수가 1보다 큰 그룹만
-</span></span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th>절</th>
-					<th>거르는 시점</th>
-					<th>대상</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>WHERE</strong></td>
-					<td>그룹화 <strong>전</strong></td>
-					<td>개별 행</td>
-			</tr>
-			<tr>
-					<td><strong>HAVING</strong></td>
-					<td>그룹화 <strong>후</strong></td>
-					<td>그룹(집계 결과)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: <code>HAVING</code>은 <strong>혼자 못 쓴다.</strong> 반드시 <code>GROUP BY</code> 다음에 온다. &ldquo;집계한 결과에 조건&quot;이 필요할 때 HAVING을 떠올리자.</p>
-</blockquote>
-<p>예를 들어 chinook에서 &ldquo;앨범이 5개 이상인 아티스트만&quot;은 이렇게 쓴다(노션 실제 답지 · 지문은 &ldquo;5개 이상&quot;이나 답지 SQL은 <code>&gt; 5</code>로 작성돼 있다).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ArtistId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>album_cnt<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><hr>
-<h3 id="03--join--흩어진-테이블을-연결하기">03 · JOIN · 흩어진 테이블을 연결하기</h3>
-<p>데이터는 보통 <strong>여러 테이블에 나뉘어</strong> 저장된다. 왜 나눌까?</p>
-<ul>
-<li><strong>중복·저장 낭비 방지</strong> (같은 정보를 여기저기 적지 않음)</li>
-<li><strong>수정의 일관성</strong> (유저 정보 한 번만 고치면 됨)</li>
-<li><strong>삭제·무결성 문제 방지</strong></li>
-</ul>
-<p>이렇게 잘 나누는 설계를 <strong>정규화</strong>라 한다(자세한 건 후반부). 그런데 나눠놓으면 <strong>합쳐서 봐야</strong> 할 때가 온다. 그게 <strong>JOIN</strong>이다.</p>
-<h4 id="inner-join--교집합">INNER JOIN · 교집합</h4>
-<p>두 테이블에서 <strong>키가 서로 매칭되는 행만</strong> 가져온다(교집합).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span>.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>rental.user_id;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 두 테이블을 잇는 &#39;키&#39;를 ON으로 지정
-</span></span></span></code></pre></div><p>매칭되지 않는 행(예: 대여 기록이 없는 유저)은 결과에서 빠진다.</p>
-<blockquote>
-<p>팁: <strong>ERD를 보고 어떤 키로 연결되는지 먼저 확인</strong>하라. 그리고 두 테이블에 <strong>같은 컬럼명</strong>(예: <code>Name</code>)이 있으면 <code>table.column</code>으로 명시해야 한다. 안 그러면 <code>ambiguous column name</code>(컬럼 이름이 모호함) 오류가 난다.</p>
-</blockquote>
-<p>3개 테이블도 연결할 수 있다. 단, <strong>직접 연결되는 키가 있어야</strong> 한다. 예를 들어 트랙→아티스트는 직접 연결이 안 돼서, <strong>앨범을 경유</strong>해야 한다(트랙→앨범→아티스트).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>tracks.Name,<span style="color:#6e7681"> </span>albums.Title,<span style="color:#6e7681"> </span>artists.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>tracks.AlbumId<span style="color:#6e7681">  </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.AlbumId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 조인이 잘 됐는지 먼저 <code>SELECT *</code>로 확인한 뒤, 필요한 컬럼만 좁히는 게 실습 요령이다. 단, <strong>실무에서 <code>SELECT *</code>는 금지에 가깝다</strong>(컬럼 과다·성능·가독성). 확인용으로만 쓰자.</p>
-</blockquote>
-<h4 id="left-join--right-join--한쪽을-다-보존">LEFT JOIN / RIGHT JOIN · 한쪽을 다 보존</h4>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>결과</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>INNER JOIN</strong></td>
-					<td>양쪽 다 매칭되는 것만 (교집합)</td>
-			</tr>
-			<tr>
-					<td><strong>LEFT JOIN</strong></td>
-					<td><strong>왼쪽 테이블 전부</strong> + 매칭 안 되면 NULL</td>
-			</tr>
-			<tr>
-					<td><strong>RIGHT JOIN</strong></td>
-					<td><strong>오른쪽 테이블 전부</strong> + 매칭 안 되면 NULL</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681">  </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span>.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>rental.user_id;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- user 전부
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RIGHT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>rental<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">user</span>.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>rental.user_id;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- rental 전부
-</span></span></span></code></pre></div><h4 id="null-필터링--관계-없는-행-찾기">NULL 필터링 · &ldquo;관계 없는 행&rdquo; 찾기</h4>
-<p>LEFT JOIN으로 &ldquo;<strong>앨범이 하나도 없는 아티스트</strong>&rdquo; 같은 걸 찾을 수 있다. 매칭 실패 시 NULL이 되니, 그 NULL을 거르면 된다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>albums.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 앨범이 없는(매칭 실패) 아티스트만
-</span></span></span></code></pre></div><blockquote>
-<p>팁: NULL은 <code>= NULL</code>로 못 거른다. 반드시 <code>IS NULL</code> / <code>IS NOT NULL</code>을 써야 한다. &ldquo;관계가 없는 행 찾기&quot;의 핵심 기술이다.</p>
-</blockquote>
-<blockquote>
-<p>팁: <strong>RIGHT JOIN보다 LEFT JOIN을 권장</strong>한다. 두 테이블이면 <strong>테이블 순서만 바꾸면</strong> RIGHT 효과를 LEFT로 낼 수 있기 때문. 게다가 RIGHT JOIN은 <strong>SQLite 3.39.0 이상</strong>에서만 동작한다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 강사님은 <code>Customer.SupportRepId</code> 같은 컬럼은 이름만 봐선 의미를 알기 어렵다며, 데이터 정의서(Data Dictionary)가 있으면 &ldquo;SupportRepId = 담당 직원 EmployeeId&quot;를 추론 없이 확인할 수 있다고 강조했다.</p>
-</blockquote>
-<hr>
-<h3 id="04--서브쿼리--쿼리-속의-쿼리">04 · 서브쿼리 · 쿼리 속의 쿼리</h3>
-<p><strong>서브쿼리</strong>는 &ldquo;하나의 쿼리 안에 포함된 또 하나의 쿼리&quot;다. 메인쿼리가 서브쿼리를 품는 종속 관계다.</p>
-<p>왜 쓸까? <strong>기준값을 모를 때</strong> 유용하다. 예를 들어 &ldquo;elice보다 급여 높은 사람&quot;을 찾는데 elice 급여를 모른다면:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 급여 2500을 &#39;아는&#39; 상태라면:
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#f85149">급여</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2500</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 급여를 &#39;몰라도&#39; 서브쿼리로:
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#f85149">급여</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#f85149">급여</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#f85149">이름</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;elice&#39;</span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>주의사항 4가지</strong> (슬라이드):</p>
-<ol>
-<li>서브쿼리는 <strong>괄호</strong> <code>()</code>와 함께 쓴다.</li>
-<li>서브쿼리 안에서는 <strong>ORDER BY 사용 불가.</strong></li>
-<li>서브쿼리는 <strong>연산자의 오른쪽</strong>에 둔다.</li>
-<li>서브쿼리는 <strong>오직 SELECT문</strong>으로만 작성한다.</li>
-</ol>
-<blockquote>
-<p>핵심 학습법(강사님 반복 강조): <strong>&ldquo;분할 → 각각 실행 → 합치기&rdquo;.</strong> 메인쿼리와 서브쿼리를 먼저 텍스트로 구분하고, 바로 코딩하지 말고 <strong>구조부터 잡는다.</strong> 각각 따로 돌려보고 맞으면 합친다.</p>
-</blockquote>
-<h4 id="단일행-vs-다중행-서브쿼리">단일행 vs 다중행 서브쿼리</h4>
-<p>서브쿼리가 <strong>몇 개의 값을 돌려주느냐</strong>로 나뉜다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>반환</th>
-					<th>쓰는 연산자</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>단일행</strong></td>
-					<td>1개 값</td>
-					<td><code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td>
-			</tr>
-			<tr>
-					<td><strong>다중행</strong></td>
-					<td>2개 이상</td>
-					<td><code>IN</code>, <code>ANY</code>, <code>ALL</code></td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 단일행: 평균보다 긴 트랙 (AVG는 값 1개)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(Milliseconds)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 다중행: 부서별 최고 급여에 해당하는 사람 (여러 부서 = 여러 값)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#f85149">급여</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(<span style="color:#f85149">급여</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employee<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">부서번호</span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>⚠<strong>SQLite 주의:</strong> SQLite는 <strong><code>ANY</code>/<code>ALL</code>을 지원하지 않는다.</strong> 대신 <strong>MIN/MAX로 대체</strong>한다.</p>
-<ul>
-<li><code>ALL</code>(모든 값보다 큼) → <strong>MAX보다 큼</strong></li>
-<li><code>ANY</code>(하나라도보다 큼) → <strong>MIN보다 큼</strong></li>
-</ul>
-</blockquote>
-<h4 id="위치에-따른-분류">위치에 따른 분류</h4>
-<p>서브쿼리가 <strong>쿼리의 어디에 들어가느냐</strong>로도 나뉜다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>위치</th>
-					<th>이름</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>WHERE 절</strong></td>
-					<td>가장 일반적</td>
-					<td>조건에 서브쿼리</td>
-			</tr>
-			<tr>
-					<td><strong>SELECT 절</strong></td>
-					<td>스칼라 서브쿼리</td>
-					<td>한 행만 반환, <strong>JOIN과 같은 결과</strong></td>
-			</tr>
-			<tr>
-					<td><strong>FROM 절</strong></td>
-					<td>파생 테이블</td>
-					<td>서브쿼리 결과를 표처럼 사용, <strong>별칭 필수</strong></td>
-			</tr>
-			<tr>
-					<td><strong>EXISTS</strong></td>
-					<td>상관 서브쿼리</td>
-					<td>존재 여부만 확인</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 스칼라(SELECT절): 앨범별 트랙 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>a.Title,<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>a.AlbumId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>track_count<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span>a;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- FROM절 파생 테이블: 앨범별 트랙 수의 전체 평균 (별칭 sub 필수)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(cnt)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>cnt<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>sub;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- EXISTS: 트랙이 있는 앨범만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span>a<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">EXISTS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>a.AlbumId);<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: <strong><code>NOT IN</code>은 NULL에 취약하다.</strong> 서브쿼리 결과에 NULL이 섞이면 아무것도 반환 안 할 수 있다. 그래서 &ldquo;구매 안 된 트랙 찾기&rdquo; 같은 건 <strong><code>NOT EXISTS</code>가 더 안전</strong>하다(NULL 안전).</p>
-</blockquote>
-<hr>
-<h3 id="05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</h3>
-<ul>
-<li><strong>서브쿼리 핵심 학습법: &ldquo;분할 → 각각 실행 → 합치기&rdquo;.</strong> 바로 코딩 말고 구조부터.</li>
-<li><strong>GROUP BY 기준 컬럼은 SELECT에도 포함</strong>(정석). SQLite가 예외 동작해도 정석 준수.</li>
-<li><strong>JOIN은 ERD/키 확인 후 작성.</strong> 컬럼명 겹치면 <code>table.column</code>, 동일 컬럼명은 <strong>별칭</strong>으로 구분.</li>
-<li><strong><code>SELECT *</code>는 실무에서 금지에 가까움.</strong> 조인 확인용으로만.</li>
-<li><strong>RIGHT JOIN보다 LEFT JOIN 권장</strong>(테이블 순서로 대체). RIGHT는 SQLite 3.39.0+ 필요.</li>
-<li><strong>NULL 필터링은 <code>IS NULL</code>/<code>IS NOT NULL</code>.</strong> 비교 연산으로는 NULL을 못 거른다.</li>
-<li><strong><code>NOT IN</code>은 NULL 취약 → <code>NOT EXISTS</code>가 안전.</strong></li>
-<li><strong>SQLite는 ANY/ALL 미지원 → MIN/MAX로 대체.</strong></li>
-<li><strong>COUNT는 NULL 제외</strong>, 용어 &ldquo;컬럼=필드&rdquo; 혼용 주의.</li>
-<li><strong>분석가 로드맵:</strong> 기본문법 + 서브쿼리 + 조인 + <strong>윈도우 함수</strong>, 그리고 보고서·엑셀 역량도 중요.</li>
-<li><strong>운영:</strong> 시험은 <strong>classicmodels DB</strong>로 진행 예고. 답지는 노션 업로드.</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「01 SQL과 함수」 강의 자료 (슬라이드 33p)</li>
-<li>Elice, 「02 다수의 테이블 제어하기」 강의 자료 (슬라이드 38p)</li>
-<li>Elice, 「03 서브쿼리」 강의 자료 (슬라이드 23p)</li>
-<li>실습 SQL 문제: <code>Day02_groupby_Join_student.sql</code>, <code>Day02_subquery_student.sql</code> (문제 주석만 수록, 정답은 비어 있음 → 실습 노트의 정답은 재구성본)</li>
-<li>실습 DB: <code>chinook.db</code></li>
-<li>라이브 수업 진행 기록 (1-3교시 / 4-6교시) · 강사: 황지영</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>복잡한 쿼리는 안쪽 조회부터 실행하세요. 한 값이 나올지, 여러 행이 나올지, 값이 없는 행도 포함되는지 확인한 다음 바깥 조건과 합칩니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/9 SQL 함수와 서브쿼리 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(핵심 문항은 강사 노션 답지 반영)</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">6/8 SQL 시작하기</a> · DB 개념·SELECT·DML (이전 강의)</li>
-</ul>
+<p><a href="https://sqlite.org/lang_aggfunc.html">SQLite 집계 함수</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">집계와 서브쿼리 연습</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>SELECT와 데이터 변경 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집계와 서브쿼리 연습</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/sqlsafe/">← 이전 글<strong>UPDATE를 실행하기 전, 몇 줄이 바뀔까?</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집계와 서브쿼리 연습</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--집계-함수--여러-행을-한-값으로">01 · 집계 함수 · 여러 행을 한 값으로</a></li>
-        <li><a href="#02--group-by--having--그룹별로-묶어-집계하기">02 · GROUP BY / HAVING · 그룹별로 묶어 집계하기</a></li>
-        <li><a href="#03--join--흩어진-테이블을-연결하기">03 · JOIN · 흩어진 테이블을 연결하기</a></li>
-        <li><a href="#04--서브쿼리--쿼리-속의-쿼리">04 · 서브쿼리 · 쿼리 속의 쿼리</a></li>
-        <li><a href="#05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
+    <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
+    <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

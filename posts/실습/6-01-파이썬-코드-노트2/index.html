@@ -6,62 +6,71 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">
 <meta property="og:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice4.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta name="twitter:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice4.jpg"><meta name="twitter:image:alt" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:title" content="반복문과 함수로 목록 다루기 · 이어드림 노트"><meta name="twitter:description" content="입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.">
+<meta property="article:published_time" content="2026-06-01T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice4">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 실습</span><time datetime="2026-06-01"><span class="sr-only">기록일 </span>2026. 6. 1.</time></div>
 <h1>반복문과 함수로 목록 다루기</h1><p class="entry">입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</p>
-<div class="tools"><span>약 16분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#part-1-반복문">Part 1. 반복문</a>
-      <ul>
-        <li><a href="#1-왜-반복문이-필요할까">1. 왜 반복문이 필요할까?</a></li>
-        <li><a href="#2-for-문--목록을-하나씩-꺼내기">2. <code>for</code> 문 · 목록을 하나씩 꺼내기</a></li>
-        <li><a href="#3-for--range--정해진-횟수만큼">3. <code>for</code> + <code>range()</code> · 정해진 횟수만큼</a></li>
-        <li><a href="#4-while-문--조건이-참인-동안-반복">4. <code>while</code> 문 · 조건이 참인 동안 반복</a></li>
-        <li><a href="#5-break--반복-도중-탈출">5. <code>break</code> · 반복 도중 탈출</a></li>
-        <li><a href="#6-종합-실습-반복문">6. 종합 실습 (반복문)</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-2-기초-자료형-ii">Part 2. 기초 자료형 II</a>
-      <ul>
-        <li><a href="#1-문자열리스트-메서드-4총사">1. 문자열·리스트 메서드 4총사</a></li>
-        <li><a href="#2-튜플-tuple--바뀌지-않는-묶음">2. 튜플 (Tuple) · 바뀌지 않는 묶음</a></li>
-        <li><a href="#3-딕셔너리-dictionary--이름표가-붙은-데이터">3. 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</a></li>
-        <li><a href="#4-for-문--딕셔너리">4. <code>for</code> 문 + 딕셔너리</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-3-함수와-메서드">Part 3. 함수와 메서드</a>
-      <ul>
-        <li><a href="#1-입력--처리--출력">1. 입력 → 처리 → 출력</a></li>
-        <li><a href="#2-내장-함수-파이썬이-미리-만들어-둔-것">2. 내장 함수 (파이썬이 미리 만들어 둔 것)</a></li>
-        <li><a href="#3-직접-함수-만들기--def">3. 직접 함수 만들기 · <code>def</code></a></li>
-        <li><a href="#4-전역-변수-vs-지역-변수">4. 전역 변수 vs 지역 변수</a></li>
-        <li><a href="#5-함수-vs-메서드">5. 함수 vs 메서드</a></li>
-        <li><a href="#6-종합-실습-함수">6. 종합 실습 (함수)</a></li>
-        <li><a href="#보충-타입-힌트--독스트링">보충 (타입 힌트 &amp; 독스트링)</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
+    <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
+    <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>빈 리스트를 for문에 넣으면 몇 번 반복할까요?</summary>한 번도 반복하지 않습니다. 반복 안에서만 값을 만들었다면 뒤에서 그 값을 쓰기 전에 초기화가 필요합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="기록이-없던-화요일">기록이 없던 화요일</h2>
+<p>첫날의 주문은 3개와 2개였습니다. 둘째 날은 기록이 비어 있고, 셋째 날에는 수량 0인 주문 한 건만 있습니다. 이틀 모두 합계가 0이라면 같은 일이 일어났다고 보고해도 괜찮을까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>days <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>], [], [<span style="color:#a5d6ff">0</span>]]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> day, orders <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(days, start<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>):
+</span></span><span style="display:flex;"><span>    print(day, <span style="color:#a5d6ff">&#34;기록&#34;</span>, len(orders), <span style="color:#a5d6ff">&#34;합계&#34;</span>, sum(orders))
+</span></span></code></pre></div><p><code>enumerate</code>가 각 목록에 1부터 번호를 붙입니다. 2일째에는 기록이 0건, 3일째에는 1건입니다. 이런 차이를 지워 버리면 가게 문을 닫았던 날인지 자료를 아직 못 받은 날인지 알아보기 어렵습니다.</p>
+<details><summary>빈 리스트를 for문에 넣으면 몇 번 반복할까요?</summary>한 번도 반복하지 않습니다. 반복 안에서만 값을 만들었다면 뒤에서 그 값을 쓰기 전에 초기화가 필요합니다.</details>
+
+<h2 id="나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</h2>
+<p>기록 한 건당 평균 수량을 구하려고 합니다. <code>sum([])</code>는 0이지만 <code>0 / 0</code>은 계산할 수 없습니다. 기록이 없을 때 함수가 어떤 결과를 돌려줄지 합의합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">average</span>(values):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> values:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">None</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> sum(values) <span style="color:#ff7b72;font-weight:bold">/</span> len(values)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> values <span style="color:#ff7b72;font-weight:bold">in</span> [[<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>], [], [<span style="color:#a5d6ff">0</span>]]:
+</span></span><span style="display:flex;"><span>    result <span style="color:#ff7b72;font-weight:bold">=</span> average(values)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> result <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span>:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;기록 없음&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
+</span></span><span style="display:flex;"><span>        print(result)
+</span></span></code></pre></div><p><code>2.5</code>, ‘기록 없음’, <code>0.0</code>이 순서대로 나옵니다. <code>if not result:</code>라고 썼다면 숫자 0까지 기록이 없는 쪽으로 갑니다. 여기서는 <code>None</code>인지 정확하게 비교합니다.</p>
+<h2 id="두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</h2>
+<p>각 날짜에서 첫 번째 대량 주문 하나를 찾습니다. 기준은 한 번에 5개입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>days <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">5</span>]]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> day, orders <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(days, <span style="color:#a5d6ff">1</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> orders:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> n <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">5</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">continue</span>
+</span></span><span style="display:flex;"><span>        print(day, <span style="color:#a5d6ff">&#34;첫 대량 주문&#34;</span>, n)
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
+</span></span></code></pre></div><p>출력은 첫날의 5개와 셋째 날의 6개입니다. <code>break</code>는 가장 가까운 안쪽 반복문을 끝냅니다. 이 줄을 없애면 첫날의 8개도 나옵니다. 둘째 날은 조건을 만족한 기록이 없어 아무것도 나오지 않습니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>첫날에는 두 번 기록했지만 둘째 날에는 기록이 없습니다. 빈 목록을 넣으면 함수가 무엇을 돌려줄까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(values):
@@ -73,797 +82,26 @@
 </span></span><span style="display:flex;"><span>print(total([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">8</span>]), total([]))</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">10 0</code></pre><p>반복할 행이 없어서 초기값 0이 그대로 남습니다. 기록이 없다는 사실만으로 그날 실제 승객이 0명이었다고 결론지을 수는 없습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　빈 목록이면 None을 돌려주도록 함수 첫 줄에 조건을 하나 넣어 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　빈 목록이면 None을 돌려주도록 함수 첫 줄에 조건을 하나 넣어 보세요.</p>
+  <p><a href="/yd/review.html#practice4">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>파이썬 <strong>두 번째 실습</strong> · <strong>반복문·튜플·딕셔너리·함수</strong>를 강사님 노트북 코드 그대로 정리하고, 한 줄씩 풀어 설명했습니다. 각 개념마다 <strong>① 한 줄 설명 → ② 코드 → ③ 출력 → ④ 한 줄씩 뜯어보기 → ⑤ 팁</strong> 순서로 정리했어요. 눈으로만 읽지 말고 직접 쳐보세요!</p>
-<hr>
-<h2 id="part-1-반복문">Part 1. 반복문</h2>
-<p>반복문은 <strong>&ldquo;같은 일을 여러 번 자동으로 시키는 것&rdquo;</strong> 입니다. 별 5개 출력하려고 <code>print</code>를 5번 쓰는 대신 &ldquo;반복해!&ldquo;라고 한 번에 시키는 거예요.</p>
-<h3 id="1-왜-반복문이-필요할까">1. 왜 반복문이 필요할까?</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;*&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;**&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;***&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;****&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;*****&#34;</span>)
-</span></span></code></pre></div><p>5줄이면 참겠지만 <strong>100줄이면?</strong> 손으로 못 칩니다. 그래서 반복문이 필요합니다.</p>
-<hr>
-<h3 id="2-for-문--목록을-하나씩-꺼내기">2. <code>for</code> 문 · 목록을 하나씩 꺼내기</h3>
-<p><code>for</code>는 리스트 같은 묶음에서 원소를 하나씩 꺼내 반복합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># [1, 3, 5] 원소를 순서대로 더하기</span>
-</span></span><span style="display:flex;"><span>sum_val <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">5</span>]:
-</span></span><span style="display:flex;"><span>    sum_val <span style="color:#ff7b72;font-weight:bold">=</span> sum_val <span style="color:#ff7b72;font-weight:bold">+</span> i   <span style="color:#8b949e;font-style:italic"># i 에 1, 3, 5 가 순서대로 들어옴</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;합계:&#34;</span>, sum_val)     <span style="color:#8b949e;font-style:italic"># 결과: 9</span>
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>합계: 9
-</code></pre><p><strong>한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>sum_val = 0</code> → 합계를 담을 그릇을 0으로 준비</li>
-<li><code>for i in [1, 3, 5]:</code> → <code>i</code>에 <strong>1 → 3 → 5</strong>가 차례로 들어오며 3번 반복</li>
-<li><code>sum_val = sum_val + i</code> → 들어온 값을 더함 (0+1=1, 1+3=4, 4+5=9)</li>
-<li>반복이 끝난 뒤 <code>print</code> → 최종 9</li>
-</ul>
-<blockquote>
-<p><code>for i in ...</code>의 <code>i</code>는 그냥 이름표예요. <code>for fruit in ...</code>처럼 의미 있는 이름을 쓰면 더 읽기 좋습니다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 과일을 한 줄씩 출력</span>
-</span></span><span style="display:flex;"><span>fruits <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;사과&#34;</span>, <span style="color:#a5d6ff">&#34;바나나&#34;</span>, <span style="color:#a5d6ff">&#34;체리&#34;</span>, <span style="color:#a5d6ff">&#34;망고&#34;</span>, <span style="color:#a5d6ff">&#34;딸기&#34;</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> fruit <span style="color:#ff7b72;font-weight:bold">in</span> fruits:        <span style="color:#8b949e;font-style:italic"># 리스트 원소를 하나씩 fruit에 담아 반복</span>
-</span></span><span style="display:flex;"><span>    print(fruit)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 점수 리스트의 합계와 평균</span>
-</span></span><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">85</span>, <span style="color:#a5d6ff">92</span>, <span style="color:#a5d6ff">78</span>, <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">88</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> score <span style="color:#ff7b72;font-weight:bold">in</span> scores:        <span style="color:#8b949e;font-style:italic"># 각 점수를 순서대로 더함</span>
-</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">+=</span> score
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>average <span style="color:#ff7b72;font-weight:bold">=</span> total <span style="color:#ff7b72;font-weight:bold">/</span> len(scores)   <span style="color:#8b949e;font-style:italic"># 합계 ÷ 개수</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;합계:&#34;</span>, total)        <span style="color:#8b949e;font-style:italic"># 438</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;평균:&#34;</span>, average)      <span style="color:#8b949e;font-style:italic"># 87.6</span>
-</span></span></code></pre></div><blockquote>
-<p><code>total += score</code>는 <code>total = total + score</code>의 줄임말입니다. 누적할 때 단골로 씁니다.</p>
-</blockquote>
-<hr>
-<h3 id="3-for--range--정해진-횟수만큼">3. <code>for</code> + <code>range()</code> · 정해진 횟수만큼</h3>
-<p>매번 리스트를 만들기 번거로울 때, <code>range()</code>가 <strong>연속된 숫자</strong>를 만들어 줍니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>print(range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">9</span>))             <span style="color:#8b949e;font-style:italic"># range(1, 9)  ← 그 자체로는 안 펼쳐짐</span>
-</span></span><span style="display:flex;"><span>print(list(range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">9</span>)))       <span style="color:#8b949e;font-style:italic"># [1, 2, 3, 4, 5, 6, 7, 8]  ← 9는 빠짐!</span>
-</span></span><span style="display:flex;"><span>print(list(range(<span style="color:#a5d6ff">5</span>)))          <span style="color:#8b949e;font-style:italic"># [0, 1, 2, 3, 4]           ← 0부터 5개</span>
-</span></span></code></pre></div><p>⚠<strong><code>range(1, 9)</code>는 9 직전까지</strong>입니다. 끝 숫자는 포함하지 않아요(슬라이싱과 같은 규칙).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 3단을 출력 (3x1=3 ~ 3x9=27)</span>
-</span></span><span style="display:flex;"><span>dan <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">10</span>):      <span style="color:#8b949e;font-style:italic"># 1부터 9까지 반복</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>dan<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> x </span><span style="color:#a5d6ff">{</span>i<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> = </span><span style="color:#a5d6ff">{</span>dan <span style="color:#ff7b72;font-weight:bold">*</span> i<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>3 x 1 = 3
-3 x 2 = 6
-... (생략) ...
-3 x 9 = 27
-</code></pre><blockquote>
-<p><strong>f-string</strong>: <code>f&quot;{dan} x {i} = {dan * i}&quot;</code>처럼 <code>f&quot;...&quot;</code> 안에 <code>{ }</code>를 쓰면 변수·계산 결과가 그 자리에 들어갑니다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 별 삼각형</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;*&#34;</span> <span style="color:#ff7b72;font-weight:bold">*</span> i)          <span style="color:#8b949e;font-style:italic"># i개의 별을 한 줄에 출력</span>
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>*
-**
-***
-****
-*****
-</code></pre><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1~20 사이의 짝수 합</span>
-</span></span><span style="display:flex;"><span>even_sum <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">21</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:          <span style="color:#8b949e;font-style:italic"># 2로 나눈 나머지가 0이면 짝수</span>
-</span></span><span style="display:flex;"><span>        even_sum <span style="color:#ff7b72;font-weight:bold">+=</span> i
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;1~20 짝수 합:&#34;</span>, even_sum)   <span style="color:#8b949e;font-style:italic"># 110</span>
-</span></span></code></pre></div><blockquote>
-<p><code>i % 2 == 0</code> → &ldquo;2로 나눈 나머지가 0&rdquo; = 짝수. 홀짝 판별의 기본 공식입니다.</p>
-</blockquote>
-<hr>
-<h3 id="4-while-문--조건이-참인-동안-반복">4. <code>while</code> 문 · 조건이 참인 동안 반복</h3>
-<p><code>while</code>은 <strong>&ldquo;이 조건이 맞는 동안 계속 반복해&rdquo;</strong> 라는 뜻입니다. 횟수가 아니라 <strong>조건</strong>으로 멈춥니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 5에서 1까지 카운트다운</span>
-</span></span><span style="display:flex;"><span>i <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">5</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> i <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>    print(i)
-</span></span><span style="display:flex;"><span>    i <span style="color:#ff7b72;font-weight:bold">=</span> i <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>      <span style="color:#8b949e;font-style:italic"># i 를 1씩 줄여야 종료 조건에 도달!</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;Launch! &#34;</span>)
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>5
-4
-3
-2
-1
-Launch! 
-</code></pre><p><strong>한 줄씩</strong></p>
-<ul>
-<li><code>i = 5</code> → 5부터 시작</li>
-<li><code>while i &gt; 0:</code> → <code>i</code>가 0보다 크면 안쪽을 반복</li>
-<li><code>i = i - 1</code> → 매번 1씩 줄임 → 결국 0이 되면 멈춤</li>
-</ul>
-<blockquote>
-<p>⚠<strong>무한루프 주의!</strong> <code>i = i - 1</code>을 깜빡하면 <code>i</code>가 영원히 5라서 멈추지 않습니다. while을 쓸 땐 &ldquo;조건을 끝나게 만드는 줄&quot;이 꼭 있어야 해요. (멈추면 <code>Ctrl + C</code>)</p>
-</blockquote>
-<hr>
-<h3 id="5-break--반복-도중-탈출">5. <code>break</code> · 반복 도중 탈출</h3>
-<p>조건과 상관없이 <strong>즉시 멈추고 빠져나올</strong> 때 <code>break</code>를 씁니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1~5 출력 후 종료</span>
-</span></span><span style="display:flex;"><span>i <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> i <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>    print(i)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span>:     <span style="color:#8b949e;font-style:italic"># i가 5 이상이 되면 반복 탈출</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
-</span></span><span style="display:flex;"><span>    i <span style="color:#ff7b72;font-weight:bold">=</span> i <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;종료!&#34;</span>)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 리스트에서 &#39;망고&#39;가 나오면 멈추고, 그 전까지 개수 세기</span>
-</span></span><span style="display:flex;"><span>fruits <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;사과&#34;</span>, <span style="color:#a5d6ff">&#34;바나나&#34;</span>, <span style="color:#a5d6ff">&#34;체리&#34;</span>, <span style="color:#a5d6ff">&#34;망고&#34;</span>, <span style="color:#a5d6ff">&#34;딸기&#34;</span>, <span style="color:#a5d6ff">&#34;포도&#34;</span>]
-</span></span><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>idx <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> idx <span style="color:#ff7b72;font-weight:bold">&lt;</span> len(fruits):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> fruits[idx] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;망고&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>               <span style="color:#8b949e;font-style:italic"># 망고를 만나면 즉시 탈출</span>
-</span></span><span style="display:flex;"><span>    print(fruits[idx])
-</span></span><span style="display:flex;"><span>    count <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span>    idx <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;망고 전까지 출력된 과일 수:&#34;</span>, count)   <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>사과
-바나나
-체리
-망고 전까지 출력된 과일 수: 3
-</code></pre><hr>
-<h3 id="6-종합-실습-반복문">6. 종합 실습 (반복문)</h3>
-<h4 id="fizzbuzz">FizzBuzz</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1~30: 3의 배수→Fizz, 5의 배수→Buzz, 15의 배수→FizzBuzz, 나머지→숫자</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">31</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> i <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">15</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:         <span style="color:#8b949e;font-style:italic"># 15의 배수를 가장 먼저 확인 (3과 5의 공배수)</span>
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;FizzBuzz&#34;</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> i <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">3</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;Fizz&#34;</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> i <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;Buzz&#34;</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        print(i)
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>순서가 핵심!</strong> <code>% 15</code>를 가장 먼저 검사해야 합니다. <code>% 3</code>을 먼저 두면 15도 Fizz로 빠져서 FizzBuzz가 안 나와요.</p>
-</blockquote>
-<h4 id="최댓값-찾기-max-없이">최댓값 찾기 (<code>max()</code> 없이)</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>numbers <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">34</span>, <span style="color:#a5d6ff">78</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">99</span>, <span style="color:#a5d6ff">45</span>, <span style="color:#a5d6ff">67</span>, <span style="color:#a5d6ff">23</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>current_max <span style="color:#ff7b72;font-weight:bold">=</span> numbers[<span style="color:#a5d6ff">0</span>]    <span style="color:#8b949e;font-style:italic"># 첫 번째 원소를 임시 최대값으로 설정</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> numbers:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> n <span style="color:#ff7b72;font-weight:bold">&gt;</span> current_max:     <span style="color:#8b949e;font-style:italic"># 더 큰 값을 만나면 갱신</span>
-</span></span><span style="display:flex;"><span>        current_max <span style="color:#ff7b72;font-weight:bold">=</span> n
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;최대값:&#34;</span>, current_max)   <span style="color:#8b949e;font-style:italic"># 99</span>
-</span></span></code></pre></div><p>&ldquo;지금까지 본 것 중 제일 큰 값&quot;을 <code>current_max</code>에 계속 갱신하는 방식입니다.</p>
-<h4 id="소수-판별기">소수 판별기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 2~30 사이의 소수 출력 (소수: 1과 자기 자신만으로 나누어지는 수)</span>
-</span></span><span style="display:flex;"><span>primes <span style="color:#ff7b72;font-weight:bold">=</span> []
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> num <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">31</span>):
-</span></span><span style="display:flex;"><span>    is_prime <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">True</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> divisor <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">2</span>, num):   <span style="color:#8b949e;font-style:italic"># 2부터 num-1까지 나눠봄</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> num <span style="color:#ff7b72;font-weight:bold">%</span> divisor <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:      <span style="color:#8b949e;font-style:italic"># 하나라도 나눠지면 소수 아님</span>
-</span></span><span style="display:flex;"><span>            is_prime <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">False</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">break</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> is_prime:
-</span></span><span style="display:flex;"><span>        primes<span style="color:#ff7b72;font-weight:bold">.</span>append(num)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;2~30 소수:&#34;</span>, primes)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</span>
-</span></span></code></pre></div><blockquote>
-<p><strong>반복문 안의 반복문(중첩)</strong>. 바깥은 &ldquo;각 숫자&rdquo;, 안쪽은 &ldquo;그 숫자를 나눠보기&rdquo;. 안쪽에서 나눠지면 <code>break</code>로 빠져나와 다음 숫자로.</p>
-</blockquote>
-<hr>
-<h2 id="part-2-기초-자료형-ii">Part 2. 기초 자료형 II</h2>
-<h3 id="1-문자열리스트-메서드-4총사">1. 문자열·리스트 메서드 4총사</h3>
-<h4 id="pop--꺼내면서-삭제"><code>pop()</code> · 꺼내면서 삭제</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_list <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">11</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;원본:&#34;</span>, my_list)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>removed_first <span style="color:#ff7b72;font-weight:bold">=</span> my_list<span style="color:#ff7b72;font-weight:bold">.</span>pop(<span style="color:#a5d6ff">0</span>)    <span style="color:#8b949e;font-style:italic"># 인덱스 0 (값 2) 제거하고 반환</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;pop(0) 반환값:&#34;</span>, removed_first)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>removed_last <span style="color:#ff7b72;font-weight:bold">=</span> my_list<span style="color:#ff7b72;font-weight:bold">.</span>pop()      <span style="color:#8b949e;font-style:italic"># 괄호 비우면 마지막 (값 11)</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;pop() 반환값:&#34;</span>, removed_last)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;남은 리스트:&#34;</span>, my_list)    <span style="color:#8b949e;font-style:italic"># [3, 5, 7]</span>
-</span></span></code></pre></div><blockquote>
-<p><code>remove</code>는 값을 지우기만 하지만, <code>pop</code>은 <strong>지우면서 그 값을 돌려줍니다.</strong></p>
-</blockquote>
-<h4 id="count--개수-세기"><code>count()</code> · 개수 세기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_seq <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">4</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;2의 개수:&#34;</span>, my_seq<span style="color:#ff7b72;font-weight:bold">.</span>count(<span style="color:#a5d6ff">2</span>))     <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>my_str <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;elice and alice&#34;</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;&#39;e&#39; 개수:&#34;</span>, my_str<span style="color:#ff7b72;font-weight:bold">.</span>count(<span style="color:#a5d6ff">&#34;e&#34;</span>))   <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span></code></pre></div><h4 id="split--문자열을-리스트로-쪼개기"><code>split()</code> · 문자열을 리스트로 쪼개기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_str <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;1 2 3 4 5&#34;</span>
-</span></span><span style="display:flex;"><span>print(my_str<span style="color:#ff7b72;font-weight:bold">.</span>split())           <span style="color:#8b949e;font-style:italic"># [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;]  ← 괄호 비우면 공백 기준</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>elements <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Na,Mg,Al,Si&#34;</span>
-</span></span><span style="display:flex;"><span>print(elements<span style="color:#ff7b72;font-weight:bold">.</span>split(<span style="color:#a5d6ff">&#34;,&#34;</span>))      <span style="color:#8b949e;font-style:italic"># [&#39;Na&#39;, &#39;Mg&#39;, &#39;Al&#39;, &#39;Si&#39;]    ← 쉼표 기준</span>
-</span></span></code></pre></div><h4 id="join--리스트를-문자열로-합치기"><code>join()</code> · 리스트를 문자열로 합치기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>chars <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;e&#34;</span>, <span style="color:#a5d6ff">&#34;l&#34;</span>, <span style="color:#a5d6ff">&#34;i&#34;</span>, <span style="color:#a5d6ff">&#34;c&#34;</span>, <span style="color:#a5d6ff">&#34;e&#34;</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(chars))           <span style="color:#8b949e;font-style:italic"># elice          ← 사이에 아무것도 안 넣고 붙임</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>stations <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;서울&#34;</span>, <span style="color:#a5d6ff">&#34;대전&#34;</span>, <span style="color:#a5d6ff">&#34;대구&#34;</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;→&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(stations))      <span style="color:#8b949e;font-style:italic"># 서울→대전→대구  ← 사이에 → 를 넣고 붙임</span>
-</span></span></code></pre></div><p>⚠<strong>순서 주의</strong>: <code>&quot;구분자&quot;.join(리스트)</code> 입니다. <code>split</code>의 정반대예요.</p>
-<h4 id="split--join-응용">split + join 응용</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>sentence <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;파이썬 공부 열심히 하자&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>words <span style="color:#ff7b72;font-weight:bold">=</span> sentence<span style="color:#ff7b72;font-weight:bold">.</span>split()        <span style="color:#8b949e;font-style:italic"># 단어 리스트로 분리</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;단어 리스트:&#34;</span>, words)    <span style="color:#8b949e;font-style:italic"># [&#39;파이썬&#39;, &#39;공부&#39;, &#39;열심히&#39;, &#39;하자&#39;]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 각 단어에 ★ 붙이기</span>
-</span></span><span style="display:flex;"><span>new_words <span style="color:#ff7b72;font-weight:bold">=</span> []
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> w <span style="color:#ff7b72;font-weight:bold">in</span> words:
-</span></span><span style="display:flex;"><span>    new_words<span style="color:#ff7b72;font-weight:bold">.</span>append(<span style="color:#a5d6ff">&#34;★&#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> w <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34;★&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34; &#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(new_words)    <span style="color:#8b949e;font-style:italic"># 공백으로 다시 합치기</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;결과:&#34;</span>, result)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 파이썬★ ★공부★ ★열심히★ ★하자★</span>
-</span></span></code></pre></div><hr>
-<h3 id="2-튜플-tuple--바뀌지-않는-묶음">2. 튜플 (Tuple) · 바뀌지 않는 묶음</h3>
-<p>리스트와 거의 같지만 <strong>한 번 만들면 못 바꾸는(불변)</strong> 자료형. 소괄호 <code>()</code>로 만듭니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>tuple_zero   <span style="color:#ff7b72;font-weight:bold">=</span> ()
-</span></span><span style="display:flex;"><span>tuple_one    <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">1</span>,)           <span style="color:#8b949e;font-style:italic"># 원소 1개 → 반드시 쉼표!</span>
-</span></span><span style="display:flex;"><span>tuple_sample <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(tuple_sample)
-</span></span><span style="display:flex;"><span>print(type(tuple_sample))     <span style="color:#8b949e;font-style:italic"># &lt;class &#39;tuple&#39;&gt;</span>
-</span></span></code></pre></div><p>⚠<code>(1)</code>은 그냥 정수 1입니다. <strong><code>(1,)</code> 쉼표가 있어야</strong> 튜플이에요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_tuple <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">&#34;E&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 인덱싱 &amp; 슬라이싱 (리스트와 동일)</span>
-</span></span><span style="display:flex;"><span>print(my_tuple[<span style="color:#a5d6ff">1</span>])       <span style="color:#8b949e;font-style:italic"># C</span>
-</span></span><span style="display:flex;"><span>print(my_tuple[:<span style="color:#a5d6ff">2</span>])      <span style="color:#8b949e;font-style:italic"># (&#39;A&#39;, &#39;C&#39;)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># in &amp; len</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;A&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> my_tuple)   <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span><span style="display:flex;"><span>print(len(my_tuple))     <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># + &amp; * 연산</span>
-</span></span><span style="display:flex;"><span>t1 <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">&#34;G&#34;</span>, <span style="color:#a5d6ff">&#34;O&#34;</span>)
-</span></span><span style="display:flex;"><span>t2 <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">&#34;O&#34;</span>, <span style="color:#a5d6ff">&#34;D&#34;</span>)
-</span></span><span style="display:flex;"><span>print(t1 <span style="color:#ff7b72;font-weight:bold">+</span> t2)           <span style="color:#8b949e;font-style:italic"># (&#39;G&#39;, &#39;O&#39;, &#39;O&#39;, &#39;D&#39;)</span>
-</span></span><span style="display:flex;"><span>print(t1 <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">3</span>)            <span style="color:#8b949e;font-style:italic"># (&#39;G&#39;, &#39;O&#39;, &#39;G&#39;, &#39;O&#39;, &#39;G&#39;, &#39;O&#39;)</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 불변성 확인 → 아래 코드는 에러 발생</span>
-</span></span><span style="display:flex;"><span>my_tuple <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">&#34;e&#34;</span>, <span style="color:#a5d6ff">&#34;l&#34;</span>, <span style="color:#a5d6ff">&#34;i&#34;</span>, <span style="color:#a5d6ff">&#34;c&#34;</span>, <span style="color:#a5d6ff">&#34;e&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">try</span>:
-</span></span><span style="display:flex;"><span>    my_tuple[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;ERROR&#34;</span>   <span style="color:#8b949e;font-style:italic"># 튜플은 원소 변경 불가!</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">except</span> <span style="color:#f0883e;font-weight:bold">TypeError</span> <span style="color:#ff7b72">as</span> e:
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;에러 발생:&#34;</span>, e)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 에러 발생: &#39;tuple&#39; object does not support item assignment</span>
-</span></span></code></pre></div><blockquote>
-<p><code>try / except</code>는 &ldquo;에러가 날 수도 있는 코드를 시험 삼아 실행하고, 에러가 나면 프로그램을 멈추지 않고 받아내는&rdquo; 구문입니다. 여기선 튜플이 못 바뀐다는 걸 에러로 보여주려고 썼어요.</p>
-</blockquote>
-<hr>
-<h3 id="3-딕셔너리-dictionary--이름표가-붙은-데이터">3. 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</h3>
-<p><strong>키(key)와 값(value)을 짝지어</strong> 저장. 번호가 아니라 <strong>이름(키)</strong> 으로 값을 꺼냅니다. 중괄호 <code>{}</code>로 만듭니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>person <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Rabbit&#34;</span>, <span style="color:#a5d6ff">&#34;age&#34;</span>: <span style="color:#a5d6ff">22</span>}
-</span></span><span style="display:flex;"><span>print(person)
-</span></span><span style="display:flex;"><span>print(type(person))    <span style="color:#8b949e;font-style:italic"># &lt;class &#39;dict&#39;&gt;</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 값 접근 &amp; 추가 &amp; 삭제</span>
-</span></span><span style="display:flex;"><span>person <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Rabbit&#34;</span>, <span style="color:#a5d6ff">&#34;age&#34;</span>: <span style="color:#a5d6ff">22</span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(person[<span style="color:#a5d6ff">&#34;name&#34;</span>])               <span style="color:#8b949e;font-style:italic"># Rabbit  (키로 접근)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>person[<span style="color:#a5d6ff">&#34;mail&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;rabbit@elice.com&#34;</span> <span style="color:#8b949e;font-style:italic"># 추가 (없는 키에 넣으면 새로 생김)</span>
-</span></span><span style="display:flex;"><span>print(person)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">del</span> person[<span style="color:#a5d6ff">&#34;age&#34;</span>]                   <span style="color:#8b949e;font-style:italic"># 삭제</span>
-</span></span><span style="display:flex;"><span>print(person)
-</span></span></code></pre></div><p><strong>추가와 수정은 문법이 똑같습니다.</strong> 없는 키면 새로 생기고(추가), 있는 키면 덮어씁니다(수정).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 키 / 값 / 쌍 꺼내기</span>
-</span></span><span style="display:flex;"><span>person <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Rabbit&#34;</span>, <span style="color:#a5d6ff">&#34;age&#34;</span>: <span style="color:#a5d6ff">22</span>, <span style="color:#a5d6ff">&#34;mail&#34;</span>: <span style="color:#a5d6ff">&#34;rabbit@elice.com&#34;</span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(person<span style="color:#ff7b72;font-weight:bold">.</span>keys())    <span style="color:#8b949e;font-style:italic"># dict_keys([&#39;name&#39;, &#39;age&#39;, &#39;mail&#39;])</span>
-</span></span><span style="display:flex;"><span>print(person<span style="color:#ff7b72;font-weight:bold">.</span>values())  <span style="color:#8b949e;font-style:italic"># dict_values([&#39;Rabbit&#39;, 22, &#39;rabbit@elice.com&#39;])</span>
-</span></span><span style="display:flex;"><span>print(person<span style="color:#ff7b72;font-weight:bold">.</span>items())   <span style="color:#8b949e;font-style:italic"># dict_items([(&#39;name&#39;,&#39;Rabbit&#39;), (&#39;age&#39;,22), ...])</span>
-</span></span></code></pre></div><h4 id="단어-빈도-세기">단어 빈도 세기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>sentence <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;apple banana apple cherry banana apple&#34;</span>
-</span></span><span style="display:flex;"><span>words <span style="color:#ff7b72;font-weight:bold">=</span> sentence<span style="color:#ff7b72;font-weight:bold">.</span>split()
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>freq <span style="color:#ff7b72;font-weight:bold">=</span> {}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> word <span style="color:#ff7b72;font-weight:bold">in</span> words:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> word <span style="color:#ff7b72;font-weight:bold">in</span> freq:
-</span></span><span style="display:flex;"><span>        freq[word] <span style="color:#ff7b72;font-weight:bold">=</span> freq[word] <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>   <span style="color:#8b949e;font-style:italic"># 이미 있으면 +1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        freq[word] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1</span>                 <span style="color:#8b949e;font-style:italic"># 처음 나오면 1로 시작</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;단어 빈도:&#34;</span>, freq)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># {&#39;apple&#39;: 3, &#39;banana&#39;: 2, &#39;cherry&#39;: 1}</span>
-</span></span></code></pre></div><p>딕셔너리로 &ldquo;무엇이 몇 번 나왔는지&rdquo; 세는 전형적인 패턴입니다.</p>
-<hr>
-<h3 id="4-for-문--딕셔너리">4. <code>for</code> 문 + 딕셔너리</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_dict <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;a&#34;</span>: <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">&#34;b&#34;</span>: <span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">&#34;c&#34;</span>: <span style="color:#a5d6ff">17</span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방법 1: zip(keys, values) → (key, value) 쌍으로 묶기</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> key, value <span style="color:#ff7b72;font-weight:bold">in</span> zip(my_dict<span style="color:#ff7b72;font-weight:bold">.</span>keys(), my_dict<span style="color:#ff7b72;font-weight:bold">.</span>values()):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;key: </span><span style="color:#a5d6ff">{</span>key<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, value: </span><span style="color:#a5d6ff">{</span>value<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방법 2: items()  ← 더 간결하고 Pythonic 👍</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> key, value <span style="color:#ff7b72;font-weight:bold">in</span> my_dict<span style="color:#ff7b72;font-weight:bold">.</span>items():
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;key: </span><span style="color:#a5d6ff">{</span>key<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, value: </span><span style="color:#a5d6ff">{</span>value<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><p>두 방법 결과는 같습니다. 실무에선 <strong><code>items()</code></strong> 를 더 많이 씁니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># items()를 변수 하나로만 받으면? → (키, 값) 튜플로 들어옴</span>
-</span></span><span style="display:flex;"><span>my_dict <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;a&#34;</span>: <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">&#34;b&#34;</span>: <span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">&#34;c&#34;</span>: <span style="color:#a5d6ff">17</span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> x <span style="color:#ff7b72;font-weight:bold">in</span> my_dict<span style="color:#ff7b72;font-weight:bold">.</span>items():
-</span></span><span style="display:flex;"><span>    print(x)            <span style="color:#8b949e;font-style:italic"># (&#39;a&#39;, 11) (&#39;b&#39;, 13) (&#39;c&#39;, 17)  ← 튜플!</span>
-</span></span><span style="display:flex;"><span>    print(x[<span style="color:#a5d6ff">1</span>])         <span style="color:#8b949e;font-style:italic"># 11, 13, 17  ← 값만 쓰려면 인덱싱해야 함</span>
-</span></span></code></pre></div><p>변수 하나(<code>x</code>)로 받으면 <code>x</code>는 <code>(키, 값)</code> <strong>튜플</strong>이라, 값을 쓰려면 <code>x[1]</code>처럼 꺼내야 합니다. 그래서 위 <code>방법 2</code>처럼 <strong><code>for key, value in ...</code> 두 변수로 풀어 받는(언패킹)</strong> 방식을 더 많이 씁니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># zip으로 두 리스트를 딕셔너리로 합치기</span>
-</span></span><span style="display:flex;"><span>list1 <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">&#34;D&#34;</span>]
-</span></span><span style="display:flex;"><span>list2 <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">17</span>, <span style="color:#a5d6ff">19</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(list(zip(list1, list2)))        <span style="color:#8b949e;font-style:italic"># [(&#39;A&#39;, 11), (&#39;B&#39;, 13), ...]</span>
-</span></span><span style="display:flex;"><span>print(dict(zip(list1, list2)))        <span style="color:#8b949e;font-style:italic"># {&#39;A&#39;: 11, &#39;B&#39;: 13, &#39;C&#39;: 17, &#39;D&#39;: 19}</span>
-</span></span></code></pre></div><h4 id="성적표-분석">성적표 분석</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>grades <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;수학&#34;</span>: <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">&#34;영어&#34;</span>: <span style="color:#a5d6ff">88</span>, <span style="color:#a5d6ff">&#34;과학&#34;</span>: <span style="color:#a5d6ff">92</span>, <span style="color:#a5d6ff">&#34;국어&#34;</span>: <span style="color:#a5d6ff">79</span>, <span style="color:#a5d6ff">&#34;역사&#34;</span>: <span style="color:#a5d6ff">85</span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1) 전체 평균</span>
-</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> subject, score <span style="color:#ff7b72;font-weight:bold">in</span> grades<span style="color:#ff7b72;font-weight:bold">.</span>items():
-</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">+=</span> score
-</span></span><span style="display:flex;"><span>average <span style="color:#ff7b72;font-weight:bold">=</span> total <span style="color:#ff7b72;font-weight:bold">/</span> len(grades)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;평균: </span><span style="color:#a5d6ff">{</span>average<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)        <span style="color:#8b949e;font-style:italic"># 평균: 87.8</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 2) 90점 이상 과목만 출력</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;90점 이상 과목:&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> subject, score <span style="color:#ff7b72;font-weight:bold">in</span> grades<span style="color:#ff7b72;font-weight:bold">.</span>items():
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">90</span>:
-</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;  - </span><span style="color:#a5d6ff">{</span>subject<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">: </span><span style="color:#a5d6ff">{</span>score<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">점&#34;</span>)
-</span></span></code></pre></div><blockquote>
-<p><code>f&quot;{average:.1f}&quot;</code> → 소수점 <strong>1자리</strong>까지 표시. <code>.2f</code>면 2자리.</p>
-</blockquote>
-<h4 id="학생-정보-관리-딕셔너리-리스트">학생 정보 관리 (딕셔너리 리스트)</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 딕셔너리를 리스트에 여러 개 담아 관리 (실무에서 매우 흔한 구조)</span>
-</span></span><span style="display:flex;"><span>students <span style="color:#ff7b72;font-weight:bold">=</span> [
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Alice&#34;</span>,   <span style="color:#a5d6ff">&#34;score&#34;</span>: <span style="color:#a5d6ff">92</span>, <span style="color:#a5d6ff">&#34;grade&#34;</span>: <span style="color:#a5d6ff">&#34;A&#34;</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Bob&#34;</span>,     <span style="color:#a5d6ff">&#34;score&#34;</span>: <span style="color:#a5d6ff">75</span>, <span style="color:#a5d6ff">&#34;grade&#34;</span>: <span style="color:#a5d6ff">&#34;C&#34;</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Charlie&#34;</span>, <span style="color:#a5d6ff">&#34;score&#34;</span>: <span style="color:#a5d6ff">88</span>, <span style="color:#a5d6ff">&#34;grade&#34;</span>: <span style="color:#a5d6ff">&#34;B&#34;</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;name&#34;</span>: <span style="color:#a5d6ff">&#34;Diana&#34;</span>,   <span style="color:#a5d6ff">&#34;score&#34;</span>: <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">&#34;grade&#34;</span>: <span style="color:#a5d6ff">&#34;A&#34;</span>},
-</span></span><span style="display:flex;"><span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1) &#39;A&#39; 학점 학생 이름만 출력</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;A 학점 학생:&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> student <span style="color:#ff7b72;font-weight:bold">in</span> students:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> student[<span style="color:#a5d6ff">&#34;grade&#34;</span>] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;A&#34;</span>:
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34; -&#34;</span>, student[<span style="color:#a5d6ff">&#34;name&#34;</span>])
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 2) 전체 평균 점수</span>
-</span></span><span style="display:flex;"><span>total_score <span style="color:#ff7b72;font-weight:bold">=</span> sum(s[<span style="color:#a5d6ff">&#34;score&#34;</span>] <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> students)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;전체 평균: </span><span style="color:#a5d6ff">{</span>total_score <span style="color:#ff7b72;font-weight:bold">/</span> len(students)<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><blockquote>
-<p><code>sum(s[&quot;score&quot;] for s in students)</code> → 학생마다 점수를 꺼내 한 번에 합산. (제너레이터라는 문법으로, for문 합산을 한 줄로 줄인 것)</p>
-</blockquote>
-<hr>
-<h2 id="part-3-함수와-메서드">Part 3. 함수와 메서드</h2>
-<p>함수는 <strong>&ldquo;특정 작업을 하는 코드 묶음에 이름을 붙여 두고&rdquo;</strong> 필요할 때마다 부르는 것입니다. 기본 틀은 <strong>입력 → 처리 → 출력</strong>.</p>
-<h3 id="1-입력--처리--출력">1. 입력 → 처리 → 출력</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>name <span style="color:#ff7b72;font-weight:bold">=</span> input(<span style="color:#a5d6ff">&#34;이름을 입력하세요: &#34;</span>)
-</span></span><span style="display:flex;"><span>greeting <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;안녕하세요, &#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> name <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34;님!&#34;</span>   <span style="color:#8b949e;font-style:italic"># 처리</span>
-</span></span><span style="display:flex;"><span>print(greeting)                             <span style="color:#8b949e;font-style:italic"># 출력</span>
-</span></span></code></pre></div><blockquote>
-<p><code>input()</code>으로 받은 값은 <strong>항상 문자열(str)</strong> 입니다. 숫자로 계산하려면 <code>int()</code>/<code>float()</code>로 바꿔야 해요.</p>
-</blockquote>
-<h3 id="2-내장-함수-파이썬이-미리-만들어-둔-것">2. 내장 함수 (파이썬이 미리 만들어 둔 것)</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># len(): 길이 / int(), str(): 형 변환</span>
-</span></span><span style="display:flex;"><span>my_list <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;a&#34;</span>, <span style="color:#a5d6ff">&#34;b&#34;</span>, <span style="color:#a5d6ff">&#34;c&#34;</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;길이:&#34;</span>, len(my_list))        <span style="color:#8b949e;font-style:italic"># 3</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;문자열 길이:&#34;</span>, len(<span style="color:#a5d6ff">&#34;Hello&#34;</span>)) <span style="color:#8b949e;font-style:italic"># 5</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>my_data <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;1234&#34;</span>
-</span></span><span style="display:flex;"><span>print(type(my_data))              <span style="color:#8b949e;font-style:italic"># &lt;class &#39;str&#39;&gt;</span>
-</span></span><span style="display:flex;"><span>print(int(my_data) <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>)           <span style="color:#8b949e;font-style:italic"># 1235  ← 정수로 바꿔 계산</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>my_number <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">5678</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;숫자: &#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> str(my_number))  <span style="color:#8b949e;font-style:italic"># 문자열로 바꿔 이어붙이기</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>내장 함수 이름을 변수로 쓰지 마세요.</strong> <code>sum = 10</code>, <code>list = [1,2]</code>처럼 쓰면 그 뒤로 <code>sum(...)</code>·<code>list(...)</code>가 안 먹힙니다(이름을 덮어써서). <code>total</code>, <code>my_list</code>처럼 다른 이름을 쓰세요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># max(): 최댓값 / min(): 최솟값</span>
-</span></span><span style="display:flex;"><span>data <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">6</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;최댓값:&#34;</span>, max(data))   <span style="color:#8b949e;font-style:italic"># 9</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;최솟값:&#34;</span>, min(data))   <span style="color:#8b949e;font-style:italic"># 1</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>words <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;banana&#34;</span>, <span style="color:#a5d6ff">&#34;apple&#34;</span>, <span style="color:#a5d6ff">&#34;cherry&#34;</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;사전 순 마지막:&#34;</span>, max(words))  <span style="color:#8b949e;font-style:italic"># cherry (알파벳 순)</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># sum() + len() 으로 평균 계산</span>
-</span></span><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">85</span>, <span style="color:#a5d6ff">92</span>, <span style="color:#a5d6ff">78</span>, <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">88</span>, <span style="color:#a5d6ff">76</span>, <span style="color:#a5d6ff">90</span>]
-</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> sum(scores)
-</span></span><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> len(scores)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;평균: </span><span style="color:#a5d6ff">{</span>total <span style="color:#ff7b72;font-weight:bold">/</span> count<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)   <span style="color:#8b949e;font-style:italic"># 평균: 86.29</span>
-</span></span></code></pre></div><h3 id="3-직접-함수-만들기--def">3. 직접 함수 만들기 · <code>def</code></h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">plusDouble</span>(a, b):
-</span></span><span style="display:flex;"><span>    c <span style="color:#ff7b72;font-weight:bold">=</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b       <span style="color:#8b949e;font-style:italic"># 두 수를 더함</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">*</span> c    <span style="color:#8b949e;font-style:italic"># 합의 2배를 반환</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> plusDouble(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>)
-</span></span><span style="display:flex;"><span>print(result)       <span style="color:#8b949e;font-style:italic"># (3+4)*2 = 14</span>
-</span></span></code></pre></div><p><strong>구조</strong></p>
-<ul>
-<li><code>def 함수이름(매개변수):</code> → 함수 정의 시작</li>
-<li>들여쓰기로 본문 작성</li>
-<li><code>return</code> → 결과를 함수 밖으로 돌려줌</li>
-</ul>
-<h4 id="return이-왜-필요할까"><code>return</code>이 왜 필요할까?</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># return 없을 때 → 함수 밖에서 결과를 못 씀</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">formula_no_return</span>(a, b):
-</span></span><span style="display:flex;"><span>    c <span style="color:#ff7b72;font-weight:bold">=</span> (a<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>) <span style="color:#ff7b72;font-weight:bold">+</span> (b<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>)
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;함수 안:&#34;</span>, c)     <span style="color:#8b949e;font-style:italic"># 출력은 되지만...</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> formula_no_return(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 밖:&#34;</span>, result)    <span style="color:#8b949e;font-style:italic"># None ← 반환값이 없으면 None!</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># return 있을 때 → 결과를 변수에 담아 쓸 수 있음</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">formula_with_return</span>(a, b):
-</span></span><span style="display:flex;"><span>    c <span style="color:#ff7b72;font-weight:bold">=</span> (a<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>) <span style="color:#ff7b72;font-weight:bold">+</span> (b<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> c
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> formula_with_return(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 밖:&#34;</span>, result)    <span style="color:#8b949e;font-style:italic"># 20</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<code>print</code>는 <strong>사람 보라고 화면에 찍는 것</strong>, <code>return</code>은 <strong>다른 코드가 쓰라고 값을 넘기는 것</strong>. 결과를 이어서 활용하려면 <code>return</code>이 필요합니다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 매개변수 여러 개</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">greet</span>(name, age):
-</span></span><span style="display:flex;"><span>    message <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;안녕하세요! </span><span style="color:#a5d6ff">{</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">님, </span><span style="color:#a5d6ff">{</span>age<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">살이시군요.&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> message
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(greet(<span style="color:#a5d6ff">&#34;Alice&#34;</span>, <span style="color:#a5d6ff">25</span>))
-</span></span><span style="display:flex;"><span>print(greet(<span style="color:#a5d6ff">&#34;Bob&#34;</span>,   <span style="color:#a5d6ff">30</span>))
-</span></span></code></pre></div><h4 id="매개변수-에러-메시지-일부러-내보기">매개변수 에러 메시지 일부러 내보기</h4>
-<p>인자를 잘못 넘기면 파이썬이 친절히 알려줍니다. 에러 메시지를 읽을 줄 알면 디버깅이 빨라져요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(a, b):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 1) 필수 인자를 빠뜨림</span>
-</span></span><span style="display:flex;"><span>add(<span style="color:#a5d6ff">1</span>)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># TypeError: add() missing 1 required positional argument: &#39;b&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 2) 인자를 너무 많이 넘김</span>
-</span></span><span style="display:flex;"><span>add(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># TypeError: add() takes 2 positional arguments but 3 were given</span>
-</span></span></code></pre></div><blockquote>
-<p><code>missing required positional argument</code> = <strong>필수 인자 누락</strong>, <code>takes N positional arguments but M were given</code> = <strong>인자 개수 초과</strong>. 둘 다 &ldquo;넘긴 인자 개수가 안 맞다&quot;는 신호입니다.</p>
-</blockquote>
-<h4 id="기본값default-매개변수--필수는-최소-나머지는-옵션">기본값(default) 매개변수 · 필수는 최소, 나머지는 옵션</h4>
-<p>매개변수에 <code>=값</code>을 주면 <strong>기본값</strong>이 됩니다. 호출할 때 안 넘기면 기본값이, 넘기면 넘긴 값이 쓰여요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">make_profile</span>(name, age<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">20</span>, city<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;서울&#34;</span>):   <span style="color:#8b949e;font-style:italic"># age·city는 기본값 있음</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> / </span><span style="color:#a5d6ff">{</span>age<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">세 / </span><span style="color:#a5d6ff">{</span>city<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(make_profile(<span style="color:#a5d6ff">&#34;Alice&#34;</span>))                 <span style="color:#8b949e;font-style:italic"># Alice / 20세 / 서울  ← 필수 1개만</span>
-</span></span><span style="display:flex;"><span>print(make_profile(<span style="color:#a5d6ff">&#34;Bob&#34;</span>, <span style="color:#a5d6ff">30</span>))               <span style="color:#8b949e;font-style:italic"># Bob / 30세 / 서울</span>
-</span></span><span style="display:flex;"><span>print(make_profile(<span style="color:#a5d6ff">&#34;Charlie&#34;</span>, city<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;부산&#34;</span>))  <span style="color:#8b949e;font-style:italic"># Charlie / 20세 / 부산  ← 원하는 것만 지정</span>
-</span></span></code></pre></div><blockquote>
-<p>여러 사람이 쓰는 함수일수록 <strong>필수 입력은 최소(보통 1개)</strong> 로, 나머지는 <strong>기본값으로 옵션화</strong> 하는 게 좋은 설계입니다. <code>pandas.read_csv()</code>도 매개변수가 수십 개지만 <strong>필수는 경로(path) 하나</strong> 라 <code>pd.read_csv(&quot;data.csv&quot;)</code> 한 줄이면 동작해요. (※ 위 <code>make_profile</code>은 개념 이해용 보충 예시입니다.)</p>
-</blockquote>
-<h4 id="실습-함수-모음">실습 함수 모음</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 섭씨 → 화씨 (화씨 = 섭씨 × 9/5 + 32)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">celsius_to_fahrenheit</span>(celsius):
-</span></span><span style="display:flex;"><span>    fahrenheit <span style="color:#ff7b72;font-weight:bold">=</span> celsius <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">9</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">32</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> fahrenheit
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(celsius_to_fahrenheit(<span style="color:#a5d6ff">0</span>))    <span style="color:#8b949e;font-style:italic"># 32.0</span>
-</span></span><span style="display:flex;"><span>print(celsius_to_fahrenheit(<span style="color:#a5d6ff">100</span>))  <span style="color:#8b949e;font-style:italic"># 212.0</span>
-</span></span><span style="display:flex;"><span>print(celsius_to_fahrenheit(<span style="color:#a5d6ff">37</span>))   <span style="color:#8b949e;font-style:italic"># 98.6</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 리스트 평균 (빈 리스트면 0 반환)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">get_average</span>(numbers):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> len(numbers) <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> sum(numbers) <span style="color:#ff7b72;font-weight:bold">/</span> len(numbers)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;평균:&#34;</span>, get_average([<span style="color:#a5d6ff">80</span>, <span style="color:#a5d6ff">90</span>, <span style="color:#a5d6ff">70</span>, <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">85</span>]))  <span style="color:#8b949e;font-style:italic"># 84.0</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;빈 리스트:&#34;</span>, get_average([]))                <span style="color:#8b949e;font-style:italic"># 0</span>
-</span></span></code></pre></div><blockquote>
-<p>빈 리스트를 <code>len</code>이 0인지 먼저 확인 → <strong>0으로 나누기 에러(ZeroDivisionError)</strong> 를 막는 방어 코드입니다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 회문(앞뒤로 같은 단어) 판별</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">is_palindrome</span>(text):
-</span></span><span style="display:flex;"><span>    reversed_text <span style="color:#ff7b72;font-weight:bold">=</span> text[::<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]      <span style="color:#8b949e;font-style:italic"># 문자열 뒤집기</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> text <span style="color:#ff7b72;font-weight:bold">==</span> reversed_text    <span style="color:#8b949e;font-style:italic"># 원본과 같으면 회문</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(is_palindrome(<span style="color:#a5d6ff">&#34;level&#34;</span>))    <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span><span style="display:flex;"><span>print(is_palindrome(<span style="color:#a5d6ff">&#34;racecar&#34;</span>))  <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span><span style="display:flex;"><span>print(is_palindrome(<span style="color:#a5d6ff">&#34;기러기&#34;</span>))   <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span><span style="display:flex;"><span>print(is_palindrome(<span style="color:#a5d6ff">&#34;hello&#34;</span>))    <span style="color:#8b949e;font-style:italic"># False</span>
-</span></span></code></pre></div><blockquote>
-<p><code>text[::-1]</code> → 슬라이싱으로 문자열을 <strong>거꾸로</strong> 만드는 유명한 기법입니다.</p>
-</blockquote>
-<h3 id="4-전역-변수-vs-지역-변수">4. 전역 변수 vs 지역 변수</h3>
-<p>함수 <strong>안에서 만든 변수</strong>는 함수 밖에서 못 씁니다.</p>
-<blockquote>
-<p>변수의 범위(전역/지역)는 <strong>다음 시간에 클래스(Class)와 함께 더 자세히</strong> 다룹니다. 여기서는 &ldquo;함수 안에서 만든 변수는 밖에서 못 쓴다&quot;는 감만 잡아 두면 충분해요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 지역 변수 — 함수 밖에서 접근 불가</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">my_func</span>(a):
-</span></span><span style="display:flex;"><span>    x <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Hi&#34;</span>       <span style="color:#8b949e;font-style:italic"># 지역 변수: my_func 안에서만 존재</span>
-</span></span><span style="display:flex;"><span>    print(a)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3</span>
-</span></span><span style="display:flex;"><span>my_func(a)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">try</span>:
-</span></span><span style="display:flex;"><span>    print(x)       <span style="color:#8b949e;font-style:italic"># 함수 밖에서 x 접근 → NameError!</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">except</span> <span style="color:#f0883e;font-weight:bold">NameError</span> <span style="color:#ff7b72">as</span> e:
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;에러:&#34;</span>, e)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 전역 변수 — 함수 안에서도 &#39;읽기&#39;는 가능</span>
-</span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Hi!!&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">my_func</span>(a):
-</span></span><span style="display:flex;"><span>    print(a)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>my_func(x)
-</span></span><span style="display:flex;"><span>print(x)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 함정: 함수 안에서 같은 이름에 값을 넣으면 &#39;새 지역 변수&#39;가 됨</span>
-</span></span><span style="display:flex;"><span>score <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">100</span>   <span style="color:#8b949e;font-style:italic"># 전역 변수</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">update_score</span>(new_score):
-</span></span><span style="display:flex;"><span>    score <span style="color:#ff7b72;font-weight:bold">=</span> new_score   <span style="color:#8b949e;font-style:italic"># 이건 지역 변수 (전역과 이름만 같음)</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;함수 안 score:&#34;</span>, score)   <span style="color:#8b949e;font-style:italic"># 200</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>update_score(<span style="color:#a5d6ff">200</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 밖 score:&#34;</span>, score)   <span style="color:#8b949e;font-style:italic"># 100 ← 전역은 그대로!</span>
-</span></span></code></pre></div><h3 id="5-함수-vs-메서드">5. 함수 vs 메서드</h3>
-<p>둘 다 기능 묶음이지만 <strong>부르는 방법</strong>이 다릅니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>my_list <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">5</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 함수: 자료를 괄호 안에 넣음</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 len():&#34;</span>, len(my_list))
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 sum():&#34;</span>, sum(my_list))
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 min():&#34;</span>, min(my_list))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 메서드: 자료 뒤에 .을 찍어 호출</span>
-</span></span><span style="display:flex;"><span>my_list<span style="color:#ff7b72;font-weight:bold">.</span>append(<span style="color:#a5d6ff">9</span>)      <span style="color:#8b949e;font-style:italic"># 원소 추가</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;append 후:&#34;</span>, my_list)
-</span></span><span style="display:flex;"><span>my_list<span style="color:#ff7b72;font-weight:bold">.</span>sort()         <span style="color:#8b949e;font-style:italic"># 정렬</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;sort 후:&#34;</span>, my_list)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;count(1):&#34;</span>, my_list<span style="color:#ff7b72;font-weight:bold">.</span>count(<span style="color:#a5d6ff">1</span>))
-</span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">함수</th>
-					<th style="text-align: left">메서드</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">호출</td>
-					<td style="text-align: left"><code>함수명(자료)</code></td>
-					<td style="text-align: left"><code>자료.메서드명()</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">예시</td>
-					<td style="text-align: left"><code>len(my_list)</code></td>
-					<td style="text-align: left"><code>my_list.append(4)</code></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="문자열-메서드-모음">문자열 메서드 모음</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>text <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;  Hello, Python World!  &#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(text<span style="color:#ff7b72;font-weight:bold">.</span>upper())                      <span style="color:#8b949e;font-style:italic"># 대문자</span>
-</span></span><span style="display:flex;"><span>print(text<span style="color:#ff7b72;font-weight:bold">.</span>lower())                      <span style="color:#8b949e;font-style:italic"># 소문자</span>
-</span></span><span style="display:flex;"><span>print(text<span style="color:#ff7b72;font-weight:bold">.</span>strip())                      <span style="color:#8b949e;font-style:italic"># 앞뒤 공백 제거</span>
-</span></span><span style="display:flex;"><span>print(text<span style="color:#ff7b72;font-weight:bold">.</span>replace(<span style="color:#a5d6ff">&#34;Python&#34;</span>, <span style="color:#a5d6ff">&#34;파이썬&#34;</span>))  <span style="color:#8b949e;font-style:italic"># 치환</span>
-</span></span><span style="display:flex;"><span>print(text<span style="color:#ff7b72;font-weight:bold">.</span>strip()<span style="color:#ff7b72;font-weight:bold">.</span>split(<span style="color:#a5d6ff">&#34;, &#34;</span>))          <span style="color:#8b949e;font-style:italic"># 공백 제거 후 &#34;, &#34; 기준 분리</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 메서드 여러 개를 .으로 연결 (왼쪽 → 오른쪽 순서로 처리)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">clean_and_split</span>(text):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> text<span style="color:#ff7b72;font-weight:bold">.</span>strip()<span style="color:#ff7b72;font-weight:bold">.</span>lower()<span style="color:#ff7b72;font-weight:bold">.</span>split(<span style="color:#a5d6ff">&#34;, &#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>raw <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;  Apple, Banana, Cherry, Mango  &#34;</span>
-</span></span><span style="display:flex;"><span>print(clean_and_split(raw))
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># [&#39;apple&#39;, &#39;banana&#39;, &#39;cherry&#39;, &#39;mango&#39;]</span>
-</span></span></code></pre></div><hr>
-<h3 id="6-종합-실습-함수">6. 종합 실습 (함수)</h3>
-<h4 id="학생-성적-처리">학생 성적 처리</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">get_grade</span>(score):
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;점수를 받아 학점(A/B/C/D/F)을 반환&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">90</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;A&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">80</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;B&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">70</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;C&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">60</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;D&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;F&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">analyze_scores</span>(score_list):
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;점수 리스트를 분석해 딕셔너리로 반환&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;최고&#34;</span>: max(score_list),
-</span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;최저&#34;</span>: min(score_list),
-</span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;평균&#34;</span>: round(sum(score_list) <span style="color:#ff7b72;font-weight:bold">/</span> len(score_list), <span style="color:#a5d6ff">1</span>),
-</span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;합격(60+)&#34;</span>: sum(<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> score_list <span style="color:#ff7b72">if</span> s <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">60</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>test_scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">82</span>, <span style="color:#a5d6ff">71</span>, <span style="color:#a5d6ff">58</span>, <span style="color:#a5d6ff">90</span>, <span style="color:#a5d6ff">65</span>, <span style="color:#a5d6ff">88</span>, <span style="color:#a5d6ff">44</span>, <span style="color:#a5d6ff">77</span>, <span style="color:#a5d6ff">93</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> test_scores:
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;점수: </span><span style="color:#a5d6ff">{</span>s<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">3d</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> → 학점: </span><span style="color:#a5d6ff">{</span>get_grade(s)<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print()
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;분석 결과:&#34;</span>, analyze_scores(test_scores))
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># {&#39;최고&#39;: 95, &#39;최저&#39;: 44, &#39;평균&#39;: 76.3, &#39;합격(60+)&#39;: 8}</span>
-</span></span></code></pre></div><blockquote>
-<p><code>f&quot;{s:3d}&quot;</code> → 정수를 <strong>세 칸 너비</strong>로 맞춰 출력(자리 정렬). 표처럼 줄을 맞출 때 유용합니다.</p>
-</blockquote>
-<h4 id="간단한-계산기">간단한 계산기</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">calculate</span>(num1, operator, num2):
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;num1, 연산자, num2를 받아 계산. 잘못된 연산자/0 나누기 → None&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> operator <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;+&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> num1 <span style="color:#ff7b72;font-weight:bold">+</span> num2
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> operator <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;-&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> num1 <span style="color:#ff7b72;font-weight:bold">-</span> num2
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> operator <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;*&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> num1 <span style="color:#ff7b72;font-weight:bold">*</span> num2
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> operator <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;/&#34;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> num2 <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:           <span style="color:#8b949e;font-style:italic"># 0으로 나누기 방어</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">None</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> num1 <span style="color:#ff7b72;font-weight:bold">/</span> num2
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">None</span>             <span style="color:#8b949e;font-style:italic"># 지원하지 않는 연산자</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">&#34;+&#34;</span>, <span style="color:#a5d6ff">5</span>))   <span style="color:#8b949e;font-style:italic"># 15</span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>, <span style="color:#a5d6ff">3</span>))   <span style="color:#8b949e;font-style:italic"># 7</span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">4</span>,  <span style="color:#a5d6ff">&#34;*&#34;</span>, <span style="color:#a5d6ff">6</span>))   <span style="color:#8b949e;font-style:italic"># 24</span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">&#34;/&#34;</span>, <span style="color:#a5d6ff">2</span>))   <span style="color:#8b949e;font-style:italic"># 5.0</span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">&#34;/&#34;</span>, <span style="color:#a5d6ff">0</span>))   <span style="color:#8b949e;font-style:italic"># None</span>
-</span></span><span style="display:flex;"><span>print(calculate(<span style="color:#a5d6ff">5</span>,  <span style="color:#a5d6ff">&#34;%&#34;</span>, <span style="color:#a5d6ff">2</span>))   <span style="color:#8b949e;font-style:italic"># None</span>
-</span></span></code></pre></div><p>⚠<strong>인자 순서 주의</strong>: 강의 코드는 <code>calculate(숫자, 연산자, 숫자)</code> · <strong>연산자가 가운데</strong>입니다.</p>
-<hr>
-<h3 id="보충-타입-힌트--독스트링">보충 (타입 힌트 &amp; 독스트링)</h3>
-<p>수업 마지막에 다룬, 함수를 <strong>전문가답게</strong> 쓰는 두 관행입니다.</p>
-<h4 id="타입-힌트-type-hint">타입 힌트 (Type Hint)</h4>
-<p>매개변수·반환값의 <strong>자료형을 명시</strong>합니다. 강제는 아니지만(어겨도 에러는 안 남) 읽는 사람과 에디터가 실수를 빨리 잡게 도와줍니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 타입 힌트 없음 → 자료형을 알 수 없음</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(a, b):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 타입 힌트 있음 → int 두 개를 받아 int를 반환한다고 명확</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(a: int, b: int) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> int:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> a <span style="color:#ff7b72;font-weight:bold">+</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 다양한 예시</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">greet</span>(name: str) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> str:        <span style="color:#8b949e;font-style:italic"># str → str</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;안녕하세요, &#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> name
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">is_even</span>(n: int) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> bool:        <span style="color:#8b949e;font-style:italic"># int → bool</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> n <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">log_message</span>(msg: str) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> <span style="color:#79c0ff">None</span>:  <span style="color:#8b949e;font-style:italic"># 반환값 없으면 None</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;[LOG]&#34;</span>, msg)
-</span></span></code></pre></div><h4 id="독스트링-docstring">독스트링 (Docstring)</h4>
-<p>함수 첫 줄에 <code>&quot;&quot;&quot;설명&quot;&quot;&quot;</code>을 적으면 그 함수의 설명서가 됩니다. <code>help(함수명)</code>으로 볼 수 있고, 라이브러리 공식 문서도 대부분 여기서 자동 생성됩니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">get_grade</span>(score: int) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> str:
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;점수를 받아 학점 문자열을 반환합니다.
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">    Args:
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">        score (int): 0~100 사이의 시험 점수
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">    Returns:
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">        str: 학점 문자열 (&#34;A&#34;~&#34;F&#34;)
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">    Raises:
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">        ValueError: score가 0~100 범위를 벗어난 경우
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">    Example:
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">        &gt;&gt;&gt; get_grade(95)
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">        &#39;A&#39;
-</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">    &#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> (<span style="color:#a5d6ff">0</span> <span style="color:#ff7b72;font-weight:bold">&lt;=</span> score <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">100</span>):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">ValueError</span>(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;score는 0~100이어야 합니다. 입력값: </span><span style="color:#a5d6ff">{</span>score<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">90</span>:   <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;A&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">80</span>: <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;B&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">70</span>: <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;C&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">60</span>: <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;D&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:             <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;F&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(get_grade(<span style="color:#a5d6ff">85</span>))   <span style="color:#8b949e;font-style:italic"># B</span>
-</span></span><span style="display:flex;"><span>help(get_grade)        <span style="color:#8b949e;font-style:italic"># 위 docstring 내용이 그대로 출력됨</span>
-</span></span></code></pre></div><blockquote>
-<p>출처: <a href="https://docs.python.org/ko/3/library/typing.html">Python 공식 문서 · 타입 힌트(typing)</a></p>
-</blockquote>
-<hr>
-<h3 id="핵심-정리">핵심 정리</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">자료형</th>
-					<th style="text-align: left">표현</th>
-					<th style="text-align: center">변경</th>
-					<th style="text-align: left">특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">List</td>
-					<td style="text-align: left"><code>[1, 2, 3]</code></td>
-					<td style="text-align: center">가능</td>
-					<td style="text-align: left">순서 O, 중복 O</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">Tuple</td>
-					<td style="text-align: left"><code>(1, 2, 3)</code></td>
-					<td style="text-align: center"><strong>불가</strong></td>
-					<td style="text-align: left">순서 O, 불변</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">Dictionary</td>
-					<td style="text-align: left"><code>{k: v}</code></td>
-					<td style="text-align: center">가능</td>
-					<td style="text-align: left">키-값 쌍</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>list<span style="color:#ff7b72;font-weight:bold">.</span>pop(i)     <span style="color:#8b949e;font-style:italic"># 인덱스 i 원소 제거 &amp; 반환</span>
-</span></span><span style="display:flex;"><span>seq<span style="color:#ff7b72;font-weight:bold">.</span>count(d)    <span style="color:#8b949e;font-style:italic"># d의 개수</span>
-</span></span><span style="display:flex;"><span>str<span style="color:#ff7b72;font-weight:bold">.</span>split(c)    <span style="color:#8b949e;font-style:italic"># c 기준 분리 → 리스트</span>
-</span></span><span style="display:flex;"><span>str<span style="color:#ff7b72;font-weight:bold">.</span>join(list)  <span style="color:#8b949e;font-style:italic"># str을 구분자로 리스트 합치기 → 문자열</span>
-</span></span><span style="display:flex;"><span>dict<span style="color:#ff7b72;font-weight:bold">.</span>items()    <span style="color:#8b949e;font-style:italic"># (키, 값) 쌍 목록</span>
-</span></span></code></pre></div><ul>
-<li><strong>for</strong> → 횟수·범위가 정해진 경우 / <strong>while</strong> → 조건이 있는 경우</li>
-<li><strong>함수</strong>는 <code>함수명(자료)</code>, <strong>메서드</strong>는 <code>자료.메서드명()</code></li>
-<li><code>return</code> 없으면 결과는 <code>None</code></li>
-</ul>
-<hr>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">6/1 파이썬 기초2 강의 정리</a> · 오늘 강의 이론·개념 정리</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">6/1 Git·GitHub 첫 실습</a> · 같은 날 진행한 git/github 실습</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">5/29 파이썬 실습 코드 노트</a> · 자료형·조건문·리스트 실습</li>
-</ul>
+<p><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a> · <a href="/lab/helper/">AI가 만든 합계 함수에서 빠진 한 줄</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">← 이전 글<strong>반복문과 함수로 중복 줄이기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">다음 글 →<strong>모듈과 패키지로 파일 나누기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">← 이전 글<strong>반복문과 함수로 중복 줄이기</strong></a><a href="/lab/scope/">다음 글 →<strong>할인한 가격은 함수가 끝나면 어디로 갈까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#part-1-반복문">Part 1. 반복문</a>
-      <ul>
-        <li><a href="#1-왜-반복문이-필요할까">1. 왜 반복문이 필요할까?</a></li>
-        <li><a href="#2-for-문--목록을-하나씩-꺼내기">2. <code>for</code> 문 · 목록을 하나씩 꺼내기</a></li>
-        <li><a href="#3-for--range--정해진-횟수만큼">3. <code>for</code> + <code>range()</code> · 정해진 횟수만큼</a></li>
-        <li><a href="#4-while-문--조건이-참인-동안-반복">4. <code>while</code> 문 · 조건이 참인 동안 반복</a></li>
-        <li><a href="#5-break--반복-도중-탈출">5. <code>break</code> · 반복 도중 탈출</a></li>
-        <li><a href="#6-종합-실습-반복문">6. 종합 실습 (반복문)</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-2-기초-자료형-ii">Part 2. 기초 자료형 II</a>
-      <ul>
-        <li><a href="#1-문자열리스트-메서드-4총사">1. 문자열·리스트 메서드 4총사</a></li>
-        <li><a href="#2-튜플-tuple--바뀌지-않는-묶음">2. 튜플 (Tuple) · 바뀌지 않는 묶음</a></li>
-        <li><a href="#3-딕셔너리-dictionary--이름표가-붙은-데이터">3. 딕셔너리 (Dictionary) · 이름표가 붙은 데이터</a></li>
-        <li><a href="#4-for-문--딕셔너리">4. <code>for</code> 문 + 딕셔너리</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-3-함수와-메서드">Part 3. 함수와 메서드</a>
-      <ul>
-        <li><a href="#1-입력--처리--출력">1. 입력 → 처리 → 출력</a></li>
-        <li><a href="#2-내장-함수-파이썬이-미리-만들어-둔-것">2. 내장 함수 (파이썬이 미리 만들어 둔 것)</a></li>
-        <li><a href="#3-직접-함수-만들기--def">3. 직접 함수 만들기 · <code>def</code></a></li>
-        <li><a href="#4-전역-변수-vs-지역-변수">4. 전역 변수 vs 지역 변수</a></li>
-        <li><a href="#5-함수-vs-메서드">5. 함수 vs 메서드</a></li>
-        <li><a href="#6-종합-실습-함수">6. 종합 실습 (함수)</a></li>
-        <li><a href="#보충-타입-힌트--독스트링">보충 (타입 힌트 &amp; 독스트링)</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
+    <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
+    <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나이팅게일 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/tags/%EB%82%98%EC%9D%B4%ED%8C%85%EA%B2%8C%EC%9D%BC/">
-<meta name="description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요.">
-<meta property="og:title" content="나이팅게일 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
-<meta property="og:type" content="website"><meta property="og:url" content="https://yw8837.github.io/tags/%EB%82%98%EC%9D%B4%ED%8C%85%EA%B2%8C%EC%9D%BC/">
-<meta property="og:description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/home.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/home.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/home.jpg"><meta name="twitter:title" content="나이팅게일 · 이어드림 노트"><meta name="twitter:description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas로 표 고치고 그래프 그리기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">
+<meta name="description" content="원본 행 수, 빠진 값, 중복 키부터 확인합니다. 그래프는 그다음입니다.">
+<meta property="og:title" content="pandas로 표 고치고 그래프 그리기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">
+<meta property="og:description" content="원본 행 수, 빠진 값, 중복 키부터 확인합니다. 그래프는 그다음입니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note19.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note19.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="pandas로 표 고치고 그래프 그리기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note19.jpg"><meta name="twitter:image:alt" content="pandas로 표 고치고 그래프 그리기 · 이어드림 노트"><meta name="twitter:title" content="pandas로 표 고치고 그래프 그리기 · 이어드림 노트"><meta name="twitter:description" content="원본 행 수, 빠진 값, 중복 키부터 확인합니다. 그래프는 그다음입니다.">
+<meta property="article:published_time" content="2026-06-18T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
-<meta http-equiv="refresh" content="0;url=/tags/%EB%82%98%EC%9D%B4%ED%8C%85%EA%B2%8C%EC%9D%BC/"></head><body><a href="/tags/%EB%82%98%EC%9D%B4%ED%8C%85%EA%B2%8C%EC%9D%BC/">이어서 읽기</a></body></html>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+
+<meta http-equiv="refresh" content="0;url=/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/"><meta name="robots" content="noindex,follow"></head><body><main class="wrap" id="main"><p>글 주소가 바뀌었습니다. <a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">이어서 읽기</a></p></main></body></html>

@@ -1,24 +1,2 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>그룹함수 on 이어드림 노트</title>
-		<link>https://yw8837.github.io/tags/%EA%B7%B8%EB%A3%B9%ED%95%A8%EC%88%98/</link>
-		<description>Recent content in 그룹함수 on 이어드림 노트</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-		
-			<lastBuildDate>Fri, 12 Jun 2026 09:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://yw8837.github.io/tags/%EA%B7%B8%EB%A3%B9%ED%95%A8%EC%88%98/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>그룹 함수와 윈도우 함수</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/</link>
-				<pubDate>Fri, 12 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/</guid>
-				<description>주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.</description>
-			</item>
-	</channel>
-</rss>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0"><channel><title>그룹함수 · 이어드림 노트</title><link>https://yw8837.github.io/tags/%EA%B7%B8%EB%A3%B9%ED%95%A8%EC%88%98/</link><description>이전 분류에서 읽던 글을 모았습니다.</description><language>ko</language><ns0:link rel="self" type="application/rss+xml" href="https://yw8837.github.io/tags/%EA%B7%B8%EB%A3%B9%ED%95%A8%EC%88%98/index.xml" /><item><title>다섯 주문을 세 묶음으로 나누는 SQL</title><link>https://yw8837.github.io/lab/buckets/</link><guid>https://yw8837.github.io/lab/buckets/</guid><description>금액 순서로 행을 묶고 주문별 매출 비중을 구합니다. 묶음의 크기를 맞추면서 같은 금액까지 한 그룹에 둘 수 있을까요?</description></item><item><title>점수가 같은 두 사람 다음은 몇 등일까?</title><link>https://yw8837.github.io/lab/windows/</link><guid>https://yw8837.github.io/lab/windows/</guid><description>두 명이 90점이고 다음 사람이 80점입니다. 세 번째 사람과 두 번째 점수는 같은 말일까요?</description></item><item><title>그룹 함수와 윈도우 함수</title><link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/</link><guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/</guid><description>주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.</description></item></channel></rss>

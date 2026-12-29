@@ -6,51 +6,87 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">
 <meta property="og:description" content="회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note14.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note14.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="JOIN으로 두 표 연결하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note14.jpg"><meta name="twitter:title" content="JOIN으로 두 표 연결하기 · 이어드림 노트"><meta name="twitter:description" content="회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note14.jpg"><meta name="twitter:image:alt" content="JOIN으로 두 표 연결하기 · 이어드림 노트"><meta name="twitter:title" content="JOIN으로 두 표 연결하기 · 이어드림 노트"><meta name="twitter:description" content="회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.">
+<meta property="article:published_time" content="2026-06-11T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note14">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-11"><span class="sr-only">기록일 </span>2026. 6. 11.</time></div>
 <h1>JOIN으로 두 표 연결하기</h1><p class="entry">회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.</p>
-<div class="tools"><span>약 11분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--join이란--두-테이블을-가로로-잇기">01 · JOIN이란 · 두 테이블을 가로로 잇기</a></li>
-        <li><a href="#02--inner-join--양쪽에-다-있는-행만-교집합">02 · INNER JOIN · 양쪽에 다 있는 행만 (교집합)</a></li>
-        <li><a href="#03--cross-join--모든-조합-카티션-곱">03 · CROSS JOIN · 모든 조합 (카티션 곱)</a></li>
-        <li><a href="#04--outer-join--짝-없는-행도-살려두기-leftrightfull">04 · OUTER JOIN · 짝 없는 행도 살려두기 (LEFT/RIGHT/FULL)</a></li>
-        <li><a href="#05--self-join--같은-테이블을-자기-자신과-잇기">05 · SELF JOIN · 같은 테이블을 자기 자신과 잇기</a></li>
-        <li><a href="#06--서브쿼리란--쿼리-안에-또-쿼리">06 · 서브쿼리란 · 쿼리 안에 또 쿼리</a></li>
-        <li><a href="#07--스칼라-서브쿼리--값-하나를-컬럼처럼">07 · 스칼라 서브쿼리 · 값 하나를 컬럼처럼</a></li>
-        <li><a href="#08--view뷰--복잡한-쿼리에-이름-붙여-저장하기">08 · VIEW(뷰) · 복잡한 쿼리에 이름 붙여 저장하기</a></li>
-        <li><a href="#09--python--sqlite-연동--db를-프로그래밍-언어에서-다루기">09 · Python + SQLite 연동 · DB를 프로그래밍 언어에서 다루기</a></li>
-        <li><a href="#10--강사님이-강조한-포인트-정리">10 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#회원-3명과-주문-3건을-붙여-보기">회원 3명과 주문 3건을 붙여 보기</a></li>
+    <li><a href="#소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</a></li>
+    <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
+    <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>회원 한 명에게 주문 세 건이 있으면 조인 결과는 몇 행일까요?</summary>그 회원과 매칭된 주문이 세 행입니다. 회원 수를 셀 때는 회원 키의 중복을 확인하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="회원-3명과-주문-3건을-붙여-보기">회원 3명과 주문 3건을 붙여 보기</h2>
+<p>회원 명단은 연우, 소담, 정민 순입니다. 주문표에는 회원 이름이 없고 번호만 있습니다. 손으로 풀 때는 주문표 한 줄을 읽고 회원 명단에서 같은 번호를 찾은 뒤 이름을 옆에 씁니다. SQL에서는 두 표 사이의 이 규칙을 <code>ON</code> 뒤에 적습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>members(id,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;연우&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;소담&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;정민&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>member_id,<span style="color:#6e7681"> </span>amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">900</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">13</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">500</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>m.name,<span style="color:#6e7681"> </span>o.id<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>order_id,<span style="color:#6e7681"> </span>o.amount<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>members<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>m<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>m.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.member_id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>m.id,<span style="color:#6e7681"> </span>o.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>연우 두 줄, 정민 한 줄이 나옵니다. <code>m.id</code>는 회원 번호, <code>o.id</code>는 주문 번호입니다. 같은 <code>id</code>라는 글자라고 두 열을 바로 맞추면 번호의 뜻이 달라집니다. 원래 표 이름을 줄여 쓰더라도 점 앞의 이름이 무엇을 가리키는지 표시해 두세요.</p>
+<details><summary>회원 한 명에게 주문 세 건이 있으면 조인 결과는 몇 행일까요?</summary>그 회원과 매칭된 주문이 세 행입니다. 회원 수를 셀 때는 회원 키의 중복을 확인하세요.</details>
+
+<h2 id="소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</h2>
+<p><code>INNER JOIN</code>은 짝이 맞는 경우만 남깁니다. <code>LEFT JOIN</code>으로 바꿔 실행하면 왼쪽 명단의 소담도 한 줄 나오고, 주문 번호와 금액은 <code>NULL</code>입니다. 근거 없이 금액 0을 입력하지는 않습니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>필요한 결과</th>
+					<th>먼저 생각할 방법</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>주문한 회원과 각 주문 금액</td>
+					<td>양쪽이 맞는 행만 연결</td>
+			</tr>
+			<tr>
+					<td>주문하지 않은 사람도 보이는 명단</td>
+					<td>회원 표를 왼쪽에 놓고 LEFT JOIN</td>
+			</tr>
+			<tr>
+					<td>빵 세 종류와 봉지 두 크기의 모든 조합</td>
+					<td>CROSS JOIN으로 3 × 2가지 조합</td>
+			</tr>
+			<tr>
+					<td>한번이라도 주문했는지 여부</td>
+					<td>EXISTS로 주문 유무 확인</td>
+			</tr>
+	</tbody>
+</table>
+<p>양쪽 연결 열의 이름까지 같다면 <code>USING(member_id)</code>처럼 짧게 쓸 수 있습니다. 이번 표의 회원 번호 열은 한쪽이 <code>id</code>이므로 그대로 적용할 수 없습니다. 같은 이름의 열 전부를 조건으로 삼는 <code>NATURAL JOIN</code>은 열이 늘었을 때 조건도 달라질 수 있습니다.</p>
+<h2 id="주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</h2>
+<p>각 주문에 상품 두 가지를 연결하면 같은 주문 금액이 두 줄에 나타날 수 있습니다. 합계가 커졌다고 매출이 늘어난 것은 아닙니다. 연결 전후에 주문 번호별 줄 수를 세고, 합계가 어느 단위로 기록됐는지 확인합니다. <a href="/lab/joins/">금액이 두 번 잡히는 장면</a>에서 직접 확인할 수 있습니다.</p>
+<h2 id="같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</h2>
+<p>사람 이름이 적힌 표에서 내 행과 나를 돕는 멘토의 행을 찾아야 한다면 표가 한 장이어도 됩니다. <a href="/lab/mentor/">참가자와 멘토를 한 줄에 놓기</a>에서 두 별칭을 바꿔 봅니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>회원 한 명과 주문 두 건을 연결합니다. 결과가 두 줄이면 회원도 두 명일까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -61,467 +97,27 @@
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">1 | 31
 1 | 32</code></pre><p>두 행은 한 회원의 서로 다른 주문을 뜻합니다. 조인한 표의 한 행은 주문 한 건입니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　회원 수를 세려면 SELECT 뒤를 COUNT(DISTINCT u.id)로 바꾸고 정렬은 빼 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　회원 수를 세려면 SELECT 뒤를 COUNT(DISTINCT u.id)로 바꾸고 정렬은 빼 보세요.</p>
+  <p><a href="/yd/review.html#note14">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>어제(6/10)까지는 <strong>집합 연산자</strong>로 두 결과를 <em>세로로</em> 합치고, <strong>계층형 질의</strong>로 같은 테이블의 상하 관계를 펼쳐 봤다. 오늘은 다시 <strong>여러 테이블을 다루는 핵심 무기 두 가지</strong>를 깊게 판다 · 두 테이블을 <em>가로로</em> 잇는 <strong>JOIN</strong>(종류가 꽤 많다)과, 쿼리 안에 또 쿼리를 품는 <strong>서브쿼리</strong>(언제·어떻게 쓰느냐로 갈린다). 마지막엔 자주 쓰는 쿼리를 이름 붙여 저장하는 <strong>VIEW(뷰)</strong> 와, DB를 <strong>Python에서 직접 다루는 sqlite3 연동</strong>까지 이어진다. 한 가지 함정은 여전히 · <strong>이론 슬라이드는 표준/Oracle 기준인데 실습은 SQLite</strong> 라 문법 지원이 다르다는 점이다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘의 흐름은 이렇다.</p>
-<ol>
-<li><strong>JOIN 심화</strong> · 두 테이블을 가로로 잇기. 연산자 기준(EQUI/Non-EQUI)과 형태 기준(INNER/OUTER/SELF 등)으로 분류</li>
-<li><strong>서브쿼리 심화</strong> · 쿼리 안의 쿼리. 동작 방식(연관/비연관)과 반환 형태(단일행/다중행/스칼라)로 분류</li>
-<li><strong>VIEW(뷰)</strong> · 자주 쓰는 복잡한 쿼리를 이름 붙여 저장하는 가상 테이블</li>
-<li><strong>Python + SQLite 연동</strong> · DB를 저장소로 두고 Python에서 접속→쿼리→시각화</li>
-</ol>
-<blockquote>
-<p><strong>자료가 4종이라 헷갈리기 쉽다 · DB부터 정리하자.</strong></p>
-<ul>
-<li><strong>슬라이드</strong>(개념 설명): 가상 테이블(<code>EMPLOYEE</code>/<code>DEPARTMENT</code>, <code>USER</code>/<code>CLASS</code>) · 실행용 아님, 도식 예시</li>
-<li><strong>Day04 SQL 실습</strong>(JOIN·서브쿼리 30+30문제): <code>chinook.db</code> · 음악 스토어 샘플 DB</li>
-<li><strong>퀴즈 5문제 &amp; Jupyter 파트1–2</strong>: <code>classicmodels.db</code> · 자동차 모형 판매 샘플 DB</li>
-<li><strong>Jupyter 파트3–4</strong>: 직접 만든 <code>day04_shop.db</code> · 작은 쇼핑몰 DB</li>
-</ul>
-<p>그리고 <strong>슬라이드 = 표준/Oracle 문법, 실습 = SQLite 문법</strong>이라 일부 구문이 다르다. 차이는 본문에서 그때그때 짚는다.</p>
-</blockquote>
-<hr>
-<h3 id="01--join이란--두-테이블을-가로로-잇기">01 · JOIN이란 · 두 테이블을 가로로 잇기</h3>
-<p><strong>JOIN</strong>은 두 개 이상의 테이블을 연결·결합해 하나의 결과로 출력하는 것이다. 어제 배운 집합 연산자가 행을 <em>세로로</em> 쌓았다면, JOIN은 컬럼을 <em>가로로</em> 늘려 붙인다고 생각하면 직관적이다.</p>
-<p>먼저 <strong>연산자 기준</strong>으로 두 갈래다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>분류</th>
-					<th>사용 연산자</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>EQUI JOIN</strong> (등가)</td>
-					<td><code>=</code></td>
-					<td>두 테이블에서 <strong>정확히 일치</strong>하는 행을 결합. 대부분 기본키-외래키 관계 기반</td>
-			</tr>
-			<tr>
-					<td><strong>Non-EQUI JOIN</strong> (비등가)</td>
-					<td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>BETWEEN</code></td>
-					<td>정확히 일치하지 않는 범위 조건으로 결합</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: 강사님은 실무에서 <strong>등가 조인(EQUI)이 대부분</strong>이고 비등가 조인은 쓰는 일이 드물다고 했다. 일단 &ldquo;JOIN = <code>=</code>로 두 테이블 잇기&quot;부터 몸에 익히면 된다.</p>
-</blockquote>
-<hr>
-<h3 id="02--inner-join--양쪽에-다-있는-행만-교집합">02 · INNER JOIN · 양쪽에 다 있는 행만 (교집합)</h3>
-<p><strong>INNER JOIN</strong>(내부 조인)은 조인 조건을 만족하는, 즉 <strong>양쪽 테이블에 짝이 있는 행만</strong> 반환한다(교집합). <code>INNER</code>는 기본값이라 생략하고 <code>JOIN</code>만 써도 똑같다.</p>
-<p>조인 조건을 거는 방법이 세 가지인데, 차이를 표로 정리하면 이렇다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>방식</th>
-					<th>쓰는 법</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>ON</strong></td>
-					<td><code>ON a.컬럼 = b.컬럼</code></td>
-					<td>가장 일반적. <strong>컬럼명이 서로 달라도</strong> 가능</td>
-			</tr>
-			<tr>
-					<td><strong>USING</strong></td>
-					<td><code>USING(공통컬럼)</code></td>
-					<td>두 테이블의 <strong>같은 이름 컬럼</strong>에만. 컬럼·테이블 <strong>별칭 금지</strong> (SQL Server 미지원)</td>
-			</tr>
-			<tr>
-					<td><strong>NATURAL</strong></td>
-					<td><code>NATURAL JOIN</code></td>
-					<td>같은 이름 컬럼 <strong>전체</strong> 자동 조인. 추가 조건·<strong>별칭 금지</strong></td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- INNER JOIN 기본형 (ON)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span>[<span style="color:#ff7b72">INNER</span>]<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">1</span>.<span style="color:#f85149">컬럼명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">2</span>.<span style="color:#f85149">컬럼명</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 같은 이름 컬럼만 골라 조인
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">2</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USING</span>(<span style="color:#f85149">기준컬럼</span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 같은 이름 컬럼 전체 자동 조인
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NATURAL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블</span><span style="color:#a5d6ff">2</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 강사님은 <strong>ON</strong>만 확실히 익히면 충분하다고 했다. USING·NATURAL은 제약(별칭 금지 등)이 많고 환경에 따라 동작이 달라 실무에서 잘 안 쓴다. &ldquo;있다는 것만 알고 ON으로 다 처리한다&quot;고 생각해도 된다.</p>
-<p>(참고: 슬라이드 INNER JOIN 예시에 <code>ON a.CALSS = b.ID</code>가 있는데, <code>CLASS</code>의 오타로 보인다. 개념 이해엔 지장 없다.)</p>
-</blockquote>
-<hr>
-<h3 id="03--cross-join--모든-조합-카티션-곱">03 · CROSS JOIN · 모든 조합 (카티션 곱)</h3>
-<p><strong>CROSS JOIN</strong>은 조인 조건이 <strong>아예 없을 때</strong> 생기는 <strong>모든 행의 조합</strong>이다. 결과 행 수 = <code>테이블A 행 수 × 테이블B 행 수</code>. 그래서 카티션 곱(Cartesian product)이라 부른다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>PERSON<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CROSS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>PUBLIC_TRANSPORT;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 사람 × 교통수단 = 모든 조합
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 결과 행이 <strong>곱셈으로 폭증</strong>한다(100행 × 100행 = 1만 행). 실무에서 의도적으로 쓸 일은 거의 없고, 오히려 ON 조건을 깜빡해서 실수로 CROSS JOIN이 되는 경우를 조심해야 한다.</p>
-</blockquote>
-<hr>
-<h3 id="04--outer-join--짝-없는-행도-살려두기-leftrightfull">04 · OUTER JOIN · 짝 없는 행도 살려두기 (LEFT/RIGHT/FULL)</h3>
-<p><strong>OUTER JOIN</strong>(외부 조인)은 INNER와 달리, <strong>한쪽에만 있고 짝이 없는 행도 결과에 포함</strong>한다. 빈 자리는 <code>NULL</code>로 채운다. &ldquo;짝 있는 것만&quot;이 INNER, &ldquo;짝 없어도 살려둔다&quot;가 OUTER다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>보존하는 쪽</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>LEFT [OUTER] JOIN</strong></td>
-					<td>왼쪽 테이블 전부</td>
-					<td>왼쪽은 다 남기고, 오른쪽 짝 없으면 NULL</td>
-			</tr>
-			<tr>
-					<td><strong>RIGHT [OUTER] JOIN</strong></td>
-					<td>오른쪽 테이블 전부</td>
-					<td>오른쪽은 다 남기고, 왼쪽 짝 없으면 NULL</td>
-			</tr>
-			<tr>
-					<td><strong>FULL OUTER JOIN</strong></td>
-					<td>양쪽 전부</td>
-					<td>어느 쪽이든 짝 없어도 다 남기고 NULL</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- LEFT: USER는 전부 남기고, 매칭 안 되는 CLASS는 NULL
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span>[<span style="color:#ff7b72">OUTER</span>]<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span>.CLASS_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span>.CLASS_ID;<span style="color:#6e7681">
-</span></span></span></code></pre></div><h4 id="여기서-dbms-차이가-갈린다">여기서 DBMS 차이가 갈린다</h4>
-<p><strong>(1) Oracle의 <code>(+)</code> 구문</strong> · Oracle은 표준 LEFT/RIGHT 대신 WHERE절에서 <strong>데이터를 보존할 테이블의 <em>반대쪽</em></strong> 에 <code>(+)</code>를 붙이는 독특한 옛 문법이 있다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- Oracle 전용: USER를 다 보존 → 반대쪽(CLASS)에 (+)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span>.CLASS_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span>.CLASS_ID<span style="color:#6e7681"> </span>(<span style="color:#ff7b72;font-weight:bold">+</span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>(2) MySQL은 FULL OUTER JOIN 미지원 → UNION으로 대체</strong> · <code>LEFT JOIN</code>과 <code>RIGHT JOIN</code> 결과를 어제 배운 <code>UNION</code>(중복 제거)으로 합치면 FULL OUTER JOIN과 같은 효과가 난다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OUTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span>.CLASS_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span>.CLASS_ID<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RIGHT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OUTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">USER</span>.CLASS_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CLASS</span>.CLASS_ID;<span style="color:#6e7681">
-</span></span></span></code></pre></div><h4 id="on-vs-where--outer-join의-핵심-함정">ON vs WHERE · OUTER JOIN의 핵심 함정</h4>
-<p>OUTER JOIN에서 조건을 <code>ON</code>에 거느냐 <code>WHERE</code>에 거느냐는 결과가 완전히 다르다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>위치</th>
-					<th>역할</th>
-					<th>OUTER JOIN에서</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>ON</strong></td>
-					<td>조인 조건</td>
-					<td>짝 없는 행도 NULL로 <strong>보존</strong></td>
-			</tr>
-			<tr>
-					<td><strong>WHERE</strong></td>
-					<td>조인 후 필터</td>
-					<td>NULL 행까지 <strong>걸러냄</strong></td>
-			</tr>
-	</tbody>
-</table>
-<p>그래서 <strong>&ldquo;짝이 없는 행&quot;을 찾는 단골 패턴</strong>이 바로 이것이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 앨범이 하나도 없는 아티스트 찾기 (chinook)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ar.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>ArtistName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span>ar<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span>al<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>ar.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>al.ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>al.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 오른쪽 짝이 없는(NULL인) 행만 = 앨범 없는 아티스트
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 강사님 권장 학습 우선순위는 <strong>INNER · LEFT · RIGHT + SELF</strong>다. Oracle <code>(+)</code>·NATURAL·USING·CROSS는 &ldquo;이런 게 있다&quot;는 개념만 알면 된다. <code>LEFT JOIN ... WHERE 오른쪽키 IS NULL</code>은 &ldquo;없는 것 찾기&quot;의 정석이니 꼭 외워두자.</p>
-</blockquote>
-<hr>
-<h3 id="05--self-join--같은-테이블을-자기-자신과-잇기">05 · SELF JOIN · 같은 테이블을 자기 자신과 잇기</h3>
-<p><strong>SELF JOIN</strong>은 <strong>하나의 테이블을 별칭 2개로 분리</strong>해 자기 자신과 조인하는 것이다. 테이블도 컬럼도 이름이 같으니, 구분하려면 <strong>별칭(alias)이 필수</strong>다. 오늘 라이브에서 가장 집중한 주제다.</p>
-<p>대표 쓰임은 두 가지다.</p>
-<ul>
-<li><strong>계층형(상사-부하):</strong> <code>employees</code>처럼 한 직원이 다른 직원(관리자)을 가리키는 자기참조 구조. <code>employees.ReportsTo</code> → 내 관리자의 <code>EmployeeId</code>.</li>
-<li><strong>같은 그룹 내 쌍 비교:</strong> &ldquo;같은 국가 고객끼리&rdquo;, &ldquo;같은 앨범 안 트랙끼리&rdquo; 비교.</li>
-</ul>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 계층형: 직원 ←→ 그 직원의 관리자 (chinook)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원</span>,<span style="color:#6e7681"> </span>m.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">관리자</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>m<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.ReportsTo<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>m.EmployeeId;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 같은 테이블 두 번(e, m)
-</span></span></span></code></pre></div><blockquote>
-<p>라이브 Q&amp;A · &ldquo;ReportsTo 같은 자기참조 컬럼이 없는 <code>Track</code>/<code>Customer</code>에서도 SELF JOIN이 되나요?&rdquo;
-→ 된다. 전형적 SELF JOIN은 <code>ReportsTo</code> 같은 <strong>자기참조 FK</strong>가 가장 자연스럽지만, <strong>공통 그룹키</strong>(같은 <code>AlbumId</code>, 같은 <code>Country</code>)로 같은 테이블 행끼리 묶어 비교하는 것도 SELF JOIN이다. 이때 조인 키는 자기참조 FK가 아니라 &ldquo;같은 그룹&quot;을 뜻하는 컬럼이 된다.</p>
-</blockquote>
-<blockquote>
-<p>팁: 쌍 비교에서 <code>c1.CustomerId &lt; c2.CustomerId</code> 같은 <strong>부등호 조건</strong>을 거는 이유는 (A,B)와 (B,A) 같은 <strong>중복 쌍과 자기 자신(A,A)을 제거</strong>하기 위해서다. SELF JOIN 쌍 비교의 단골 트릭이다.</p>
-</blockquote>
-<hr>
-<h3 id="06--서브쿼리란--쿼리-안에-또-쿼리">06 · 서브쿼리란 · 쿼리 안에 또 쿼리</h3>
-<p><strong>서브쿼리(Subquery)</strong> 는 SQL 문 안에 들어 있는 또 다른 <code>SELECT</code> 문이다. &ldquo;평균보다 비싼 제품&quot;처럼 <strong>먼저 어떤 값을 구하고, 그 값을 조건으로 써야 할 때</strong> 쓴다. 분류 기준이 두 개라 헷갈리는데, 따로 보면 쉽다.</p>
-<h4 id="a-동작-방식--연관--비연관">(A) 동작 방식 · 연관 / 비연관</h4>
-<table>
-	<thead>
-			<tr>
-					<th>분류</th>
-					<th style="text-align: center">메인쿼리 컬럼 참조?</th>
-					<th>실행 횟수</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>비연관(Un-correlated)</strong></td>
-					<td style="text-align: center">X</td>
-					<td>서브쿼리를 <strong>딱 한 번</strong> 실행해 값을 제공</td>
-			</tr>
-			<tr>
-					<td><strong>연관(Correlated)</strong></td>
-					<td style="text-align: center"><strong>O</strong></td>
-					<td>메인쿼리 <strong>행마다</strong> 서브쿼리를 다시 실행</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 비연관: 전체 평균 단가보다 비싼 트랙 (서브쿼리 한 번만 실행)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name,<span style="color:#6e7681"> </span>UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(UnitPrice)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 연관: 자기가 속한 &#39;앨범의 평균 재생시간&#39;보다 긴 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>t.Name,<span style="color:#6e7681"> </span>t.Milliseconds<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t.Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(t2.Milliseconds)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t2<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t2.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.AlbumId<span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- 메인쿼리 t.AlbumId를 참조 ← 이게 &#39;연관&#39;
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 연관 서브쿼리를 알아보는 법 · <strong>서브쿼리 안에 메인쿼리의 별칭(<code>t.AlbumId</code>)이 들어와 있으면</strong> 연관이다. &ldquo;각 행마다 기준이 달라진다&rdquo;(앨범마다 평균이 다름)면 연관일 가능성이 높다. 라이브에서 강조한 핵심 개념(Day04_2 문제6)이다.</p>
-</blockquote>
-<h4 id="b-반환-형태--단일행--다중행--다중컬럼">(B) 반환 형태 · 단일행 / 다중행 / 다중컬럼</h4>
-<p>서브쿼리가 <strong>몇 행, 몇 컬럼</strong>을 돌려주느냐에 따라 쓰는 연산자가 다르다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>형태</th>
-					<th>결과</th>
-					<th>사용 연산자</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>단일행</strong></td>
-					<td>1행 1값</td>
-					<td><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
-			</tr>
-			<tr>
-					<td><strong>다중행</strong></td>
-					<td>여러 행</td>
-					<td><code>IN</code>, <code>EXISTS</code>, <code>ALL</code>, <code>ANY</code></td>
-			</tr>
-			<tr>
-					<td><strong>다중컬럼</strong></td>
-					<td>여러 컬럼</td>
-					<td><code>(col1, col2) IN (...)</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>다중행 연산자 4종의 의미는 이렇다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>연산자</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>IN</code></td>
-					<td>서브쿼리 결과 중 <strong>하나라도</strong> 일치</td>
-			</tr>
-			<tr>
-					<td><code>EXISTS</code></td>
-					<td>결과가 <strong>존재하는지</strong> 여부만 확인(있냐 없냐)</td>
-			</tr>
-			<tr>
-					<td><code>ALL</code></td>
-					<td>결과의 <strong>모든 값</strong>에 대해 조건 만족 (예: <code>&gt;= ALL</code> = 최댓값 이상)</td>
-			</tr>
-			<tr>
-					<td><code>ANY</code></td>
-					<td>결과 중 <strong>하나 이상</strong> 만족 (예: <code>&gt;= ANY</code> = 최솟값 이상)</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- IN: 품질팀 또는 영업팀 소속 직원
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>NAME<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>EMPLOYEE<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>DEPARTMENT_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ID<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>DEPARTMENT<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>NAME<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;품질&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span>NAME<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;영업&#39;</span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 다중컬럼: 각 부서의 최고 급여 직원
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>NAME,<span style="color:#6e7681"> </span>SALARY<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>EMPLOYEE<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>(DEPARTMENT_ID,<span style="color:#6e7681"> </span>SALARY)<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">      </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>DEPARTMENT_ID,<span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(SALARY)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>EMPLOYEE<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>DEPARTMENT_ID);<span style="color:#6e7681">
-</span></span></span></code></pre></div><h4 id="sqlite-주의--all--any-미지원">SQLite 주의 · ALL / ANY 미지원</h4>
-<p>위 표의 <code>ALL</code>/<code>ANY</code>는 <strong>표준 SQL 문법(슬라이드)</strong> 이다. <strong>SQLite는 <code>ALL</code>/<code>ANY</code>를 지원하지 않아</strong> 실습(Day04_2)에서는 <code>MAX</code>/<code>MIN</code>으로 바꿔 쓴다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>표준(슬라이드)</th>
-					<th>SQLite 대체(실습)</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>&gt;= ALL (서브쿼리)</code></td>
-					<td><code>&gt;= (SELECT MAX(...) ...)</code></td>
-					<td>모든 값 이상 = 최댓값 이상</td>
-			</tr>
-			<tr>
-					<td><code>&gt;= ANY (서브쿼리)</code></td>
-					<td><code>&gt;= (SELECT MIN(...) ...)</code></td>
-					<td>하나 이상 = 최솟값 이상</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: 라이브에서 <strong>다중컬럼 서브쿼리</strong>(<code>(AlbumId, Milliseconds) IN (...)</code>로 앨범별 최장 트랙)를 새로 강조했다. <code>HAVING</code>절에도 서브쿼리를 쓸 수 있고(&ldquo;앨범별 트랙수 &gt; 전체 평균 트랙수&rdquo;), &ldquo;판매 안 된 트랙&quot;은 <code>NOT IN (SELECT TrackId FROM invoice_items)</code>로 푼다.</p>
-</blockquote>
-<hr>
-<h3 id="07--스칼라-서브쿼리--값-하나를-컬럼처럼">07 · 스칼라 서브쿼리 · 값 하나를 컬럼처럼</h3>
-<p><strong>스칼라 서브쿼리(Scalar Subquery)</strong> 는 <strong>1행 1컬럼(값 하나)</strong> 만 돌려주는 서브쿼리다. 값 하나니까 <code>SELECT</code> 절·<code>WHERE</code>·<code>HAVING</code> 어디서든 일반 값처럼 끼워 넣을 수 있다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- SELECT 절: 부서명 옆에 그 부서 인원수를 붙이기
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>NAME,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>EMPLOYEE<span style="color:#6e7681"> </span>E<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>E.DEPARTMENT_ID<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>D.ID)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">인원수</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>DEPARTMENT<span style="color:#6e7681"> </span>D;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>🚨 <strong>SQLite 주의 · DUAL 없음:</strong> Oracle은 &ldquo;테이블 없이 값만 계산&quot;할 때 <code>FROM DUAL</code>이라는 더미 테이블을 쓴다. <strong>SQLite엔 DUAL이 없어 <code>FROM</code> 절을 아예 생략</strong>하고 <code>SELECT</code>만 쓴다.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- Rock 장르 비율 (Oracle은 ... FROM DUAL, SQLite는 FROM 생략) — chinook 실습
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ROUND(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">CAST</span>((<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.GenreId<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">g</span>.GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;Rock&#39;</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>REAL)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CAST</span>((<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>REAL),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>RockRatio;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- FROM 절 없음
-</span></span></span></code></pre></div><hr>
-<h3 id="08--view뷰--복잡한-쿼리에-이름-붙여-저장하기">08 · VIEW(뷰) · 복잡한 쿼리에 이름 붙여 저장하기</h3>
-<p><strong>VIEW(뷰)</strong> 는 다른 테이블에서 파생된 <strong>가상 테이블</strong>이다. 실제 데이터를 따로 저장하는 게 아니라(<strong>논리적으로만 존재</strong>), 뷰를 조회하면 DBMS가 뷰 정의 쿼리를 대신 실행해 준다. 자주 쓰는 복잡한 조인 쿼리를 한 번 정의해 두고, 다음부턴 <code>SELECT * FROM 뷰이름</code>처럼 간단히 부르는 것이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>장점</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>독립성</strong></td>
-					<td>원본 테이블 구조가 바뀌어도 뷰를 쓰는 프로그램은 그대로</td>
-			</tr>
-			<tr>
-					<td><strong>편리성</strong></td>
-					<td>복잡한 쿼리를 미리 정의 → 이후 짧게 호출</td>
-			</tr>
-			<tr>
-					<td><strong>보안성</strong></td>
-					<td>민감 컬럼은 빼고 보여줄 부분만 노출, 원본 테이블 접근 제어</td>
-			</tr>
-	</tbody>
-</table>
-<p>특징도 알아두자.</p>
-<ul>
-<li>뷰 위에 또 다른 뷰를 만들 수 있다(뷰의 중첩).</li>
-<li><strong>뷰 정의는 수정 불가</strong> → 바꾸려면 삭제 후 다시 만든다.</li>
-<li>원본 테이블이 삭제되면 그 위에 만든 뷰도 함께 사라진다.</li>
-</ul>
-<h4 id="sqlite-주의--create-or-replace-view-미지원">SQLite 주의 · CREATE OR REPLACE VIEW 미지원</h4>
-<p>표준/Oracle은 <code>CREATE OR REPLACE VIEW</code>로 한 번에 덮어쓰지만, <strong>SQLite는 이 구문이 없다.</strong> 그래서 <code>DROP VIEW IF EXISTS</code>로 먼저 지우고 다시 만든다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 표준/Oracle
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">REPLACE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">VIEW</span><span style="color:#6e7681"> </span>view_name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>...<span style="color:#6e7681"> </span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- SQLite (실습) — 지우고 새로 만들기
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">VIEW</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IF</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">EXISTS</span><span style="color:#6e7681"> </span>view_name;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">VIEW</span><span style="color:#6e7681"> </span>view_name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>...<span style="color:#6e7681"> </span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 뷰는 &ldquo;복잡한 조인 쿼리를 즐겨찾기 해두는 것&quot;으로 이해하면 쉽다. 단, 데이터를 따로 저장하진 않으니 조회할 때마다 원본 쿼리가 다시 도는 점은 기억하자. (강사님: 조인 포함 뷰의 UPDATE 가능 여부 등 갱신 제약은 추후 확인 예정.)</p>
-</blockquote>
-<hr>
-<h3 id="09--python--sqlite-연동--db를-프로그래밍-언어에서-다루기">09 · Python + SQLite 연동 · DB를 프로그래밍 언어에서 다루기</h3>
-<p>마지막으로, DB를 <strong>저장소</strong>로만 두고 실제 분석·시각화는 <strong>Python에서</strong> 하는 흐름을 배웠다. DB에 접속 → 쿼리 실행 → 결과를 받아 가공·그래프. Python 표준 라이브러리 <code>sqlite3</code>만 있으면 된다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">sqlite3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">run_query</span>(db_path, sql, params<span style="color:#ff7b72;font-weight:bold">=</span>()):
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;SQLite 쿼리 실행 후 (컬럼명, 행들) 반환&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    conn <span style="color:#ff7b72;font-weight:bold">=</span> sqlite3<span style="color:#ff7b72;font-weight:bold">.</span>connect(db_path)       <span style="color:#8b949e;font-style:italic"># 1) DB 파일에 연결</span>
-</span></span><span style="display:flex;"><span>    conn<span style="color:#ff7b72;font-weight:bold">.</span>row_factory <span style="color:#ff7b72;font-weight:bold">=</span> sqlite3<span style="color:#ff7b72;font-weight:bold">.</span>Row        <span style="color:#8b949e;font-style:italic">#    컬럼명으로 접근 가능하게</span>
-</span></span><span style="display:flex;"><span>    cur <span style="color:#ff7b72;font-weight:bold">=</span> conn<span style="color:#ff7b72;font-weight:bold">.</span>cursor()
-</span></span><span style="display:flex;"><span>    cur<span style="color:#ff7b72;font-weight:bold">.</span>execute(sql, params)              <span style="color:#8b949e;font-style:italic"># 2) 쿼리 실행</span>
-</span></span><span style="display:flex;"><span>    rows <span style="color:#ff7b72;font-weight:bold">=</span> cur<span style="color:#ff7b72;font-weight:bold">.</span>fetchall()                 <span style="color:#8b949e;font-style:italic"># 3) 결과 모두 받기</span>
-</span></span><span style="display:flex;"><span>    conn<span style="color:#ff7b72;font-weight:bold">.</span>close()                          <span style="color:#8b949e;font-style:italic"># 4) 연결 닫기</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> [d[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72">for</span> d <span style="color:#ff7b72;font-weight:bold">in</span> cur<span style="color:#ff7b72;font-weight:bold">.</span>description], rows
-</span></span></code></pre></div><blockquote>
-<p>팁: 라이브에서 짚은 <strong>SQLite vs MySQL</strong> 차이 · SQLite는 <strong>파일 하나</strong>(<code>chinook.db</code>)에 연결하면 끝이지만, MySQL은 <strong>호스트·유저·비밀번호·포트</strong>로 원격 서버에 접속한다. 그래서 <code>connect()</code>에 넘기는 정보가 다르다. 그리고 작업이 끝나면 <code>conn.close()</code>로 연결을 닫아야 한다 · 안 닫으면 &ldquo;파일이 잠겼다(<code>database is locked</code>)&ldquo;는 에러를 만날 수 있다(실습 노트 참고).</p>
-</blockquote>
-<p>SQL로 뽑은 집계 결과는 그대로 <code>matplotlib</code> 막대그래프로 그릴 수 있고(국가별 고객 수, 제품라인별 매출 등), 새 DB를 만들어 <code>CREATE/INSERT/UPDATE/DELETE</code>(CRUD)와 JOIN·서브쿼리까지 Python 안에서 다 돌려봤다. 자세한 실행 결과는 코드 노트에 있다.</p>
-<hr>
-<h3 id="10--강사님이-강조한-포인트-정리">10 · 강사님이 강조한 포인트 (정리)</h3>
-<ul>
-<li><strong>JOIN = 두 테이블을 가로로 잇기.</strong> 연산자 기준(EQUI/Non-EQUI) + 형태 기준(INNER/OUTER/SELF…).</li>
-<li><strong>학습 우선순위: INNER · LEFT · RIGHT + SELF.</strong> NATURAL/USING/CROSS·Oracle <code>(+)</code>는 개념만.</li>
-<li><strong>OUTER JOIN의 ON vs WHERE:</strong> ON은 짝 없는 행 보존, WHERE는 NULL까지 제거. &ldquo;없는 것 찾기&rdquo; = <code>LEFT JOIN ... WHERE 오른쪽키 IS NULL</code>.</li>
-<li><strong>SELF JOIN은 별칭 필수.</strong> 자기참조 FK(<code>ReportsTo</code>)뿐 아니라 공통 그룹키로도 가능. 쌍 비교는 <code>&lt;</code>로 중복 제거.</li>
-<li><strong>서브쿼리 두 축:</strong> 동작 방식(연관/비연관) × 반환 형태(단일행/다중행/스칼라). 연관 = 서브쿼리가 메인쿼리 컬럼 참조 → 행마다 재실행.</li>
-<li><strong>SQLite 대체 문법 암기:</strong> <code>ALL/ANY</code> → <code>MAX/MIN</code>, <code>DUAL</code> → <code>FROM</code> 생략, <code>CREATE OR REPLACE VIEW</code> → <code>DROP</code> 후 <code>CREATE</code>.</li>
-<li><strong>VIEW = 복잡한 쿼리 즐겨찾기.</strong> 논리적 가상 테이블, 정의 변경 불가(삭제 후 재생성).</li>
-<li><strong>Python sqlite3:</strong> <code>connect → cursor.execute → fetchall → close</code>. 안 닫으면 파일 잠김 에러.</li>
-<li>다음 수업 예고: <strong>윈도우 함수</strong>(프레임/범위 개념 예습 권장).</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「JOIN 심화」 강의 자료 (슬라이드 30p)</li>
-<li>Elice, 「서브쿼리 심화」 강의 자료 (슬라이드 32p)</li>
-<li>실습 정답본: <code>Day04_1_Join_lecture.sql</code> / <code>Day04_2_subquery_lecture.sql</code> (문제 1–30, 실행 가능 정답)</li>
-<li>Python 실습: <code>Day04_python_sqlite_practice_student.ipynb</code></li>
-<li>실습 DB: <code>chinook.db</code>(JOIN·서브쿼리 30+30), <code>classicmodels.db</code>(퀴즈·Jupyter 파트1–2), 직접 만든 <code>day04_shop.db</code>(Jupyter 파트3–4)</li>
-<li>SQLite 공식 튜토리얼 · JOIN / Subquery / EXISTS / VIEW (sqlitetutorial.net)</li>
-<li>[원문 확인 필요] 강사 추천 도서 2권(개발자용 Oracle SQL/PLSQL, 분석가용 SQL 분석/PostgreSQL) · 도서명 녹취 불명확</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>표를 연결한 뒤에는 한 행이 여전히 회원 한 명을 뜻하는지 확인하세요. 한 사람이 남긴 주문마다 줄이 늘었다면 회원 수와 주문 수를 따로 세어야 합니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/11 JOIN &amp; 서브쿼리 심화 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(chinook·classicmodels·Python sqlite3, 거의 전부 강사 정답본 반영)</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">6/10 집합 연산자와 계층형 질의</a> · 어제 강의(세로로 합치기·재귀 CTE, 오늘 JOIN/서브쿼리와 짝)</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">6/9 SQL 함수와 서브쿼리</a> · 집계·GROUP BY·JOIN·서브쿼리 기초(오늘 심화의 토대)</li>
-</ul>
+<p><a href="https://sqlite.org/lang_select.html">SQLite에서 표를 붙이는 순서</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">JOIN과 뷰를 파이썬에서 쓰기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>집합과 계층형 질의 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>JOIN과 뷰를 파이썬에서 쓰기</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/recursive/">← 이전 글<strong>폴더 안의 폴더를 SQL로 끝까지 펼치기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>JOIN과 뷰를 파이썬에서 쓰기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--join이란--두-테이블을-가로로-잇기">01 · JOIN이란 · 두 테이블을 가로로 잇기</a></li>
-        <li><a href="#02--inner-join--양쪽에-다-있는-행만-교집합">02 · INNER JOIN · 양쪽에 다 있는 행만 (교집합)</a></li>
-        <li><a href="#03--cross-join--모든-조합-카티션-곱">03 · CROSS JOIN · 모든 조합 (카티션 곱)</a></li>
-        <li><a href="#04--outer-join--짝-없는-행도-살려두기-leftrightfull">04 · OUTER JOIN · 짝 없는 행도 살려두기 (LEFT/RIGHT/FULL)</a></li>
-        <li><a href="#05--self-join--같은-테이블을-자기-자신과-잇기">05 · SELF JOIN · 같은 테이블을 자기 자신과 잇기</a></li>
-        <li><a href="#06--서브쿼리란--쿼리-안에-또-쿼리">06 · 서브쿼리란 · 쿼리 안에 또 쿼리</a></li>
-        <li><a href="#07--스칼라-서브쿼리--값-하나를-컬럼처럼">07 · 스칼라 서브쿼리 · 값 하나를 컬럼처럼</a></li>
-        <li><a href="#08--view뷰--복잡한-쿼리에-이름-붙여-저장하기">08 · VIEW(뷰) · 복잡한 쿼리에 이름 붙여 저장하기</a></li>
-        <li><a href="#09--python--sqlite-연동--db를-프로그래밍-언어에서-다루기">09 · Python + SQLite 연동 · DB를 프로그래밍 언어에서 다루기</a></li>
-        <li><a href="#10--강사님이-강조한-포인트-정리">10 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#회원-3명과-주문-3건을-붙여-보기">회원 3명과 주문 3건을 붙여 보기</a></li>
+    <li><a href="#소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</a></li>
+    <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
+    <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

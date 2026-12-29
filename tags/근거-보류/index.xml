@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>근거 보류 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B7%BC%EA%B1%B0-%EB%B3%B4%EB%A5%98/</link>
+		<description>Recent content in 근거 보류 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B7%BC%EA%B1%B0-%EB%B3%B4%EB%A5%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>검색 기준을 높이면 더 정확해질까?</title>
+				<link>https://yw8837.github.io/lab/retrieve/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/retrieve/</guid>
+				<description>&lt;h2 id=&#34;068점짜리-문서를-보여-줄까&#34;&gt;0.68점짜리 문서를 보여 줄까&lt;/h2&gt;&#xA;&lt;div class=&#34;try-step&#34; data-branch=&#34;cut&#34; role=&#34;group&#34; aria-label=&#34;자동 답변이 문서에서 찾은 점수는 0.68입니다.&#34;&gt;&#xA;&lt;p&gt;&lt;b&gt;자동 답변이 문서에서 찾은 점수는 0.68입니다.&lt;/b&gt;&lt;/p&gt;&#xA;&lt;p&gt;기준을 바꿨을 때 어떤 일이 생길까요?&lt;/p&gt;&#xA;&lt;div class=&#34;way&#34; hidden&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.60&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.68&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;기준 0.70&lt;/button&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;paths&#34; aria-live=&#34;polite&#34; aria-atomic=&#34;true&#34;&gt;&#xA;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.60&lt;/p&gt;&lt;strong&gt;답변 후보로 통과합니다.&lt;/strong&gt;&lt;p&gt;0.68 ≥ 0.60입니다. 통과해도 문서가 질문에 실제로 답하는지는 따로 확인해야 합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.68&lt;/p&gt;&lt;strong&gt;경계값에서 통과합니다.&lt;/strong&gt;&lt;p&gt;이 예제는 기준 이상을 통과시킵니다. 초과만 허용했다면 이 질문의 처리 결과는 달라집니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;기준 0.70&lt;/p&gt;&lt;strong&gt;답을 보류합니다.&lt;/strong&gt;&lt;p&gt;0.68은 0.70보다 작습니다. 점수만으로 보류하면 좋은 답도 놓칠 수 있어 여러 질문을 함께 점검합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

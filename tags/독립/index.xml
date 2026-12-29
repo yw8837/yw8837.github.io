@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Mon, 22 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EB%8F%85%EB%A6%BD/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>표본에서 모집단을 추론하는 법</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</link>
-				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
-				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
+				<title>쿠폰은 한 장에 300원일까</title>
+				<link>https://yw8837.github.io/lab/expectation/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/expectation/</guid>
+				<description>&lt;p&gt;네 장 중 한 장은 1,000원, 나머지 세 장은 100원을 깎아 주는 쿠폰입니다. 손님 한 사람이 뽑을 때마다 똑같은 네 장을 새로 준비하고, 모든 쿠폰을 바로 쓴다고 가정합니다. 각 장이 뽑힐 가능성은 같습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;100원과-1000원을-더해서-2로-나눠도-될까&#34;&gt;100원과 1,000원을 더해서 2로 나눠도 될까&lt;/h2&gt;&#xA;&lt;p&gt;두 금액이 나올 가능성이 다릅니다. 네 장을 한 번씩 쓴다면 1,300원을 할인해 줍니다. 한 장당 평균은 &lt;strong&gt;325원&lt;/strong&gt;입니다. 300원으로 예산을 잡으면 한 장에 평균 25원이 모자랍니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;한 장의 할인액&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;나올 확률&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;금액에 확률을 곱한 값&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;100원&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3/4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;75원&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;1,000원&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1/4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;250원&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;두 줄의 마지막 값을 더하면 325원입니다. 결과에 따라 금액이 달라지므로 할인액은 &lt;strong&gt;확률변수&lt;/strong&gt;입니다. 가능한 값마다 그 확률을 곱해 더한 수를 &lt;strong&gt;기댓값&lt;/strong&gt;이라고 합니다. 긴 기간을 두고 한 장당 얼마를 쓸지 가늠할 때 쓸 수 있습니다. 325원이 적힌 쿠폰을 뽑을 가능성은 0입니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

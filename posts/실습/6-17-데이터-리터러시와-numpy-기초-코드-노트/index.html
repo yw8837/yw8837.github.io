@@ -6,601 +6,110 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice17.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice17.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NumPy로 배열 계산하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice17.jpg"><meta name="twitter:title" content="NumPy로 배열 계산하기 · 이어드림 노트"><meta name="twitter:description" content="배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice17.jpg"><meta name="twitter:image:alt" content="NumPy로 배열 계산하기 · 이어드림 노트"><meta name="twitter:title" content="NumPy로 배열 계산하기 · 이어드림 노트"><meta name="twitter:description" content="배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.">
+<meta property="article:published_time" content="2026-06-17T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice17">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step3">데이터 분석과 통계</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 실습</span><time datetime="2026-06-17"><span class="sr-only">기록일 </span>2026. 6. 17.</time></div>
 <h1>NumPy로 배열 계산하기</h1><p class="entry">배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.</p>
-<div class="tools"><span>약 15분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</a></li>
-        <li><a href="#01--배열-만들기--ndarray--dtype--속성">01 · 배열 만들기 · ndarray · dtype · 속성</a></li>
-        <li><a href="#02--인덱싱--슬라이싱">02 · 인덱싱 · 슬라이싱</a></li>
-        <li><a href="#03--뷰view-vs-복사copy">03 · 뷰(view) vs 복사(copy)</a></li>
-        <li><a href="#04--불리언마스킹-인덱싱">04 · 불리언(마스킹) 인덱싱</a></li>
-        <li><a href="#05--형태-바꾸기--reshape--결합분할">05 · 형태 바꾸기 · reshape · 결합/분할</a></li>
-        <li><a href="#06--축axis-집계--유니버설-함수">06 · 축(axis) 집계 · 유니버설 함수</a></li>
-        <li><a href="#07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</a></li>
-        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#점심-수량만-고쳤는데-원본도-바뀔까">점심 수량만 고쳤는데 원본도 바뀔까?</a></li>
+    <li><a href="#numpy에서는-같은-기호가-다른-결과를-낸다">NumPy에서는 같은 기호가 다른 결과를 낸다</a></li>
+    <li><a href="#같은-여섯-개를-두-줄로-놓기">같은 여섯 개를 두 줄로 놓기</a></li>
+    <li><a href="#마스킹할-때-잃어버리는-것">마스킹할 때 잃어버리는 것</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>슬라이스를 고쳐도 원본을 유지하려면요?</summary>기본 슬라이스는 뷰일 수 있습니다. 별도 배열이 필요하면 슬라이스에 copy()를 호출하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="점심-수량만-고쳤는데-원본도-바뀔까">점심 수량만 고쳤는데 원본도 바뀔까?</h2>
+<p>가게에서 받은 원본은 따로 남기고 분석용 표에서만 오류를 고치려고 합니다. NumPy 배열의 일부를 잘라 새 이름을 붙인 뒤 숫자를 바꾸면 저장 공간까지 분리됐을까요?</p>
+<p>먼저 파이썬의 평범한 리스트에서 해 봅니다. 숫자만 한 줄로 든 예입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>before <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">4</span>]
+</span></span><span style="display:flex;"><span>subset <span style="color:#ff7b72;font-weight:bold">=</span> before[:<span style="color:#a5d6ff">2</span>]
+</span></span><span style="display:flex;"><span>subset[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">50</span>
+</span></span><span style="display:flex;"><span>print(before)
+</span></span><span style="display:flex;"><span>print(subset)
+</span></span></code></pre></div><p>원본은 <code>[2, 5, 4]</code>입니다. 리스트를 슬라이스하면 새 리스트가 만들어집니다. 안에 또 다른 리스트가 있다면 안쪽까지 모두 복사되는 것은 아닙니다.</p>
+<h2 id="numpy에서는-같은-기호가-다른-결과를-낸다">NumPy에서는 같은 기호가 다른 결과를 낸다</h2>
+<p>다음 코드는 컴퓨터의 NumPy 환경에서 실행합니다. <a href="/yd/first-steps.zip">실습 묶음</a>에 설치할 목록과 실행할 파일이 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>before <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">4</span>])
+</span></span><span style="display:flex;"><span>view <span style="color:#ff7b72;font-weight:bold">=</span> before[:<span style="color:#a5d6ff">2</span>]
+</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>shares_memory(before, view))
+</span></span><span style="display:flex;"><span>view[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">50</span>
+</span></span><span style="display:flex;"><span>print(before<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span><span style="display:flex;"><span>print(view<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p><code>True</code>와 함께 원본도 <code>[2, 50, 4]</code>로 바뀝니다. 숫자가 저장된 공간을 함께 보는 <strong class="compact">뷰</strong>이기 때문입니다. 맨 처음부터 돌아가 <code>view = before[:2].copy()</code>로 바꾸면 이번에는 <code>False</code>가 나오고 원본의 점심 값은 5입니다. <a href="https://numpy.org/doc/stable/user/basics.copies.html">NumPy의 복사와 뷰</a></p>
+<details><summary>슬라이스를 고쳐도 원본을 유지하려면요?</summary>기본 슬라이스는 뷰일 수 있습니다. 별도 배열이 필요하면 슬라이스에 copy()를 호출하세요.</details>
+
+<h2 id="같은-여섯-개를-두-줄로-놓기">같은 여섯 개를 두 줄로 놓기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">7</span>)
+</span></span><span style="display:flex;"><span>table <span style="color:#ff7b72;font-weight:bold">=</span> a<span style="color:#ff7b72;font-weight:bold">.</span>reshape(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>)
+</span></span><span style="display:flex;"><span>print(table<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span><span style="display:flex;"><span>print(table[table <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">4</span>]<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span><span style="display:flex;"><span>print(table<span style="color:#ff7b72;font-weight:bold">.</span>T<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><ul>
+<li><code>arange(1, 7)</code>은 1부터 6까지 만듭니다. 끝의 7은 포함하지 않습니다.</li>
+<li><code>reshape(2, 3)</code>의 두 수를 곱하면 원래 크기인 6입니다. <code>[[1, 2, 3], [4, 5, 6]]</code>이 됩니다.</li>
+<li><code>table &gt;= 4</code>로 참인 위치를 골라 4, 5, 6을 얻습니다. 이런 불리언 인덱싱으로 읽은 배열은 복사본입니다.</li>
+<li><code>.T</code>는 이 2차원 배열의 행과 열을 바꿉니다. 새 첫 줄은 <code>[1, 4]</code>입니다.</li>
+</ul>
+<p>같은 숫자 여섯 개를 놓는다는 이유로 <code>reshape(3, 2)</code>와 <code>.T</code>를 서로 바꾸면 안 됩니다. 전자의 첫 줄은 <code>[1, 2]</code>가 됩니다.</p>
+<h2 id="마스킹할-때-잃어버리는-것">마스킹할 때 잃어버리는 것</h2>
+<p>선택한 값만 한 줄로 모아 버리면 원래 몇 번째 매장이었는지 알기 어렵습니다. 빈칸과 0을 다른 글자로 표시한 채 위치를 유지하려면 <a href="/lab/masking/">재고표의 품절 칸 표시하기</a>에서 <code>np.where</code>의 두 값을 바꿔 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>배열의 앞 두 값을 복사한 뒤 첫 값을 99로 바꿉니다. 원래 배열에도 99가 있을까요?</p>
       <p>이 예제는 NumPy가 설치된 파이썬에서 실행합니다. 지금은 출력될 값을 먼저 적어 보세요.</p>
-    <div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+    <div data-readonly><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
 </span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>])
 </span></span><span style="display:flex;"><span>y <span style="color:#ff7b72;font-weight:bold">=</span> x[:<span style="color:#a5d6ff">2</span>]<span style="color:#ff7b72;font-weight:bold">.</span>copy()
 </span></span><span style="display:flex;"><span>y[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">99</span>
 </span></span><span style="display:flex;"><span>print(x<span style="color:#ff7b72;font-weight:bold">.</span>tolist(), y<span style="color:#ff7b72;font-weight:bold">.</span>tolist())</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">[2, 4, 6] [99, 4]</code></pre><p>복사한 배열만 바뀝니다. NumPy의 기본 슬라이스는 원본의 일부를 가리키므로 따로 수정하려면 복사본이 필요합니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　copy() 호출을 빼고 첫 번째 목록을 다시 확인하세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　copy() 호출을 빼고 첫 번째 목록을 다시 확인하세요.</p>
+  <p><a href="/yd/review.html#practice17">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p><strong>코드 출처 안내.</strong> 아래 코드는 모두 강사 배포 노트북 <strong><code>numpy_예제.ipynb</code>(예제 70선)</strong> 에서 <strong>그대로</strong> 가져왔고, 출력도 실제 실행 결과다. 원본 코드는 변경하지 않았다. NumPy 버전은 <code>2.4.4</code>, <code>dtype</code>이 <code>int64</code>로 보이는 건 64bit 환경 기준이다.</p>
-<p>문제 61–70의 데이터 경로(<code>dataset/정형/...</code>)는 예제 경로로 일반화했고, 출력에 보이는 가상환경 경로는 원본 출력이라 그대로 둔다.</p>
-</blockquote>
-<h2 id="실습-노트">실습 노트</h2>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>00. 준비 — import &amp; 버전 확인
-</span></span><span style="display:flex;"><span>01. 배열 만들기 — ndarray · dtype · 속성
-</span></span><span style="display:flex;"><span>02. 인덱싱 · 슬라이싱
-</span></span><span style="display:flex;"><span>03. 🔑 뷰(view) vs 복사(copy)
-</span></span><span style="display:flex;"><span>04. 불리언(마스킹) 인덱싱
-</span></span><span style="display:flex;"><span>05. 형태 바꾸기 — reshape · 결합/분할
-</span></span><span style="display:flex;"><span>06. 축(axis) 집계 · 유니버설 함수
-</span></span><span style="display:flex;"><span>07. ★ 브로드캐스팅 · 벡터화
-</span></span><span style="display:flex;"><span>08. 🔥 정형 데이터 가공 (문제 61~70) — 분석 실무 직결
-</span></span></code></pre></div><blockquote>
-<p><strong>실행 순서.</strong> 각 셀은 맨 위에서 <code>import numpy as np</code>를 다시 하므로 독립 실행이 가능하다. <strong>단 §08(문제 61–70)은 예외</strong> · 문제 61에서 <code>X</code>·<code>SRV</code>·<code>ISSUE_CAT</code>을 한 번 만들고, 62–70은 그 변수를 재사용하니 <strong>61을 먼저 실행</strong>해야 한다.</p>
-</blockquote>
-<hr>
-<h3 id="00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</h3>
-<p>① NumPy를 관례대로 <code>np</code>라는 짧은 이름으로 불러오고, 버전을 확인한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>  <span style="color:#8b949e;font-style:italic"># NumPy를 짧은 이름 np로 가져옴</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 설치된 버전 확인 (재현성·호환성 점검에 유용)</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;NumPy version:&#34;</span>, np<span style="color:#ff7b72;font-weight:bold">.</span>__version__)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>NumPy version: 2.4.4
-</span></span></code></pre></div><p>④ <code>import numpy as np</code>는 공식 권장 관례다. 이후 모든 함수를 <code>np.</code> 접두어로 쓴다.
-⑤ 버전을 찍어두면 &ldquo;내 환경에선 되는데 왜 안 되지?&rdquo; 같은 호환성 문제를 추적하기 쉽다.</p>
-<hr>
-<h3 id="01--배열-만들기--ndarray--dtype--속성">01 · 배열 만들기 · ndarray · dtype · 속성</h3>
-<p>① 파이썬 리스트를 <code>np.array</code>에 넣어 1차원 ndarray를 만든다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Python 리스트 → ndarray (값 복사)</span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>])
-</span></span><span style="display:flex;"><span>print(a)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;dtype:&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>dtype)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[1 2 3 4 5 6]
-</span></span><span style="display:flex;"><span>dtype: int64
-</span></span></code></pre></div><p>④ <code>np.array(리스트)</code>가 값을 복사해 배열을 만든다. 모든 원소가 정수라 <code>dtype</code>이 <code>int64</code>로 잡혔다.
-⑤ <strong>한 배열은 단일 dtype.</strong> 리스트에 정수·실수가 섞이면 실수(float)로 통일(업캐스팅)된다.</p>
-<p>① 배열의 형태 정보(속성)를 한 번에 확인한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">math</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">12</span>)<span style="color:#ff7b72;font-weight:bold">.</span>reshape(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>)  <span style="color:#8b949e;font-style:italic"># 0..11 을 3x4 로</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;ndim:&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>ndim)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;shape:&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;size:&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>size, <span style="color:#a5d6ff">&#34;== prod(shape):&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>size <span style="color:#ff7b72;font-weight:bold">==</span> math<span style="color:#ff7b72;font-weight:bold">.</span>prod(a<span style="color:#ff7b72;font-weight:bold">.</span>shape))
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;dtype:&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>dtype)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;itemsize (바이트/원소):&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>itemsize)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;nbytes (전체 바이트):&#34;</span>, a<span style="color:#ff7b72;font-weight:bold">.</span>nbytes)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ndim: 2
-</span></span><span style="display:flex;"><span>shape: (3, 4)
-</span></span><span style="display:flex;"><span>size: 12 == prod(shape): True
-</span></span><span style="display:flex;"><span>dtype: int64
-</span></span><span style="display:flex;"><span>itemsize (바이트/원소): 8
-</span></span><span style="display:flex;"><span>nbytes (전체 바이트): 96
-</span></span></code></pre></div><p>④ <code>arange(12)</code>로 0–11을 만들고 <code>reshape(3,4)</code>로 3행 4열로 바꿨다. <code>ndim</code>=축 개수, <code>shape</code>=각 축 길이, <code>size</code>=원소 수(=shape의 곱), <code>itemsize</code>=원소 1개 바이트, <code>nbytes</code>=전체 바이트(≈size×itemsize=12×8=96).
-⑤ <code>size == math.prod(shape)</code>가 <code>True</code>인 데서 보듯, <strong>원소 총개수는 항상 shape의 곱</strong>이다.</p>
-<p>① 생성 함수 모음 · 0/1로 채우기, 등간격, 균등 분할.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>zeros(<span style="color:#a5d6ff">2</span>))            <span style="color:#8b949e;font-style:italic"># 길이 2인 1차원</span>
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>ones(<span style="color:#a5d6ff">2</span>))
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">2</span>))     <span style="color:#8b949e;font-style:italic"># 2부터 9미만, 간격 2</span>
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>linspace(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">10</span>, num<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">5</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[0. 0.]
-</span></span><span style="display:flex;"><span>[1. 1.]
-</span></span><span style="display:flex;"><span>[2 4 6 8]
-</span></span><span style="display:flex;"><span>[ 0.   2.5  5.   7.5 10. ]
-</span></span></code></pre></div><p>④ <code>zeros</code>/<code>ones</code>는 기본 dtype이 <code>float64</code>라 <code>0.</code>처럼 소수점이 붙는다. <code>arange(2,9,2)</code>는 간격 기반(끝 미포함), <code>linspace(0,10,5)</code>는 0–10을 5개로 <strong>양 끝 포함</strong> 균등 분할한다.
-⑤ 부동소수 간격이 필요하면 <code>arange</code>보다 <strong>개수가 명확한 <code>linspace</code></strong> 가 안전하다.</p>
-<hr>
-<h3 id="02--인덱싱--슬라이싱">02 · 인덱싱 · 슬라이싱</h3>
-<p>① 인덱싱은 0부터, 음수 인덱스도 된다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">30</span>])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;첫 원소:&#34;</span>, a[<span style="color:#a5d6ff">0</span>])  <span style="color:#8b949e;font-style:italic"># 인덱스 0</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;마지막:&#34;</span>, a[<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>])  <span style="color:#8b949e;font-style:italic"># 음수 인덱스도 가능</span>
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>첫 원소: 10
-</span></span><span style="display:flex;"><span>마지막: 30
-</span></span></code></pre></div><p>④ <code>a[0]</code>은 첫 원소, <code>a[-1]</code>은 마지막 원소. 파이썬 시퀀스와 같은 0-based 규칙이다.
-⑤ 2차원은 <code>a[행, 열]</code>처럼 콤마로 축을 나열한다(예: <code>a2[1, 3]</code> = 1행 3열).</p>
-<p>① 슬라이싱 <code>[시작:끝:간격]</code> · 끝 인덱스는 포함하지 않는다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>])
-</span></span><span style="display:flex;"><span>print(a[:<span style="color:#a5d6ff">3</span>])  <span style="color:#8b949e;font-style:italic"># 앞에서 3개</span>
-</span></span><span style="display:flex;"><span>print(a[<span style="color:#a5d6ff">2</span>:])  <span style="color:#8b949e;font-style:italic"># 인덱스 2부터 끝까지</span>
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[10  2  3]
-</span></span><span style="display:flex;"><span>[3 4 5 6]
-</span></span></code></pre></div><p>④ <code>a[:3]</code>은 인덱스 0,1,2(3 미포함), <code>a[2:]</code>는 인덱스 2부터 끝까지.
-⑤ &ldquo;끝 인덱스 미포함&rdquo; 규칙 때문에 <code>a[:3]</code>의 길이가 정확히 3이 된다.</p>
-<hr>
-<h3 id="03--뷰view-vs-복사copy">03 · 뷰(view) vs 복사(copy)</h3>
-<p>오늘 강사가 가장 강조한 함정. <strong>NumPy 슬라이스는 보통 뷰</strong>라, 잘라낸 배열을 수정하면 <strong>원본도 바뀐다.</strong></p>
-<p>① 슬라이스(뷰)를 수정해 원본이 따라 바뀌는 걸 확인한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>])
-</span></span><span style="display:flex;"><span>b <span style="color:#ff7b72;font-weight:bold">=</span> a[<span style="color:#a5d6ff">3</span>:]  <span style="color:#8b949e;font-style:italic"># 인덱스 3부터 끝까지 (뷰인 경우가 많음)</span>
-</span></span><span style="display:flex;"><span>b[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">40</span>  <span style="color:#8b949e;font-style:italic"># 뷰를 통해 원본도 같이 바뀔 수 있음</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;a:&#34;</span>, a)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;b:&#34;</span>, b)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>a: [10  2  3 40  5  6]
-</span></span><span style="display:flex;"><span>b: [40  5  6]
-</span></span></code></pre></div><p>④ <code>b = a[3:]</code>는 원본 <code>a</code>와 <strong>같은 메모리</strong>를 보는 뷰다. 그래서 <code>b[0] = 40</code>이 원본 <code>a</code>의 인덱스 3까지 바꿔버린다.
-⑤ <strong>파이썬 리스트와 정반대.</strong> 리스트 슬라이스는 복사라 원본이 안 바뀌지만, NumPy 슬라이스는 뷰라 바뀐다. 헷갈리면 항상 <code>.copy()</code>.</p>
-<p>① 2차원 행 슬라이스(뷰) vs <code>.copy()</code> 비교.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">12</span>]])
-</span></span><span style="display:flex;"><span>b1 <span style="color:#ff7b72;font-weight:bold">=</span> a[<span style="color:#a5d6ff">0</span>, :]
-</span></span><span style="display:flex;"><span>b1[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">99</span>  <span style="color:#8b949e;font-style:italic"># 첫 행 뷰를 수정</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;a:</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, a)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a2 <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>], [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>]])
-</span></span><span style="display:flex;"><span>b2 <span style="color:#ff7b72;font-weight:bold">=</span> a2<span style="color:#ff7b72;font-weight:bold">.</span>copy()
-</span></span><span style="display:flex;"><span>b2[<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">100</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;a2 (독립 복사 후 원본):</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, a2)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>a:
-</span></span><span style="display:flex;"><span> [[99  2  3  4]
-</span></span><span style="display:flex;"><span> [ 5  6  7  8]
-</span></span><span style="display:flex;"><span> [ 9 10 11 12]]
-</span></span><span style="display:flex;"><span>a2 (독립 복사 후 원본):
-</span></span><span style="display:flex;"><span> [[1 2]
-</span></span><span style="display:flex;"><span> [3 4]]
-</span></span></code></pre></div><p>④ <code>a[0, :]</code>는 첫 행의 뷰라 <code>b1[0]=99</code>가 원본 <code>a[0,0]</code>을 99로 바꾼다. 반면 <code>a2.copy()</code>는 독립 복제라 <code>b2</code>를 고쳐도 <code>a2</code>는 그대로다.
-⑤ &ldquo;원본을 보존해야 한다&rdquo; 싶으면 무조건 <code>.copy()</code> 먼저. 분석 중 원본 데이터가 모르게 오염되는 사고를 막는다.</p>
-<p>① <code>flatten</code>(항상 복사) vs <code>ravel</code>(가능하면 뷰)의 차이.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">12</span>]])
-</span></span><span style="display:flex;"><span>a1 <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>flatten()
-</span></span><span style="display:flex;"><span>a1[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">99</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;flatten 후 x는 불변:</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, x)
-</span></span><span style="display:flex;"><span>a2 <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>ravel()
-</span></span><span style="display:flex;"><span>a2[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">98</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;ravel 후 x:</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, x)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>flatten 후 x는 불변:
-</span></span><span style="display:flex;"><span> [[ 1  2  3  4]
-</span></span><span style="display:flex;"><span> [ 5  6  7  8]
-</span></span><span style="display:flex;"><span> [ 9 10 11 12]]
-</span></span><span style="display:flex;"><span>ravel 후 x:
-</span></span><span style="display:flex;"><span> [[98  2  3  4]
-</span></span><span style="display:flex;"><span> [ 5  6  7  8]
-</span></span><span style="display:flex;"><span> [ 9 10 11 12]]
-</span></span></code></pre></div><p>④ <code>flatten()</code>은 항상 복사본이라 수정해도 <code>x</code> 불변. <code>ravel()</code>은 가능하면 뷰라 수정이 <code>x</code>에 반영(98).
-⑤ 1차원으로 펼 때 <strong>원본 보호가 중요하면 <code>flatten</code></strong>, 성능/메모리가 중요하고 원본을 안 건드릴 자신이 있으면 <code>ravel</code>.</p>
-<hr>
-<h3 id="04--불리언마스킹-인덱싱">04 · 불리언(마스킹) 인덱싱</h3>
-<p>강사가 &ldquo;<strong>pandas 필터링과 똑같은 원리</strong>&ldquo;라 강조한 부분. 조건으로 True/False 마스크를 만들어 값을 골라낸다.</p>
-<p>① 비교·나머지 연산으로 조건 선택.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">12</span>]])
-</span></span><span style="display:flex;"><span>print(a[a <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">5</span>])
-</span></span><span style="display:flex;"><span>print(a[a <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span>])
-</span></span><span style="display:flex;"><span>print(a[a <span style="color:#ff7b72;font-weight:bold">%</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[1 2 3 4]
-</span></span><span style="display:flex;"><span>[ 5  6  7  8  9 10 11 12]
-</span></span><span style="display:flex;"><span>[ 2  4  6  8 10 12]
-</span></span></code></pre></div><p>④ <code>a &lt; 5</code>는 <code>a</code>와 같은 모양의 불리언 배열을 만들고, <code>a[a &lt; 5]</code>는 True 위치 값만 1차원으로 모은다. <code>a % 2 == 0</code>은 짝수 마스크.
-⑤ 결과는 항상 1차원으로 평탄화된다(어느 위치였는지는 사라짐). 위치가 필요하면 <code>np.nonzero(조건)</code>.</p>
-<p>① 복합 조건 · 괄호 필수.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">12</span>]])
-</span></span><span style="display:flex;"><span>print(a[(a <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">2</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (a <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">11</span>)])
-</span></span><span style="display:flex;"><span>print((a <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">5</span>) <span style="color:#ff7b72;font-weight:bold">|</span> (a <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">5</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[ 3  4  5  6  7  8  9 10]
-</span></span><span style="display:flex;"><span>[[False False False False]
-</span></span><span style="display:flex;"><span> [ True  True  True  True]
-</span></span><span style="display:flex;"><span> [ True  True  True  True]]
-</span></span></code></pre></div><p>④ <code>&amp;</code>(AND)·<code>|</code>(OR)로 조건을 결합하되, <strong>각 조건을 괄호로</strong> 감싼다. 둘째 줄은 마스크 자체(불리언 배열)를 출력한 것.
-⑤ 괄호를 빼면 연산자 우선순위 때문에 엉뚱하게 계산되거나 에러가 난다. 그리고 마스크는 반드시 <strong>bool 배열</strong> · 정수 배열을 넣으면 마스킹이 아니라 &ldquo;그 정수 위치의 원소를 뽑는&rdquo; 정수 인덱싱이 된다.</p>
-<p>① 마스크 위치에 한꺼번에 대입.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">12</span>)<span style="color:#ff7b72;font-weight:bold">.</span>reshape(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>)
-</span></span><span style="display:flex;"><span>a[a <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">8</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>print(a)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[[0 1 2 3]
-</span></span><span style="display:flex;"><span> [4 5 6 7]
-</span></span><span style="display:flex;"><span> [8 0 0 0]]
-</span></span></code></pre></div><p>④ <code>a[a &gt; 8] = 0</code>은 8보다 큰 모든 위치(9,10,11)를 한 번에 0으로 바꾼다.
-⑤ 결측치나 이상치를 일괄 치환할 때 자주 쓰는 패턴이다(예: 음수를 0으로).</p>
-<hr>
-<h3 id="05--형태-바꾸기--reshape--결합분할">05 · 형태 바꾸기 · reshape · 결합/분할</h3>
-<p>① <code>reshape</code> · 원소 개수를 유지하며 모양만 바꾼다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">6</span>)
-</span></span><span style="display:flex;"><span>print(a<span style="color:#ff7b72;font-weight:bold">.</span>reshape(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>))  <span style="color:#8b949e;font-style:italic"># 3행 2열</span>
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>reshape(a, shape<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>), order<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;C&#34;</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[[0 1]
-</span></span><span style="display:flex;"><span> [2 3]
-</span></span><span style="display:flex;"><span> [4 5]]
-</span></span><span style="display:flex;"><span>[[0 1 2 3 4 5]]
-</span></span></code></pre></div><p>④ 6개 원소를 3×2로, 또 1×6으로 바꿨다. 좌우 모양의 <strong>원소 개수 곱이 같아야</strong> 한다(다르면 에러). <code>order='C'</code>는 행 우선(마지막 축이 가장 빨리 증가).
-⑤ 한 축을 <code>-1</code>로 두면 나머지로부터 자동 계산된다(예: <code>a.reshape(2, -1)</code>).</p>
-<p>① 세로/가로로 쌓기 · <code>vstack</code> / <code>hstack</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a1 <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>], [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>]])
-</span></span><span style="display:flex;"><span>a2 <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">4</span>]])
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>vstack((a1, a2)))
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>hstack((a1, a2)))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[[1 1]
-</span></span><span style="display:flex;"><span> [2 2]
-</span></span><span style="display:flex;"><span> [3 3]
-</span></span><span style="display:flex;"><span> [4 4]]
-</span></span><span style="display:flex;"><span>[[1 1 3 3]
-</span></span><span style="display:flex;"><span> [2 2 4 4]]
-</span></span></code></pre></div><p>④ <code>vstack</code>은 행 방향(세로)으로 쌓아 (4,2), <code>hstack</code>은 열 방향(가로)으로 붙여 (2,4)가 된다.
-⑤ 비슷한 친구들: <code>np.concatenate(axis=)</code>, <code>np.stack</code>(새 축으로 쌓음), <code>np.column_stack</code>(1차원들을 열로), 분할은 <code>np.split</code>/<code>np.hsplit</code>.</p>
-<hr>
-<h3 id="06--축axis-집계--유니버설-함수">06 · 축(axis) 집계 · 유니버설 함수</h3>
-<p>① <code>sum</code>을 전체 / <code>axis=0</code> / <code>axis=1</code>로 비교한다 · 축 개념의 핵심.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>b <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>], [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>]])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;전체 합:&#34;</span>, b<span style="color:#ff7b72;font-weight:bold">.</span>sum())
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;axis=0:&#34;</span>, b<span style="color:#ff7b72;font-weight:bold">.</span>sum(axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>))
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;axis=1:&#34;</span>, b<span style="color:#ff7b72;font-weight:bold">.</span>sum(axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>전체 합: 6
-</span></span><span style="display:flex;"><span>axis=0: [3 3]
-</span></span><span style="display:flex;"><span>axis=1: [2 4]
-</span></span></code></pre></div><p>④ <code>axis=0</code>은 0번 축(행)을 접어 없앤다 → 열별 합 <code>[1+2, 1+2]=[3 3]</code>. <code>axis=1</code>은 열을 접는다 → 행별 합 <code>[1+1, 2+2]=[2 4]</code>.
-⑤ <strong><code>axis=0</code>=세로로 접기(열 집계), <code>axis=1</code>=가로로 접기(행 집계)</strong> 로 외우자. pandas에서도 똑같이 쓴다.</p>
-<p>① 유니버설 함수(ufunc) · 배열에 원소별로 수학 함수 적용.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>B <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>arange(<span style="color:#a5d6ff">3</span>)
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>exp(B))
-</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>sqrt(B<span style="color:#ff7b72;font-weight:bold">.</span>astype(float)))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[1.         2.71828183 7.3890561 ]
-</span></span><span style="display:flex;"><span>[0.         1.         1.41421356]
-</span></span></code></pre></div><p>④ <code>np.exp</code>·<code>np.sqrt</code>는 각 원소에 따로 적용된다(루프 없이 한 번에). <code>astype(float)</code>로 정수를 실수로 바꿔 제곱근을 안전하게 계산했다.
-⑤ 같은 계열로 <code>np.where(조건, x, y)</code>(조건부 선택), <code>np.clip(a, min, max)</code>(범위 자르기), <code>np.unique</code>(고유값·빈도)도 분석에서 단골이다.</p>
-<hr>
-<h3 id="07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</h3>
-<p>강사가 <strong>&ldquo;오늘 가장 중요한 개념&rdquo;</strong> 이라 못 박은 부분. 모양이 달라도 연산되게 하고, 루프 없이 한 번에 처리한다.</p>
-<p>① 스칼라 브로드캐스팅 · 모든 원소에 같은 연산.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>data <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">1.0</span>, <span style="color:#a5d6ff">2.0</span>])
-</span></span><span style="display:flex;"><span>print(data <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">1.6</span>)  <span style="color:#8b949e;font-style:italic"># 예: 마일 → km 스케일</span>
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[1.6 3.2]
-</span></span></code></pre></div><p>④ 스칼라 <code>1.6</code>이 배열의 모든 원소에 곱해진다(단위 변환 같은 일괄 스케일링).
-⑤ <code>for</code>로 원소마다 곱하는 것보다 훨씬 빠르다 · 이것이 <strong>벡터화</strong>다.</p>
-<p>① 모양이 다른 배열끼리 · (3,2) + (1,2).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>data2 <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>], [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>]])
-</span></span><span style="display:flex;"><span>ones_row <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>]])
-</span></span><span style="display:flex;"><span>print(data2 <span style="color:#ff7b72;font-weight:bold">+</span> ones_row)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[[2 3]
-</span></span><span style="display:flex;"><span> [4 5]
-</span></span><span style="display:flex;"><span> [6 7]]
-</span></span></code></pre></div><p>④ <code>(1,2)</code> 한 행이 <code>(3,2)</code>의 <strong>모든 행에 더해진다.</strong> 작은 배열이 큰 배열 모양으로 &ldquo;가상 확장&quot;되는 것이 브로드캐스팅.
-⑤ <strong>규칙:</strong> 두 shape를 뒤에서부터 비교해 같거나 한쪽이 1이면 호환(1인 축이 늘어남). 데이터를 실제로 복제하진 않아 빠르고 메모리도 아낀다.</p>
-<hr>
-<h3 id="08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</h3>
-<p>오늘 실습의 백미. <strong>문제 61에서 한 번만</strong> pandas로 CSV를 읽어 ndarray로 바꾸고, <strong>62–70은 NumPy만으로</strong> 분석 실무에서 매일 쓰는 가공을 한다(추가 파일 읽기 없음).</p>
-<h4 id="61--정형-csv--ndarray-1회-로드">61 · 정형 CSV → ndarray (1회 로드)</h4>
-<p>① pandas로 군수품·서버 CSV를 읽어 <code>to_numpy()</code>로 ndarray 3개를 만든다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">pathlib</span> <span style="color:#ff7b72">import</span> Path
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">unicodedata</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">ud</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">정형_dir</span>() <span style="color:#ff7b72;font-weight:bold">-&gt;</span> Path:
-</span></span><span style="display:flex;"><span>    cwd <span style="color:#ff7b72;font-weight:bold">=</span> Path<span style="color:#ff7b72;font-weight:bold">.</span>cwd()<span style="color:#ff7b72;font-weight:bold">.</span>resolve()
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> base <span style="color:#ff7b72;font-weight:bold">in</span> (cwd, cwd <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;소집교육&#34;</span>, cwd<span style="color:#ff7b72;font-weight:bold">.</span>parent):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">for</span> d <span style="color:#ff7b72;font-weight:bold">in</span> (base <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;dataset&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;정형&#34;</span>, base <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;소집교육&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;dataset&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;정형&#34;</span>):
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> d<span style="color:#ff7b72;font-weight:bold">.</span>is_dir():
-</span></span><span style="display:flex;"><span>                <span style="color:#ff7b72">return</span> d
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">FileNotFoundError</span>(<span style="color:#a5d6ff">&#34;dataset/정형 폴더를 찾지 못했습니다. cwd=&#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> str(cwd))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">정형_csv</span>(키워드: str) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> Path:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> f <span style="color:#ff7b72;font-weight:bold">in</span> 정형_dir()<span style="color:#ff7b72;font-weight:bold">.</span>glob(<span style="color:#a5d6ff">&#34;*.csv&#34;</span>):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> 키워드 <span style="color:#ff7b72;font-weight:bold">in</span> ud<span style="color:#ff7b72;font-weight:bold">.</span>normalize(<span style="color:#a5d6ff">&#34;NFC&#34;</span>, f<span style="color:#ff7b72;font-weight:bold">.</span>name):
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> f
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">FileNotFoundError</span>(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;키워드 </span><span style="color:#a5d6ff">{</span>키워드<span style="color:#a5d6ff">!r}</span><span style="color:#a5d6ff">에 맞는 CSV가 없습니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># ----- 아래부터 정형 데이터 → ndarray (한 번만) -----</span>
-</span></span><span style="display:flex;"><span>path_g <span style="color:#ff7b72;font-weight:bold">=</span> 정형_csv(<span style="color:#a5d6ff">&#34;군수품&#34;</span>)
-</span></span><span style="display:flex;"><span>cols_g <span style="color:#ff7b72;font-weight:bold">=</span> [
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;stock_level&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;avg_daily_usage&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;weekend_usage_ratio&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;delivery_lead_time&#34;</span>,
-</span></span><span style="display:flex;"><span>]
-</span></span><span style="display:flex;"><span>df_g <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(path_g, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8-sig&#34;</span>, usecols<span style="color:#ff7b72;font-weight:bold">=</span>cols_g)
-</span></span><span style="display:flex;"><span>X <span style="color:#ff7b72;font-weight:bold">=</span> df_g<span style="color:#ff7b72;font-weight:bold">.</span>to_numpy(dtype<span style="color:#ff7b72;font-weight:bold">=</span>float)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>path_s <span style="color:#ff7b72;font-weight:bold">=</span> 정형_csv(<span style="color:#a5d6ff">&#34;서버&#34;</span>)
-</span></span><span style="display:flex;"><span>cols_s_num <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;cpu_usage&#34;</span>, <span style="color:#a5d6ff">&#34;memory_usage&#34;</span>, <span style="color:#a5d6ff">&#34;fix_required&#34;</span>, <span style="color:#a5d6ff">&#34;fix_duration_hours&#34;</span>]
-</span></span><span style="display:flex;"><span>df_s <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(path_s, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8-sig&#34;</span>, usecols<span style="color:#ff7b72;font-weight:bold">=</span>cols_s_num <span style="color:#ff7b72;font-weight:bold">+</span> [<span style="color:#a5d6ff">&#34;issue_category&#34;</span>])
-</span></span><span style="display:flex;"><span>SRV <span style="color:#ff7b72;font-weight:bold">=</span> df_s[cols_s_num]<span style="color:#ff7b72;font-weight:bold">.</span>to_numpy(dtype<span style="color:#ff7b72;font-weight:bold">=</span>float)
-</span></span><span style="display:flex;"><span>ISSUE_CAT <span style="color:#ff7b72;font-weight:bold">=</span> df_s[<span style="color:#a5d6ff">&#34;issue_category&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>astype(str)<span style="color:#ff7b72;font-weight:bold">.</span>to_numpy()
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;X (군수품):&#34;</span>, X<span style="color:#ff7b72;font-weight:bold">.</span>shape, <span style="color:#a5d6ff">&#34;| SRV (서버 수치):&#34;</span>, SRV<span style="color:#ff7b72;font-weight:bold">.</span>shape, <span style="color:#a5d6ff">&#34;| ISSUE_CAT:&#34;</span>, ISSUE_CAT<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;X[:2]:</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, X[:<span style="color:#a5d6ff">2</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>X (군수품): (11000, 4) | SRV (서버 수치): (11000, 4) | ISSUE_CAT: (11000,)
-</span></span><span style="display:flex;"><span>X[:2]:
-</span></span><span style="display:flex;"><span> [[22.    4.6   0.34  4.  ]
-</span></span><span style="display:flex;"><span> [28.    5.7   0.33  5.  ]]
-</span></span></code></pre></div><p>④ <code>pd.read_csv(..., encoding=&quot;utf-8-sig&quot;, usecols=...)</code>로 필요한 열만 읽고 <code>to_numpy(dtype=float)</code>로 ndarray로 변환했다. <code>X</code>=군수품 4개 특성(11000×4), <code>SRV</code>=서버 수치 4열, <code>ISSUE_CAT</code>=문자열 1차원.
-⑤ <strong>표(pandas) → 배열(NumPy)</strong> 로 넘어가는 다리가 <code>to_numpy()</code>다. 이 한 셀만 pandas를 쓰고, 이후 가공은 전부 NumPy로 한다.</p>
-<h4 id="62--열-슬라이스">62 · 열 슬라이스</h4>
-<p>① 일부 특성 열만 잘라낸다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후</span>
-</span></span><span style="display:flex;"><span>X_sub <span style="color:#ff7b72;font-weight:bold">=</span> X[:, :<span style="color:#a5d6ff">2</span>]  <span style="color:#8b949e;font-style:italic"># stock_level, avg_daily_usage 만</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;shape:&#34;</span>, X_sub<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(X_sub[:<span style="color:#a5d6ff">3</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>shape: (11000, 2)
-</span></span><span style="display:flex;"><span>[[22.   4.6]
-</span></span><span style="display:flex;"><span> [28.   5.7]
-</span></span><span style="display:flex;"><span> [19.   4. ]]
-</span></span></code></pre></div><p>④ <code>X[:, :2]</code>는 모든 행 + 앞 2개 열. 특성 선택(feature selection)의 가장 기본 형태다.
-⑤ 슬라이스는 뷰일 수 있으니, 잘라낸 걸 수정할 거면 <code>X[:, :2].copy()</code>.</p>
-<h4 id="63--열-결합파생-nphstack">63 · 열 결합·파생 (np.hstack)</h4>
-<p>① 제곱항(비선형 특성)을 만들어 가로로 붙인다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후 — 첫 열(stock_level)의 제곱을 특성으로 추가</span>
-</span></span><span style="display:flex;"><span>stock <span style="color:#ff7b72;font-weight:bold">=</span> X[:, :<span style="color:#a5d6ff">1</span>]
-</span></span><span style="display:flex;"><span>X_aug <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>hstack([X, stock<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;원본 열 수:&#34;</span>, X<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">1</span>], <span style="color:#a5d6ff">&#34;→ 확장 후:&#34;</span>, X_aug<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">1</span>])
-</span></span><span style="display:flex;"><span>print(X_aug[:<span style="color:#a5d6ff">2</span>]<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">4</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>원본 열 수: 4 → 확장 후: 5
-</span></span><span style="display:flex;"><span>[[2.20e+01 4.60e+00 3.40e-01 4.00e+00 4.84e+02]
-</span></span><span style="display:flex;"><span> [2.80e+01 5.70e+00 3.30e-01 5.00e+00 7.84e+02]]
-</span></span></code></pre></div><p>④ <code>stock**2</code>로 제곱항을 만들고 <code>np.hstack</code>으로 기존 4열 뒤에 붙여 5열로 늘렸다(22²=484).
-⑤ <strong>파생변수(feature engineering)</strong> 의 기본 · 비선형 관계를 모델에 알려주기 위해 제곱·로그 같은 항을 추가한다.</p>
-<h4 id="64--결측-행-제거-npisnan--마스크">64 · 결측 행 제거 (np.isnan + 마스크)</h4>
-<p>① <code>nan</code>이 든 행을 골라 제거한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후 — 연습용으로 일부에 nan 삽입</span>
-</span></span><span style="display:flex;"><span>D <span style="color:#ff7b72;font-weight:bold">=</span> X<span style="color:#ff7b72;font-weight:bold">.</span>copy()
-</span></span><span style="display:flex;"><span>D[:<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>nan
-</span></span><span style="display:flex;"><span>ok <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72;font-weight:bold">~</span>np<span style="color:#ff7b72;font-weight:bold">.</span>any(np<span style="color:#ff7b72;font-weight:bold">.</span>isnan(D), axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)
-</span></span><span style="display:flex;"><span>cleaned <span style="color:#ff7b72;font-weight:bold">=</span> D[ok]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;원본 행:&#34;</span>, X<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>], <span style="color:#a5d6ff">&#34;| 결측 행 제거 후:&#34;</span>, cleaned<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>])
-</span></span><span style="display:flex;"><span>print(cleaned[:<span style="color:#a5d6ff">2</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>원본 행: 11000 | 결측 행 제거 후: 10995
-</span></span><span style="display:flex;"><span>[[ 8.    1.8   0.45  6.  ]
-</span></span><span style="display:flex;"><span> [29.    5.9   0.43  6.  ]]
-</span></span></code></pre></div><p>④ <code>np.isnan(D)</code>로 nan 위치 마스크를 만들고, <code>np.any(..., axis=1)</code>로 <strong>행에 nan이 하나라도 있으면 True</strong>. <code>~</code>(NOT)로 뒤집어 &ldquo;nan 없는 행&quot;만 남겨 5행이 제거됐다.
-⑤ §05 강의에서 본 <strong>결측치 처리(삭제 전략)</strong> 의 NumPy 구현이다. <code>axis=1</code>(행 방향 판정)이 핵심.</p>
-<h4 id="65--조건-행-필터">65 · 조건 행 필터</h4>
-<p>① 서버 배열에서 조건에 맞는 행만 뽑는다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후</span>
-</span></span><span style="display:flex;"><span>high_cpu <span style="color:#ff7b72;font-weight:bold">=</span> SRV[SRV[:, <span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">35.0</span>]
-</span></span><span style="display:flex;"><span>need_fix <span style="color:#ff7b72;font-weight:bold">=</span> SRV[SRV[:, <span style="color:#a5d6ff">2</span>] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">1.0</span>]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;CPU&gt;35 인 행:&#34;</span>, high_cpu<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>], <span style="color:#a5d6ff">&#34;| fix_required==1:&#34;</span>, need_fix<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;고CPU 샘플 (cpu, mem, fix, 시간):</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, high_cpu[:<span style="color:#a5d6ff">3</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CPU&gt;35 인 행: 2386 | fix_required==1: 5541
-</span></span><span style="display:flex;"><span>고CPU 샘플 (cpu, mem, fix, 시간):
-</span></span><span style="display:flex;"><span> [[41.   27.9   1.    4.12]
-</span></span><span style="display:flex;"><span> [36.1  24.    0.    5.43]
-</span></span><span style="display:flex;"><span> [40.2  18.8   0.    1.48]]
-</span></span></code></pre></div><p>④ <code>SRV[:, 0] &gt; 35.0</code>로 0번 열(cpu) 마스크를 만들어 행을 필터링했다. <code>SRV[:, 2] == 1.0</code>은 수리 필요 행.
-⑤ §04 불리언 마스킹을 <strong>실데이터에 적용</strong>한 것 · pandas의 <code>df[df.cpu_usage &gt; 35]</code>와 같은 원리다.</p>
-<h4 id="66--열-방향-표준화-z-score--브로드캐스팅-활용">66 · 열 방향 표준화 (z-score) · 브로드캐스팅 활용</h4>
-<p>① 각 열을 평균 0·표준편차 1로 표준화한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후 — 앞 500행만 (속도·메모리)</span>
-</span></span><span style="display:flex;"><span>sub <span style="color:#ff7b72;font-weight:bold">=</span> X[:<span style="color:#a5d6ff">500</span>]<span style="color:#ff7b72;font-weight:bold">.</span>copy()
-</span></span><span style="display:flex;"><span>mu <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>mean(sub, axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>)
-</span></span><span style="display:flex;"><span>sig <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>std(sub, axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>, ddof<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>)
-</span></span><span style="display:flex;"><span>sig_safe <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>where(sig <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">1e-8</span>, <span style="color:#a5d6ff">1.0</span>, sig)
-</span></span><span style="display:flex;"><span>Z <span style="color:#ff7b72;font-weight:bold">=</span> (sub <span style="color:#ff7b72;font-weight:bold">-</span> mu) <span style="color:#ff7b72;font-weight:bold">/</span> sig_safe
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;표준화 후 (앞 3행):</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, Z[:<span style="color:#a5d6ff">3</span>]<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">4</span>))
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;열별 평균(≈0):&#34;</span>, Z<span style="color:#ff7b72;font-weight:bold">.</span>mean(axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>)<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">6</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>표준화 후 (앞 3행):
-</span></span><span style="display:flex;"><span> [[-0.0953 -0.0289  0.3423 -0.1754]
-</span></span><span style="display:flex;"><span> [ 0.5131  0.4945  0.2561  0.4841]
-</span></span><span style="display:flex;"><span> [-0.3994 -0.3144 -0.4333  1.1436]]
-</span></span><span style="display:flex;"><span>열별 평균(≈0): [ 0. -0.  0.  0.]
-</span></span></code></pre></div><p>④ <code>mu</code>·<code>sig</code>는 <code>axis=0</code>으로 <strong>열별</strong> 평균·표준편차((4,) 벡터). <code>(sub - mu) / sig</code>가 <strong>브로드캐스팅으로 각 열에 적용</strong>된다. <code>np.where</code>로 표준편차가 0에 가까운 열은 1로 바꿔 0 나눗셈을 막았다.
-⑤ 강의에서 &ldquo;브로드캐스팅이 왜 중요한가&quot;의 정답 · <strong>z-score 표준화가 통째로 브로드캐스팅 한 줄</strong>이다. <code>ddof=0</code>은 모표준편차(N으로 나눔), 표본표준편차는 <code>ddof=1</code>.</p>
-<h4 id="67--순위-npargsort">67 · 순위 (np.argsort)</h4>
-<p>① 조치 시간이 긴 순으로 정렬된 인덱스를 얻는다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후 — 열 3 = fix_duration_hours</span>
-</span></span><span style="display:flex;"><span>order <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>argsort(<span style="color:#ff7b72;font-weight:bold">-</span>SRV[:, <span style="color:#a5d6ff">3</span>])
-</span></span><span style="display:flex;"><span>top10 <span style="color:#ff7b72;font-weight:bold">=</span> SRV[order[:<span style="color:#a5d6ff">10</span>]]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;조치시간 긴 순 상위 10행 (cpu, mem, fix_req, hours):</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, top10)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>조치시간 긴 순 상위 10행 (cpu, mem, fix_req, hours):
-</span></span><span style="display:flex;"><span> [[17.1        31.1         0.         11.79      ]
-</span></span><span style="display:flex;"><span> [87.37654014 91.85654227  0.         11.56      ]
-</span></span><span style="display:flex;"><span> [31.         18.7         1.         11.47      ]
-</span></span><span style="display:flex;"><span> [26.         24.5         0.         11.11      ]
-</span></span><span style="display:flex;"><span> [20.         37.7         1.         10.99      ]
-</span></span><span style="display:flex;"><span> [22.4        27.1         1.         10.94      ]
-</span></span><span style="display:flex;"><span> [38.3        68.5         1.         10.67      ]
-</span></span><span style="display:flex;"><span> [18.4        29.7         0.         10.43      ]
-</span></span><span style="display:flex;"><span> [12.4        43.8         1.         10.36      ]
-</span></span><span style="display:flex;"><span> [13.2        26.2         0.         10.29      ]]
-</span></span></code></pre></div><p>④ <code>np.argsort</code>는 <strong>정렬된 순서의 인덱스</strong>를 돌려준다. 부호를 뒤집은 <code>-SRV[:,3]</code>을 정렬하면 내림차순 효과가 나고, 그 인덱스로 원본을 재배열해 상위 10행을 뽑았다.
-⑤ 값이 아니라 <strong>순서(인덱스)</strong> 를 얻는 게 포인트 · 그 인덱스를 다른 배열에도 똑같이 적용해 정렬을 맞출 수 있다.</p>
-<h4 id="68--범주--정수-라벨-npunique--return_inverse">68 · 범주 → 정수 라벨 (np.unique + return_inverse)</h4>
-<p>① 문자열 카테고리를 0..K-1 정수 코드로 바꾼다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후</span>
-</span></span><span style="display:flex;"><span>uniq, inv <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>unique(ISSUE_CAT, return_inverse<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;고유 카테고리:&#34;</span>, uniq)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;정수 코드 (앞 10개):&#34;</span>, inv[:<span style="color:#a5d6ff">10</span>])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;고유 개수:&#34;</span>, len(uniq))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>고유 카테고리: [&#39;CPU과부하&#39; &#39;디스크&#39; &#39;없음&#39; &#39;전력&#39;]
-</span></span><span style="display:flex;"><span>정수 코드 (앞 10개): [1 0 0 2 0 3 3 3 1 1]
-</span></span><span style="display:flex;"><span>고유 개수: 4
-</span></span></code></pre></div><p>④ <code>return_inverse=True</code>는 고유값 목록(<code>uniq</code>)과 함께, 각 원소가 몇 번째 고유값인지를 정수 코드(<code>inv</code>)로 준다(&lsquo;디스크&rsquo;=0, &lsquo;CPU과부하&rsquo;=1&hellip;).
-⑤ 머신러닝에 문자열을 바로 못 넣으니 <strong>숫자 라벨로 인코딩</strong>하는 기본기다(scikit-learn의 LabelEncoder와 같은 일).</p>
-<h4 id="69--셔플분할-permutation">69 · 셔플·분할 (permutation)</h4>
-<p>① 행을 섞은 뒤 train/valid로 나눈다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후</span>
-</span></span><span style="display:flex;"><span>rng <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>random<span style="color:#ff7b72;font-weight:bold">.</span>default_rng(<span style="color:#a5d6ff">42</span>)
-</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> X<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>]
-</span></span><span style="display:flex;"><span>idx <span style="color:#ff7b72;font-weight:bold">=</span> rng<span style="color:#ff7b72;font-weight:bold">.</span>permutation(n)
-</span></span><span style="display:flex;"><span>split <span style="color:#ff7b72;font-weight:bold">=</span> int(n <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">0.7</span>)
-</span></span><span style="display:flex;"><span>train, valid <span style="color:#ff7b72;font-weight:bold">=</span> X[idx[:split]], X[idx[split:]]
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;train:&#34;</span>, train<span style="color:#ff7b72;font-weight:bold">.</span>shape, <span style="color:#a5d6ff">&#34;valid:&#34;</span>, valid<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(train[:<span style="color:#a5d6ff">2</span>])
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>train: (7699, 4) valid: (3301, 4)
-</span></span><span style="display:flex;"><span>[[22.    4.6   0.25  6.  ]
-</span></span><span style="display:flex;"><span> [22.    4.5   0.28  2.  ]]
-</span></span></code></pre></div><p>④ <code>rng.permutation(n)</code>으로 0–n-1을 섞은 인덱스를 만들고, <code>int(n*0.7)</code>로 70:30 분할 지점을 잡아 앞은 train, 뒤는 valid로 나눴다.
-⑤ <code>default_rng(42)</code>처럼 <strong>시드를 고정</strong>하면 매번 같은 분할이 재현된다. 데이터를 직접 섞지 않고 <strong>인덱스만 섞어</strong> 여러 배열에 동일 순서를 적용하는 게 깔끔하다.</p>
-<h4 id="70--설계행렬-column_stack">70 · 설계행렬 (column_stack)</h4>
-<p>① 절편 + 다항항을 열로 쌓아 회귀용 설계행렬을 만든다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 문제 61 실행 후 — 앞 200행만 예시</span>
-</span></span><span style="display:flex;"><span>sub <span style="color:#ff7b72;font-weight:bold">=</span> X[:<span style="color:#a5d6ff">200</span>]
-</span></span><span style="display:flex;"><span>s <span style="color:#ff7b72;font-weight:bold">=</span> sub[:, <span style="color:#a5d6ff">0</span>]
-</span></span><span style="display:flex;"><span>u <span style="color:#ff7b72;font-weight:bold">=</span> sub[:, <span style="color:#a5d6ff">1</span>]
-</span></span><span style="display:flex;"><span>bias <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>ones(len(s))
-</span></span><span style="display:flex;"><span>design <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>column_stack([bias, s, u, s<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span>])
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;설계행렬 shape:&#34;</span>, design<span style="color:#ff7b72;font-weight:bold">.</span>shape)
-</span></span><span style="display:flex;"><span>print(design[:<span style="color:#a5d6ff">3</span>]<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">4</span>))
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>설계행렬 shape: (200, 4)
-</span></span><span style="display:flex;"><span>[[  1.   22.    4.6 484. ]
-</span></span><span style="display:flex;"><span> [  1.   28.    5.7 784. ]
-</span></span><span style="display:flex;"><span> [  1.   19.    4.  361. ]]
-</span></span></code></pre></div><p>④ <code>bias</code>(절편용 1), <code>s</code>, <code>u</code>, <code>s**2</code>(제곱항)를 <code>np.column_stack</code>으로 열로 묶어 <code>(200, 4)</code> 설계행렬을 만들었다.
-⑤ <strong>선형회귀에서 가장 흔한 형태</strong> · 첫 열의 1은 절편(상수항), 뒤에 원변수와 비선형 항을 붙인다. 앞으로 모델을 배울 때 이 모양을 자주 보게 된다.</p>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>실습 노트북: <code>numpy_예제.ipynb</code> (예제 70선) · Absolute beginners·Quickstart 기반. 본 노트는 핵심 셀을 기반 편집 수록.</li>
-<li>데이터: <code>dataset/정형/</code> 의 군수품·서버 CSV (경로는 예제로 일반화). 문제 61에서 1회 로드.</li>
-<li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy · Absolute beginners</a> · <a href="https://numpy.org/doc/stable/user/quickstart.html">Quickstart</a> · 예제 70선의 바탕 문서</li>
-<li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy · Broadcasting</a> · §07·§66(z-score)의 핵심 규칙</li>
-<li><a href="https://numpy.org/doc/stable/user/basics.copies.html">NumPy · Copies and views</a> · §03 뷰/복사: 기본 인덱싱=뷰, 고급 인덱싱=복사</li>
-<li><a href="https://numpy.org/doc/stable/user/basics.indexing.html">NumPy · Indexing on ndarrays</a> · §04 불리언 마스킹 vs 정수 인덱싱 차이</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>배열에서 일부를 잘라 값을 바꿀 때는 원본과 잘라낸 배열을 모두 출력하세요. 다음 계산에서도 원본을 써야 한다면 복사한 뒤 수정합니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">6/17 데이터 리터러시 &amp; NumPy 기초</a> · 오늘 코드의 개념 정리(데이터 리터러시·척도·결측치, NumPy 뷰/복사·불리언 마스킹·axis·브로드캐스팅)</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/16 정규화 &amp; 데이터베이스 구현 코드 노트</a> · 어제 실습(SQLite로 정규화 단계별 테이블 만들기). 오늘은 그렇게 쌓인 정형 데이터를 NumPy로 가공하는 단계로 이어진다</li>
-</ul>
+<p><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">NumPy 배열의 모양과 축</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">pandas로 표를 읽고 시각화하기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">← 이전 글<strong>NumPy 배열의 모양과 축</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">다음 글 →<strong>pandas로 표 고치고 그래프 그리기</strong></a></div>
+<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/scales/">← 이전 글<strong>버스 번호의 평균을 내도 될까</strong></a><a href="/lab/stack/">다음 글 →<strong>두 매장의 이틀치 표를 어느 방향으로 붙일까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--준비--import--버전-확인">00 · 준비 · import &amp; 버전 확인</a></li>
-        <li><a href="#01--배열-만들기--ndarray--dtype--속성">01 · 배열 만들기 · ndarray · dtype · 속성</a></li>
-        <li><a href="#02--인덱싱--슬라이싱">02 · 인덱싱 · 슬라이싱</a></li>
-        <li><a href="#03--뷰view-vs-복사copy">03 · 뷰(view) vs 복사(copy)</a></li>
-        <li><a href="#04--불리언마스킹-인덱싱">04 · 불리언(마스킹) 인덱싱</a></li>
-        <li><a href="#05--형태-바꾸기--reshape--결합분할">05 · 형태 바꾸기 · reshape · 결합/분할</a></li>
-        <li><a href="#06--축axis-집계--유니버설-함수">06 · 축(axis) 집계 · 유니버설 함수</a></li>
-        <li><a href="#07--브로드캐스팅--벡터화">07 · 브로드캐스팅 · 벡터화</a></li>
-        <li><a href="#08--정형-데이터-가공-문제-6170--분석-실무-직결">08 · 정형 데이터 가공 (문제 61–70) · 분석 실무 직결</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#점심-수량만-고쳤는데-원본도-바뀔까">점심 수량만 고쳤는데 원본도 바뀔까?</a></li>
+    <li><a href="#numpy에서는-같은-기호가-다른-결과를-낸다">NumPy에서는 같은 기호가 다른 결과를 낸다</a></li>
+    <li><a href="#같은-여섯-개를-두-줄로-놓기">같은 여섯 개를 두 줄로 놓기</a></li>
+    <li><a href="#마스킹할-때-잃어버리는-것">마스킹할 때 잃어버리는 것</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

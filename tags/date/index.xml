@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Date on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/date/</link>
+		<description>Recent content in Date on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/date/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>자정에 쓴 메모가 어제 날짜로 보인다</title>
+				<link>https://yw8837.github.io/lab/clockjson/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/clockjson/</guid>
+				<description>&lt;h2 id=&#34;같은-순간에-이름이-두-개&#34;&gt;같은 순간에 이름이 두 개&lt;/h2&gt;&#xA;&lt;p&gt;서울의 시각은 UTC보다 아홉 시간 빠릅니다. UTC는 서로 다른 지역이 시각을 맞추는 기준입니다. 예시 날짜 끝의 &lt;code&gt;+09:00&lt;/code&gt;에 이 차이가 들어 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; local &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;new&lt;/span&gt; Date(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;2026-01-01T00:10:00+09:00&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; stored &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; local.toISOString();&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(stored);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(local.getTime() &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;new&lt;/span&gt; Date(stored).getTime());&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 &lt;code&gt;2025-12-31T15:10:00.000Z&lt;/code&gt;입니다. 끝의 Z는 UTC라는 표시입니다. 둘째 줄은 &lt;code&gt;true&lt;/code&gt;입니다. 기준 시각부터 흐른 밀리초가 같습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;저장했다가-다시-읽을-때&#34;&gt;저장했다가 다시 읽을 때&lt;/h2&gt;&#xA;&lt;p&gt;JSON은 프로그램끼리 값을 주고받을 때 쓰는 문자 형식입니다. 날짜 객체를 문장으로 저장한 뒤 읽으면 자동으로 날짜 객체가 돌아올까요?&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

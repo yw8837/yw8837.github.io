@@ -6,57 +6,79 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-02-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%ED%81%B4%EB%9E%98%EC%8A%A4/">
 <meta property="og:description" content="교통카드 두 장을 떠올려 보세요. 충전 방법은 같아도 잔액은 따로 보관해야 합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note7.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note7.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="클래스로 상태와 동작 묶기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note7.jpg"><meta name="twitter:title" content="클래스로 상태와 동작 묶기 · 이어드림 노트"><meta name="twitter:description" content="교통카드 두 장을 떠올려 보세요. 충전 방법은 같아도 잔액은 따로 보관해야 합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note7.jpg"><meta name="twitter:image:alt" content="클래스로 상태와 동작 묶기 · 이어드림 노트"><meta name="twitter:title" content="클래스로 상태와 동작 묶기 · 이어드림 노트"><meta name="twitter:description" content="교통카드 두 장을 떠올려 보세요. 충전 방법은 같아도 잔액은 따로 보관해야 합니다.">
+<meta property="article:published_time" content="2026-06-02T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note7">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 강의</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-objects">파이썬</a> / 강의</span><time datetime="2026-06-02"><span class="sr-only">기록일 </span>2026. 6. 2.</time></div>
 <h1>클래스로 상태와 동작 묶기</h1><p class="entry">교통카드 두 장을 떠올려 보세요. 충전 방법은 같아도 잔액은 따로 보관해야 합니다.</p>
-<div class="tools"><span>약 7분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#00--지역-변수-vs-전역-변수-스코프">00 · 지역 변수 vs 전역 변수 (스코프)</a></li>
-        <li><a href="#01--클래스--설계도-인스턴스--실제-물건">01 · 클래스 = 설계도, 인스턴스 = 실제 물건</a></li>
-        <li><a href="#02--__init__-와-self--객체가-태어날-때">02 · <code>__init__</code> 와 <code>self</code> · 객체가 태어날 때</a></li>
-        <li><a href="#03--메서드--객체가-하는-행동">03 · 메서드 · 객체가 하는 &ldquo;행동&rdquo;</a></li>
-        <li><a href="#04--클래스-변수-vs-인스턴스-변수">04 · 클래스 변수 vs 인스턴스 변수</a></li>
-        <li><a href="#05--__str__--__repr__--객체를-글자로">05 · <code>__str__</code> / <code>__repr__</code> · 객체를 글자로</a></li>
-        <li><a href="#06--클래스-메서드--정적-메서드">06 · 클래스 메서드 · 정적 메서드</a></li>
-        <li><a href="#07--상속-inheritance--물려받기">07 · 상속 (Inheritance) · 물려받기</a></li>
-        <li><a href="#08--오버라이딩--다형성-polymorphism">08 · 오버라이딩 · 다형성 (Polymorphism)</a></li>
-        <li><a href="#09--isinstance--issubclass--예습-아직-안-배움--배운-뒤-보강">09 · <code>isinstance()</code> · <code>issubclass()</code> 🔜 <em>예습 (아직 안 배움 · 배운 뒤 보강)</em></a></li>
-        <li><a href="#10--한눈에-정리-oop-핵심">10 · 한눈에 정리 (OOP 핵심)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#super-더-알기"><code>super()</code> 더 알기</a></li>
-        <li><a href="#매직-메서드던더-메서드">매직 메서드(던더 메서드)</a></li>
-        <li><a href="#데코레이터란">데코레이터(<code>@</code>)란?</a></li>
-        <li><a href="#캡슐화--_-__-관례">캡슐화 · <code>_</code>, <code>__</code> 관례</a></li>
-        <li><a href="#지역전역-변수-더-알기">지역/전역 변수 더 알기</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#충전-한-번에-두-카드의-잔액이-같이-바뀌었다">충전 한 번에 두 카드의 잔액이 같이 바뀌었다</a></li>
+    <li><a href="#다른-이름을-붙인-것과-새로-만든-것">다른 이름을 붙인 것과 새로 만든 것</a></li>
+    <li><a href="#같은-동작이라도-규칙이-다를-때">같은 동작이라도 규칙이 다를 때</a></li>
+    <li><a href="#영수증을-내는-방법을-바꾸려면">영수증을 내는 방법을 바꾸려면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>카드마다 다른 잔액은 어디에 둘까요?</summary>각 인스턴스의 self.balance에 둡니다. 여러 카드가 공유하는 변경 가능한 값은 특히 조심하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="충전-한-번에-두-카드의-잔액이-같이-바뀌었다">충전 한 번에 두 카드의 잔액이 같이 바뀌었다</h2>
+<p>두 대의 휴대폰에서 교통카드를 하나씩 쓰고 있습니다. 충전 규칙은 같지만 남아 있는 돈은 다릅니다. 매번 함수에 카드 번호와 잔액을 함께 건네는 대신 잔액과 충전 기능을 묶어서 다뤄 보겠습니다.</p>
+<p><strong class="compact">클래스</strong>에는 어떤 값과 동작을 가질지 적습니다. 그 규칙을 따라 실제로 만든 카드 하나하나가 <strong class="compact">인스턴스</strong>입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Card</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, balance):
+</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">=</span> balance
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">charge</span>(self, amount):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> amount <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">False</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">+=</span> amount
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">True</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>blue <span style="color:#ff7b72;font-weight:bold">=</span> Card(<span style="color:#a5d6ff">1000</span>)
+</span></span><span style="display:flex;"><span>yellow <span style="color:#ff7b72;font-weight:bold">=</span> Card(<span style="color:#a5d6ff">1000</span>)
+</span></span><span style="display:flex;"><span>print(blue<span style="color:#ff7b72;font-weight:bold">.</span>charge(<span style="color:#a5d6ff">500</span>))
+</span></span><span style="display:flex;"><span>print(blue<span style="color:#ff7b72;font-weight:bold">.</span>balance, yellow<span style="color:#ff7b72;font-weight:bold">.</span>balance)
+</span></span></code></pre></div><p>마지막 줄은 <code>1500 1000</code>입니다. <code>Card(1000)</code>을 부를 때마다 별개의 카드가 만들어지고 <code>__init__</code>이 시작 금액을 적습니다. <code>blue.charge(500)</code>을 부르면 <code>self</code> 자리에는 지금 충전하려는 <code>blue</code>가 들어갑니다. <code>charge</code>처럼 객체에 붙여 부르는 함수를 메서드라고 합니다.</p>
+<details><summary>카드마다 다른 잔액은 어디에 둘까요?</summary>각 인스턴스의 self.balance에 둡니다. 여러 카드가 공유하는 변경 가능한 값은 특히 조심하세요.</details>
+
+<h2 id="다른-이름을-붙인-것과-새로-만든-것">다른 이름을 붙인 것과 새로 만든 것</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Card</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self):
+</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1000</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>blue <span style="color:#ff7b72;font-weight:bold">=</span> Card()
+</span></span><span style="display:flex;"><span>other <span style="color:#ff7b72;font-weight:bold">=</span> blue
+</span></span><span style="display:flex;"><span>other<span style="color:#ff7b72;font-weight:bold">.</span>balance <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">500</span>
+</span></span><span style="display:flex;"><span>print(blue <span style="color:#ff7b72;font-weight:bold">is</span> other, blue<span style="color:#ff7b72;font-weight:bold">.</span>balance)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>new <span style="color:#ff7b72;font-weight:bold">=</span> Card()
+</span></span><span style="display:flex;"><span>print(blue <span style="color:#ff7b72;font-weight:bold">is</span> new, new<span style="color:#ff7b72;font-weight:bold">.</span>balance)
+</span></span></code></pre></div><p><code>other = blue</code>는 기존 카드에 이름을 하나 더 붙입니다. 그래서 첫 줄은 <code>True 1500</code>입니다. <code>new</code>는 따로 만든 카드라서 <code>False 1000</code>이 나옵니다. <code>is</code>는 두 이름이 같은 객체를 가리키는지 확인합니다. 잔액만 비교하고 싶다면 <code>blue.balance == new.balance</code>를 씁니다.</p>
+<h2 id="같은-동작이라도-규칙이-다를-때">같은 동작이라도 규칙이 다를 때</h2>
+<p>카드가 두 종류이고 둘 다 충전 규칙은 같지만 허용하는 한도가 다르다고 합시다. 카드마다 <code>limit</code> 값을 하나 더 두는 것만으로 해결될 수도 있습니다. 별도의 종류에서 동작 일부를 고쳐 써야 하면 기존 클래스를 물려받고 같은 이름의 메서드를 다시 정의하는 방법도 있습니다. 이를 상속과 재정의라고 부릅니다.</p>
+<p>금액을 고쳐야 하는 곳이 많다면 먼저 충전이나 사용 메서드로 변경 경로를 모아 봅니다. 그래야 한 곳에서만 잔액 검사를 빠뜨린 오류를 찾기 쉽습니다. 이 연습의 숫자는 실행을 마치면 사라집니다.</p>
+<h2 id="영수증을-내는-방법을-바꾸려면">영수증을 내는 방법을 바꾸려면</h2>
+<p>매장 영수증은 종이로 뽑고 온라인 주문은 화면에 보여 줍니다. 두 종류의 객체에 모두 <code>receipt()</code>라는 메서드를 두면 결제 코드는 주문마다 <code>order.receipt()</code>라고 요청할 수 있습니다. 실제 출력 방식은 각 객체에서 정합니다. 같은 요청에 대상에 따라 다르게 동작하는 성질을 <strong class="compact">다형성</strong>이라고 합니다.</p>
+<p>객체에 값과 동작을 함께 두는 방식을 객체 지향 프로그래밍(OOP)이라고 부릅니다. 미니 프로젝트를 시작할 때는 ‘주문 하나가 기억해야 할 값과 할 수 있는 일’을 한 줄씩 적어 보세요. 한 장짜리 계산식이라면 함수 하나만 써도 충분합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>두 교통카드를 같은 금액으로 충전했습니다. 첫 카드만 사용하면 두 번째 카드의 잔액은 얼마일까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Card</span>:
@@ -69,408 +91,27 @@
 </span></span><span style="display:flex;"><span>print(a<span style="color:#ff7b72;font-weight:bold">.</span>balance, b<span style="color:#ff7b72;font-weight:bold">.</span>balance)</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">1100 2000</code></pre><p>두 장을 각각 만들었습니다. a의 잔액을 바꿔도 b에는 처음 넣은 금액이 남습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　b = Card()를 b = a로 바꾸면 두 이름이 같은 카드를 가리킵니다. 두 번째 숫자가 어떻게 달라지나요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　b = Card()를 b = a로 바꾸면 두 이름이 같은 카드를 가리킵니다. 두 번째 숫자가 어떻게 달라지나요?</p>
+  <p><a href="/yd/review.html#note7">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>이어드림스쿨 AI 과정 <strong>파이썬 중급 · 클래스(OOP)</strong> 정리입니다.
-본격적인 클래스에 들어가기 전에 헷갈리기 쉬운 <strong>지역/전역 변수(스코프)</strong> 부터 짚고,
-&ldquo;팀원·부서가 있는 IT 회사&quot;를 코드로 만들어 보며 <strong>객체지향</strong>의 핵심을 처음 배우는 분도 이해하게 풀어 썼습니다. 🏢</p>
-</blockquote>
-<hr>
-<h2 id="수업-내용">수업 내용</h2>
-<h3 id="00--지역-변수-vs-전역-변수-스코프">00 · 지역 변수 vs 전역 변수 (스코프)</h3>
-<p>클래스로 들어가기 전, 변수가 <strong>&ldquo;어디까지 살아 있는가&rdquo;</strong> 를 먼저 정리합니다. 이걸 변수의 <strong>스코프(scope, 유효 범위)</strong> 라고 해요.</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">어디서 정의</th>
-					<th style="text-align: left">접근 가능 범위</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>지역 변수(Local)</strong></td>
-					<td style="text-align: left">함수 <strong>안</strong></td>
-					<td style="text-align: left">그 함수 <strong>안에서만</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>전역 변수(Global)</strong></td>
-					<td style="text-align: left">함수 <strong>밖</strong></td>
-					<td style="text-align: left">프로그램 <strong>어디서나</strong></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="지역-변수는-함수-밖에서-못-본다-nameerror">지역 변수는 함수 밖에서 못 본다 (NameError)</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">greet</span>():
-</span></span><span style="display:flex;"><span>    msg <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;함수 안에서 안녕!&#34;</span>   <span style="color:#8b949e;font-style:italic"># 지역 변수 — greet() 안에서만 살아있음</span>
-</span></span><span style="display:flex;"><span>    print(msg)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>greet()        <span style="color:#8b949e;font-style:italic"># 함수 안에서 안녕!</span>
-</span></span><span style="display:flex;"><span>print(msg)     <span style="color:#8b949e;font-style:italic"># NameError: name &#39;msg&#39; is not defined</span>
-</span></span></code></pre></div><blockquote>
-<p>함수가 끝나면 그 안의 지역 변수는 사라집니다. 밖에서 <code>print(msg)</code>를 하면 &ldquo;그런 이름 없다&quot;며 <strong>NameError</strong>가 나요.</p>
-</blockquote>
-<h4 id="전역-변수는-함수-안에서도-보인다">전역 변수는 함수 안에서도 보인다</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>msg <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Python is awesome!&#34;</span>   <span style="color:#8b949e;font-style:italic"># 전역 변수 — 어디서나 접근 가능</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">display</span>():
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;함수 안:&#34;</span>, msg)    <span style="color:#8b949e;font-style:italic"># 함수 안에서도 전역 변수 읽기 OK</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>display()            <span style="color:#8b949e;font-style:italic"># 함수 안: Python is awesome!</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;함수 밖:&#34;</span>, msg)   <span style="color:#8b949e;font-style:italic"># 함수 밖: Python is awesome!</span>
-</span></span></code></pre></div><h4 id="shadowing--같은-이름의-지역-변수가-전역을-가린다">Shadowing · 같은 이름의 지역 변수가 전역을 &ldquo;가린다&rdquo;</h4>
-<p>함수 안에서 전역 변수와 <strong>같은 이름</strong>으로 값을 정하면, 그 함수 안에서는 새 지역 변수가 전역을 <strong>가립니다(Shadowing)</strong>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>s <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;I love yeardreamschool&#34;</span>   <span style="color:#8b949e;font-style:italic"># 전역</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">fun</span>():
-</span></span><span style="display:flex;"><span>    s <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Me too.&#34;</span>    <span style="color:#8b949e;font-style:italic"># 전역 s가 아니라 새 지역 s를 만든 것</span>
-</span></span><span style="display:flex;"><span>    print(s)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>fun()        <span style="color:#8b949e;font-style:italic"># Me too.        (함수 안 — 지역 s)</span>
-</span></span><span style="display:flex;"><span>print(s)     <span style="color:#8b949e;font-style:italic"># I love yeardreamschool   (함수 밖 — 전역은 그대로!)</span>
-</span></span></code></pre></div><blockquote>
-<p>함수 안에서 <code>s = ...</code> 하면 전역을 바꾼 게 아니라 <strong>새 지역 변수를 만든 것</strong>이라 밖의 전역은 멀쩡합니다.</p>
-</blockquote>
-<h4 id="전역-변수를-함수-안에서-수정하려면-global">전역 변수를 함수 안에서 &ldquo;수정&quot;하려면 <code>global</code></h4>
-<p>읽기만 할 땐 그냥 되지만, 함수 안에서 전역 변수의 값을 <strong>바꾸려면</strong> <code>global</code> 선언이 필요합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">increase</span>():
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">global</span> count       <span style="color:#8b949e;font-style:italic"># &#34;여기서 쓰는 count는 전역 count다&#34; 선언</span>
-</span></span><span style="display:flex;"><span>    count <span style="color:#ff7b72;font-weight:bold">=</span> count <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>increase()
-</span></span><span style="display:flex;"><span>print(count)   <span style="color:#8b949e;font-style:italic"># 1</span>
-</span></span><span style="display:flex;"><span>increase()
-</span></span><span style="display:flex;"><span>print(count)   <span style="color:#8b949e;font-style:italic"># 2   ← 전역 count가 계속 누적됨</span>
-</span></span></code></pre></div><blockquote>
-<p><code>global</code> 없이 함수 안에서 <code>count = count + 1</code> 을 하면, 파이썬이 count를 지역 변수로 보고 &ldquo;아직 값도 없는데 더한다&quot;며 에러를 냅니다. 전역을 <strong>수정</strong>할 땐 <code>global</code>을 꼭 붙이세요.</p>
-</blockquote>
-<blockquote>
-<p>처음엔 헷갈리는 게 정상입니다. &ldquo;함수 안/밖&rdquo;, &ldquo;읽기/수정&quot;만 구분하면 됩니다. 클래스에서도 비슷하게 <strong>&ldquo;어디에 속한 데이터인가&rdquo;</strong> 를 계속 따지게 되니 지금 감을 잡아두면 좋아요.</p>
-</blockquote>
-<hr>
-<h3 id="01--클래스--설계도-인스턴스--실제-물건">01 · 클래스 = 설계도, 인스턴스 = 실제 물건</h3>
-<p><strong>클래스(Class)</strong> 는 물건을 찍어내는 <strong>설계도(붕어빵 틀)</strong> 이고, 그 틀로 만든 실제 붕어빵 하나하나가 <strong>인스턴스(객체)</strong> 입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:   <span style="color:#8b949e;font-style:italic"># 클래스 이름은 첫 글자 대문자(관례)</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">pass</span>            <span style="color:#8b949e;font-style:italic"># 아직 내용 없는 빈 설계도</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>member1 <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember()   <span style="color:#8b949e;font-style:italic"># 설계도로 만든 실제 객체(인스턴스)</span>
-</span></span><span style="display:flex;"><span>member2 <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember()
-</span></span><span style="display:flex;"><span>print(member1 <span style="color:#ff7b72;font-weight:bold">is</span> member2)   <span style="color:#8b949e;font-style:italic"># False — 서로 다른 객체</span>
-</span></span></code></pre></div><blockquote>
-<p>&ldquo;팀원&quot;이라는 개념을 코드로 표현할 때: <strong>속성(데이터)</strong> = 이름·직책·연봉, <strong>메서드(행동)</strong> = 자기소개·연봉협상.</p>
-</blockquote>
-<hr>
-<h3 id="02--__init__-와-self--객체가-태어날-때">02 · <code>__init__</code> 와 <code>self</code> · 객체가 태어날 때</h3>
-<p><code>__init__</code>은 인스턴스가 <strong>생성되는 순간 자동 실행</strong>되는 특별한 함수(생성자)입니다. 여기서 초기 속성을 정합니다. <code>self</code>는 <strong>&ldquo;나 자신(이 객체)&rdquo;</strong> 을 가리켜요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name, role, salary):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name <span style="color:#ff7b72;font-weight:bold">=</span> name       <span style="color:#8b949e;font-style:italic"># self.속성 = 값  → 이 객체의 속성 저장</span>
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>role <span style="color:#ff7b72;font-weight:bold">=</span> role
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>salary <span style="color:#ff7b72;font-weight:bold">=</span> salary
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>alice <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember(<span style="color:#a5d6ff">&#34;Alice&#34;</span>, <span style="color:#a5d6ff">&#34;시니어 개발자&#34;</span>, <span style="color:#a5d6ff">6000</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>alice<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> / </span><span style="color:#a5d6ff">{</span>alice<span style="color:#ff7b72;font-weight:bold">.</span>role<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> / </span><span style="color:#a5d6ff">{</span>alice<span style="color:#ff7b72;font-weight:bold">.</span>salary<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">만원&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Alice / 시니어 개발자 / 6000만원</span>
-</span></span></code></pre></div><blockquote>
-<p><code>alice.name</code> 처럼 <strong><code>객체.속성</code></strong> 으로 값을 꺼냅니다.</p>
-</blockquote>
-<hr>
-<h3 id="03--메서드--객체가-하는-행동">03 · 메서드 · 객체가 하는 &ldquo;행동&rdquo;</h3>
-<p>클래스 안에 정의한 함수가 <strong>메서드</strong>입니다. 첫 번째 매개변수는 항상 <code>self</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name, role, salary):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name, self<span style="color:#ff7b72;font-weight:bold">.</span>role, self<span style="color:#ff7b72;font-weight:bold">.</span>salary <span style="color:#ff7b72;font-weight:bold">=</span> name, role, salary
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">introduce</span>(self):                       <span style="color:#8b949e;font-style:italic"># 메서드(행동)</span>
-</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;안녕하세요! </span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>role<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> </span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">입니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">negotiate_salary</span>(self, amount):        <span style="color:#8b949e;font-style:italic"># 연봉 올리기</span>
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>salary <span style="color:#ff7b72;font-weight:bold">+=</span> amount
-</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">님 연봉이 </span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>salary<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">만원이 됐습니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>alice <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember(<span style="color:#a5d6ff">&#34;Alice&#34;</span>, <span style="color:#a5d6ff">&#34;주니어 기획자&#34;</span>, <span style="color:#a5d6ff">3000</span>)
-</span></span><span style="display:flex;"><span>alice<span style="color:#ff7b72;font-weight:bold">.</span>introduce()              <span style="color:#8b949e;font-style:italic"># 안녕하세요! 주니어 기획자 Alice입니다.</span>
-</span></span><span style="display:flex;"><span>alice<span style="color:#ff7b72;font-weight:bold">.</span>negotiate_salary(<span style="color:#a5d6ff">2000</span>)   <span style="color:#8b949e;font-style:italic"># Alice님 연봉이 5000만원이 됐습니다.</span>
-</span></span></code></pre></div><blockquote>
-<p><code>alice.introduce()</code> · 객체 뒤에 <code>.메서드()</code>. <code>self</code>는 자동으로 <code>alice</code>가 들어가서 안 적습니다.</p>
-</blockquote>
-<hr>
-<h3 id="04--클래스-변수-vs-인스턴스-변수">04 · 클래스 변수 vs 인스턴스 변수</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">설명</th>
-					<th style="text-align: left">위치</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>인스턴스 변수</strong></td>
-					<td style="text-align: left">객체마다 <strong>다른</strong> 값 (이름·연봉)</td>
-					<td style="text-align: left"><code>__init__</code> 안 <code>self.x</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>클래스 변수</strong></td>
-					<td style="text-align: left">모든 객체가 <strong>공유</strong>하는 값 (회사명)</td>
-					<td style="text-align: left">클래스 안, <code>__init__</code> 밖</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:
-</span></span><span style="display:flex;"><span>    company_name <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;이어드림&#34;</span>     <span style="color:#8b949e;font-style:italic"># 클래스 변수 (모두 공유)</span>
-</span></span><span style="display:flex;"><span>    total_members <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>            <span style="color:#8b949e;font-style:italic"># 전체 인원 카운터</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name <span style="color:#ff7b72;font-weight:bold">=</span> name         <span style="color:#8b949e;font-style:italic"># 인스턴스 변수 (각자 다름)</span>
-</span></span><span style="display:flex;"><span>        TeamMember<span style="color:#ff7b72;font-weight:bold">.</span>total_members <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>   <span style="color:#8b949e;font-style:italic"># 새 객체마다 +1</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember(<span style="color:#a5d6ff">&#34;Alice&#34;</span>)
-</span></span><span style="display:flex;"><span>b <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember(<span style="color:#a5d6ff">&#34;Bob&#34;</span>)
-</span></span><span style="display:flex;"><span>print(TeamMember<span style="color:#ff7b72;font-weight:bold">.</span>total_members)   <span style="color:#8b949e;font-style:italic"># 2</span>
-</span></span><span style="display:flex;"><span>print(a<span style="color:#ff7b72;font-weight:bold">.</span>company_name)             <span style="color:#8b949e;font-style:italic"># 이어드림 (공유)</span>
-</span></span></code></pre></div><blockquote>
-<p>클래스 변수를 <code>TeamMember.company_name = &quot;...&quot;</code> 처럼 바꾸면 <strong>모든 인스턴스에 즉시 반영</strong>됩니다. &ldquo;공유 데이터&quot;의 핵심이에요.</p>
-</blockquote>
-<blockquote>
-<p>⚠카운터에서 흔한 실수 · <code>total_members</code>라고 선언해 놓고 <code>__init__</code>에서 <code>total_member</code>(s 빠짐)로 올리면 <strong>이름이 안 맞아 에러</strong>가 납니다. 수업에서도 이 오타로 한 번 막혔어요. 클래스 변수 이름은 <strong>정확히</strong> 맞추세요.</p>
-</blockquote>
-<hr>
-<h3 id="05--__str__--__repr__--객체를-글자로">05 · <code>__str__</code> / <code>__repr__</code> · 객체를 글자로</h3>
-<p>객체를 <code>print</code>하면 기본은 <code>&lt;...object at 0x...&gt;</code> 처럼 어렵게 나와요. 이걸 보기 좋게 바꾸는 매직 메서드입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name, role):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name, self<span style="color:#ff7b72;font-weight:bold">.</span>role <span style="color:#ff7b72;font-weight:bold">=</span> name, role
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__str__</span>(self):                 <span style="color:#8b949e;font-style:italic"># print() 할 때 — 사람이 읽기 좋게</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>role<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> </span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__repr__</span>(self):                <span style="color:#8b949e;font-style:italic"># 디버깅용 — 정확한 표현</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;TeamMember(&#39;</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;, &#39;</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>role<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;)&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>alice <span style="color:#ff7b72;font-weight:bold">=</span> TeamMember(<span style="color:#a5d6ff">&#34;Alice&#34;</span>, <span style="color:#a5d6ff">&#34;개발자&#34;</span>)
-</span></span><span style="display:flex;"><span>print(alice)         <span style="color:#8b949e;font-style:italic"># 개발자 Alice</span>
-</span></span></code></pre></div><hr>
-<h3 id="06--클래스-메서드--정적-메서드">06 · 클래스 메서드 · 정적 메서드</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">종류</th>
-					<th style="text-align: left">데코레이터</th>
-					<th style="text-align: left">첫 인자</th>
-					<th style="text-align: left">쓰임</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">인스턴스 메서드</td>
-					<td style="text-align: left">없음</td>
-					<td style="text-align: left"><code>self</code></td>
-					<td style="text-align: left">객체 데이터 사용</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>클래스 메서드</strong></td>
-					<td style="text-align: left"><code>@classmethod</code></td>
-					<td style="text-align: left"><code>cls</code></td>
-					<td style="text-align: left">클래스 변수 사용, 대체 생성자</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>정적 메서드</strong></td>
-					<td style="text-align: left"><code>@staticmethod</code></td>
-					<td style="text-align: left">없음</td>
-					<td style="text-align: left">클래스와 관련된 독립 기능</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TeamMember</span>:
-</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name): self<span style="color:#ff7b72;font-weight:bold">.</span>name <span style="color:#ff7b72;font-weight:bold">=</span> name; TeamMember<span style="color:#ff7b72;font-weight:bold">.</span>total <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#d2a8ff;font-weight:bold">@classmethod</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">get_total</span>(cls):                       <span style="color:#8b949e;font-style:italic"># cls = 클래스 자신</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> cls<span style="color:#ff7b72;font-weight:bold">.</span>total
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#d2a8ff;font-weight:bold">@staticmethod</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">is_valid_salary</span>(salary):              <span style="color:#8b949e;font-style:italic"># self·cls 없음</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1000</span> <span style="color:#ff7b72;font-weight:bold">&lt;=</span> salary <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">10000</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(TeamMember<span style="color:#ff7b72;font-weight:bold">.</span>is_valid_salary(<span style="color:#a5d6ff">6000</span>))   <span style="color:#8b949e;font-style:italic"># True</span>
-</span></span></code></pre></div><blockquote>
-<p><code>@classmethod</code>·<code>@staticmethod</code> 앞의 <code>@</code>는 <strong>데코레이터</strong> · 함수에 기능을 &ldquo;표시&quot;하는 장치입니다. (자세한 건 아래 참고자료)</p>
-</blockquote>
-<hr>
-<h3 id="07--상속-inheritance--물려받기">07 · 상속 (Inheritance) · 물려받기</h3>
-<p>기존 클래스(부모)의 속성·메서드를 <strong>물려받아</strong> 새 클래스(자식)를 만듭니다. 공통은 부모에, 다른 점만 자식에 추가해요.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Department</span>:                 <span style="color:#8b949e;font-style:italic"># 부모: 모든 팀의 공통</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, team_name):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>team_name <span style="color:#ff7b72;font-weight:bold">=</span> team_name
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>members <span style="color:#ff7b72;font-weight:bold">=</span> []
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add_member</span>(self, m):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>members<span style="color:#ff7b72;font-weight:bold">.</span>append(m)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">DevTeam</span>(Department):        <span style="color:#8b949e;font-style:italic"># 자식: Department 상속</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, tech_stack):
-</span></span><span style="display:flex;"><span>        super()<span style="color:#ff7b72;font-weight:bold">.</span><span style="color:#d2a8ff;font-weight:bold">__init__</span>(<span style="color:#a5d6ff">&#34;개발팀&#34;</span>)    <span style="color:#8b949e;font-style:italic"># 부모의 __init__ 호출</span>
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>tech_stack <span style="color:#ff7b72;font-weight:bold">=</span> tech_stack  <span style="color:#8b949e;font-style:italic"># 개발팀만의 추가 속성</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>dev <span style="color:#ff7b72;font-weight:bold">=</span> DevTeam([<span style="color:#a5d6ff">&#34;Python&#34;</span>, <span style="color:#a5d6ff">&#34;React&#34;</span>])
-</span></span><span style="display:flex;"><span>print(dev<span style="color:#ff7b72;font-weight:bold">.</span>team_name)   <span style="color:#8b949e;font-style:italic"># 개발팀 (물려받음)</span>
-</span></span></code></pre></div><blockquote>
-<p><code>super()</code>는 <strong>부모 클래스</strong>를 가리킵니다. <code>super().__init__(...)</code>로 부모의 초기화를 그대로 실행해요.</p>
-</blockquote>
-<hr>
-<h3 id="08--오버라이딩--다형성-polymorphism">08 · 오버라이딩 · 다형성 (Polymorphism)</h3>
-<ul>
-<li><strong>오버라이딩</strong>: 부모 메서드를 자식이 <strong>자기 방식대로 다시 정의</strong></li>
-<li><strong>다형성</strong>: <strong>같은 메서드 이름</strong>을 호출해도 객체(팀)마다 <strong>다르게 동작</strong></li>
-</ul>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Department</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">team_meeting</span>(self):
-</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>team_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> 회의 시작&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">DevTeam</span>(Department):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">team_meeting</span>(self):                  <span style="color:#8b949e;font-style:italic"># 오버라이딩</span>
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;개발팀: 스프린트 계획 회의&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">SalesTeam</span>(Department):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">team_meeting</span>(self):
-</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;영업팀: 매출 현황 회의&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 다형성 — 같은 호출, 다른 결과</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> team <span style="color:#ff7b72;font-weight:bold">in</span> [DevTeam(), SalesTeam()]:
-</span></span><span style="display:flex;"><span>    team<span style="color:#ff7b72;font-weight:bold">.</span>team_meeting()
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 개발팀: 스프린트 계획 회의</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 영업팀: 매출 현황 회의</span>
-</span></span></code></pre></div><blockquote>
-<p>같은 도메인을 부모(<code>Department</code>)에 모아두고, 팀별로 다른 점만 자식에서 재정의하면 코드가 깔끔해집니다. <strong>문법보다 &ldquo;어떻게 계층을 나눌까(설계)&rdquo;</strong> 가 더 중요해요.</p>
-</blockquote>
-<hr>
-<h3 id="09--isinstance--issubclass--예습-아직-안-배움--배운-뒤-보강">09 · <code>isinstance()</code> · <code>issubclass()</code> 🔜 <em>예습 (아직 안 배움 · 배운 뒤 보강)</em></h3>
-<blockquote>
-<p>⏳ 이 부분은 <strong>수업에서 아직 안 다뤘어요.</strong> 흐름상 함께 알아두면 좋아 <strong>짧게만</strong> 적어둡니다. 정식 정리는 배운 뒤 보강할게요.</p>
-</blockquote>
-<p>객체가 <strong>어떤 클래스에서 나왔는지</strong> 확인하는 함수입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>isinstance(dev, DevTeam)        <span style="color:#8b949e;font-style:italic"># True  — dev가 DevTeam의 인스턴스인가?</span>
-</span></span><span style="display:flex;"><span>isinstance(dev, Department)     <span style="color:#8b949e;font-style:italic"># True  — 부모 타입으로도 True</span>
-</span></span><span style="display:flex;"><span>issubclass(DevTeam, Department) <span style="color:#8b949e;font-style:italic"># True  — DevTeam은 Department의 자식인가?</span>
-</span></span></code></pre></div><hr>
-<h3 id="10--한눈에-정리-oop-핵심">10 · 한눈에 정리 (OOP 핵심)</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">개념</th>
-					<th style="text-align: left">의미</th>
-					<th style="text-align: left">키워드</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>지역 / 전역 변수</strong></td>
-					<td style="text-align: left">함수 안에서만 / 어디서나</td>
-					<td style="text-align: left"><code>global</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>클래스 / 인스턴스</strong></td>
-					<td style="text-align: left">설계도 / 그 설계도로 만든 실제 객체</td>
-					<td style="text-align: left"><code>class</code>, <code>객체()</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>캡슐화</strong></td>
-					<td style="text-align: left">데이터(속성)+행동(메서드)을 묶기</td>
-					<td style="text-align: left"><code>self</code>, <code>self.속성</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>상속</strong></td>
-					<td style="text-align: left">부모의 속성·메서드 물려받기</td>
-					<td style="text-align: left"><code>super().__init__()</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>다형성</strong></td>
-					<td style="text-align: left">같은 메서드 호출, 객체마다 다른 동작</td>
-					<td style="text-align: left">오버라이딩</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>클래스 / 정적 메서드</strong></td>
-					<td style="text-align: left">공유 데이터 / 독립 기능</td>
-					<td style="text-align: left"><code>@classmethod</code>, <code>@staticmethod</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>매직 메서드</strong></td>
-					<td style="text-align: left">특정 순간 자동 호출</td>
-					<td style="text-align: left"><code>__init__</code>, <code>__str__</code></td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<blockquote>
-<p>수업에 없던 내용을 <a href="https://docs.python.org/ko/3/tutorial/classes.html">Python 공식 문서</a>에서 보충했습니다.</p>
-</blockquote>
-<h3 id="super-더-알기"><code>super()</code> 더 알기</h3>
-<p>자식이 부모의 메서드를 그대로 쓰고 싶을 때 <code>super().메서드()</code>. 다중 상속에서도 호출 순서를 똑똑하게 정리해 줍니다.</p>
-<h3 id="매직-메서드던더-메서드">매직 메서드(던더 메서드)</h3>
-<p><code>__init__</code>, <code>__str__</code>처럼 앞뒤 밑줄 2개(<code>__</code>)인 메서드. 파이썬이 특정 순간에 자동 호출해요. <code>__len__</code>(len() 동작), <code>__eq__</code>(== 비교), <code>__add__</code>(+ 연산) 등. → <a href="https://docs.python.org/ko/3/reference/datamodel.html">데이터 모델 문서</a></p>
-<h3 id="데코레이터란">데코레이터(<code>@</code>)란?</h3>
-<p>함수/메서드 <strong>위에 <code>@이름</code></strong> 을 붙여 기능을 더하는 장치. <code>@classmethod</code>, <code>@staticmethod</code>, <code>@property</code>가 대표적. &ldquo;함수를 감싸 추가 동작을 입히는 포장지&quot;라고 보면 됩니다.</p>
-<h3 id="캡슐화--_-__-관례">캡슐화 · <code>_</code>, <code>__</code> 관례</h3>
-<ul>
-<li><code>_name</code> : &ldquo;외부에서 직접 쓰지 마세요&quot;라는 <strong>약속</strong>(관례)</li>
-<li><code>__name</code> : 이름이 살짝 바뀌어(name mangling) 외부 접근을 더 막음</li>
-</ul>
-<blockquote>
-<p>파이썬은 강제 private이 없고 <strong>관례</strong>로 표현합니다.</p>
-</blockquote>
-<h3 id="지역전역-변수-더-알기">지역/전역 변수 더 알기</h3>
-<p>함수 안에서 <strong>바깥 함수</strong>의 변수를 수정할 땐 <code>nonlocal</code>을 씁니다(<code>global</code>은 최상위 전역용). 다만 전역을 자주 바꾸는 코드는 추적이 어려워져, 실무에선 값을 <strong>인자로 받고 결과를 return</strong> 하는 방식을 더 권장합니다. → <a href="https://docs.python.org/ko/3/reference/executionmodel.html">실행 모델 문서</a></p>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>카드 두 장을 만든 다음 한 장의 잔액만 바꿔 보세요. 두 장 모두 바뀌었다면 같은 객체를 두 이름으로 부르는지, 여러 객체가 한 값을 함께 쓰도록 작성했는지 확인합니다.</p>
-<p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 중급(클래스) 수업 자료 (Elice)</em></p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/2 클래스 실습 (코드 노트)</a> · 오늘 클래스 실습 코드 전체</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">6/2 모듈과 패키지</a> · 같은 날 강의</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">6/1 파이썬 기초2</a> · 함수·자료구조 (클래스의 전제)</li>
-</ul>
+<p><a href="https://docs.python.org/ko/3/tutorial/classes.html">파이썬 클래스 문서</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">클래스와 인스턴스 만들기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>클래스와 인스턴스 만들기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">다음 글 →<strong>정렬과 컴프리헨션 읽는 순서</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/draw/">← 이전 글<strong>오늘 뽑은 발표 순서를 내일 다시 만들기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>클래스와 인스턴스 만들기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#00--지역-변수-vs-전역-변수-스코프">00 · 지역 변수 vs 전역 변수 (스코프)</a></li>
-        <li><a href="#01--클래스--설계도-인스턴스--실제-물건">01 · 클래스 = 설계도, 인스턴스 = 실제 물건</a></li>
-        <li><a href="#02--__init__-와-self--객체가-태어날-때">02 · <code>__init__</code> 와 <code>self</code> · 객체가 태어날 때</a></li>
-        <li><a href="#03--메서드--객체가-하는-행동">03 · 메서드 · 객체가 하는 &ldquo;행동&rdquo;</a></li>
-        <li><a href="#04--클래스-변수-vs-인스턴스-변수">04 · 클래스 변수 vs 인스턴스 변수</a></li>
-        <li><a href="#05--__str__--__repr__--객체를-글자로">05 · <code>__str__</code> / <code>__repr__</code> · 객체를 글자로</a></li>
-        <li><a href="#06--클래스-메서드--정적-메서드">06 · 클래스 메서드 · 정적 메서드</a></li>
-        <li><a href="#07--상속-inheritance--물려받기">07 · 상속 (Inheritance) · 물려받기</a></li>
-        <li><a href="#08--오버라이딩--다형성-polymorphism">08 · 오버라이딩 · 다형성 (Polymorphism)</a></li>
-        <li><a href="#09--isinstance--issubclass--예습-아직-안-배움--배운-뒤-보강">09 · <code>isinstance()</code> · <code>issubclass()</code> 🔜 <em>예습 (아직 안 배움 · 배운 뒤 보강)</em></a></li>
-        <li><a href="#10--한눈에-정리-oop-핵심">10 · 한눈에 정리 (OOP 핵심)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#super-더-알기"><code>super()</code> 더 알기</a></li>
-        <li><a href="#매직-메서드던더-메서드">매직 메서드(던더 메서드)</a></li>
-        <li><a href="#데코레이터란">데코레이터(<code>@</code>)란?</a></li>
-        <li><a href="#캡슐화--_-__-관례">캡슐화 · <code>_</code>, <code>__</code> 관례</a></li>
-        <li><a href="#지역전역-변수-더-알기">지역/전역 변수 더 알기</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#충전-한-번에-두-카드의-잔액이-같이-바뀌었다">충전 한 번에 두 카드의 잔액이 같이 바뀌었다</a></li>
+    <li><a href="#다른-이름을-붙인-것과-새로-만든-것">다른 이름을 붙인 것과 새로 만든 것</a></li>
+    <li><a href="#같은-동작이라도-규칙이-다를-때">같은 동작이라도 규칙이 다를 때</a></li>
+    <li><a href="#영수증을-내는-방법을-바꾸려면">영수증을 내는 방법을 바꾸려면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

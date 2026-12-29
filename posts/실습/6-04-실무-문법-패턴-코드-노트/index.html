@@ -6,43 +6,57 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice7.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="정렬과 컴프리헨션 연습 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta name="twitter:title" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice7.jpg"><meta name="twitter:image:alt" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:title" content="정렬과 컴프리헨션 연습 · 이어드림 노트"><meta name="twitter:description" content="상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.">
+<meta property="article:published_time" content="2026-06-04T12:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice7">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-objects">파이썬</a> / 실습</span><time datetime="2026-06-04"><span class="sr-only">기록일 </span>2026. 6. 4.</time></div>
 <h1>정렬과 컴프리헨션 연습</h1><p class="entry">상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.</p>
-<div class="tools"><span>약 5분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#1-f-string-포매팅">1. f-string 포매팅</a></li>
-        <li><a href="#2-리스트-컴프리헨션">2. 리스트 컴프리헨션</a></li>
-        <li><a href="#3-sorted--정렬">3. sorted · 정렬</a></li>
-        <li><a href="#4-enumerate--인덱스--값">4. enumerate · 인덱스 + 값</a></li>
-        <li><a href="#5-lambda--map--filter">5. lambda · map · filter</a></li>
-        <li><a href="#6-if-__name__--__main__">6. <code>if __name__ == &#34;__main__&#34;:</code></a></li>
-        <li><a href="#보충">보충</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
+    <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>두 기준을 한 번에 정렬하려면요?</summary>정렬 키로 (가격, 이름) 튜플을 반환합니다. 첫 값이 같을 때 둘째 값을 비교합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</h2>
+<p>오늘 가게에는 800원짜리 빵이 두 가지입니다. 600원짜리를 맨 앞에 놓고 800원짜리 두 개는 이름순으로 놓으려고 합니다. 아래 코드의 첫 출력과 둘째 출력을 비교해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>menu <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;식빵&#34;</span>, <span style="color:#a5d6ff">800</span>), (<span style="color:#a5d6ff">&#34;단팥빵&#34;</span>, <span style="color:#a5d6ff">800</span>), (<span style="color:#a5d6ff">&#34;모닝빵&#34;</span>, <span style="color:#a5d6ff">600</span>)]
+</span></span><span style="display:flex;"><span>print(sorted(menu, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> row: row[<span style="color:#a5d6ff">1</span>]))
+</span></span><span style="display:flex;"><span>print(sorted(menu, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> row: (row[<span style="color:#a5d6ff">1</span>], row[<span style="color:#a5d6ff">0</span>])))
+</span></span></code></pre></div><p>첫 출력은 가격이 같은 두 빵의 원래 순서를 유지합니다. 둘째 출력은 단팥빵이 식빵보다 앞섭니다. <code>row[0]</code>이 이름, <code>row[1]</code>이 가격입니다.</p>
+<p><code>lambda row: row[1]</code>은 한 줄짜리 함수입니다. 함수의 이름이 없어서 <code>key</code> 바로 뒤에 쓸 수 있습니다. 두 가지 기준을 묶어 반환하는 식이 낯설다면 이름을 붙여 볼 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">by_price_then_name</span>(row):
+</span></span><span style="display:flex;"><span>    name, price <span style="color:#ff7b72;font-weight:bold">=</span> row
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> (price, name)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>menu <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;식빵&#34;</span>, <span style="color:#a5d6ff">800</span>), (<span style="color:#a5d6ff">&#34;단팥빵&#34;</span>, <span style="color:#a5d6ff">800</span>), (<span style="color:#a5d6ff">&#34;모닝빵&#34;</span>, <span style="color:#a5d6ff">600</span>)]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> row <span style="color:#ff7b72;font-weight:bold">in</span> sorted(menu, key<span style="color:#ff7b72;font-weight:bold">=</span>by_price_then_name):
+</span></span><span style="display:flex;"><span>    print(row[<span style="color:#a5d6ff">0</span>], row[<span style="color:#a5d6ff">1</span>])
+</span></span></code></pre></div><p>결과는 모닝빵, 단팥빵, 식빵 순입니다. <code>key=by_price_then_name</code> 뒤에는 함수 호출 괄호가 없습니다. 지금 계산할 값이 아니라 정렬 중에 각 상품에 적용할 함수를 넘기기 때문입니다.</p>
+<details><summary>두 기준을 한 번에 정렬하려면요?</summary>정렬 키로 (가격, 이름) 튜플을 반환합니다. 첫 값이 같을 때 둘째 값을 비교합니다.</details>
+
+<h2 id="가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</h2>
+<p>마지막 예제의 <code>return (price, name)</code>을 <code>return (-price, name)</code>으로 바꿉니다. 이름은 그대로 두고 가격만 음수로 바꾸면 원래 더 비싼 빵이 먼저 옵니다. 정렬 전체에 <code>reverse=True</code>를 붙이는 경우와 두 800원짜리 빵의 순서가 어떻게 달라지는지 확인합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>점수가 높은 순서로 정렬하되 동점이면 이름이 앞선 쪽을 먼저 보여 주세요. 정렬 기준의 음수 기호는 어느 값에만 붙을까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">9</span>), (<span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">7</span>), (<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">9</span>)]
@@ -50,223 +64,25 @@
 </span></span><span style="display:flex;"><span>print([name <span style="color:#ff7b72">for</span> name, score <span style="color:#ff7b72;font-weight:bold">in</span> ranked])</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">[&#39;A&#39;, &#39;B&#39;, &#39;C&#39;]</code></pre><p>점수에만 음수 기호를 붙였습니다. 점수가 큰 쪽이 앞서고 점수가 같으면 이름을 오름차순으로 비교합니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　음수 기호를 빼고 점수가 가장 낮은 C가 먼저 오는지 확인하세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　음수 기호를 빼고 점수가 가장 낮은 C가 먼저 오는지 확인하세요.</p>
+  <p><a href="/yd/review.html#practice7">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>실무에서 자주 쓰는 <strong>심화 문법 6가지</strong>를 코드로 익힌 실습 노트입니다. 강의 노트북 코드를 그대로 정리하고 한 줄씩 풀었어요.</p>
-<hr>
-<h3 id="1-f-string-포매팅">1. f-string 포매팅</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>name, role, salary <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#39;Alice&#39;</span>, <span style="color:#a5d6ff">&#39;시니어 개발자&#39;</span>, <span style="color:#a5d6ff">6500</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;이름: </span><span style="color:#a5d6ff">{</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 직책: </span><span style="color:#a5d6ff">{</span>role<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, 연봉: </span><span style="color:#a5d6ff">{</span>salary<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">만원&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 식·조건도 가능</span>
-</span></span><span style="display:flex;"><span>a, b <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">15</span>, <span style="color:#a5d6ff">4</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>a<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> + </span><span style="color:#a5d6ff">{</span>b<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> = </span><span style="color:#a5d6ff">{</span>a <span style="color:#ff7b72;font-weight:bold">+</span> b<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)          <span style="color:#8b949e;font-style:italic"># 15 + 4 = 19</span>
-</span></span><span style="display:flex;"><span>score <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">85</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;점수: </span><span style="color:#a5d6ff">{</span>score<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">점 -&gt; </span><span style="color:#a5d6ff">{</span><span style="color:#a5d6ff">&#39;합격&#39;</span> <span style="color:#ff7b72">if</span> score <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">60</span> <span style="color:#ff7b72">else</span> <span style="color:#a5d6ff">&#39;불합격&#39;</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 숫자 포맷</span>
-</span></span><span style="display:flex;"><span>pi, big, rate <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3.141592</span>, <span style="color:#a5d6ff">1234567890</span>, <span style="color:#a5d6ff">0.12345</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;π = </span><span style="color:#a5d6ff">{</span>pi<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)          <span style="color:#8b949e;font-style:italic"># 3.14</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;큰 숫자: </span><span style="color:#a5d6ff">{</span>big<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)       <span style="color:#8b949e;font-style:italic"># 1,234,567,890</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;달성률: </span><span style="color:#a5d6ff">{</span>rate<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1%</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)     <span style="color:#8b949e;font-style:italic"># 12.3%</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;연봉: </span><span style="color:#a5d6ff">{</span><span style="color:#a5d6ff">65000000</span><span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">원&#34;</span>)   <span style="color:#8b949e;font-style:italic"># 65,000,000원</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 정렬 (로그 출력)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">datetime</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">log</span>(level, msg):
-</span></span><span style="display:flex;"><span>    now <span style="color:#ff7b72;font-weight:bold">=</span> datetime<span style="color:#ff7b72;font-weight:bold">.</span>datetime<span style="color:#ff7b72;font-weight:bold">.</span>now()<span style="color:#ff7b72;font-weight:bold">.</span>strftime(<span style="color:#a5d6ff">&#39;%H:%M:%S&#39;</span>)
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#39;[</span><span style="color:#a5d6ff">{</span>now<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">] </span><span style="color:#a5d6ff">{</span>level<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">&gt;7</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> | </span><span style="color:#a5d6ff">{</span>msg<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;</span>)      <span style="color:#8b949e;font-style:italic"># 레벨 오른쪽 7칸 정렬</span>
-</span></span><span style="display:flex;"><span>log(<span style="color:#a5d6ff">&#39;INFO&#39;</span>, <span style="color:#a5d6ff">&#39;서버 시작&#39;</span>)
-</span></span><span style="display:flex;"><span>log(<span style="color:#a5d6ff">&#39;ERROR&#39;</span>, <span style="color:#a5d6ff">&#39;DB 연결 실패&#39;</span>)
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>[14:12:51]    INFO | 서버 시작
-[14:12:51]   ERROR | DB 연결 실패
-</code></pre><hr>
-<h3 id="2-리스트-컴프리헨션">2. 리스트 컴프리헨션</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># for문 → 컴프리헨션</span>
-</span></span><span style="display:flex;"><span>squares <span style="color:#ff7b72;font-weight:bold">=</span> [i <span style="color:#ff7b72;font-weight:bold">**</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">11</span>)]
-</span></span><span style="display:flex;"><span>print(squares)   <span style="color:#8b949e;font-style:italic"># [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>members <span style="color:#ff7b72;font-weight:bold">=</span> [
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Alice&#39;</span>, <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;개발팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">6500</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Bob&#39;</span>,   <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;기획팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">5200</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Derek&#39;</span>, <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;개발팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">4800</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Eve&#39;</span>,   <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;분석팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">3600</span>},
-</span></span><span style="display:flex;"><span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 필터: 연봉 5000+ 이름</span>
-</span></span><span style="display:flex;"><span>high <span style="color:#ff7b72;font-weight:bold">=</span> [m[<span style="color:#a5d6ff">&#39;name&#39;</span>] <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> members <span style="color:#ff7b72">if</span> m[<span style="color:#a5d6ff">&#39;salary&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5000</span>]
-</span></span><span style="display:flex;"><span>print(high)                       <span style="color:#8b949e;font-style:italic"># [&#39;Alice&#39;, &#39;Bob&#39;]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 개발팀만 + f-string</span>
-</span></span><span style="display:flex;"><span>dev <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;name&#39;</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">(</span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;salary&#39;</span>]<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">만원)&#34;</span> <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> members <span style="color:#ff7b72">if</span> m[<span style="color:#a5d6ff">&#39;team&#39;</span>] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#39;개발팀&#39;</span>]
-</span></span><span style="display:flex;"><span>print(dev)                        <span style="color:#8b949e;font-style:italic"># [&#39;Alice(6,500만원)&#39;, &#39;Derek(4,800만원)&#39;]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># if-else 변환 (순서 주의!)</span>
-</span></span><span style="display:flex;"><span>grade <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;name&#39;</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">: 고연봉&#34;</span> <span style="color:#ff7b72">if</span> m[<span style="color:#a5d6ff">&#39;salary&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5000</span> <span style="color:#ff7b72">else</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;name&#39;</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">: 일반&#34;</span> <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> members]
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 실무: 데이터 전처리 (공백 제거 + 빈 값 필터)</span>
-</span></span><span style="display:flex;"><span>raw <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39; Python &#39;</span>, <span style="color:#a5d6ff">&#39;Django &#39;</span>, <span style="color:#a5d6ff">&#39; React&#39;</span>, <span style="color:#a5d6ff">&#39;SQL&#39;</span>, <span style="color:#a5d6ff">&#39; &#39;</span>, <span style="color:#a5d6ff">&#39;&#39;</span>]
-</span></span><span style="display:flex;"><span>clean <span style="color:#ff7b72;font-weight:bold">=</span> [s<span style="color:#ff7b72;font-weight:bold">.</span>strip() <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> raw <span style="color:#ff7b72">if</span> s<span style="color:#ff7b72;font-weight:bold">.</span>strip()]
-</span></span><span style="display:flex;"><span>print(clean)      <span style="color:#8b949e;font-style:italic"># [&#39;Python&#39;, &#39;Django&#39;, &#39;React&#39;, &#39;SQL&#39;]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 딕셔너리 컴프리헨션</span>
-</span></span><span style="display:flex;"><span>salary_dict <span style="color:#ff7b72;font-weight:bold">=</span> {m[<span style="color:#a5d6ff">&#39;name&#39;</span>]: m[<span style="color:#a5d6ff">&#39;salary&#39;</span>] <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> members}
-</span></span><span style="display:flex;"><span>print(salary_dict)   <span style="color:#8b949e;font-style:italic"># {&#39;Alice&#39;: 6500, &#39;Bob&#39;: 5200, &#39;Derek&#39;: 4800, &#39;Eve&#39;: 3600}</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠필터 <code>if</code>는 <strong>뒤</strong>(<code>for x in seq if 조건</code>), <code>if-else</code> 변환은 <strong>앞</strong>(<code>A if 조건 else B for x in seq</code>).</p>
-</blockquote>
-<hr>
-<h3 id="3-sorted--정렬">3. sorted · 정렬</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">85</span>, <span style="color:#a5d6ff">92</span>, <span style="color:#a5d6ff">78</span>, <span style="color:#a5d6ff">96</span>, <span style="color:#a5d6ff">73</span>, <span style="color:#a5d6ff">88</span>]
-</span></span><span style="display:flex;"><span>print(sorted(scores))                 <span style="color:#8b949e;font-style:italic"># [73, 78, 85, 88, 92, 96]  원본 유지</span>
-</span></span><span style="display:flex;"><span>print(sorted(scores, reverse<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>))   <span style="color:#8b949e;font-style:italic"># [96, 92, 88, 85, 78, 73]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>scores<span style="color:#ff7b72;font-weight:bold">.</span>sort()      <span style="color:#8b949e;font-style:italic"># 원본 자체를 변경, 반환은 None</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>members <span style="color:#ff7b72;font-weight:bold">=</span> [
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Alice&#39;</span>, <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;개발팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">6500</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Carol&#39;</span>, <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;영업팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">6100</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Eve&#39;</span>,   <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;분석팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">3600</span>},
-</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#39;name&#39;</span>: <span style="color:#a5d6ff">&#39;Helen&#39;</span>, <span style="color:#a5d6ff">&#39;team&#39;</span>: <span style="color:#a5d6ff">&#39;분석팀&#39;</span>, <span style="color:#a5d6ff">&#39;salary&#39;</span>: <span style="color:#a5d6ff">5500</span>},
-</span></span><span style="display:flex;"><span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># key=lambda 로 정렬 기준 지정</span>
-</span></span><span style="display:flex;"><span>by_salary <span style="color:#ff7b72;font-weight:bold">=</span> sorted(members, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> m: m[<span style="color:#a5d6ff">&#39;salary&#39;</span>], reverse<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> by_salary:
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34; </span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;name&#39;</span>]<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">&lt;8</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> </span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;salary&#39;</span>]<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">만원&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 다중 기준: 팀명 오름차순 → 같은 팀 연봉 내림차순</span>
-</span></span><span style="display:flex;"><span>multi <span style="color:#ff7b72;font-weight:bold">=</span> sorted(members, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> m: (m[<span style="color:#a5d6ff">&#39;team&#39;</span>], <span style="color:#ff7b72;font-weight:bold">-</span>m[<span style="color:#a5d6ff">&#39;salary&#39;</span>]))
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 글자 수 기준</span>
-</span></span><span style="display:flex;"><span>words <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;Python&#39;</span>, <span style="color:#a5d6ff">&#39;AI&#39;</span>, <span style="color:#a5d6ff">&#39;MachineLearning&#39;</span>, <span style="color:#a5d6ff">&#39;SQL&#39;</span>]
-</span></span><span style="display:flex;"><span>print(sorted(words, key<span style="color:#ff7b72;font-weight:bold">=</span>len))   <span style="color:#8b949e;font-style:italic"># [&#39;AI&#39;, &#39;SQL&#39;, &#39;Python&#39;, &#39;MachineLearning&#39;]</span>
-</span></span></code></pre></div><hr>
-<h3 id="4-enumerate--인덱스--값">4. enumerate · 인덱스 + 값</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> idx, season <span style="color:#ff7b72;font-weight:bold">in</span> enumerate([<span style="color:#a5d6ff">&#39;봄&#39;</span>, <span style="color:#a5d6ff">&#39;여름&#39;</span>, <span style="color:#a5d6ff">&#39;가을&#39;</span>, <span style="color:#a5d6ff">&#39;겨울&#39;</span>]):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34; </span><span style="color:#a5d6ff">{</span>idx<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">: </span><span style="color:#a5d6ff">{</span>season<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># start=1 (1번부터)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> idx, team <span style="color:#ff7b72;font-weight:bold">in</span> enumerate([<span style="color:#a5d6ff">&#39;개발팀&#39;</span>, <span style="color:#a5d6ff">&#39;기획팀&#39;</span>], start<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34; </span><span style="color:#a5d6ff">{</span>idx<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">번 팀: </span><span style="color:#a5d6ff">{</span>team<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 실무: 정렬 후 순위 매기기</span>
-</span></span><span style="display:flex;"><span>scores <span style="color:#ff7b72;font-weight:bold">=</span> [{<span style="color:#a5d6ff">&#39;name&#39;</span>:<span style="color:#a5d6ff">&#39;Alice&#39;</span>,<span style="color:#a5d6ff">&#39;score&#39;</span>:<span style="color:#a5d6ff">95</span>}, {<span style="color:#a5d6ff">&#39;name&#39;</span>:<span style="color:#a5d6ff">&#39;Bob&#39;</span>,<span style="color:#a5d6ff">&#39;score&#39;</span>:<span style="color:#a5d6ff">82</span>}, {<span style="color:#a5d6ff">&#39;name&#39;</span>:<span style="color:#a5d6ff">&#39;Derek&#39;</span>,<span style="color:#a5d6ff">&#39;score&#39;</span>:<span style="color:#a5d6ff">91</span>}]
-</span></span><span style="display:flex;"><span>ranked <span style="color:#ff7b72;font-weight:bold">=</span> sorted(scores, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> m: m[<span style="color:#a5d6ff">&#39;score&#39;</span>], reverse<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>medals <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">1</span>:<span style="color:#a5d6ff">&#39;🥇&#39;</span>, <span style="color:#a5d6ff">2</span>:<span style="color:#a5d6ff">&#39;🥈&#39;</span>, <span style="color:#a5d6ff">3</span>:<span style="color:#a5d6ff">&#39;🥉&#39;</span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> rank, m <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(ranked, <span style="color:#a5d6ff">1</span>):
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;  </span><span style="color:#a5d6ff">{</span>medals<span style="color:#ff7b72;font-weight:bold">.</span>get(rank, str(rank)<span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#a5d6ff">&#39;위&#39;</span>)<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> </span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;name&#39;</span>]<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">&lt;8</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> </span><span style="color:#a5d6ff">{</span>m[<span style="color:#a5d6ff">&#39;score&#39;</span>]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">점&#34;</span>)
-</span></span></code></pre></div><p>출력:</p>
-<pre tabindex="0"><code>  🥇 Alice    95점
-  🥈 Derek    91점
-  🥉 Bob      82점
-</code></pre><hr>
-<h3 id="5-lambda--map--filter">5. lambda · map · filter</h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>square <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72">lambda</span> x: x <span style="color:#ff7b72;font-weight:bold">**</span> <span style="color:#a5d6ff">2</span>        <span style="color:#8b949e;font-style:italic"># 이름 없는 한 줄 함수</span>
-</span></span><span style="display:flex;"><span>print(square(<span style="color:#a5d6ff">5</span>))                 <span style="color:#8b949e;font-style:italic"># 25</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>nums <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>]
-</span></span><span style="display:flex;"><span>print(list(map(<span style="color:#ff7b72">lambda</span> x: x<span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#a5d6ff">2</span>, nums)))         <span style="color:#8b949e;font-style:italic"># [2, 4, 6, 8, 10]</span>
-</span></span><span style="display:flex;"><span>print(list(filter(<span style="color:#ff7b72">lambda</span> x: x<span style="color:#ff7b72;font-weight:bold">%</span><span style="color:#a5d6ff">2</span><span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">0</span>, nums)))   <span style="color:#8b949e;font-style:italic"># [2, 4]  (짝수만)</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 실무: 연봉 원 단위 → 만원 단위</span>
-</span></span><span style="display:flex;"><span>salaries <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">65000000</span>, <span style="color:#a5d6ff">52000000</span>, <span style="color:#a5d6ff">48000000</span>]
-</span></span><span style="display:flex;"><span>man <span style="color:#ff7b72;font-weight:bold">=</span> list(map(<span style="color:#ff7b72">lambda</span> w: w <span style="color:#ff7b72;font-weight:bold">//</span> <span style="color:#a5d6ff">10000</span>, salaries))
-</span></span><span style="display:flex;"><span>print(man)     <span style="color:#8b949e;font-style:italic"># [6500, 5200, 4800]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 복잡한 로직은 일반 함수로 (lambda 한계)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">calculate_bonus</span>(m):
-</span></span><span style="display:flex;"><span>    base <span style="color:#ff7b72;font-weight:bold">=</span> m[<span style="color:#a5d6ff">&#39;salary&#39;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">0.1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> m<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">&#39;years&#39;</span>, <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span>: base <span style="color:#ff7b72;font-weight:bold">*=</span> <span style="color:#a5d6ff">1.05</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> m<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">&#39;score&#39;</span>, <span style="color:#a5d6ff">80</span>) <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">90</span>: base <span style="color:#ff7b72;font-weight:bold">*=</span> <span style="color:#a5d6ff">1.1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> int(base)
-</span></span></code></pre></div><blockquote>
-<p><code>map</code>/<code>filter</code>는 <code>list()</code>로 감싸야 결과가 보입니다. 간단하면 lambda, 복잡하면 <code>def</code>.</p>
-</blockquote>
-<hr>
-<h3 id="6-if-__name__--__main__">6. <code>if __name__ == &quot;__main__&quot;:</code></h3>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">greet</span>(name):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#39;안녕하세요, </span><span style="color:#a5d6ff">{</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">님!&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> <span style="color:#79c0ff">__name__</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#39;__main__&#39;</span>:       <span style="color:#8b949e;font-style:italic"># 직접 실행할 때만 동작</span>
-</span></span><span style="display:flex;"><span>    print(greet(<span style="color:#a5d6ff">&#39;Alice&#39;</span>))        <span style="color:#8b949e;font-style:italic"># import로 불러오면 실행 안 됨</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#39;메인 실행 완료!&#39;</span>)
-</span></span></code></pre></div><blockquote>
-<p>함수·클래스는 어디서 import해도 쓰되, &ldquo;직접 실행 코드&quot;는 이 블록 안에 둬서 분리합니다.</p>
-</blockquote>
-<hr>
-<h3 id="보충">보충</h3>
-<blockquote>
-<p><a href="https://docs.python.org/ko/3/">Python 공식 문서</a> 기반.</p>
-</blockquote>
-<ul>
-<li><strong>map vs 컴프리헨션</strong>: 같은 일 → 보통 <code>[x*2 for x in nums]</code>(컴프리헨션)이 더 읽기 쉬워 선호.</li>
-<li><strong><code>sys.exit(main())</code> 패턴</strong>: <code>.py</code> 진입점에서 <code>main()</code> 결과를 종료코드로 반환(0=정상). 주피터에선 커널이 죽으니 주의.</li>
-<li><strong>정렬 안정성</strong>: <code>sorted</code>는 같은 key값의 원래 순서를 보존(stable). 다중 정렬에 활용.</li>
-</ul>
-<hr>
-<h3 id="핵심-정리">핵심 정리</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">문법</th>
-					<th style="text-align: left">형식</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">f-string</td>
-					<td style="text-align: left"><code>f&quot;{값:.2f}&quot;</code> <code>{값:,}</code> <code>{값:&gt;7}</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">컴프리헨션</td>
-					<td style="text-align: left"><code>[식 for x in seq if 조건]</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">sorted</td>
-					<td style="text-align: left"><code>sorted(list, key=lambda, reverse=True)</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">enumerate</td>
-					<td style="text-align: left"><code>for i, v in enumerate(list, start=1)</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">lambda/map</td>
-					<td style="text-align: left"><code>list(map(lambda x: ..., list))</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><code>__name__</code></td>
-					<td style="text-align: left"><code>if __name__ == &quot;__main__&quot;:</code></td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">6/4 파이썬 중급 문법2 · 실무 문법 패턴</a> · 오늘 강의 이론 정리</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/2 파이썬 중급 문법2 · 클래스 실습 (코드 노트)</a> · 같은 커리큘럼 실습</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">6/1 파이썬 기초2 · 실습 (코드 노트)</a> · 반복문·함수 실습</li>
-</ul>
+<p><a href="/lab/windows/">같은 점수에 다른 순위를 붙이는 SQL</a> · <a href="/course/extra/">한 번씩 직접 풀어 보는 코딩 문제</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">← 이전 글<strong>정렬과 컴프리헨션 읽는 순서</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">다음 글 →<strong>라이브러리 설치부터 배포까지</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/spelling/">← 이전 글<strong>같은 ‘가방’인데 검색 결과가 두 줄인 이유</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">다음 글 →<strong>Git 커밋부터 GitHub에 올리기까지</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#1-f-string-포매팅">1. f-string 포매팅</a></li>
-        <li><a href="#2-리스트-컴프리헨션">2. 리스트 컴프리헨션</a></li>
-        <li><a href="#3-sorted--정렬">3. sorted · 정렬</a></li>
-        <li><a href="#4-enumerate--인덱스--값">4. enumerate · 인덱스 + 값</a></li>
-        <li><a href="#5-lambda--map--filter">5. lambda · map · filter</a></li>
-        <li><a href="#6-if-__name__--__main__">6. <code>if __name__ == &#34;__main__&#34;:</code></a></li>
-        <li><a href="#보충">보충</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
+    <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

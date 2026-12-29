@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>고윳값 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B3%A0%EC%9C%B3%EA%B0%92/</link>
+		<description>Recent content in 고윳값 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B3%A0%EC%9C%B3%EA%B0%92/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>행렬이 화살표의 길이만 바꾸는 방향</title>
+				<link>https://yw8837.github.io/lab/algebra/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/algebra/</guid>
+				<description>&lt;h2 id=&#34;격자-위에서-직접-늘이기&#34;&gt;격자 위에서 직접 늘이기&lt;/h2&gt;&#xA;&lt;p&gt;오른쪽으로 한 칸은 &lt;code&gt;(1, 0)&lt;/code&gt;, 위로 한 칸은 &lt;code&gt;(0, 1)&lt;/code&gt;이라고 씁니다. 가로 좌표만 두 배로 만드는 행렬의 첫 번째 행은 &lt;code&gt;[2, 0]&lt;/code&gt;이고 둘째 행은 &lt;code&gt;[0, 1]&lt;/code&gt;입니다. 각 행과 입력 좌표를 자리끼리 곱해 더하면 새 좌표가 됩니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;stretch&lt;/span&gt;(v):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    x, y &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; (&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;y, &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;x &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;y)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; v &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;)]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(v, stretch(v))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;출력 중 &lt;code&gt;(1, 1)&lt;/code&gt;만 가로와 세로의 비율이 바뀌었습니다. 이때 화살표의 시작점은 모두 원점입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;방향을-알려-주는-벡터&#34;&gt;방향을 알려 주는 벡터&lt;/h2&gt;&#xA;&lt;p&gt;변환 결과가 자기 자신의 일정한 배수가 되는 0이 아닌 벡터를 &lt;strong&gt;고유벡터&lt;/strong&gt;라고 합니다. 그 배수가 &lt;strong&gt;고윳값&lt;/strong&gt;입니다. 위 수평 벡터는 2배, 수직 벡터는 1배가 됩니다. 배수가 음수라면 같은 직선 위에서 반대쪽을 가리킬 수도 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

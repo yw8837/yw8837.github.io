@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>ES Modules on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/es-modules/</link>
+		<description>Recent content in ES Modules on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/es-modules/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>화면에서만 되던 빵값 계산을 터미널로 옮기기</title>
+				<link>https://yw8837.github.io/lab/nodefiles/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/nodefiles/</guid>
+				<description>&lt;h2 id=&#34;새-파일-두-개&#34;&gt;새 파일 두 개&lt;/h2&gt;&#xA;&lt;p&gt;Node.js는 터미널에서도 자바스크립트를 실행할 수 있게 해 줍니다. 문서의 입력칸을 찾는 코드에는 브라우저가 필요하지만 숫자만 받는 함수는 터미널에서도 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;빈 폴더에 &lt;code&gt;price.mjs&lt;/code&gt;를 만듭니다. 끝의 &lt;code&gt;.mjs&lt;/code&gt;는 이 파일을 ES 모듈로 읽으라는 표시입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;function&lt;/span&gt; price(n) {&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; (n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; Math.floor(n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;)) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;800&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;같은 곳에 &lt;code&gt;run.mjs&lt;/code&gt;를 만듭니다. &lt;code&gt;./&lt;/code&gt;는 지금 불러오는 파일이 있는 폴더부터 찾으라는 뜻입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; { price } from &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;./price.mjs&amp;#34;&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(price(&lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;그 폴더에서 &lt;code&gt;node run.mjs&lt;/code&gt;를 실행하면 4800이 나옵니다. 모듈 이름의 대소문자와 확장자를 확인하세요. 다른 컴퓨터로 옮겨야 드러나는 실수입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>폴더 안의 폴더를 SQL로 끝까지 펼치기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/recursive/">
+<meta name="description" content="세 단계로 된 자료함을 만듭니다. 처음에는 맨 위 폴더만 찾고, 방금 찾은 폴더의 자식을 다음 줄에 붙입니다.">
+<meta property="og:title" content="폴더 안의 폴더를 SQL로 끝까지 펼치기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/recursive/">
+<meta property="og:description" content="세 단계로 된 자료함을 만듭니다. 처음에는 맨 위 폴더만 찾고, 방금 찾은 폴더의 자식을 다음 줄에 붙입니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/recursive.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/recursive.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="폴더 안의 폴더를 SQL로 끝까지 펼치기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/recursive.jpg"><meta name="twitter:image:alt" content="폴더 안의 폴더를 SQL로 끝까지 펼치기 · 이어드림 노트"><meta name="twitter:title" content="폴더 안의 폴더를 SQL로 끝까지 펼치기 · 이어드림 노트"><meta name="twitter:description" content="세 단계로 된 자료함을 만듭니다. 처음에는 맨 위 폴더만 찾고, 방금 찾은 폴더의 자식을 다음 줄에 붙입니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="recursive">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>폴더 안의 폴더를 SQL로 끝까지 펼치기</h1><p class="entry">세 단계로 된 자료함을 만듭니다. 처음에는 맨 위 폴더만 찾고, 방금 찾은 폴더의 자식을 다음 줄에 붙입니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#하위-폴더를-가리키는-번호">하위 폴더를 가리키는 번호</a></li>
+    <li><a href="#한-층까지만-보고-싶다면">한 층까지만 보고 싶다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="하위-폴더를-가리키는-번호">하위 폴더를 가리키는 번호</h2>
+<p>자료함 아래에는 코드와 사진이 있습니다. 코드 아래에 연습 폴더가 하나 더 있습니다. 각 폴더에는 자기 번호 <code>id</code>와 상위 폴더 번호 <code>parent</code>를 적어 둡니다. 맨 꼭대기의 상위 번호만 비어 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>folders(id,<span style="color:#6e7681"> </span>parent,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;자료함&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;코드&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;사진&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">4</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;연습&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>walk(id,<span style="color:#6e7681"> </span>path,<span style="color:#6e7681"> </span>depth)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>folders<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>parent<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>f.id,<span style="color:#6e7681"> </span>w.path<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;/&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>f.name,<span style="color:#6e7681"> </span>w.depth<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>walk<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>w<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>folders<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>f<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>f.parent<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>w.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>w.depth<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>path,<span style="color:#6e7681"> </span>depth<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>walk<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>depth,<span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>첫 번째 SELECT는 시작점입니다. 두 번째 SELECT는 방금 찾은 폴더 번호를 <code>parent</code>로 가진 행을 고릅니다. <code>||</code>는 글자를 잇습니다. 마지막 줄은 <code>자료함/코드/연습</code>이고 깊이는 2입니다.</p>
+<h2 id="한-층까지만-보고-싶다면">한 층까지만 보고 싶다면</h2>
+<p><code>w.depth &lt; 10</code>을 <code>w.depth &lt; 1</code>로 바꿔 보세요. 깊이 0인 자료함에서만 더 내려갈 수 있으므로 코드와 사진은 남고 연습은 보이지 않습니다. 위의 숫자 10은 예제가 끝없이 돌지 않도록 둔 상한입니다. 실제 자료에는 그보다 깊은 폴더가 있을 수 있습니다.</p>
+<details><summary>2번에서 시작해 4번으로 간 다음 다시 2번을 만나면?</summary>방문한 번호를 경로별로 기록하고 이미 나온 번호는 다시 들어가지 않게 합니다. UNION으로만 바꾸면 경로명이나 깊이가 달라져 같은 번호여도 서로 다른 행일 수 있습니다.</details>
+
+<p><a href="https://www.sqlite.org/lang_with.html">SQLite의 재귀 쿼리</a>에는 시작점과 반복 단계가 따로 나옵니다. 다른 SQL 제품의 계층 조회 문법과 구분해서 읽으세요.</p>
+</div>
+
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>집합과 계층형 질의 연습</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">다음 글 →<strong>JOIN으로 두 표 연결하기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#하위-폴더를-가리키는-번호">하위 폴더를 가리키는 번호</a></li>
+    <li><a href="#한-층까지만-보고-싶다면">한 층까지만 보고 싶다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

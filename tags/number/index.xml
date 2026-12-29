@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Number on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/number/</link>
+		<description>Recent content in Number on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/number/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>입력이 비었는데 자바스크립트가 0이라고 했다</title>
+				<link>https://yw8837.github.io/lab/jsvalues/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/jsvalues/</guid>
+				<description>&lt;h2 id=&#34;입력칸이-건네주는-것&#34;&gt;입력칸이 건네주는 것&lt;/h2&gt;&#xA;&lt;p&gt;사람이 숫자 3을 적어도 일반적인 입력 요소의 &lt;code&gt;value&lt;/code&gt;를 읽으면 문자열 &lt;code&gt;&amp;quot;3&amp;quot;&lt;/code&gt;이 옵니다. 다음 세 줄에서 마지막 값이 무엇일지 생각해 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;3&amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;0&amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;   &amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 3입니다. 나머지 둘은 0입니다. 제출하지 않은 답을 0으로 채점할 생각이 없다면 숫자로 바꾸기 전에 원래 글자부터 봐야 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;주문-수량에-규칙을-붙이기&#34;&gt;주문 수량에 규칙을 붙이기&lt;/h2&gt;&#xA;&lt;p&gt;한 봉지에 넣을 수 있는 빵은 0개부터 12개입니다. 앞뒤 공백은 무시합니다. 02 같은 두 자리 표기가 필요한 식별 번호는 취급하지 않습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

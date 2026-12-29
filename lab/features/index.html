@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/features/">
+<meta name="description" content="예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?">
+<meta property="og:title" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/features/">
+<meta property="og:description" content="예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/features.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/features.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/features.jpg"><meta name="twitter:image:alt" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트"><meta name="twitter:title" content="배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다 · 이어드림 노트"><meta name="twitter:description" content="예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="features">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-many">머신러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</h1><p class="entry">예측에 쓰는 여러 값 중 하나만 서로 섞어 봅니다. 맞히던 건을 갑자기 틀린다면 그 열은 이 모델에게 얼마나 중요했을까요?</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#작은-규칙을-먼저-고정하기">작은 규칙을 먼저 고정하기</a></li>
+    <li><a href="#입력을-바꾸는-세-가지-방식">입력을 바꾸는 세 가지 방식</a></li>
+    <li><a href="#특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="작은-규칙을-먼저-고정하기">작은 규칙을 먼저 고정하기</h2>
+<p>배달 거리가 3km 이상이면 늦는다고 판단하는 모형을 만들었습니다. 실제 지연 여부를 1과 0으로 적었습니다. 두 번째 열에는 포장 색을 넣습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;빨강&#34;</span>), (<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">&#34;파랑&#34;</span>), (<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">&#34;빨강&#34;</span>), (<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">&#34;파랑&#34;</span>)]
+</span></span><span style="display:flex;"><span>actual <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">matches</span>(table):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> sum((km <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">3</span>) <span style="color:#ff7b72;font-weight:bold">==</span> y
+</span></span><span style="display:flex;"><span>               <span style="color:#ff7b72">for</span> (km, color), y <span style="color:#ff7b72;font-weight:bold">in</span> zip(table, actual))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(matches(rows))
+</span></span><span style="display:flex;"><span>print(matches([(km, <span style="color:#a5d6ff">&#34;검정&#34;</span>) <span style="color:#ff7b72">for</span> km, color <span style="color:#ff7b72;font-weight:bold">in</span> rows]))
+</span></span><span style="display:flex;"><span>print(matches([(rows[<span style="color:#a5d6ff">3</span><span style="color:#ff7b72;font-weight:bold">-</span>i][<span style="color:#a5d6ff">0</span>], color)
+</span></span><span style="display:flex;"><span>               <span style="color:#ff7b72">for</span> i, (km, color) <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(rows)]))
+</span></span></code></pre></div><p>처음과 색만 바꿨을 때는 네 건을 맞히고, 거리를 역순으로 붙이면 네 건을 모두 틀립니다. 코드가 색을 한 번도 읽지 않는다는 사실과 맞습니다.</p>
+<p>이 실험은 작동 원리를 보려고 한 번만 바꾼 것입니다. <strong class="compact">순열 중요도</strong>를 잴 때는 보통 검증 자료에서 대상 열 값을 무작위로 여러 번 섞고 성능이 얼마나 떨어졌는지 봅니다. 색도 새 색을 넣기보다 기존 색끼리 섞어야 원래 분포를 유지할 수 있습니다.</p>
+<h2 id="입력을-바꾸는-세-가지-방식">입력을 바꾸는 세 가지 방식</h2>
+<ul>
+<li>1km와 1,000m는 같은 거리입니다. 서로 다른 크기의 값을 비슷한 척도에 놓는 스케일링을 할 때는 학습 자료에서 기준을 정합니다.</li>
+<li>3km 미만과 이상으로 나누는 비닝을 쓰면 1km와 2km의 차이는 사라집니다.</li>
+<li>빨강·파랑을 각각 별도의 0 또는 1 열로 만들면 색에 임의의 대소 관계를 부여하지 않아도 됩니다. 이를 원핫 인코딩이라고 합니다.</li>
+</ul>
+<details><summary>거리와 예상 이동 시간이 거의 똑같이 움직인다면?</summary>거리를 섞어도 모델이 시간만 보고 맞힐 수 있습니다. 중요도가 낮다는 사실만으로 거리가 배달과 무관하다고 결론 내릴 수 없습니다.</details>
+
+<p>드문 사례를 늘리는 작업도 입력을 바꿉니다. SMOTE는 가까운 소수 클래스 사례 사이에서 새 점을 만들고, 토멕 링크는 서로 다른 클래스에서 서로 가장 가까운 쌍을 찾아 경계를 살핍니다. 표본을 늘리거나 줄이는 처리는 학습 묶음 안에서만 합니다. <a href="/lab/imbalance/">불균형한 표를 읽는 실습</a>에서 원래 비율로 돌아가 점수를 확인해 보세요.</p>
+<p><a href="https://scikit-learn.org/stable/modules/permutation_importance.html">순열 중요도와 서로 비슷한 입력 열</a></p>
+<h2 id="특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</h2>
+<p>기록 속에서 반복되는 규칙을 찾아 쓰는 일을 데이터 마이닝이라고 합니다. 모델이 어떤 규칙을 썼는지 묻는 방법 가운데 하나가 이 글의 <strong class="compact">순열 특성 중요도</strong>입니다. 한 열을 섞어도 결과가 비슷하다면, 같은 단서가 다른 열에도 들어 있는지 봅니다. 거리와 예상 주행 시간이 거의 같은 정보를 준다면 둘 중 하나만 뒤섞어도 덜 티가 날 수 있습니다.</p>
+<p>실제 검증에서는 여러 번 섞은 결과의 차이도 적어 두세요. 기록 네 건에서 정해진 한 번의 섞기만으로 새 지역에서도 같은 열이 중요하다고 결론 낼 수는 없습니다.</p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/bayes/">← 이전 글<strong>민원에 ‘정류장’이 보이면 어디로 보낼까?</strong></a><a href="/lab/trees/">다음 글 →<strong>의사결정나무가 고르는 첫 질문</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#작은-규칙을-먼저-고정하기">작은 규칙을 먼저 고정하기</a></li>
+    <li><a href="#입력을-바꾸는-세-가지-방식">입력을 바꾸는 세 가지 방식</a></li>
+    <li><a href="#특성-중요도가-낮으면-버려도-될까">특성 중요도가 낮으면 버려도 될까</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

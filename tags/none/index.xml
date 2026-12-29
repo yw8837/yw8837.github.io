@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>None on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/none/</link>
+		<description>Recent content in None on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 23:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/none/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI 답을 코드에 넘기기 전에 형식 검사하기</title>
+				<link>https://yw8837.github.io/use/schema/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/schema/</guid>
+				<description>&lt;h2 id=&#34;값이-없다는-말을-어떻게-적을까&#34;&gt;값이 없다는 말을 어떻게 적을까&lt;/h2&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;다음에 SQL 복습 모임을 열자.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;이 문장에는 제목이 있지만 날짜는 없습니다. 사람은 ‘미정’이라고 써도 뜻이 통합니다. 일정 프로그램은 어떤 값이 ‘아직 모름’을 뜻하는지 정해 줘야 합니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모에서 일정 후보 하나를 JSON 객체로 정리해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;title은 모임 이름, date는 연도-월-일 순서의 날짜 또는 null이야.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;이 둘 외에 다른 항목은 넣지 마.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;기준일 없이 ‘내일’이라고만 적혀 있거나 날짜가 없으면 null을 써 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;{&amp;quot;title&amp;quot;:&amp;quot;SQL 복습 모임&amp;quot;,&amp;quot;date&amp;quot;:null}&lt;/code&gt;이 예시입니다. &lt;strong&gt;JSON&lt;/strong&gt;은 이름과 값을 짝지어 주고받을 때 자주 쓰는 형식입니다. &lt;code&gt;null&lt;/code&gt;은 값이 없다는 표시입니다. &lt;code&gt;&amp;quot;null&amp;quot;&lt;/code&gt;에는 따옴표가 있어서 네 글자로 된 문자열입니다. 필드마다 받을 값과 형식을 정리한 규칙을 &lt;strong&gt;스키마&lt;/strong&gt;라고 부릅니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>도서 수집 4 · 빈 칸과 실제 0을 구분하기</title>
+				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/</link>
+				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/</guid>
+				<description>한 책의 재고를 다시 확인하면서 판매 상태와 남은 권수를 따로 기록해 봅니다.</description>
+			</item>
+	</channel>
+</rss>

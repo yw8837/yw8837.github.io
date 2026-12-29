@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>상태 코드 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%83%81%ED%83%9C-%EC%BD%94%EB%93%9C/</link>
+		<description>Recent content in 상태 코드 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%83%81%ED%83%9C-%EC%BD%94%EB%93%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</title>
+				<link>https://yw8837.github.io/lab/http/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/http/</guid>
+				<description>&lt;h2 id=&#34;서버가-알아보는-조합&#34;&gt;서버가 알아보는 조합&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;02-server&lt;/code&gt;에는 빵값을 계산하는 작은 프로그램이 있습니다. 프로그램을 실행하지 않아도 요청부터 종이에 적어 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;메서드&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;물어볼 내용&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;GET&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/menu&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;메뉴와 가격 알려 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;POST&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/estimate&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;이 수량을 넣어서 금액을 계산해 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;메서드는 요청에서 하려는 일, 경로는 그 일을 부탁할 위치입니다. 서버가 특정 요청을 받는 접점을 흔히 &lt;strong&gt;엔드포인트&lt;/strong&gt;라고 부릅니다.&lt;/p&gt;&#xA;&lt;p&gt;브라우저 주소창에 &lt;code&gt;/estimate&lt;/code&gt;를 입력하면 보통 GET으로 갑니다. 이 연습 서버에는 같은 경로의 POST 처리만 만들었으므로 기본 처리로 넘어가 404가 나옵니다. 다른 서버에서는 지원하지 않는 메서드를 뜻하는 405를 줄 수도 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/mae/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -18,14 +18,21 @@
 				<link>https://yw8837.github.io/lab/mlplan/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/mlplan/</guid>
-				<description>&lt;h2 id=&#34;예측할-시각을-먼저-고정하기&#34;&gt;예측할 시각을 먼저 고정하기&lt;/h2&gt;&#xA;&lt;p&gt;월요일 저녁에 화요일 오전 8시의 하차 인원을 예상한다고 합시다. 한 행은 역 하나와 날짜 하나의 조합입니다. 정답 열은 다음 날 오전 8~9시 하차 건수입니다. 예측 시점에 얻을 수 있는 요일이나 지난주 같은 시간의 기록은 입력으로 쓸 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;화요일 오전에 실제로 내린 비의 양을 쓰면 월요일에는 만들 수 없던 예측이 됩니다. 날씨가 필요하면 월요일에 발표된 예보를 사용하세요. 가장 단순한 비교 대상은 지난주 값입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;예측할-시각을-먼저-고정하기&#34;&gt;예측할 시각을 먼저 고정하기&lt;/h2&gt;&#xA;&lt;p&gt;월요일 저녁에 화요일 오전 8시의 하차 인원을 예상한다고 합시다. 한 행은 역 하나와 날짜 하나의 조합입니다. 정답 열은 다음 날 오전 8~9시 하차 건수입니다. 예측 시점에 얻을 수 있는 요일이나 지난주 같은 시간의 기록은 입력으로 쓸 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;화요일 오전에 실제로 내린 비의 양을 쓰면 월요일에는 만들 수 없던 예측이 됩니다. 날씨가 필요하면 월요일에 발표된 예보를 사용하세요. 가장 단순한 비교 대상은 지난주 값입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;지난주-값을-그대로-썼을-때의-오차&#34;&gt;지난주 값을 그대로 썼을 때의 오차&lt;/h2&gt;&#xA;&lt;p&gt;세 역을 골라 지난주와 이번 주에 내린 건수를 같은 순서로 적었습니다. &lt;code&gt;zip&lt;/code&gt;은 두 목록에서 같은 자리에 있는 값을 하나씩 꺼냅니다. 한 역에서 2건을 크게 예상하고 다른 역에서 3건을 작게 예상했다고 해서 두 오차가 서로 없어지면 곤란합니다. 그래서 차이의 크기만 셉니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>회귀에서 큰 실수 한 번의 비용</title>
 				<link>https://yw8837.github.io/lab/regression/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/regression/</guid>
-				<description>&lt;h2 id=&#34;절댓값과-제곱의-차이&#34;&gt;절댓값과 제곱의 차이&lt;/h2&gt;&#xA;&lt;p&gt;두 모델의 오차가 각각 [0, 0, 6], [2, 2, 2]입니다. 절대 오차의 평균인 MAE는 둘 다 2입니다. 하지만 한 번 크게 틀리면 추가 차량이 필요한 상황에서는 첫 모델이 부담스럽습니다.&lt;/p&gt;&#xA;&lt;p&gt;RMSE는 오차를 제곱해 평균을 내고 다시 제곱근을 구합니다. 큰 오차를 더 무겁게 반영하면서 결과 단위는 원래 값과 같습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;math&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; sqrt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; errors &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [[&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;6&lt;/span&gt;],[&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;]]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    mae &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; sum(map(abs,errors)) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; len(errors)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    rmse &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; sqrt(sum(e&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt;e &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; e &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; errors)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt;len(errors))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(mae,round(rmse,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;절댓값과-제곱의-차이&#34;&gt;절댓값과 제곱의 차이&lt;/h2&gt;&#xA;&lt;p&gt;두 모델의 오차가 각각 [0, 0, 6], [2, 2, 2]입니다. 절대 오차의 평균인 MAE는 둘 다 2입니다. 하지만 한 번 크게 틀리면 추가 차량이 필요한 상황에서는 첫 모델이 부담스럽습니다.&lt;/p&gt;&#xA;&lt;p&gt;RMSE는 오차를 제곱해 평균을 내고 다시 제곱근을 구합니다. 큰 오차를 더 무겁게 반영하면서 결과 단위는 원래 값과 같습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;한-번-크게-틀린-모델과-세-번-조금씩-틀린-모델&#34;&gt;한 번 크게 틀린 모델과 세 번 조금씩 틀린 모델&lt;/h2&gt;&#xA;&lt;p&gt;첫 모델의 오차는 세 번 중 두 번이 0입니다. 세 번째만 6입니다. 둘째 모델은 매번 2씩 틀립니다. 세 날의 인력 배치를 계획 중이라면 어느 쪽이 더 곤란할까요?&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>직선을 그었더니 양 끝에서 크게 틀렸다</title>
+				<link>https://yw8837.github.io/lab/curve/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/curve/</guid>
+				<description>&lt;p&gt;입력 0, 1, 2가 차례로 들어오면 정답이 2, 3, 6입니다. 입력 4, 5, 6에는 18, 27, 38이 대응합니다. 건너뛴 3과, 아직 보지 못한 7과 8의 값은 얼마일까요?&lt;/p&gt;&#xA;&lt;p&gt;이 문제는 일부러 &lt;strong&gt;입력의 제곱에 2를 더한 값&lt;/strong&gt;으로 만들었습니다. 정답은 11, 51, 66입니다. 입력이 1만큼 늘어날 때마다 늘어나는 양은 일정하지 않습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;새-열을-만들기-전에-직선의-실수부터-재기&#34;&gt;새 열을 만들기 전에 직선의 실수부터 재기&lt;/h2&gt;&#xA;&lt;p&gt;여섯 점에 직선을 맞추면 아래와 같은 예측값이 나옵니다. 반올림한 값이라 프로그램에서 계산한 결과와 끝자리는 다를 수 있습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

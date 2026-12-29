@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Mon, 22 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EB%AA%A8%EC%A7%91%EB%8B%A8/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,13 @@
 				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
 				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
+			</item>
+			<item>
+				<title>백 명에게 물어도 놓치는 사람들</title>
+				<link>https://yw8837.github.io/lab/sampling/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/sampling/</guid>
+				<description>&lt;h2 id=&#34;무엇을-알고-싶었나&#34;&gt;무엇을 알고 싶었나&lt;/h2&gt;&#xA;&lt;p&gt;이번 달에 도서관을 이용한 사람의 만족도를 알고 싶다면 출구에서 물어보는 게 한 방법입니다. 개관 시간이 짧아 이용하지 못한 주민까지 포함한다면 같은 설문으로는 부족합니다. 알고 싶은 전체 범위를 &lt;strong&gt;모집단&lt;/strong&gt;, 그중 실제로 살펴본 부분을 &lt;strong&gt;표본&lt;/strong&gt;이라고 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;응답자-수만-늘려-보기&#34;&gt;응답자 수만 늘려 보기&lt;/h2&gt;&#xA;&lt;p&gt;이 마을에 이용자 100명과 비이용자 100명이 있다고 가정합니다. 이용자 80명과 비이용자 20명이 지금 시간에 만족합니다. 실제 설문에서는 모르는 값이지만, 연습할 때는 답을 알고 시작할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;users &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;] &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;80&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;] &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;20&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;others &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;] &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;20&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;] &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;80&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#d2a8ff;font-weight:bold&#34;&gt;rate&lt;/span&gt;(rows):&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#ff7b72&#34;&gt;return&lt;/span&gt; round(sum(rows) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; len(rows) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;100&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(rate(users))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(rate(users &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;10&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(rate(users &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; others))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;결과는 80, 80, 50입니다. 같은 응답을 열 번 복제한 두 번째 줄은 새로운 관측을 하나도 추가하지 않았습니다. 출구에서 이용자를 더 조사해도 비이용자의 의견은 여전히 모릅니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

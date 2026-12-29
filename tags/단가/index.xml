@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>단가 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%8B%A8%EA%B0%80/</link>
+		<description>Recent content in 단가 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 23:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%8B%A8%EA%B0%80/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>긴 메모를 계산할 수 있는 표로 바꾸기</title>
+				<link>https://yw8837.github.io/use/table/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/table/</guid>
+				<description>&lt;h2 id=&#34;먼저-종이에-세-칸을-긋습니다&#34;&gt;먼저 종이에 세 칸을 긋습니다&lt;/h2&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;물 두 병은 병당 900원. 사과 세 개는 개당 1,200원. 컵 한 개는 가격 미확인.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;한 줄에는 한 품목만 적습니다. 물 두 병을 두 줄로 적을 수도 있지만, 그 상태로 수량까지 각각 2로 쓰면 네 병 값이 됩니다. 이번 표에서는 같은 품목을 묶고 수량을 따로 적겠습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;품목, 수량, 단가원 세 열로 정리해 줘. 첫 줄에 열 이름도 넣어 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;한 줄은 한 품목이야. 한 개 가격을 모르면 마지막 칸을 비워 둬.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;셀을 나눌 쉼표만 쓰고 금액에는 쉼표나 ‘원’을 붙이지 마.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;결과를 쉼표로 구분해 저장하는 형식을 &lt;strong&gt;CSV&lt;/strong&gt;라고 부릅니다. 마지막 줄 끝에 있는 쉼표를 확인해 보세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

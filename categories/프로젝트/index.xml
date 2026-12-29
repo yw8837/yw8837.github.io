@@ -10,43 +10,29 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 16:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/categories/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>도서 수집 1 · 상대 주소를 절대 주소로 바꾸기</title>
-				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-1/</link>
-				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-1/</guid>
-				<description>상세 경로가 catalogue/로 시작하는데 기준 주소도 catalogue/로 끝나면 같은 경로가 두 번 들어갑니다. 사이트 첫 화면과 상세 경로를 urljoin으로 연결하고 실제로 열어 보세요.</description>
+				<title>캐글 S6E7 예측 파일 두 개를 비교한 기록</title>
+				<link>https://yw8837.github.io/lab/playground/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/playground/</guid>
+				<description>&lt;h2 id=&#34;파일-생성과-대회-제출을-구분하기&#34;&gt;파일 생성과 대회 제출을 구분하기&lt;/h2&gt;&#xA;&lt;p&gt;Playground 실험을 정리하다가 결과 보고서 두 개를 열었습니다. 파일 이름은 &lt;code&gt;Co_2&lt;/code&gt;와 &lt;code&gt;Co_3&lt;/code&gt;입니다. 세 클래스의 순서는 at-risk, unhealthy, fit입니다. 두 파일 모두 &lt;code&gt;submitted&lt;/code&gt;가 &lt;code&gt;false&lt;/code&gt;였습니다. 여기서 확인한 건 제출 전 예측값입니다.&lt;/p&gt;&#xA;&lt;p&gt;실험에서는 클래스별 재현율을 같은 비중으로 평균하는 균형 정확도를 봤습니다. 아래 계산은 예측 개수의 차이만 다룹니다. 점수를 계산하려면 정답이 있는 검증 자료가 필요합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;행이-몇-개-달라졌는지-어디까지-알-수-있을까&#34;&gt;행이 몇 개 달라졌는지 어디까지 알 수 있을까?&lt;/h2&gt;&#xA;&lt;p&gt;두 보고서의 열 순서를 먼저 맞춘 다음 뺄셈을 합니다. 앞쪽이 줄고 뒤쪽이 늘어도 전체 행 수는 같을 수 있습니다.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>도서 수집 2 · 가격 문자열에서 통화 분리하기</title>
-				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-2/</link>
-				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-2/</guid>
-				<description>£17.46을 문자열로 정렬하면 £9보다 앞에 올 수 있습니다. 통화 기호를 따로 보관하고 금액은 Decimal로 바꿔 비교하세요.</description>
+				<title>Kaggriculture에서 같은 상대와 다시 겨룬 이유</title>
+				<link>https://yw8837.github.io/lab/farm/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/farm/</guid>
+				<description>&lt;h2 id=&#34;실험-후보의-조건-맞추기&#34;&gt;실험 후보의 조건 맞추기&lt;/h2&gt;&#xA;&lt;p&gt;Team Taeyang은 720턴 동안 농장 확장, 자원 비축, 시장 판매를 조절하는 에이전트를 만들었습니다. 초반에 전부 투자하면 뒤에 필요한 현금이 부족할 수 있습니다. 한 번에 규칙 하나만 바꾸고 상대와 시작 조건을 맞춰 재경기했습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;세-판을-이기고도-마음에-걸린-한-판&#34;&gt;세 판을 이기고도 마음에 걸린 한 판&lt;/h2&gt;&#xA;&lt;p&gt;네 판은 설명을 위해 새로 만든 숫자입니다. 합계를 내기 전에 같은 조건으로 돌린 경기끼리 짝을 맞춰 차이를 적습니다. 평균을 내면 잘 보이지 않는 판이 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;base &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;100&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;80&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;150&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;110&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;new &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;106&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;90&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;121&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;125&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;delta &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [b&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt;a &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; a,b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; zip(base,new)]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(delta,sum(delta)&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt;len(delta))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>도서 수집 3 · 별점의 문자 등급을 숫자로 바꾸기</title>
-				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-3/</link>
-				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-3/</guid>
-				<description>화면에 찍힌 별표 개수와 HTML의 등급 정보가 같은지 확인해 보세요. One부터 Five까지 대응표를 만들고 모르는 값은 별도로 남깁니다.</description>
-			</item>
-			<item>
-				<title>도서 수집 4 · 빈 칸과 실제 0을 구분하기</title>
-				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/</link>
-				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-4/</guid>
-				<description>수집 결과에 재고가 비어 있어도 품절로 단정할 수 없습니다. 수집하지 못한 값은 None, 확인한 품절은 0으로 구분합니다.</description>
-			</item>
-			<item>
-				<title>도서 수집 5 · 같은 책을 두 번 세지 않기</title>
-				<link>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-5/</link>
-				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EB%AF%B8%EC%85%98/5-27-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%AF%B8%EC%85%98-5/</guid>
-				<description>제목만 같아도 판본이 다를 수 있습니다. UPC가 있으면 이를 먼저 비교하고, 없으면 정규화한 상세 주소를 임시 키로 씁니다.</description>
+				<title>ARC Prize에서 행동의 결과를 기록하는 법</title>
+				<link>https://yw8837.github.io/lab/arc/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/arc/</guid>
+				<description>&lt;h2 id=&#34;관찰과-가설을-다른-칸에-적기&#34;&gt;관찰과 가설을 다른 칸에 적기&lt;/h2&gt;&#xA;&lt;p&gt;ARC-AGI-3에서는 에이전트가 행동하고 바뀐 화면을 관찰하며 규칙을 추론합니다. ‘파란 칸이 오른쪽으로 갔다’는 관찰이고 ‘파란 칸이 내 캐릭터다’는 아직 검증해야 할 가설입니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 행동 전후에 달라진 위치를 찾는 독립 예제입니다. 일차원 배열로 단순화했으며 관찰하는 순서만 남겼습니다. 반복해서 같은 화면으로 돌아오면 행동 이력에서 순환을 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;달라진-두-칸으로-알-수-있는-것&#34;&gt;달라진 두 칸으로 알 수 있는 것&lt;/h2&gt;&#xA;&lt;p&gt;각 칸을 0번부터 셉니다. 누르기 전과 후의 값을 하나씩 짝지어 같지 않은 자리만 남깁니다. 오른쪽 한 칸이 켜진 것과 왼쪽 한 칸이 꺼진 것을 따로 적습니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까?</title>
@@ -56,32 +42,18 @@
 				<description>&lt;h2 id=&#34;하루-합계를-시간과-방향으로-나누기&#34;&gt;하루 합계를 시간과 방향으로 나누기&lt;/h2&gt;&#xA;&lt;p&gt;11팀은 서울교통공사를 가상 의뢰인으로 두고 역별로 안내 인력이 필요한 시간을 찾았습니다. 2015년 1월부터 2021년 6월까지 서울 296개 역의 승하차 기록 45,338행을 분석했습니다. 역과 시간대별로 승차와 하차 건수를 더해 이동량을 비교했습니다. 시간대 집계에서는 오전 8시부터 9시까지는 하차가, 오후 6시부터 7시까지는 승차가 집중됐습니다. 현재 실시간 혼잡도를 뜻하지 않습니다.&lt;/p&gt;&#xA;&lt;p&gt;두 역이 똑같이 100건을 기록해도 한쪽은 내리는 사람이 훨씬 많을 수 있습니다. 아래는 분석 원리를 설명하기 위해 만든 가상 데이터입니다. 아침 승차 비율을 역별로 구해 보세요.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>캐글 S6E7 예측 파일 두 개를 비교한 기록</title>
-				<link>https://yw8837.github.io/lab/playground/</link>
-				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/lab/playground/</guid>
-				<description>&lt;h2 id=&#34;파일-생성과-대회-제출을-구분하기&#34;&gt;파일 생성과 대회 제출을 구분하기&lt;/h2&gt;&#xA;&lt;p&gt;6기의 Playground 실험 폴더에는 Co_2와 Co_3 두 개의 결과 보고서가 남아 있습니다. 세 클래스의 순서는 at-risk, unhealthy, fit입니다. 각 보고서에서 합계는 같고 submitted 값은 false였습니다. 이 기록만으로는 대회 제출이나 점수를 입증할 수 없습니다.&lt;/p&gt;&#xA;&lt;p&gt;실험에서는 클래스별 재현율을 같은 비중으로 평균하는 균형 정확도를 봤습니다. 아래 계산은 예측 개수의 차이만 다룹니다. 점수를 계산하려면 정답이 있는 검증 자료가 필요합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Kaggriculture에서 같은 상대와 다시 겨룬 이유</title>
-				<link>https://yw8837.github.io/lab/farm/</link>
-				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/lab/farm/</guid>
-				<description>&lt;h2 id=&#34;실험-후보의-조건-맞추기&#34;&gt;실험 후보의 조건 맞추기&lt;/h2&gt;&#xA;&lt;p&gt;Team Taeyang은 720턴 동안 농장 확장, 자원 비축, 시장 판매를 조절하는 에이전트를 만들었습니다. 초반에 전부 투자하면 뒤에 필요한 현금이 부족할 수 있습니다. 한 번에 규칙 하나만 바꾸고 상대와 시작 조건을 맞춰 재경기했습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 짝을 맞춘 비교를 보여 주는 가상 점수입니다. 각 경기에서 기존 전략을 뺀 차이를 먼저 적습니다. 평균 차이와 함께 가장 크게 잃은 경우를 확인합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>ARC Prize에서 행동의 결과를 기록하는 법</title>
-				<link>https://yw8837.github.io/lab/arc/</link>
-				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/lab/arc/</guid>
-				<description>&lt;h2 id=&#34;관찰과-가설을-다른-칸에-적기&#34;&gt;관찰과 가설을 다른 칸에 적기&lt;/h2&gt;&#xA;&lt;p&gt;ARC-AGI-3에서는 에이전트가 행동하고 바뀐 화면을 관찰하며 규칙을 추론합니다. ‘파란 칸이 오른쪽으로 갔다’는 관찰이고 ‘파란 칸이 내 캐릭터다’는 아직 검증해야 할 가설입니다.&lt;/p&gt;&#xA;&lt;p&gt;아래는 행동 전후에 달라진 위치를 찾는 독립 예제입니다. 일차원 배열로 단순화했으며 실제 대회 코드나 풀이가 아닙니다. 반복해서 같은 화면으로 돌아오면 행동 이력에서 순환을 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;before &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;after &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([i &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; i,(a,b) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; enumerate(zip(before,after)) &lt;span style=&#34;color:#ff7b72&#34;&gt;if&lt;/span&gt; a&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;!=&lt;/span&gt;b])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+				<title>마지막 질문에 답했더니 엉뚱한 서식이 떴다</title>
+				<link>https://yw8837.github.io/lab/topic/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/topic/</guid>
+				<description>&lt;h2 id=&#34;마지막-화면부터-거꾸로-짚었다&#34;&gt;마지막 화면부터 거꾸로 짚었다&lt;/h2&gt;&#xA;&lt;p&gt;‘법률 절차 길잡이’는 상황을 듣고 필요한 정보를 더 물은 뒤 관련 서식을 보여 주는 팀 프로젝트입니다. 제가 맡은 일은 사용자가 어떤 순서로 질문을 받고, 어느 화면에서 막히는지 확인하는 일이었습니다.&lt;/p&gt;&#xA;&lt;p&gt;스토킹 신고를 묻는 대화에서 처음엔 알맞은 질문이 나왔습니다. 그런데 마지막에 나온 화면은 상속 재산을 나누는 서식이었습니다. 첫 질문부터 잘못 알아들었다면 중간에 나온 질문도 달랐을 겁니다. 마지막 답을 받기 전과 후에 부른 도구를 비교했습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;시점&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;다음에 할 일&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;실제로 일어난 일&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;질문을 처음 받음&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;주제를 고른다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;주제를 제대로 골랐다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;추가 답을 받음&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;빈 항목을 채운다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;같은 주제로 대화를 이었다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;질문이 끝남&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;정해 둔 주제의 서식을 연다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;대화를 요약해 주제를 다시 골랐다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;두 번째로 주제를 고를 때 쓴 요약에서 처음의 핵심어가 빠졌습니다. 엉뚱한 결과가 나온 건 그 직후였습니다. 요약문에 그 단어를 꼭 넣게 해도 다음 대화에서 다른 단어가 사라질 수 있습니다. 이미 결정한 걸 왜 한 번 더 결정하는지가 문제였습니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Team WiFi에서 상품과 공동구매를 분리한 이유</title>
 				<link>https://yw8837.github.io/lab/wifi/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/wifi/</guid>
-				<description>&lt;h2 id=&#34;기획의-한-문장을-데이터-구조로-옮기기&#34;&gt;기획의 한 문장을 데이터 구조로 옮기기&lt;/h2&gt;&#xA;&lt;p&gt;이어드림스쿨 6기 산업 연계 프로젝트에서 세 명이 공동구매 커뮤니티를 만들었습니다. 저는 서비스 구조를 설계하고 화면과 서버가 데이터를 주고받는 API, 검색 엔진이 상품 정보를 읽을 수 있도록 정리하는 기능(GEO)을 구현했습니다. 다른 팀원들이 화면 설계와 거래 데이터 분석을 맡았습니다.&lt;/p&gt;&#xA;&lt;p&gt;예를 들어 흰색 의자의 판매는 12일에 끝나고, 갈색 의자의 판매는 14일에 끝납니다. 검색 결과에 흰색 의자 사진과 14일이라는 날짜가 함께 뜨면 어떻게 될까요? 사용자가 살 수 없는 물건을 보고 들어오게 됩니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;이-의자는-12일에-끝날까-14일에-끝날까&#34;&gt;이 의자는 12일에 끝날까, 14일에 끝날까&lt;/h2&gt;&#xA;&lt;p&gt;이어드림스쿨에서 세 명이 공동구매 커뮤니티를 만들었습니다. 화면과 서버가 주고받을 정보를 정하다가 상품과 판매를 한 줄에 적으면 마감일이 헷갈린다는 걸 알게 됐습니다.&lt;/p&gt;&#xA;&lt;p&gt;예를 들어 흰색 의자의 판매는 12일에 끝나고, 갈색 의자의 판매는 14일에 끝납니다. 검색 결과에 흰색 의자 사진과 14일이라는 날짜가 함께 뜨면 어떻게 될까요? 사용자가 살 수 없는 물건을 보고 들어오게 됩니다.&lt;/p&gt;&#xA;&lt;p&gt;한 상품에 여러 판매 조건을 붙이는 상황을 생각해 봅시다. 상품 이름을 키로 한 사전 하나만 쓰면 뒤에 온 옵션이 첫 옵션을 덮습니다. 아래에서는 상품 하나에 판매 건을 목록으로 연결합니다. 비교 화면 개선안을 설명하기 위한 가상 예입니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>클리어루트에서 ‘확인되지 않음’을 표시하는 법</title>

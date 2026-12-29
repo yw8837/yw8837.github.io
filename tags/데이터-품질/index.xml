@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>데이터 품질 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%92%88%EC%A7%88/</link>
+		<description>Recent content in 데이터 품질 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%92%88%EC%A7%88/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>어제의 최저가와 오늘의 품절을 한 표에 놓으면</title>
+				<link>https://yw8837.github.io/lab/inventory/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/inventory/</guid>
+				<description>&lt;h2 id=&#34;값-뒤에-붙은-시각&#34;&gt;값 뒤에 붙은 시각&lt;/h2&gt;&#xA;&lt;p&gt;예시 자료의 금액은 같은 제품 1리터의 원화 가격입니다. 재고는 판매할 수 있는 수량입니다. 실제 주유소 자료와 무관하게 만든 값입니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;지점&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;가격&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;재고&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;마지막 확인&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;가&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1500&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;12&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;어제&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1560&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;0&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;오늘&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;다&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1590&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;오늘&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;라&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1550&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;알 수 없음&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;오늘&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;금액만 보면 가 지점입니다. 하지만 오늘 남아 있는지는 모릅니다. 나 지점은 금액을 알아도 지금 살 수 없습니다. 라 지점은 아예 재고가 입력되지 않았습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;질문을-좁혀-보기&#34;&gt;질문을 좁혀 보기&lt;/h2&gt;&#xA;&lt;p&gt;‘오늘 재고가 있다고 확인된 곳 중 가장 싼 지점’을 고릅니다. 실제 서비스에서는 날짜만으로 부족할 수 있어 시각과 시간대, 허용하는 갱신 간격까지 정해야 합니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>영업시간이 바뀔 때마다 다시 학습해야 할까?</title>
+				<link>https://yw8837.github.io/lab/finetune/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/finetune/</guid>
+				<description>&lt;h2 id=&#34;한-문장에-있는-오류-세-개&#34;&gt;한 문장에 있는 오류 세 개&lt;/h2&gt;&#xA;&lt;p&gt;안내문이 이렇게 바뀌었습니다.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;이번 주 토요일은 오전 10시에 엽니다. 식빵은 개당 800원입니다. 네 개마다 한 개 값을 빼 드립니다.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;자동 답변은 “오전 9시에 오세요. 여덟 개 가격은 5,600원이에요!”였습니다. 서비스가 요구한 근거 문장도 없습니다. 틀렸다는 표시 하나만 남기면 다음에 무엇을 고칠지 알기 어렵습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;관찰한 오류&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;먼저 볼 자료&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;바꾼 뒤 해 볼 검사&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;9시라고 답함&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;이전 공지와 이번 주 공지 중 무엇을 읽었나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;지난주와 이번 주를 따로 묻기&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;5,600원이라고 답함&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;할인 횟수를 구하는 식&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;3개, 4개, 7개, 8개 주문하기&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;공지를 붙이지 않음&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;지시문과 출력 형식, 표시 코드&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;날짜를 뒷받침하는 문장이 화면에 남나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;여덟 개면 두 개 값을 뺍니다. 6 × 800 = 4,800원입니다. &lt;a href=&#34;https://yw8837.github.io/yd/bakery/&#34;&gt;빵집 계산대&lt;/a&gt;에서 네 가지 주문을 검사할 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

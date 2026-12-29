@@ -6,306 +6,87 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice9.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice9.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice9.jpg"><meta name="twitter:title" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트"><meta name="twitter:description" content="가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice9.jpg"><meta name="twitter:image:alt" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트"><meta name="twitter:title" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트"><meta name="twitter:description" content="가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다.">
+<meta property="article:published_time" content="2026-06-05T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice9">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-ai">파이썬</a> / 실습</span><time datetime="2026-06-05"><span class="sr-only">기록일 </span>2026. 6. 5.</time></div>
 <h1>생성형 AI에 보낼 텍스트 정리하기</h1><p class="entry">가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다.</p>
-<div class="tools"><span>약 7분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--질문에-필요-없는-정보-덜어-내기">01 · 질문에 필요 없는 정보 덜어 내기</a></li>
-        <li><a href="#02--답의-길이보다-근거를-비교하기">02 · 답의 길이보다 근거를 비교하기</a></li>
-        <li><a href="#03--scqa-컨설팅-리포트-작성-워크플로">03 · SCQA 컨설팅 리포트 작성 워크플로</a></li>
-        <li><a href="#04--자기회귀auto-regression-시뮬레이션">04 · 자기회귀(Auto Regression) 시뮬레이션</a></li>
-        <li><a href="#05--개인정보-비식별화마스킹--윤리-가이드-실습">05 · 개인정보 비식별화(마스킹) · 윤리 가이드 실습</a></li>
-        <li><a href="#06--api-키-보안--환경변수--gitignore">06 · API 키 보안 · 환경변수 &amp; .gitignore</a></li>
-        <li><a href="#07--참고-api로-llm-호출하는-기본-패턴">07 · (참고) API로 LLM 호출하는 기본 패턴</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#어떤-질문을-할지부터-적어-두기">어떤 질문을 할지부터 적어 두기</a></li>
+    <li><a href="#설명-문장만-부탁할-때">설명 문장만 부탁할 때</a></li>
+    <li><a href="#요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>이름만 지우면 누구인지 알 수 없을까요?</summary>소속과 직책, 구체적인 날짜만으로도 특정할 수 있습니다. 작업과 관계없는 열은 입력에서 빼세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="어떤-질문을-할지부터-적어-두기">어떤 질문을 할지부터 적어 두기</h2>
+<p>‘장비별로 몇 번 빌려 갔나?’가 질문입니다. 원본 표에는 사람 이름, 연락처, 방문 시각과 빌린 물건이 있습니다. 아래는 누구의 정보도 담지 않은 연습용 자료입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>loans <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;who&#34;</span>: <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;contact&#34;</span>: <span style="color:#a5d6ff">&#34;예시-A&#34;</span>, <span style="color:#a5d6ff">&#34;month&#34;</span>: <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">&#34;item&#34;</span>: <span style="color:#a5d6ff">&#34;카메라&#34;</span>},
+</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;who&#34;</span>: <span style="color:#a5d6ff">&#34;나&#34;</span>, <span style="color:#a5d6ff">&#34;contact&#34;</span>: <span style="color:#a5d6ff">&#34;예시-B&#34;</span>, <span style="color:#a5d6ff">&#34;month&#34;</span>: <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">&#34;item&#34;</span>: <span style="color:#a5d6ff">&#34;삼각대&#34;</span>},
+</span></span><span style="display:flex;"><span>    {<span style="color:#a5d6ff">&#34;who&#34;</span>: <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;contact&#34;</span>: <span style="color:#a5d6ff">&#34;예시-A&#34;</span>, <span style="color:#a5d6ff">&#34;month&#34;</span>: <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">&#34;item&#34;</span>: <span style="color:#a5d6ff">&#34;카메라&#34;</span>},
+</span></span><span style="display:flex;"><span>]
+</span></span><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> row <span style="color:#ff7b72;font-weight:bold">in</span> loans:
+</span></span><span style="display:flex;"><span>    name <span style="color:#ff7b72;font-weight:bold">=</span> row[<span style="color:#a5d6ff">&#34;item&#34;</span>]
+</span></span><span style="display:flex;"><span>    counts[name] <span style="color:#ff7b72;font-weight:bold">=</span> counts<span style="color:#ff7b72;font-weight:bold">.</span>get(name, <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>print(counts)
+</span></span></code></pre></div><p>카메라 2건과 삼각대 1건입니다. <code>get(name, 0)</code>은 처음 본 장비라면 0에서 시작하라는 뜻입니다. 조그만 표라면 여기서 이미 답을 구했습니다. 원본을 외부에 보낼 일이 없습니다.</p>
+<h2 id="설명-문장만-부탁할-때">설명 문장만 부탁할 때</h2>
+<p>숫자를 사람이 읽기 좋게 정리하는 일에 도움이 필요하다고 합시다. 그러면 전체 표 대신 계산한 건수만 전달하고, 문장에 넣으면 안 되는 해석도 적습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>장비 대여 기록은 카메라 2건, 삼각대 1건이야.
+</span></span><span style="display:flex;"><span>두 종류의 대여 건수를 한 문장으로 정리해 줘.
+</span></span><span style="display:flex;"><span>몇 명이 빌렸는지나 어떤 장비가 더 인기 있는지는 추측하지 마.
+</span></span></code></pre></div><p>“카메라는 두 명이 빌렸다”는 답은 원래 표의 첫 줄과 셋째 줄에 같은 사람이 있다는 사실과 어긋납니다. 대여 건수와 대여자 수의 차이를 찾으셨나요?</p>
+<details><summary>이름만 지우면 누구인지 알 수 없을까요?</summary>소속과 직책, 구체적인 날짜만으로도 특정할 수 있습니다. 작업과 관계없는 열은 입력에서 빼세요.</details>
+
+<h2 id="요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</h2>
+<p>위 코드의 반복문 안에서 <code>name = row[&quot;item&quot;]</code>을 <code>name = (row[&quot;month&quot;], row[&quot;item&quot;])</code>으로 바꿉니다. 달과 장비 이름을 한 쌍으로 묶은 튜플이 새 열쇠입니다. 이제 4월 카메라와 5월 카메라는 각각 1건입니다.</p>
+<p>실제 자료라면 작은 집단의 합계만으로도 사람이 드러날 수 있습니다. 이 연습은 필요한 입력을 줄이는 방법입니다. 실제로 외부에 자료를 보내도 되는지는 별도로 확인합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가상 메모 “전교에서 한 명뿐인 3학년 방송부장이 5월 2일에 빔프로젝터를 빌렸다”에서 장비별 대여 횟수만 세려 합니다. 어떤 정보를 남길까요?</p>
   <details><summary>결과와 풀이</summary><p>장비 이름과 대여 한 건이면 충분합니다. 역할, 학년과 날짜 조합으로 대상을 짐작할 수 있으므로 이번 계산에서는 뺍니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　월별 건수도 필요해졌다면 날짜 전체를 되살리지 않고 5월만 남겨 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　월별 건수도 필요해졌다면 날짜 전체를 되살리지 않고 5월만 남겨 보세요.</p>
+  <p><a href="/yd/review.html#practice9">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>이 글은 수업에서 다룬 개념에 별도의 연습을 붙인 기록입니다. 예시는 모두 가상입니다. 처음 두 문제는 AI 도구에 로그인하지 않고 종이에 풀어도 됩니다.</p>
-<h2 id="실습-노트">실습 노트</h2>
-<h3 id="01--질문에-필요-없는-정보-덜어-내기">01 · 질문에 필요 없는 정보 덜어 내기</h3>
-<p>아래 표로 “5월에 빔프로젝터를 몇 번 빌렸나?”라는 질문에 답합니다. 원래 표에서 먼저 지울 수 있는 열을 찾아보세요.</p>
-<table>
-	<thead>
-			<tr>
-					<th>날짜</th>
-					<th>신청자 설명</th>
-					<th>장비</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>5월 2일</td>
-					<td>방송부장</td>
-					<td>빔프로젝터</td>
-			</tr>
-			<tr>
-					<td>5월 8일</td>
-					<td>사진반 회장</td>
-					<td>삼각대</td>
-			</tr>
-			<tr>
-					<td>5월 9일</td>
-					<td>방송부장</td>
-					<td>빔프로젝터</td>
-			</tr>
-	</tbody>
-</table>
-<p>대여 한 건이 한 행입니다. 장비 종류와 월만 남기면 신청자 설명을 보내지 않고도 두 건을 셀 수 있습니다. 고유한 이용자 수를 묻는다면 필요한 자료가 달라집니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">&#34;빔프로젝터&#34;</span>), (<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">&#34;삼각대&#34;</span>), (<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">&#34;빔프로젝터&#34;</span>)]
-</span></span><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> sum(month <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72;font-weight:bold">and</span> item <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;빔프로젝터&#34;</span> <span style="color:#ff7b72">for</span> month, item <span style="color:#ff7b72;font-weight:bold">in</span> rows)
-</span></span><span style="display:flex;"><span>print(count)
-</span></span></code></pre></div><p>출력은 2입니다. 삼각대 행의 장비 이름을 바꾸면 결과는 3이 됩니다.</p>
-<h3 id="02--답의-길이보다-근거를-비교하기">02 · 답의 길이보다 근거를 비교하기</h3>
-<p>수업에서 자료를 첨부한 경우와 일반 채팅을 비교했습니다. 이번에는 아래 세 문장만 주고 두 답이 어디에서 갈리는지 확인합니다.</p>
-<ol>
-<li>5월에는 빔프로젝터를 두 번 대여했다.</li>
-<li>장비를 더 구입하자는 의견이 있었다.</li>
-<li>예산 심의는 다음 회의에서 한다.</li>
-</ol>
-<table>
-	<thead>
-			<tr>
-					<th>답</th>
-					<th>확인</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>빔프로젝터를 두 번 빌렸고 추가 구입이 확정됐다.</td>
-					<td>대여 횟수는 맞습니다. 확정됐다는 근거는 없습니다.</td>
-			</tr>
-			<tr>
-					<td>빔프로젝터를 두 번 빌렸다. 구입 여부는 아직 정해지지 않았다.</td>
-					<td>세 문장과 맞습니다.</td>
-			</tr>
-	</tbody>
-</table>
-<p>자료에 없는 예산까지 답했다면 그 금액을 출력에서 빼고 ‘확인 필요’로 표시합니다. 이 과정을 <a href="/use/evidence/">회의록에서 결정과 제안 가려내기</a>에서도 연습할 수 있습니다.</p>
-<hr>
-<h3 id="03--scqa-컨설팅-리포트-작성-워크플로">03 · SCQA 컨설팅 리포트 작성 워크플로</h3>
-<p><strong>① 한 줄 설명</strong> · 강의 E의 핵심. 바바라 민토의 SCQA로 보고서/리포트 뼈대를 잡는 작성 연습이다. 강의 실습 시나리오(로테이션 소개팅)를 그대로 따라 한다. (코드 아님 · 문서 논리 작성)</p>
-<p><strong>② SCQA 골격(빈칸 채우기)</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[S — Situation] 모두가 동의하는, 논쟁 없는 배경 사실만.
-</span></span><span style="display:flex;"><span>   예) &#34;내담자는 로테이션 소개팅에 100회 참여했고, 외모·경제력은 준수하다.&#34;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[C — Complication] S와 모순·충돌되는 문제 + &#34;이대로면 벌어질 위기&#34;.  ← 가장 어려움
-</span></span><span style="display:flex;"><span>   예) &#34;그런데 애프터 성공은 0회다. 이 패턴이 지속되면 비용·시간만 소모되고
-</span></span><span style="display:flex;"><span>        자신감까지 무너진다.&#34; (단순 현황 나열 ❌ / 위기까지 ⭕)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[Q — Question] C에서 자연스럽게 떠오르는 핵심 질문.
-</span></span><span style="display:flex;"><span>   예) &#34;조건은 준수한데 왜 애프터로 한 번도 못 이어지나?&#34;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[A — Answer] Q에 대한 결론(핵심 메시지). 결론부터 맨 위에.
-</span></span><span style="display:flex;"><span>   예) &#34;만남을 &#39;평가&#39;가 아닌 &#39;소통&#39;으로 재설계하면 애프터 전환율이 오른다.&#34;
-</span></span></code></pre></div><p><strong>③ 피라미드 + MECE로 A 받치기</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>            [A: 만남을 &#39;소통&#39;으로 재설계하라]      ← 결론(피라미드 꼭대기)
-</span></span><span style="display:flex;"><span>           /              |              \
-</span></span><span style="display:flex;"><span>   [근거1] 대화 지분    [근거2] &#39;해결사&#39;   [근거3] 소개팅을
-</span></span><span style="display:flex;"><span>   7:3로 조정(경청)     태도 버리기        부정 프레임에서 전환
-</span></span><span style="display:flex;"><span>   └─ 서로 중복 ❌, 빠짐 없이 ⭕, 모두 결론을 향함 = MECE
-</span></span></code></pre></div><p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><strong>C가 핵심</strong>: 강사님 강조 · C를 잘 만들면 Q·A는 거의 자동으로 따라온다. C는 &ldquo;문제+위기&quot;여야 하고, <strong>단순 현황 설명이면 실패</strong>다.</li>
-<li><strong>구체적 맥락이 품질을 결정</strong>: 시나리오에 상담자 관점의 <strong>관찰 가설</strong>(말이 빠름, 다 해결하려는 태도 등)을 추가하면 답이 확 구체화된다. (1–2번의 &ldquo;지식이 답을 결정한다&quot;와 같은 원리.)</li>
-<li><strong>MECE 점검</strong>: 근거 3개가 서로 겹치지 않는가? 빠진 축은 없는가? 전부 결론을 향하는가?</li>
-</ul>
-<p><strong>⑤ 팁</strong> · AI에게 SCQA 리포트를 시킬 때도 <strong>출력을 그대로 쓰지 말 것.</strong> 강사님이 반복 강조한 대로, AI가 준 SCQA를 보고 S/C가 섞이지 않았는지·C에 위기가 들어갔는지 <strong>사람이 직접 수정·보완</strong>해야 한다.</p>
-<hr>
-<h3 id="04--자기회귀auto-regression-시뮬레이션">04 · 자기회귀(Auto Regression) 시뮬레이션</h3>
-<p><strong>① 한 줄 설명</strong> · LLM이 &ldquo;다음 단어 확률 중 높은 걸 골라 이어붙이는&rdquo; 자기회귀를, 강의 슬라이드 예시 확률로 흉내 낸다. (보완 예제, 순수 파이썬 · 패키지·API 불필요)</p>
-<p><strong>② 코드</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 보완: 강의에 코드는 없었음. A8 슬라이드 예시를 코드로 옮긴 자기회귀 시뮬레이션</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># &#34;현재 문장&#34; → &#34;다음 단어 후보 확률&#34;을 표로 정의해 반복한다</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>step_table <span style="color:#ff7b72;font-weight:bold">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;Second law of robotics : a&#34;</span>: {<span style="color:#a5d6ff">&#34;Robot&#34;</span>: <span style="color:#a5d6ff">0.8</span>, <span style="color:#a5d6ff">&#34;Person&#34;</span>: <span style="color:#a5d6ff">0.16</span>},
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;Second law of robotics : a Robot&#34;</span>: {<span style="color:#a5d6ff">&#34;must&#34;</span>: <span style="color:#a5d6ff">0.7</span>, <span style="color:#a5d6ff">&#34;can&#34;</span>: <span style="color:#a5d6ff">0.3</span>},
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;Second law of robotics : a Robot must&#34;</span>: {<span style="color:#a5d6ff">&#34;obey&#34;</span>: <span style="color:#a5d6ff">0.9</span>, <span style="color:#a5d6ff">&#34;ignore&#34;</span>: <span style="color:#a5d6ff">0.1</span>},
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>sentence <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Second law of robotics : a&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> sentence <span style="color:#ff7b72;font-weight:bold">in</span> step_table:                 <span style="color:#8b949e;font-style:italic"># 표에 정의된 단계가 남아 있는 동안 반복</span>
-</span></span><span style="display:flex;"><span>    probs <span style="color:#ff7b72;font-weight:bold">=</span> step_table[sentence]
-</span></span><span style="display:flex;"><span>    next_word <span style="color:#ff7b72;font-weight:bold">=</span> max(probs, key<span style="color:#ff7b72;font-weight:bold">=</span>probs<span style="color:#ff7b72;font-weight:bold">.</span>get)     <span style="color:#8b949e;font-style:italic"># 확률이 가장 높은 단어 선택 (greedy)</span>
-</span></span><span style="display:flex;"><span>    print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;[현재] </span><span style="color:#a5d6ff">{</span>sentence<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">  →  [선택] </span><span style="color:#a5d6ff">{</span>next_word<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> (</span><span style="color:#a5d6ff">{</span>probs[next_word]<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">)&#34;</span>)
-</span></span><span style="display:flex;"><span>    sentence <span style="color:#ff7b72;font-weight:bold">=</span> sentence <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34; &#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> next_word      <span style="color:#8b949e;font-style:italic"># 고른 단어를 이어붙여 다음 입력으로</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">최종 생성 문장: </span><span style="color:#a5d6ff">{</span>sentence<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span></code></pre></div><p><strong>③ 출력 결과</strong></p>
-<pre tabindex="0"><code>[현재] Second law of robotics : a  →  [선택] Robot (0.8)
-[현재] Second law of robotics : a Robot  →  [선택] must (0.7)
-[현재] Second law of robotics : a Robot must  →  [선택] obey (0.9)
-
-최종 생성 문장: Second law of robotics : a Robot must obey
-</code></pre><p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>step_table</code> : &ldquo;현재 문장 → 다음 단어 확률&quot;을 단계별로 정의. 실제로는 모델이 매 단계 실시간 계산하는 부분을 표로 대신했다.</li>
-<li><code>max(probs, key=probs.get)</code> : 확률값이 가장 큰 단어를 고른다. 가장 단순한 <strong>greedy(탐욕적) 디코딩</strong>.</li>
-<li><code>sentence = sentence + &quot; &quot; + next_word</code> : 고른 단어를 끝에 붙여 <strong>다음 단계의 입력</strong>으로 만든다. 이 &ldquo;출력이 다시 입력이 되는&rdquo; 구조가 자기회귀의 핵심.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · ChatGPT가 글자를 주르륵 타이핑하듯 출력하는 게 이 반복이 실시간으로 보이는 것이다. 실제 LLM은 항상 1등만 고르지 않고 <code>temperature</code> 값으로 가끔 2–3등도 뽑아 다양성을 준다.</p>
-<hr>
-<h3 id="05--개인정보-비식별화마스킹--윤리-가이드-실습">05 · 개인정보 비식별화(마스킹) · 윤리 가이드 실습</h3>
-<p><strong>① 한 줄 설명</strong> · 강의 C3의 &ldquo;민감정보를 AI에 넣기 전 가짜 값으로 치환&quot;을 코드로. 정규표현식으로 전화·이메일·날짜를 마스킹한다. (보완 예제, 표준 라이브러리)</p>
-<p><strong>② 코드</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>text <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;연락처는 123-4567-890 이고 이메일은 reader@example.com 입니다. 12월 15일에 만나요.&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 방법1: 플레이스홀더 치환 (강의 C3 예시 형식)</span>
-</span></span><span style="display:flex;"><span>masked <span style="color:#ff7b72;font-weight:bold">=</span> text
-</span></span><span style="display:flex;"><span>masked <span style="color:#ff7b72;font-weight:bold">=</span> re<span style="color:#ff7b72;font-weight:bold">.</span>sub(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#34;\d</span><span style="color:#a5d6ff">{3}</span><span style="color:#a5d6ff">-\d</span><span style="color:#a5d6ff">{4}</span><span style="color:#a5d6ff">-\d</span><span style="color:#a5d6ff">{3}</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">&#34;XXX-YYYY-ZZZZ&#34;</span>, masked)   <span style="color:#8b949e;font-style:italic"># 전화번호</span>
-</span></span><span style="display:flex;"><span>masked <span style="color:#ff7b72;font-weight:bold">=</span> re<span style="color:#ff7b72;font-weight:bold">.</span>sub(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#34;[\w.]+@[\w.]+&#34;</span>, <span style="color:#a5d6ff">&#34;sample@email&#34;</span>, masked)         <span style="color:#8b949e;font-style:italic"># 이메일</span>
-</span></span><span style="display:flex;"><span>masked <span style="color:#ff7b72;font-weight:bold">=</span> re<span style="color:#ff7b72;font-weight:bold">.</span>sub(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#34;\d+월 \d+일&#34;</span>, <span style="color:#a5d6ff">&#34;XX월 YY일&#34;</span>, masked)               <span style="color:#8b949e;font-style:italic"># 날짜</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;원본 :&#34;</span>, text)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;마스킹:&#34;</span>, masked)
-</span></span></code></pre></div><p><strong>③ 출력 결과</strong></p>
-<pre tabindex="0"><code>원본 : 연락처는 123-4567-890 이고 이메일은 reader@example.com 입니다. 12월 15일에 만나요.
-마스킹: 연락처는 XXX-YYYY-ZZZZ 이고 이메일은 sample@email 입니다. XX월 YY일에 만나요.
-</code></pre><p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>import re</code> : 정규표현식(패턴 매칭) 라이브러리. 파이썬 기본 내장이라 설치 불필요.</li>
-<li><code>re.sub(패턴, 바꿀값, 문자열)</code> : 패턴에 맞는 부분을 찾아 바꾼다.</li>
-<li><code>\d{3}-\d{4}-\d{3}</code> : 숫자 3개-4개-3개 = 전화번호 패턴. <code>[\w.]+@[\w.]+</code> : 이메일 패턴.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 강의에선 ② <strong>변수형 치환</strong>(<code>[전화번호1]</code>, <code>[이름1]</code>)도 소개됐다. 의미 없는 객체로 바꾸거나 일반화하면 AI는 맥락만 이해하고 실제 민감값은 못 본다. 핵심 원칙: <strong>민감정보는 AI에 넣지 않거나, 넣어야 하면 반드시 가공해서 넣는다.</strong> (삼성 ChatGPT 사례가 경고한 바로 그 위험이다.)</p>
-<hr>
-<h3 id="06--api-키-보안--환경변수--gitignore">06 · API 키 보안 · 환경변수 &amp; .gitignore</h3>
-<p><strong>① 한 줄 설명</strong> · 강의 C4의 &ldquo;키 하드코딩 금지, .gitignore로 제외&quot;를 실제 파일 구성으로. (보완 예제)</p>
-<p><strong>② 코드 / 파일 구성</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 나쁜 예 (절대 금지): 키를 코드에 그대로 박음 → GitHub에 올라가면 유출</span>
-</span></span><span style="display:flex;"><span>client <span style="color:#ff7b72;font-weight:bold">=</span> OpenAI(api_key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;sk-1234abcd_진짜키_노출됨&#34;</span>)   <span style="color:#8b949e;font-style:italic"># ❌</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 좋은 예: 환경변수에서 읽기</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
-</span></span><span style="display:flex;"><span>client <span style="color:#ff7b72;font-weight:bold">=</span> OpenAI(api_key<span style="color:#ff7b72;font-weight:bold">=</span>os<span style="color:#ff7b72;font-weight:bold">.</span>environ[<span style="color:#a5d6ff">&#34;OPENAI_API_KEY&#34;</span>])   <span style="color:#8b949e;font-style:italic"># ✅</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># .env 파일 (키를 따로 보관) — 이 파일은 절대 커밋하지 않는다</span>
-</span></span><span style="display:flex;"><span><span style="color:#79c0ff">OPENAI_API_KEY</span><span style="color:#ff7b72;font-weight:bold">=</span>sk-실제키값
-</span></span></code></pre></div><pre tabindex="0"><code class="language-gitignore" data-lang="gitignore"># .gitignore — 키 파일이 git에 올라가지 않도록 제외
-.env
-*.key
-secrets/
-</code></pre><p><strong>③ 출력 결과</strong> · (설정 파일이라 실행 출력 없음. <code>git status</code>에서 <code>.env</code>가 안 보이면 성공)</p>
-<pre tabindex="0"><code>$ git status
-On branch main
-nothing to commit, working tree clean   # .env가 무시되어 안 잡힘
-</code></pre><p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>.env</code> : 키 같은 비밀값을 코드와 분리해 담는 파일.</li>
-<li><strong>추적 여부 확인</strong>　이미 Git이 추적하는 파일은 나중에 무시 목록에 넣어도 계속 추적합니다. 새 파일이라도 실제 커밋 목록에 무엇이 있는지 한 번 더 확인하세요.</li>
-<li><code>git add .</code> 대신 <code>git add .gitignore</code>처럼 <strong>개별 스테이징</strong>하면 비밀 파일이 실수로 딸려 올라가는 걸 막을 수 있다(1-3교시 Git 실습 강조).</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 실수로 키를 커밋·push했다면 파일만 지워선 안 된다. <strong>이미 노출된 키는 즉시 폐기(revoke)하고 새로 발급</strong>해야 한다. git 히스토리에 영원히 남기 때문이다.</p>
-<hr>
-<h3 id="07--참고-api로-llm-호출하는-기본-패턴">07 · (참고) API로 LLM 호출하는 기본 패턴</h3>
-<p><strong>① 한 줄 설명</strong> · 강의 A7의 &ldquo;API 활용&rdquo; 방식. 코드로 모델을 불러 응답받는 가장 기본 패턴이다. (보완 예제 · 실행하려면 <code>openai</code> 패키지와 API 키 필요)</p>
-<p><strong>② 코드</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 보완: 강의에 코드는 없었음. OpenAI 공식 SDK의 표준 호출 패턴 예시.</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 실행 전: pip install openai  /  환경변수 OPENAI_API_KEY 설정 필요</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">openai</span> <span style="color:#ff7b72">import</span> OpenAI
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>client <span style="color:#ff7b72;font-weight:bold">=</span> OpenAI(api_key<span style="color:#ff7b72;font-weight:bold">=</span>os<span style="color:#ff7b72;font-weight:bold">.</span>environ[<span style="color:#a5d6ff">&#34;OPENAI_API_KEY&#34;</span>])   <span style="color:#8b949e;font-style:italic"># 키는 환경변수에서 (C4 준수)</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>response <span style="color:#ff7b72;font-weight:bold">=</span> client<span style="color:#ff7b72;font-weight:bold">.</span>chat<span style="color:#ff7b72;font-weight:bold">.</span>completions<span style="color:#ff7b72;font-weight:bold">.</span>create(
-</span></span><span style="display:flex;"><span>    model<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;gpt-4o-mini&#34;</span>,
-</span></span><span style="display:flex;"><span>    messages<span style="color:#ff7b72;font-weight:bold">=</span>[
-</span></span><span style="display:flex;"><span>        {<span style="color:#a5d6ff">&#34;role&#34;</span>: <span style="color:#a5d6ff">&#34;system&#34;</span>, <span style="color:#a5d6ff">&#34;content&#34;</span>: <span style="color:#a5d6ff">&#34;너는 친절한 한국어 비서야.&#34;</span>},
-</span></span><span style="display:flex;"><span>        {<span style="color:#a5d6ff">&#34;role&#34;</span>: <span style="color:#a5d6ff">&#34;user&#34;</span>, <span style="color:#a5d6ff">&#34;content&#34;</span>: <span style="color:#a5d6ff">&#34;생성형 AI를 한 문장으로 설명해줘.&#34;</span>},
-</span></span><span style="display:flex;"><span>    ],
-</span></span><span style="display:flex;"><span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(response<span style="color:#ff7b72;font-weight:bold">.</span>choices[<span style="color:#a5d6ff">0</span>]<span style="color:#ff7b72;font-weight:bold">.</span>message<span style="color:#ff7b72;font-weight:bold">.</span>content)
-</span></span></code></pre></div><p><strong>③ 출력 결과 (예시 · 모델 응답이라 매번 다름)</strong></p>
-<pre tabindex="0"><code>생성형 AI는 학습한 데이터의 패턴을 바탕으로 텍스트·이미지·오디오 등 새로운 콘텐츠를 만들어내는 AI입니다.
-</code></pre><p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>os.environ[&quot;OPENAI_API_KEY&quot;]</code> : 키를 코드에 박지 않고 환경변수에서 꺼낸다(6번 보안 원칙).</li>
-<li><code>messages=[...]</code> : 대화를 역할별로 구성. <code>system</code>은 AI의 성격 설정, <code>user</code>는 사용자 질문.</li>
-<li><code>response.choices[0].message.content</code> : 모델이 만든 답변 텍스트가 여기 들어 있다.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · Anthropic(Claude)도 패턴은 비슷하다(<code>anthropic</code> 패키지, <code>client.messages.create(...)</code>). API 방식의 장점은 <strong>내 프로그램·앱 안에 AI를 끼워 넣을 수 있다</strong>는 것 · 웹 인터페이스(방식 ①)로는 못 하는 자동화가 가능하다.</p>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>바바라 민토, 『논리의 기술』 · SCQA·피라미드·MECE의 출처(3번 실습 참고)</li>
-<li>OpenAI / Anthropic Python SDK 문서 · API 호출 패턴 참고(7번)</li>
-<li>파이썬 <code>re</code>(정규표현식) 표준 라이브러리 문서 · 비식별화 실습 참고(5번)</li>
-</ul>
-<blockquote>
-<p>앞부분은 공개할 수 있는 가상 자료로 연습했습니다. 외부 API를 쓰는 마지막 예제는 선택 사항입니다. 호출하지 않아도 위의 문제를 전부 풀 수 있습니다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>AI가 만든 보고서에서 사실 한 줄과 제안 한 줄을 각각 고르세요. 사실에는 근거를 붙이고 제안에는 누가 판단할지 적습니다. 둘을 구분해야 다음 사람이 검토할 수 있습니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">6/5 생성형 AI 기초 강의 정리</a> · 오늘 배운 개념의 이론 정리</li>
-</ul>
+<p><a href="/use/table/">같은 작업을 표로 정리하는 연습</a> · <a href="/lab/streamlit/">값을 입력하면 다시 그리는 화면</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">← 이전 글<strong>생성형 AI의 답을 검증하는 법</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">다음 글 →<strong>SQL로 표에서 필요한 행 꺼내기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">← 이전 글<strong>생성형 AI의 답을 검증하는 법</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">다음 글 →<strong>SQL로 표에서 필요한 행 꺼내기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--질문에-필요-없는-정보-덜어-내기">01 · 질문에 필요 없는 정보 덜어 내기</a></li>
-        <li><a href="#02--답의-길이보다-근거를-비교하기">02 · 답의 길이보다 근거를 비교하기</a></li>
-        <li><a href="#03--scqa-컨설팅-리포트-작성-워크플로">03 · SCQA 컨설팅 리포트 작성 워크플로</a></li>
-        <li><a href="#04--자기회귀auto-regression-시뮬레이션">04 · 자기회귀(Auto Regression) 시뮬레이션</a></li>
-        <li><a href="#05--개인정보-비식별화마스킹--윤리-가이드-실습">05 · 개인정보 비식별화(마스킹) · 윤리 가이드 실습</a></li>
-        <li><a href="#06--api-키-보안--환경변수--gitignore">06 · API 키 보안 · 환경변수 &amp; .gitignore</a></li>
-        <li><a href="#07--참고-api로-llm-호출하는-기본-패턴">07 · (참고) API로 LLM 호출하는 기본 패턴</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#어떤-질문을-할지부터-적어-두기">어떤 질문을 할지부터 적어 두기</a></li>
+    <li><a href="#설명-문장만-부탁할-때">설명 문장만 부탁할 때</a></li>
+    <li><a href="#요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

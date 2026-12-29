@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문장 끝의 ‘취소’가 사라진 까닭 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/tokenizer/">
+<meta name="description" content="두 문장의 길이를 맞추다 주문 변경 요청을 놓쳤습니다. 잘라 낸 자리와 비워 둔 자리를 코드로 확인합니다.">
+<meta property="og:title" content="문장 끝의 ‘취소’가 사라진 까닭 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/tokenizer/">
+<meta property="og:description" content="두 문장의 길이를 맞추다 주문 변경 요청을 놓쳤습니다. 잘라 낸 자리와 비워 둔 자리를 코드로 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/tokenizer.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/tokenizer.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="문장 끝의 ‘취소’가 사라진 까닭 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/tokenizer.jpg"><meta name="twitter:image:alt" content="문장 끝의 ‘취소’가 사라진 까닭 · 이어드림 노트"><meta name="twitter:title" content="문장 끝의 ‘취소’가 사라진 까닭 · 이어드림 노트"><meta name="twitter:description" content="두 문장의 길이를 맞추다 주문 변경 요청을 놓쳤습니다. 잘라 낸 자리와 비워 둔 자리를 코드로 확인합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="tokenizer">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-models">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>문장 끝의 ‘취소’가 사라진 까닭</h1><p class="entry">두 문장의 길이를 맞추다 주문 변경 요청을 놓쳤습니다. 잘라 낸 자리와 비워 둔 자리를 코드로 확인합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#네-칸에-넣을-말-고르기">네 칸에 넣을 말 고르기</a></li>
+    <li><a href="#잘린-곳을-원문에-표시하려면">잘린 곳을 원문에 표시하려면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="네-칸에-넣을-말-고르기">네 칸에 넣을 말 고르기</h2>
+<p>모델에 문장을 건네려면 글을 작은 조각으로 나누고 각 조각에 번호를 붙입니다. 이 조각이 <strong class="compact">토큰</strong>입니다. 여기서는 한 칸의 역할을 눈으로 보기 위해 띄어쓰기로만 자릅니다. 실제 모델은 한 단어를 여러 토큰으로 쪼개기도 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>messages <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;가격 알려주세요&#34;</span>, <span style="color:#a5d6ff">&#34;어제 주문한 식빵 두 개 취소&#34;</span>]
+</span></span><span style="display:flex;"><span>width <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> text <span style="color:#ff7b72;font-weight:bold">in</span> messages:
+</span></span><span style="display:flex;"><span>    words <span style="color:#ff7b72;font-weight:bold">=</span> text<span style="color:#ff7b72;font-weight:bold">.</span>split()
+</span></span><span style="display:flex;"><span>    used <span style="color:#ff7b72;font-weight:bold">=</span> words[:width]
+</span></span><span style="display:flex;"><span>    blank <span style="color:#ff7b72;font-weight:bold">=</span> width <span style="color:#ff7b72;font-weight:bold">-</span> len(used)
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;입력&#34;</span>, used <span style="color:#ff7b72;font-weight:bold">+</span> [<span style="color:#a5d6ff">&#34;_&#34;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> blank)
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;표시&#34;</span>, [<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">*</span> len(used) <span style="color:#ff7b72;font-weight:bold">+</span> [<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">*</span> blank)
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;잘림&#34;</span>, words[width:])
+</span></span></code></pre></div><p>첫 문장 뒤에는 빈칸 두 개가 붙습니다. 이렇게 길이를 맞추는 작업을 <strong class="compact">패딩</strong>이라고 합니다. 밑의 1과 0은 실제 말과 채운 자리를 가르는 표시입니다. 토크나이저가 주는 <code>attention_mask</code>에서 자주 보는 형태입니다.</p>
+<p>둘째 문장은 끝의 ‘개 취소’가 잘립니다. 이 처리를 <strong class="compact">절단</strong> 또는 트런케이션이라고 부릅니다. <code>width</code>를 5로 늘려 보세요. 한 칸을 더 써도 상대방이 원한 행동은 모델에 전달되지 않습니다. <a href="https://huggingface.co/docs/transformers/pad_truncation">패딩과 절단 설정</a></p>
+<h2 id="잘린-곳을-원문에-표시하려면">잘린 곳을 원문에 표시하려면</h2>
+<p><code>어제 주문</code>에서 ‘주문’은 글자 위치 3부터 5 직전까지입니다. 공백도 세고 첫 위치는 0입니다. 토큰과 원문의 위치를 잇는 이런 범위 정보를 <strong class="compact">오프셋</strong>이라고 합니다. <a href="https://huggingface.co/docs/transformers/en/main_classes/tokenizer">오프셋을 지원하는 토크나이저</a>라면 <code>return_offsets_mapping=True</code>로 각 조각의 범위를 확인할 수 있습니다. 원문에 없던 특수 토큰의 위치는 따로 처리하세요.</p>
+<p>채팅에서는 사용자의 말 앞뒤로 화자를 표시하는 기호가 더 붙습니다. 모델마다 규칙이 달라 <code>apply_chat_template</code>으로 해당 모델의 형식을 먼저 적용하고 전체 길이를 다시 셉니다. <a href="https://huggingface.co/docs/transformers/chat_templating">채팅 템플릿 설명</a></p>
+<details><summary>여섯 칸으로 바꾸면 모든 대화에서 취소를 읽게 될까요?</summary>이 예제의 둘째 문장에는 충분합니다. 실제 토큰 수, 앞선 대화, 화자 표시까지 세면 여섯 칸을 넘을 수 있습니다. 잘라 내면 뜻이 바뀌는 입력은 사용자에게 짧게 다시 써 달라고 요청할 수도 있습니다.</details>
+
+<p><a href="/lab/logits/">모델의 출력 번호에 이름 붙이기</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/modelcard/">← 이전 글<strong>모델을 내려받기 전에 읽을 다섯 줄</strong></a><a href="/lab/logits/">다음 글 →<strong>배송 문의에 1002점이 나왔다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#네-칸에-넣을-말-고르기">네 칸에 넣을 말 고르기</a></li>
+    <li><a href="#잘린-곳을-원문에-표시하려면">잘린 곳을 원문에 표시하려면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

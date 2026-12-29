@@ -86,7 +86,8 @@ function rank(item,terms,q) {
   if (bodyMatch) score+=9;
   if (codeMatch && /[_.(){}\[\]=]/.test(q)) score+=16;
   if (scope==='body' || scope==='code') score+=terms.reduce((sum,t)=>sum+Math.min(10,section.split(t,11).length-1),0);
-  const target=scope!=='all'?scope:bodyMatch?'body':titleMatch?'title':terms.every(t=>body.includes(t))?'body':terms.every(t=>title.includes(t))?'title':terms.every(t=>title.includes(t)||body.includes(t))?'all':'tag';
+  const looksLikeCode=codeMatch && /[_.(){}\[\]=]|^(?:select|insert|where|update|groupby|orderby|console|leftjoin|innerjoin)$/.test(q);
+  const target=scope!=='all'?scope:looksLikeCode?'code':bodyMatch?'body':titleMatch?'title':terms.every(t=>body.includes(t))?'body':terms.every(t=>title.includes(t))?'title':terms.every(t=>title.includes(t)||body.includes(t))?'all':'tag';
   return {item,score,target,terms:exact?[q]:terms};
 }
 function showResults() {
@@ -222,11 +223,13 @@ function readBlocks(mode){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
     const node=walker.currentNode, parent=node.parentElement;
-    if (!node.data||!parent||parent.closest('button,script,style,annotation,math,.editor,.example-head,.next,aside,.mobiletoc,.crumb,.tools,.exercise output'))continue;
+    if (!node.data||!parent||parent.closest('script,style,svg,annotation,math,.editor,.example-head,.next,aside,.mobiletoc,.crumb,.tools,.exercise output,.situation[hidden],.hist-plot')) continue;
+    // Search choice labels once. The corresponding answer may still be hidden.
+    if (parent.closest('button') && !parent.closest('.way,.hist-top,.point-mode')) continue;
     if(mode==='code'&&!parent.closest('pre'))continue;
     if(mode==='body'&&!parent.closest('.entry,.prose'))continue;
     if(!parent.closest('.entry,.prose,h1,.case'))continue;
-    const block=parent.closest('pre,p,tr,summary,h1,h2,h3,h4,h5,li,dt,dd,.entry,details,.prose,.case');
+    const block=parent.closest('pre,p,tr,summary,button,figcaption,output,h1,h2,h3,h4,h5,li,dt,dd,.entry,details,.path-choice,.prose,.case');
     if(!block)continue;
     if(!blocks.has(block))blocks.set(block,{text:'',nodes:[]});
     const segment=blocks.get(block);
@@ -281,11 +284,21 @@ function showNumber(){
 }
 function jump(n){
   if(!groups.length)return;
+  if (!groups[(n+groups.length)%groups.length]?.[0]?.isConnected) {
+    paintFind(queryText(localField.value),'all');
+    return;
+  }
   groups[current]?.forEach(mark=>mark.classList.remove('active-match'));
   current=(n+groups.length)%groups.length;
   const first=groups[current][0];
-  if (!first) return;
+  if (!first || !first.isConnected) return;
   for(let el=first.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+  const outcome=first.closest('.path-choice');
+  if (outcome?.hidden) {
+    const branch=outcome.closest('.try-step');
+    const position=list('.path-choice',branch).indexOf(outcome);
+    list('.way button',branch)[position]?.click();
+  }
   // A highlighted token must be visible even if its example started in edit mode.
   const box=first.closest('.codebox.editing');
   if (box) one('.example-head button:last-child',box)?.click();
@@ -295,7 +308,10 @@ function jump(n){
 }
 function closeFind(){
   if(!findPanel || findPanel.hidden)return;
+  const restore=findPanel.contains(document.activeElement);
   removeMarks();findPanel.hidden=true;
+  one('#within-button')?.setAttribute('aria-expanded','false');
+  if (restore) one('#within-button')?.focus({preventScroll:true});
   if(location.hash.startsWith('#find='))history.replaceState(history.state,'',location.pathname+location.search);
 }
 function followResult(){
@@ -305,6 +321,7 @@ function followResult(){
   const query=queryText(params.get('find')||'');
   if(!query){closeFind();return}
   findPanel.hidden=false;
+  one('#within-button')?.setAttribute('aria-expanded','true');
   localField.value=query;
   const mode=params.get('in');
   const render=()=>{if(!findPanel.hidden&&localField.value===query)paintFind(query,mode)};
@@ -314,7 +331,10 @@ function followResult(){
 if(contentRoot && findPanel){
   let delayed;
   one('#within-button').addEventListener('click',()=>{
-    findPanel.hidden=false;localField.focus();localField.select();
+    findPanel.hidden=false;
+    one('#within-button').setAttribute('aria-expanded','true');
+    localField.focus();
+    localField.select();
     paintFind(queryText(localField.value),'all');
   });
   localField.addEventListener('input',()=>{

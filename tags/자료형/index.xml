@@ -10,29 +10,36 @@
 		
 		
 		
-			<lastBuildDate>Mon, 15 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 23:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EC%9E%90%EB%A3%8C%ED%98%95/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>문자열과 숫자, 조건문과 리스트</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/</link>
-				<pubDate>Fri, 29 May 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/</guid>
-				<description>따옴표 하나로 더하기 결과가 달라집니다. 실행하기 전에 결과를 먼저 예상해 보세요.</description>
+				<title>2와 3을 더했는데 왜 ‘23’이 나올까?</title>
+				<link>https://yw8837.github.io/lab/strings/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/strings/</guid>
+				<description>&lt;h2 id=&#34;계산대에-찍힌-23&#34;&gt;계산대에 찍힌 23&lt;/h2&gt;&#xA;&lt;p&gt;아래 코드는 두 손님이 주문서에 적은 값을 그대로 읽었다고 가정합니다. &lt;code&gt;print&lt;/code&gt;는 괄호 안에 든 값을 화면에 보여 줍니다. &lt;strong&gt;직접 실습&lt;/strong&gt;을 열고 &lt;strong&gt;실행&lt;/strong&gt;을 눌러 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;first &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;2&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;second &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;3&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(first &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; second)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;컴퓨터는 따옴표 안의 &lt;code&gt;&amp;quot;2&amp;quot;&lt;/code&gt;를 글자 하나로 읽습니다. 두 글자를 &lt;code&gt;+&lt;/code&gt;로 이으면 &lt;code&gt;&amp;quot;2&amp;quot;&lt;/code&gt; 뒤에 &lt;code&gt;&amp;quot;3&amp;quot;&lt;/code&gt;이 붙습니다. 그래서 출력은 &lt;code&gt;23&lt;/code&gt;입니다. 같은 자리에 &lt;code&gt;&amp;quot;식빵&amp;quot;&lt;/code&gt;과 &lt;code&gt;&amp;quot;세 개&amp;quot;&lt;/code&gt;를 넣으면 어떻게 될까요?&lt;/p&gt;&#xA;&lt;details&gt;&lt;summary&gt;글자를 바꿔 본 결과&lt;/summary&gt;&lt;code&gt;식빵세 개&lt;/code&gt;입니다. 두 값 사이에 띄어쓰기를 넣고 싶으면 &lt;code&gt;first + &amp;quot; &amp;quot; + second&lt;/code&gt;처럼 공백도 함께 더합니다.&lt;/details&gt;&#xD;&#xA;&#xA;&lt;h2 id=&#34;손님이-몇-개를-샀는지-구하려면&#34;&gt;손님이 몇 개를 샀는지 구하려면&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;int&lt;/code&gt;는 &lt;code&gt;&amp;quot;2&amp;quot;&lt;/code&gt;처럼 정수를 적은 문자열을 정수로 바꿉니다. 두 주문을 &lt;strong&gt;각각&lt;/strong&gt; 바꾼 다음 더합니다.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>파이썬 첫 계산과 조건문</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Fri, 29 May 2026 10:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>두 자리 숫자에 따옴표를 붙여 보세요. 덧셈 결과부터 달라집니다.</description>
+				<title>긴 메모를 계산할 수 있는 표로 바꾸기</title>
+				<link>https://yw8837.github.io/use/table/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/table/</guid>
+				<description>&lt;h2 id=&#34;먼저-종이에-세-칸을-긋습니다&#34;&gt;먼저 종이에 세 칸을 긋습니다&lt;/h2&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;물 두 병은 병당 900원. 사과 세 개는 개당 1,200원. 컵 한 개는 가격 미확인.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;한 줄에는 한 품목만 적습니다. 물 두 병을 두 줄로 적을 수도 있지만, 그 상태로 수량까지 각각 2로 쓰면 네 병 값이 됩니다. 이번 표에서는 같은 품목을 묶고 수량을 따로 적겠습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;품목, 수량, 단가원 세 열로 정리해 줘. 첫 줄에 열 이름도 넣어 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;한 줄은 한 품목이야. 한 개 가격을 모르면 마지막 칸을 비워 둬.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;셀을 나눌 쉼표만 쓰고 금액에는 쉼표나 ‘원’을 붙이지 마.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;결과를 쉼표로 구분해 저장하는 형식을 &lt;strong&gt;CSV&lt;/strong&gt;라고 부릅니다. 마지막 줄 끝에 있는 쉼표를 확인해 보세요.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>데이터베이스와 제약 조건</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/</link>
-				<pubDate>Mon, 15 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/</guid>
-				<description>잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.</description>
+				<title>오류 질문에 코드 세 줄이면 충분할 때</title>
+				<link>https://yw8837.github.io/use/debug/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/debug/</guid>
+				<description>&lt;h2 id=&#34;다른-사람의-컴퓨터에서도-같은-문제가-날까&#34;&gt;다른 사람의 컴퓨터에서도 같은 문제가 날까&lt;/h2&gt;&#xA;&lt;p&gt;내 파일에서는 합계가 틀리는데 친구가 보낸 파일에서는 맞습니다. 파일 전체를 올리기 전에 읽은 값을 가짜 숫자로 바꿔 같은 증상이 남는지 확인해 봅니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;20&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;32&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; b)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;출력이 &lt;code&gt;2032&lt;/code&gt;라면 이제 이 세 줄만 공유해도 됩니다. 작은 예제로도 같은 문제가 생기는 상태를 두고 &lt;strong&gt;오류를 재현했다&lt;/strong&gt;고 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;질문에-기댓값과-실제-값을-함께-적기&#34;&gt;질문에 기댓값과 실제 값을 함께 적기&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;파이썬 3에서 합계 52를 기대했는데 2032가 나와.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;아래 세 줄에서 이런 결과가 나는 이유를 설명해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;한 줄만 바꿔 고친 다음 그 수정이 실패할 수 있는 입력도 하나 보여 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;위 질문 밑에 같은 코드 세 줄을 붙입니다. 어떤 답은 &lt;code&gt;print(int(a + b))&lt;/code&gt;를 제안할 수 있습니다. 따옴표 안의 숫자는 글자입니다. 글자를 이미 붙인 뒤 정수로 바꾸면 여전히 2032입니다. 각각을 먼저 바꿔야 합니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>입력이 비었는데 자바스크립트가 0이라고 했다</title>
+				<link>https://yw8837.github.io/lab/jsvalues/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/jsvalues/</guid>
+				<description>&lt;h2 id=&#34;입력칸이-건네주는-것&#34;&gt;입력칸이 건네주는 것&lt;/h2&gt;&#xA;&lt;p&gt;사람이 숫자 3을 적어도 일반적인 입력 요소의 &lt;code&gt;value&lt;/code&gt;를 읽으면 문자열 &lt;code&gt;&amp;quot;3&amp;quot;&lt;/code&gt;이 옵니다. 다음 세 줄에서 마지막 값이 무엇일지 생각해 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;3&amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;0&amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;   &amp;#34;&lt;/span&gt;));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 3입니다. 나머지 둘은 0입니다. 제출하지 않은 답을 0으로 채점할 생각이 없다면 숫자로 바꾸기 전에 원래 글자부터 봐야 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;주문-수량에-규칙을-붙이기&#34;&gt;주문 수량에 규칙을 붙이기&lt;/h2&gt;&#xA;&lt;p&gt;한 봉지에 넣을 수 있는 빵은 0개부터 12개입니다. 앞뒤 공백은 무시합니다. 02 같은 두 자리 표기가 필요한 식별 번호는 취급하지 않습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

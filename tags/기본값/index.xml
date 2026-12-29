@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>기본값 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B8%B0%EB%B3%B8%EA%B0%92/</link>
+		<description>Recent content in 기본값 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B8%B0%EB%B3%B8%EA%B0%92/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>배달비가 0원일 때만 3,000원으로 바뀐다</title>
+				<link>https://yw8837.github.io/lab/optional/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/optional/</guid>
+				<description>&lt;p&gt;“무료 배송인데 결제 화면에 3,000원이 뜹니다.” 같은 빵을 담고 세 주소를 골라 봅니다. 첫 주소는 무료, 둘째는 1,500원입니다. 마지막 주소는 아직 배달비를 조회하지 못했습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;0을-빈칸으로-취급한-한-줄&#34;&gt;0을 빈칸으로 취급한 한 줄&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; orders &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  { id&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;가&amp;#34;&lt;/span&gt;, delivery&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; { fee&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt; } },&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  { id&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;나&amp;#34;&lt;/span&gt;, delivery&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; { fee&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;1500&lt;/span&gt; } },&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  { id&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;다&amp;#34;&lt;/span&gt; }&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;];&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; order &lt;span style=&#34;color:#ff7b72&#34;&gt;of&lt;/span&gt; orders) {&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; raw &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; order.delivery&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;?&lt;/span&gt;.fee;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(order.id, raw &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;||&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;3000&lt;/span&gt;, raw &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;??&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;조회 중&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 주문은 &lt;code&gt;가 3000 0&lt;/code&gt;이 됩니다. &lt;code&gt;||&lt;/code&gt;는 왼쪽 값을 참과 거짓으로 판단했을 때 거짓이면 오른쪽을 씁니다. 숫자 0도 여기에 들어갑니다. &lt;code&gt;??&lt;/code&gt;는 왼쪽이 &lt;code&gt;null&lt;/code&gt; 또는 &lt;code&gt;undefined&lt;/code&gt;일 때만 오른쪽을 고릅니다. 여기서는 0원을 지켜 줍니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

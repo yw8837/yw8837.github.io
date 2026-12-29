@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Wed, 27 May 2026 18:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EB%A9%94%EB%AA%A8%EB%A6%AC/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,20 @@
 				<pubDate>Wed, 27 May 2026 18:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/</guid>
 				<description>저장한 프로그램과 실행 중인 프로세스를 구분하면 작업 관리자가 읽힙니다.</description>
+			</item>
+			<item>
+				<title>4비트 모델은 메모리를 얼마나 쓸까?</title>
+				<link>https://yw8837.github.io/lab/compact/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/compact/</guid>
+				<description>&lt;h2 id=&#34;상자에-넣을-숫자가-70억-개라면&#34;&gt;상자에 넣을 숫자가 70억 개라면&lt;/h2&gt;&#xA;&lt;p&gt;모델 이름의 7B는 대략 70억 개의 파라미터를 가리킵니다. 파라미터는 모델이 학습해서 갖게 된 숫자입니다. 여기서는 모두 같은 크기로 저장한다고 가정합니다. 8비트가 1바이트이고, 이 예의 1GB는 10억 바이트입니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;count &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;7_000_000_000&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; bits &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [&lt;span style=&#34;color:#a5d6ff&#34;&gt;16&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    size &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; count &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; bits &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(bits, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;비트&amp;#34;&lt;/span&gt;, size &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;1_000_000_000&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;GB&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;16비트는 14GB, 8비트는 7GB, 4비트는 3.5GB입니다. 이 숫자는 &lt;strong&gt;가중치만&lt;/strong&gt; 셉니다. 같은 범위의 수를 더 적은 단계로 표현하는 양자화 과정에서 값이 조금씩 달라집니다. 실제로는 값을 복원하는 데 필요한 정보가 붙고, 일부 층은 높은 정밀도로 남겨 둘 수도 있습니다. &lt;a href=&#34;https://huggingface.co/docs/transformers/en/quantization/overview&#34;&gt;양자화 개요&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>반납일을 물었는데 휴관일을 알려 줬다</title>
+				<link>https://yw8837.github.io/lab/chain/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/chain/</guid>
+				<description>&lt;h2 id=&#34;답을-쓰기-전에-도착한-자료부터-보기&#34;&gt;답을 쓰기 전에 도착한 자료부터 보기&lt;/h2&gt;&#xA;&lt;div class=&#34;try-step&#34; data-branch=&#34;chain&#34; role=&#34;group&#34; aria-label=&#34;도서관에 “반납일이 언제죠?”라는 질문이 들어왔습니다.&#34;&gt;&#xA;&lt;p&gt;&lt;b&gt;도서관에 “반납일이 언제죠?”라는 질문이 들어왔습니다.&lt;/b&gt;&lt;/p&gt;&#xA;&lt;p&gt;챗봇에 건네는 자료를 바꿔 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;way&#34; hidden&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;휴관일 안내 한 장&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;대출 기록과 날짜&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;날짜가 다른 기록 두 건&lt;/button&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;paths&#34; aria-live=&#34;polite&#34; aria-atomic=&#34;true&#34;&gt;&#xA;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;휴관일 안내 한 장&lt;/p&gt;&lt;strong&gt;질문에 맞는 근거가 없습니다.&lt;/strong&gt;&lt;p&gt;휴관일을 아무리 정확하게 읽어도 이 사람이 빌린 책의 반납 예정일은 알 수 없습니다. 대출 기록에서 다시 찾아야 합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;대출 기록과 날짜&lt;/p&gt;&lt;strong&gt;근거가 있는 답을 작성합니다.&lt;/strong&gt;&lt;p&gt;빌린 책과 반납일이 한 행에 있습니다. 그 행을 인용해 날짜를 보입니다. 조회할 수 있는 기록인지도 먼저 확인합니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

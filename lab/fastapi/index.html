@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/fastapi/">
+<meta name="description" content="내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다.">
+<meta property="og:title" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/fastapi/">
+<meta property="og:description" content="내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/fastapi.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/fastapi.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/fastapi.jpg"><meta name="twitter:image:alt" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트"><meta name="twitter:title" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트"><meta name="twitter:description" content="내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="fastapi">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-api">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>공백만 보낸 질문은 어디서 멈출까?</h1><p class="entry">내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#준비할-파일">준비할 파일</a></li>
+    <li><a href="#요청-네-번-보내기">요청 네 번 보내기</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="준비할-파일">준비할 파일</h2>
+<p><a href="/yd/bakery-kit.zip">빵집 실습 파일</a>을 풀어 <code>04-chat</code> 폴더로 들어갑니다. 파이썬 3.13과 인터넷 연결이 있어야 처음에 패키지를 설치할 수 있습니다. 설치하기 어려운 환경이라면 아래 표에서 시작해도 됩니다.</p>
+<p>Windows에서 이 폴더를 연 다음 탐색기 주소창에 <code>powershell</code>을 입력합니다. 검사를 먼저 하고, 마지막 줄로 내 컴퓨터에서만 접속할 수 있는 서버를 켭니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>python -m venv .<span style="color:#79c0ff">venv</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m pip install -r requirements.<span style="color:#79c0ff">txt</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m unittest -v
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m uvicorn main<span style="color:#f85149">:</span>app --host <span style="color:#a5d6ff">127.0</span>.<span style="color:#79c0ff">0</span>.<span style="color:#79c0ff">1</span> --port <span style="color:#a5d6ff">8124</span>
+</span></span></code></pre></div><p>macOS와 Linux의 터미널에서는 첫 줄의 <code>python</code>을 <code>python3</code>로, 그 아래의 파이썬 실행 경로를 <code>.venv/bin/python</code>으로 바꿉니다. <code>main:app</code>은 <code>main.py</code>에서 <code>app</code>이라는 이름을 찾으라는 뜻입니다.</p>
+<h2 id="요청-네-번-보내기">요청 네 번 보내기</h2>
+<p>브라우저 주소창에 <code>http://127.0.0.1:8124/docs</code>를 입력합니다. <code>POST /chat</code>을 펼치고 <strong class="compact">Try it out</strong>을 누른 다음 입력란의 내용을 아래 값으로 교체합니다. <strong class="compact">Execute</strong>를 누르면 Server response 아래에 상태 번호와 내용이 나옵니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>한 번에 보낼 본문</th>
+					<th>상태</th>
+					<th>확인할 일</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>{&quot;text&quot;:&quot;가격&quot;}</code></td>
+					<td>200</td>
+					<td>한 개 800원이라는 답</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;text&quot;:&quot;배송&quot;}</code></td>
+					<td>200</td>
+					<td>확인할 수 있는 범위를 안내</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;text&quot;:&quot;   &quot;}</code></td>
+					<td>422</td>
+					<td>공백을 벗기면 글자가 없음</td>
+			</tr>
+			<tr>
+					<td><code>{&quot;message&quot;:&quot;가격&quot;}</code></td>
+					<td>422</td>
+					<td>필수 항목 text가 없음</td>
+			</tr>
+	</tbody>
+</table>
+<p>설계한 입력은 <strong>양쪽 공백을 뺀 뒤 1자 이상, 160자 이하인 문자열 하나</strong>입니다. <code>Question</code> 클래스에 이 규칙을 써 두면 FastAPI와 Pydantic이 본문을 읽고 검사합니다. 조건을 어기면 <code>answer</code>를 실행하기 전에 응답합니다. <a href="https://fastapi.tiangolo.com/tutorial/body/">요청 본문 설명</a></p>
+<details><summary>배송이라고 썼는데 200이 왔습니다. 배송을 해 준다는 뜻일까요?</summary>요청은 규칙에 맞았지만 함수가 아는 것은 가격과 할인뿐입니다. 상태 번호에 이어 본문 속 answer가 손님에게 충분한지도 읽어야 합니다.</details>
+
+<p>정리할 때는 서버를 켠 창에서 Ctrl+C를 누릅니다. <code>test_main.py</code>를 열어 보면 수동으로 입력한 예를 <a href="https://fastapi.tiangolo.com/tutorial/testing/">TestClient</a>로 다시 검사하는 방법이 나옵니다.</p>
+<p><a href="/lab/adapter/">가격과 할인을 함께 물어보기</a> · <a href="/lab/stream/">낱말마다 나눠 보내기</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/compact/">← 이전 글<strong>4비트 모델은 메모리를 얼마나 쓸까?</strong></a><a href="/lab/adapter/">다음 글 →<strong>손님이 가격과 할인을 한꺼번에 물었다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#준비할-파일">준비할 파일</a></li>
+    <li><a href="#요청-네-번-보내기">요청 네 번 보내기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

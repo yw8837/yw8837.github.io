@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>버튼 한 번으로 화면이 바뀌기까지 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/course/browser/">
+<meta name="description" content="처음에는 HTML로 버튼을 붙입니다. 클릭이 전달되는 순서를 알아보고, 나중에는 리액트로 같은 화면을 관리합니다.">
+<meta property="og:title" content="버튼 한 번으로 화면이 바뀌기까지 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/course/browser/">
+<meta property="og:description" content="처음에는 HTML로 버튼을 붙입니다. 클릭이 전달되는 순서를 알아보고, 나중에는 리액트로 같은 화면을 관리합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/route-browser.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/route-browser.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="버튼 한 번으로 화면이 바뀌기까지 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/route-browser.jpg"><meta name="twitter:image:alt" content="버튼 한 번으로 화면이 바뀌기까지 · 이어드림 노트"><meta name="twitter:title" content="버튼 한 번으로 화면이 바뀌기까지 · 이어드림 노트"><meta name="twitter:description" content="처음에는 HTML로 버튼을 붙입니다. 클릭이 전달되는 순서를 알아보고, 나중에는 리액트로 같은 화면을 관리합니다.">
+
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="route-browser">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>버튼 한 번으로 화면이 바뀌기까지</h1><p class="entry">처음에는 HTML로 버튼을 붙입니다. 클릭이 전달되는 순서를 알아보고, 나중에는 리액트로 같은 화면을 관리합니다.</p>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#1주차--웹-문서와-브라우저">1주차 · 웹 문서와 브라우저</a>
+      <ul>
+        <li><a href="#section-9-0">팀원과 같은 환경에서 시작하기</a></li>
+        <li><a href="#section-9-1">화면의 구조와 크기</a></li>
+        <li><a href="#section-9-2">휴대폰에서 잘리지 않는 화면</a></li>
+        <li><a href="#section-9-3">자바스크립트 값과 함수</a></li>
+        <li><a href="#section-9-4">버튼 동작과 화면 갱신</a></li>
+      </ul>
+    </li>
+    <li><a href="#2주차--자바스크립트의-실행-순서">2주차 · 자바스크립트의 실행 순서</a>
+      <ul>
+        <li><a href="#section-10-0">입력 폼과 클릭 전달</a></li>
+        <li><a href="#section-10-1">배열에서 골라 다시 계산하기</a></li>
+        <li><a href="#section-10-2">시간과 JSON을 주고받기</a></li>
+        <li><a href="#section-10-3">메서드가 어느 물건을 가리키는지 확인하기</a></li>
+        <li><a href="#section-10-4">예약한 작업의 실행 순서</a></li>
+      </ul>
+    </li>
+    <li><a href="#3주차--서버-응답부터-리액트까지">3주차 · 서버 응답부터 리액트까지</a>
+      <ul>
+        <li><a href="#section-11-0">기다리던 작업이 실패했을 때</a></li>
+        <li><a href="#section-11-1">응답을 받아 화면에 표시하기</a></li>
+        <li><a href="#section-11-2">객체를 여러 개 만들어 보기</a></li>
+        <li><a href="#section-11-3">리액트 프로젝트의 파일 읽기</a></li>
+        <li><a href="#section-11-4">부모가 준 값과 내 화면의 상태</a></li>
+      </ul>
+    </li>
+    <li><a href="#4주차--상태와-화면-테스트">4주차 · 상태와 화면 테스트</a>
+      <ul>
+        <li><a href="#section-12-0">입력과 화면 밖의 작업 구분하기</a></li>
+        <li><a href="#section-12-1">뒤로 가도 열리는 상세 화면</a></li>
+        <li><a href="#section-12-2">한 화면에서 여러 변경 관리하기</a></li>
+        <li><a href="#section-12-3">화면 테스트부터 빌드까지</a></li>
+        <li><a href="#section-12-4">작은 앱을 처음부터 다시 그리기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-9-0">연습 문제만 보기</a></p>
+<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
+<h2 id="1주차--웹-문서와-브라우저">1주차 · 웹 문서와 브라우저</h2>
+<h3 id="section-9-0">팀원과 같은 환경에서 시작하기</h3>
+<ul>
+<li><a href="/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">Git 커밋부터 GitHub에 올리기까지</a></li>
+</ul>
+<details><summary>같은 파일을 저장할 때마다 줄바꿈이 달라집니다. 먼저 어떤 약속을 맞출까요?</summary>사용하는 코드 정리 도구와 버전, 설정 파일을 맞춥니다. 형식 변경과 기능 수정은 따로 남겨야 검토하기 쉽습니다.<p><a href="/yd/review.html#section-9-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-9-1">화면의 구조와 크기</h3>
+<ul>
+<li><a href="/lab/markup/">클릭할 곳을 파란 글씨로만 만들면</a></li>
+<li><a href="/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></li>
+</ul>
+<details><summary>너비가 300px인 상자에 안쪽 여백을 좌우 16px씩 줬습니다. 내용 너비만 300px라면 바깥은 얼마인가요?</summary>테두리가 없다면 332px입니다. border-box를 쓰면 안쪽 여백까지 지정한 너비에 포함됩니다.<p><a href="/yd/review.html#section-9-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-9-2">휴대폰에서 잘리지 않는 화면</h3>
+<ul>
+<li><a href="/lab/web/">반응형 웹에서 가로 스크롤 없애기</a></li>
+<li><a href="/lab/motion/">버튼이 움직여도 옆 글자는 제자리에 두기</a></li>
+</ul>
+<details><summary>큰 화면에서 포인터를 올려야 설명이 뜹니다. 손가락으로 읽는 사람은 어떻게 할까요?</summary>버튼을 눌러도 설명이 열리게 하고 키보드로도 접근하게 합니다. 중요한 내용을 마우스 동작에만 맡기지 않습니다.<p><a href="/yd/review.html#section-9-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-9-3">자바스크립트 값과 함수</h3>
+<ul>
+<li><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li>
+<li><a href="/lab/strings/">2와 3을 더했는데 왜 ‘23’이 나올까?</a></li>
+<li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
+<li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
+</ul>
+<details><summary>수량이 문자열 2일 때 1을 더했더니 21이 됐습니다. 어디를 바꿀까요?</summary>입력을 받는 지점에서 빈칸과 허용 범위를 확인한 뒤 숫자로 바꿉니다. 이미 붙은 21을 숫자로 바꾸면 늦습니다.<p><a href="/yd/review.html#section-9-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-9-4">버튼 동작과 화면 갱신</h3>
+<ul>
+<li><a href="/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li>
+<li><a href="/lab/nodes/">수량만 바꾸려는데 영수증이 두 장 생겼다</a></li>
+</ul>
+<details><summary>버튼을 누를 때마다 설명이 아래쪽에 한 줄씩 더 생깁니다. 같은 곳에 보여 주려면요?</summary>기존 설명 요소를 찾아 textContent를 바꿉니다. 새 요소를 계속 추가하면 지난 결과도 화면에 남습니다.<p><a href="/yd/review.html#section-9-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="2주차--자바스크립트의-실행-순서">2주차 · 자바스크립트의 실행 순서</h2>
+<h3 id="section-10-0">입력 폼과 클릭 전달</h3>
+<ul>
+<li><a href="/lab/bubbles/">‘담기’를 한 번 눌렀는데 수량이 2가 됐다</a></li>
+<li><a href="/lab/nodes/">수량만 바꾸려는데 영수증이 두 장 생겼다</a></li>
+</ul>
+<details><summary>목록 항목 안에 있는 삭제 버튼을 눌렀더니 상세 화면까지 열렸습니다. 이유가 뭘까요?</summary>같은 클릭이 부모에게 전달됐을 수 있습니다. 부모의 처리 함수에서 어떤 버튼을 눌렀는지 구분합니다.<p><a href="/yd/review.html#section-10-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-10-1">배열에서 골라 다시 계산하기</h3>
+<ul>
+<li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
+<li><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li>
+<li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
+<li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
+</ul>
+<details><summary>팔린 품목의 이름만 모으려면 map과 filter를 어느 순서로 쓸까요?</summary>판매 여부를 아직 볼 수 있을 때 filter로 거른 다음 map으로 이름만 꺼냅니다.<p><a href="/yd/review.html#section-10-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-10-2">시간과 JSON을 주고받기</h3>
+<ul>
+<li><a href="/lab/clockjson/">자정에 쓴 메모가 어제 날짜로 보인다</a></li>
+<li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
+<li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
+</ul>
+<details><summary>서울과 런던의 동료가 같은 메모를 서로 다른 시각에 봅니다. 무엇을 함께 넘겨야 할까요?</summary>기준 시각과 시간대 정보를 남깁니다. 같은 순간을 저장한 뒤 각자 보는 화면에서 현지 시각으로 표시합니다.<p><a href="/yd/review.html#section-10-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-10-3">메서드가 어느 물건을 가리키는지 확인하기</h3>
+<ul>
+<li><a href="/lab/binding/">함수를 꺼내자 컵의 이름이 사라졌다</a></li>
+<li><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li>
+</ul>
+<details><summary>컵의 이름을 돌려주는 메서드를 변수에 담아 따로 호출했습니다. 원래 컵을 기억할까요?</summary>일반 함수의 this는 호출 방식에 달려 있습니다. 컵을 통해 호출하거나 bind로 대상을 고정합니다.<p><a href="/yd/review.html#section-10-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-10-4">예약한 작업의 실행 순서</h3>
+<ul>
+<li><a href="/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li>
+<li><a href="/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li>
+<li><a href="/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li>
+</ul>
+<details><summary>즉시 출력하는 줄과 이미 이행된 Promise의 then 중 무엇이 먼저일까요?</summary>현재 실행 중인 코드가 끝나야 등록한 콜백을 실행합니다. 같은 차례라면 즉시 출력하는 줄이 먼저입니다.<p><a href="/yd/review.html#section-10-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="3주차--서버-응답부터-리액트까지">3주차 · 서버 응답부터 리액트까지</h2>
+<h3 id="section-11-0">기다리던 작업이 실패했을 때</h3>
+<ul>
+<li><a href="/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li>
+<li><a href="/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></li>
+<li><a href="/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li>
+</ul>
+<details><summary>파일을 읽다가 실패했는데 진행 표시가 사라지지 않습니다. 어디서 꺼야 할까요?</summary>성공과 실패 양쪽에서 실행할 정리 작업을 finally에 둡니다. 여러 요청을 겹쳐 보내면 어느 요청의 표시인지도 구분해야 합니다.<p><a href="/yd/review.html#section-11-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-11-1">응답을 받아 화면에 표시하기</h3>
+<ul>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></li>
+<li><a href="/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li>
+<li><a href="/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li>
+</ul>
+<details><summary>목록 요청이 성공했는데 응답은 빈 배열입니다. 오류 화면을 띄워야 할까요?</summary>성공했지만 일치한 자료가 없는 경우입니다. 접근 실패나 서버 오류와 구분해 검색 조건을 바꾸도록 안내합니다.<p><a href="/yd/review.html#section-11-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-11-2">객체를 여러 개 만들어 보기</h3>
+<ul>
+<li><a href="/lab/binding/">함수를 꺼내자 컵의 이름이 사라졌다</a></li>
+<li><a href="/lab/objects/">장바구니 두 개가 빵을 나눠 가진 까닭</a></li>
+</ul>
+<details><summary>독서 기록 두 개에서 읽은 쪽수를 각각 더하려면 누적값은 어디에 둘까요?</summary>각 기록 객체가 자기 쪽수를 가지게 합니다. 클래스 바깥의 변수 하나만 쓰면 서로의 합계가 섞입니다.<p><a href="/yd/review.html#section-11-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-11-3">리액트 프로젝트의 파일 읽기</h3>
+<ul>
+<li><a href="/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+<li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
+</ul>
+<details><summary>HTML에 빈 영역 하나만 있고 실제 목록은 보입니다. 어디서 목록을 찾을까요?</summary>브라우저가 자바스크립트를 실행하고 난 뒤의 요소를 확인합니다. 시작 파일에서 어떤 컴포넌트를 해당 영역에 그리는지 따라갑니다.<p><a href="/yd/review.html#section-11-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-11-4">부모가 준 값과 내 화면의 상태</h3>
+<ul>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+<li><a href="/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li>
+</ul>
+<details><summary>상품 이름과 찜 여부 중 사용자가 버튼으로 직접 바꾸는 것은 무엇인가요?</summary>이름은 상위 화면에서 받습니다. 찜 여부는 버튼을 누를 때 바뀌는 상태입니다. 다른 화면과 공유한다면 공통 부모에게 맡깁니다.<p><a href="/yd/review.html#section-11-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="4주차--상태와-화면-테스트">4주차 · 상태와 화면 테스트</h2>
+<h3 id="section-12-0">입력과 화면 밖의 작업 구분하기</h3>
+<ul>
+<li><a href="/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li>
+<li><a href="/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+</ul>
+<details><summary>검색어가 바뀔 때마다 화면 목록을 다시 거릅니다. 매번 결과를 별도 상태로 저장해야 할까요?</summary>원본과 검색어로 즉시 계산할 수 있으면 그 값을 사용합니다. 외부 연결이나 타이머처럼 정리가 필요한 작업과 구분합니다.<p><a href="/yd/review.html#section-12-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-12-1">뒤로 가도 열리는 상세 화면</h3>
+<ul>
+<li><a href="/lab/routes/">클릭하면 보이는데 새로 고치면 404가 뜬다</a></li>
+<li><a href="/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></li>
+</ul>
+<details><summary>상세 화면을 새로 고치면 404가 뜹니다. 앱 안에서만 이동할 때와 무엇이 다를까요?</summary>새로 고침은 서버에 그 경로를 직접 요청합니다. 해당 주소로 HTML을 주는지, 앱 안의 경로 해석과 맞는지 봅니다.<p><a href="/yd/review.html#section-12-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-12-2">한 화면에서 여러 변경 관리하기</h3>
+<ul>
+<li><a href="/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li>
+<li><a href="/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li>
+<li><a href="/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li>
+</ul>
+<details><summary>목록에서 한 건을 지웠는데 선택 표시가 남았습니다. 함께 바뀌어야 할 두 값은 무엇인가요?</summary>목록과 선택한 항목의 번호입니다. 삭제 동작을 처리할 때 두 상태가 일치하도록 한곳에서 갱신합니다.<p><a href="/yd/review.html#section-12-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-12-3">화면 테스트부터 빌드까지</h3>
+<ul>
+<li><a href="/lab/render/">보이는 버튼이 정말 눌리는지 확인하는 법</a></li>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+</ul>
+<details><summary>버튼은 보이지만 눌러도 반응이 없습니다. 화면 캡처만으로 이 문제를 잡을 수 있을까요?</summary>누르기 전후 수량을 확인하는 동작 테스트가 필요합니다. 서버가 그린 첫 화면과 브라우저가 연결한 동작을 따로 봅니다.<p><a href="/yd/review.html#section-12-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-12-4">작은 앱을 처음부터 다시 그리기</h3>
+<ul>
+<li><a href="/lab/routes/">클릭하면 보이는데 새로 고치면 404가 뜬다</a></li>
+<li><a href="/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li>
+</ul>
+<details><summary>새로 고쳐도 남을 값과 탭을 닫으면 지워질 값을 하나씩 고른다면요?</summary>공유할 검색 조건은 주소에 둘 수 있습니다. 아직 제출하지 않은 임시 입력은 메모리에 두면 새로 고칠 때 사라집니다. 사용자가 기대하는 보존 범위부터 정합니다.<p><a href="/yd/review.html#section-12-4">복습장에 내 답 적기</a></p></details>
+
+<hr>
+<p><a href="/course/">주차별 목차</a> · <a href="/course/server/">요청을 받고 답을 돌려주는 서버</a></p>
+</div>
+
+
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1주차--웹-문서와-브라우저">1주차 · 웹 문서와 브라우저</a>
+      <ul>
+        <li><a href="#section-9-0">팀원과 같은 환경에서 시작하기</a></li>
+        <li><a href="#section-9-1">화면의 구조와 크기</a></li>
+        <li><a href="#section-9-2">휴대폰에서 잘리지 않는 화면</a></li>
+        <li><a href="#section-9-3">자바스크립트 값과 함수</a></li>
+        <li><a href="#section-9-4">버튼 동작과 화면 갱신</a></li>
+      </ul>
+    </li>
+    <li><a href="#2주차--자바스크립트의-실행-순서">2주차 · 자바스크립트의 실행 순서</a>
+      <ul>
+        <li><a href="#section-10-0">입력 폼과 클릭 전달</a></li>
+        <li><a href="#section-10-1">배열에서 골라 다시 계산하기</a></li>
+        <li><a href="#section-10-2">시간과 JSON을 주고받기</a></li>
+        <li><a href="#section-10-3">메서드가 어느 물건을 가리키는지 확인하기</a></li>
+        <li><a href="#section-10-4">예약한 작업의 실행 순서</a></li>
+      </ul>
+    </li>
+    <li><a href="#3주차--서버-응답부터-리액트까지">3주차 · 서버 응답부터 리액트까지</a>
+      <ul>
+        <li><a href="#section-11-0">기다리던 작업이 실패했을 때</a></li>
+        <li><a href="#section-11-1">응답을 받아 화면에 표시하기</a></li>
+        <li><a href="#section-11-2">객체를 여러 개 만들어 보기</a></li>
+        <li><a href="#section-11-3">리액트 프로젝트의 파일 읽기</a></li>
+        <li><a href="#section-11-4">부모가 준 값과 내 화면의 상태</a></li>
+      </ul>
+    </li>
+    <li><a href="#4주차--상태와-화면-테스트">4주차 · 상태와 화면 테스트</a>
+      <ul>
+        <li><a href="#section-12-0">입력과 화면 밖의 작업 구분하기</a></li>
+        <li><a href="#section-12-1">뒤로 가도 열리는 상세 화면</a></li>
+        <li><a href="#section-12-2">한 화면에서 여러 변경 관리하기</a></li>
+        <li><a href="#section-12-3">화면 테스트부터 빌드까지</a></li>
+        <li><a href="#section-12-4">작은 앱을 처음부터 다시 그리기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

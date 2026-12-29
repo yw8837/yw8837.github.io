@@ -6,1132 +6,145 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">
 <meta property="og:description" content="웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note3.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note3.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note3.jpg"><meta name="twitter:title" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트"><meta name="twitter:description" content="웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note3.jpg"><meta name="twitter:image:alt" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트"><meta name="twitter:title" content="네트워크에서 주소와 응답 구분하기 · 이어드림 노트"><meta name="twitter:description" content="웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요.">
+<meta property="article:published_time" content="2026-05-28T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note3">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step0">컴퓨터 기초</a> / 강의</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step0">컴퓨터 기초</a> / 강의</span><time datetime="2026-05-28"><span class="sr-only">기록일 </span>2026. 5. 28.</time></div>
 <h1>네트워크에서 주소와 응답 구분하기</h1><p class="entry">웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요.</p>
-<div class="tools"><span>약 10분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--네트워크-개요">01 · 네트워크 개요</a></li>
-        <li><a href="#02--인터넷과-http">02 · 인터넷과 HTTP</a></li>
-        <li><a href="#03--주요-프로토콜">03 · 주요 프로토콜</a></li>
-        <li><a href="#04--보안">04 · 보안</a></li>
-        <li><a href="#05--실습-보강-개발환경--vi-편집기--path">05 · (실습 보강) 개발환경 · vi 편집기 · PATH</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</a></li>
+    <li><a href="#내-기기에서-서버까지">내 기기에서 서버까지</a></li>
+    <li><a href="#같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</a></li>
+    <li><a href="#같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</a></li>
+    <li><a href="#사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>404가 보이면 서버에서 답을 받았을까요?</summary>네. HTTP 응답을 받았고 해당 경로의 자원을 찾지 못했다는 뜻입니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</h2>
+<p>카페 와이파이에 연결됐는데 한 페이지가 열리지 않습니다. 다른 페이지는 열립니다. 주소 한 글자를 고쳤더니 이번에는 404가 떴습니다. 이때는 전파 세기보다 <strong>어느 단계까지 갔는지</strong>가 더 좋은 단서입니다.</p>
+<p>가상의 주소 <code>https://shop.example/menu?day=mon</code>을 잘라 봅시다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>조각</th>
+					<th>의미</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>https</td>
+					<td>서버와 통신할 방법</td>
+			</tr>
+			<tr>
+					<td>shop.example</td>
+					<td>찾아갈 호스트의 이름</td>
+			</tr>
+			<tr>
+					<td>/menu</td>
+					<td>요청한 경로</td>
+			</tr>
+			<tr>
+					<td>?day=mon</td>
+					<td>월요일이라는 추가 조건</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>.example</code>은 설명용 이름입니다. 연결 시험에는 이 블로그의 <a href="/yd/bakery/">공개 메뉴 실습</a>처럼 실제로 열 수 있는 페이지를 쓰세요.</p>
+<h2 id="내-기기에서-서버까지">내 기기에서 서버까지</h2>
+<ol>
+<li>기기가 네트워크에 참여합니다. 가정용 공유기 등에서 <strong class="compact">DHCP</strong>로 IP 주소와 기본 경로 같은 설정을 자동으로 받는 경우가 많습니다. 공유기 하나를 중심으로 여러 기기가 연결된 모습을 그리면 별 모양의 연결 구조를 볼 수 있습니다.</li>
+<li>주소의 이름을 IP 주소로 찾는 데 <strong class="compact">DNS</strong>를 씁니다. 이미 저장한 결과가 있으면 매번 다시 묻지 않을 수 있습니다.</li>
+<li>중간의 라우터들이 목적지 쪽으로 데이터를 넘깁니다. 목적지 컴퓨터의 어느 서비스에 보낼지는 포트 번호로 구분합니다.</li>
+<li>HTTPS로 접속하면 브라우저가 인증서를 확인하고 암호화된 연결을 사용합니다. <a href="https://developer.mozilla.org/en-US/docs/Glossary/TLS">TLS</a>는 전송 중의 데이터를 보호합니다. 페이지에 적힌 판매 조건이 사실인지까지 확인해 주지는 않습니다.</li>
+</ol>
+<p><strong class="compact">TCP</strong>를 쓰면 연결 안의 바이트를 순서대로 받습니다. <strong class="compact">UDP</strong>는 각각의 데이터를 보내고, 전달 여부와 순서를 보장하지 않습니다. UDP 위에 필요한 기능을 더하는 방식도 있습니다. HTTP/3에 쓰이는 QUIC이 그 예입니다. <a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">인터넷 동작 원리</a></p>
+<h2 id="같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</h2>
+<table>
+	<thead>
+			<tr>
+					<th>눈에 보이는 기록</th>
+					<th>알 수 있는 범위</th>
+					<th>다음 확인</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>이름을 찾지 못함</td>
+					<td>주소를 연결할 IP를 얻지 못했을 수 있음</td>
+					<td>호스트 철자와 네트워크 상태</td>
+			</tr>
+			<tr>
+					<td>시간 초과</td>
+					<td>정한 시간 안에 다음 응답을 못 받음</td>
+					<td>어느 단계에서 기다렸는지</td>
+			</tr>
+			<tr>
+					<td>HTTP 404</td>
+					<td>서버 또는 중간 장치가 해당 응답을 돌려줌</td>
+					<td>경로와 요청 방식</td>
+			</tr>
+			<tr>
+					<td>HTTP 200인데 화면에 값이 없음</td>
+					<td>응답 본문 또는 화면 처리 확인 필요</td>
+					<td>받은 데이터 이름과 표시 규칙</td>
+			</tr>
+	</tbody>
+</table>
+<details><summary>404가 보이면 서버에서 답을 받았을까요?</summary>네. HTTP 응답을 받았고 해당 경로의 자원을 찾지 못했다는 뜻입니다.</details>
+
+<p>다른 사이트의 자료를 자바스크립트로 읽을 때는 <strong class="compact">CORS</strong> 오류가 날 수도 있습니다. 프로토콜, 호스트, 포트 중 하나가 다르면 출처가 다릅니다. 응답을 스크립트가 읽어도 되는지 브라우저가 검사합니다. 서버의 허용 설정과 요청한 출처를 <a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/CORS">MDN의 CORS 예</a>에서 확인할 수 있습니다.</p>
+<h2 id="같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</h2>
+<p>메일을 보낼 때 SMTP, 다른 컴퓨터의 명령줄에 안전하게 연결할 때 SSH라는 이름을 만납니다. FTP는 파일 전송용 프로토콜입니다. 로그인한 사람을 구분할 때는 쿠키와 세션 같은 개념도 등장합니다. <a href="/lab/session/">인증과 권한의 차이</a>에서 이어집니다.</p>
+<h2 id="사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</h2>
+<p>네트워크(network)는 여러 장치가 데이터를 주고받도록 연결한 환경입니다. ‘인터넷이 안 돼요’만 적으면 어디서 멈췄는지 알기 어렵습니다. 화면에 숫자가 있는 응답이 왔는지, 같은 연결에서 다른 페이지는 열리는지, 마지막으로 잘 열렸던 시각이 언제인지 순서대로 적습니다.</p>
+<p>예를 들어 ‘10시에는 첫 화면과 글 목록이 열렸고, 두 번째 글 주소를 누르면 404가 떴다’고 적으면 어떤 링크를 확인할지 좁힐 수 있습니다. 공유할 화면에서 계정명과 주소에 들어 있는 개인용 값은 가리세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>A는 주소를 연 뒤 HTTP 404를 받았습니다. B는 기다리다 응답 시간이 초과됐습니다. 두 기록 중 요청에 대한 HTTP 응답이 확인된 것은 어느 쪽일까요?</p>
   <details><summary>결과와 풀이</summary><p>A입니다. 404는 요청한 자원을 찾지 못했다는 응답입니다. B는 정해진 시간 안에 응답을 확인하지 못했다는 뜻입니다. 이 기록만으로 원인을 한 곳에 단정할 수 없습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　A의 주소 끝에서 파일 이름이 한 글자 빠졌다고 가정해 보세요. 어떤 부분을 고쳐 다시 요청할까요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　A의 주소 끝에서 파일 이름이 한 글자 빠졌다고 가정해 보세요. 어떤 부분을 고쳐 다시 요청할까요?</p>
+  <p><a href="/yd/review.html#note3">복습장에 내 답 적기</a></p>
 </section>
 
 
-<h2 id="수업-내용">수업 내용</h2>
-<h3 id="01--네트워크-개요">01 · 네트워크 개요</h3>
-<p><strong>네트워크(Network)</strong> 란 노드(Node)들이 통신 기술을 이용해 서로 연결된 망이다.<br>
-컴퓨터·스마트폰·서버 등이 케이블이나 무선으로 연결되어 데이터를 주고받는 구조 전체를 가리킨다.</p>
-<h4 id="네트워크의-장단점">네트워크의 장단점</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>장점</strong></td>
-					<td>파일·프린터 등 자원 공유, 원거리 통신 가능, 유지보수 비용 절감</td>
-			</tr>
-			<tr>
-					<td><strong>단점</strong></td>
-					<td>보안 취약점 발생, 바이러스·악성코드 전파 위험, 관리 복잡도 증가</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="전송매체-종류">전송매체 종류</h4>
-<table>
-	<thead>
-			<tr>
-					<th>매체</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>동축 케이블</strong></td>
-					<td>구형 케이블 TV·인터넷용, 내부 도체 + 외부 차폐 구조</td>
-			</tr>
-			<tr>
-					<td><strong>이더넷 케이블</strong></td>
-					<td>LAN에서 가장 많이 쓰이는 유선 케이블 (UTP/STP)</td>
-			</tr>
-			<tr>
-					<td><strong>광섬유</strong></td>
-					<td>빛 신호로 전송, 장거리·고속, 간섭 없음</td>
-			</tr>
-			<tr>
-					<td><strong>라디오파</strong></td>
-					<td>Wi-Fi·블루투스 등 단거리 무선</td>
-			</tr>
-			<tr>
-					<td><strong>마이크로파</strong></td>
-					<td>위성·기지국 등 장거리 무선</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="네트워크-토폴로지topology">네트워크 토폴로지(Topology)</h4>
-<blockquote>
-<p>노드들이 서로 어떻게 연결되어 있는지 그 <strong>물리적·논리적 구조</strong>를 나타낸다.</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>구조</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Star</strong></td>
-					<td>중앙 허브에 모든 노드 연결</td>
-					<td>중앙 집중, 장애 시 해당 노드만 영향</td>
-			</tr>
-			<tr>
-					<td><strong>Bus</strong></td>
-					<td>하나의 선에 모든 노드 연결</td>
-					<td>구축 간단, 케이블 단선 시 전체 장애</td>
-			</tr>
-			<tr>
-					<td><strong>Ring</strong></td>
-					<td>노드들이 원형으로 연결</td>
-					<td>데이터 순환 전송, 한 노드 장애 시 전체 영향</td>
-			</tr>
-			<tr>
-					<td><strong>Mesh</strong></td>
-					<td>일부 노드 상호 연결</td>
-					<td>부분 이중화</td>
-			</tr>
-			<tr>
-					<td><strong>Fully Connected</strong></td>
-					<td>모든 노드 상호 연결</td>
-					<td>최고 안정성, 비용 큼</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="네트워크-유형">네트워크 유형</h4>
-<table>
-	<thead>
-			<tr>
-					<th>유형</th>
-					<th>범위</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>PAN</strong> (Personal Area Network)</td>
-					<td>개인 기기 간 (~10m)</td>
-					<td>블루투스, USB</td>
-			</tr>
-			<tr>
-					<td><strong>LAN</strong> (Local Area Network)</td>
-					<td>건물·캠퍼스 내</td>
-					<td>Wi-Fi, 이더넷</td>
-			</tr>
-			<tr>
-					<td><strong>MAN</strong> (Metropolitan Area Network)</td>
-					<td>도시 규모</td>
-					<td>케이블TV망, 도시 광역망</td>
-			</tr>
-			<tr>
-					<td><strong>WAN</strong> (Wide Area Network)</td>
-					<td>국가·대륙 이상</td>
-					<td>인터넷, 전용선</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="ip-주소">IP 주소</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>IPv4</strong></td>
-					<td>32비트, 4옥텟(예: <code>192.168.0.1</code>), 약 42억 개 주소</td>
-			</tr>
-			<tr>
-					<td><strong>IPv6</strong></td>
-					<td>128비트, 16진수 8그룹(예: <code>2001:0db8::1</code>), 사실상 무제한</td>
-			</tr>
-			<tr>
-					<td><strong>MAC 주소</strong></td>
-					<td>네트워크 인터페이스의 <strong>물리적</strong> 고유 주소 (48비트)</td>
-			</tr>
-			<tr>
-					<td><strong>서브넷 마스크</strong></td>
-					<td>IP 주소에서 네트워크/호스트 영역 구분</td>
-			</tr>
-			<tr>
-					<td><strong>NAT</strong></td>
-					<td>사설 IP ↔ 공인 IP 변환 기술</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>IP 클래스</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>클래스</th>
-					<th>첫 번째 옥텟 범위</th>
-					<th>용도</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>A</td>
-					<td>1 ~ 126</td>
-					<td>대형 네트워크</td>
-			</tr>
-			<tr>
-					<td>B</td>
-					<td>128 ~ 191</td>
-					<td>중형 네트워크</td>
-			</tr>
-			<tr>
-					<td>C</td>
-					<td>192 ~ 223</td>
-					<td>소형 네트워크</td>
-			</tr>
-			<tr>
-					<td>D</td>
-					<td>224 ~ 239</td>
-					<td>멀티캐스트</td>
-			</tr>
-			<tr>
-					<td>E</td>
-					<td>240 ~ 255</td>
-					<td>연구용 예약</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="통신-방식">통신 방식</h4>
-<table>
-	<thead>
-			<tr>
-					<th>방식</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>유니캐스트</strong></td>
-					<td>1:1 통신, 특정 한 노드에만 전송</td>
-			</tr>
-			<tr>
-					<td><strong>멀티캐스트</strong></td>
-					<td>1:N 통신, 특정 그룹에 전송</td>
-			</tr>
-			<tr>
-					<td><strong>브로드캐스트</strong></td>
-					<td>1:전체 통신, 네트워크 내 모든 노드에 전송</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="osi-7계층">OSI 7계층</h4>
-<blockquote>
-<p>네트워크 통신을 <strong>7개 계층</strong>으로 분리한 표준 모델. 각 계층은 독립적으로 역할을 수행한다.</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>계층</th>
-					<th>이름</th>
-					<th>주요 프로토콜</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>7</td>
-					<td>응용 계층 (Application)</td>
-					<td>HTTP, SMTP, FTP, DNS</td>
-			</tr>
-			<tr>
-					<td>6</td>
-					<td>표현 계층 (Presentation)</td>
-					<td>SSL/TLS, JPEG, ASCII</td>
-			</tr>
-			<tr>
-					<td>5</td>
-					<td>세션 계층 (Session)</td>
-					<td>SSL/TLS, NetBIOS</td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>전송 계층 (Transport)</td>
-					<td>TCP, UDP</td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>네트워크 계층 (Network)</td>
-					<td>IP, ICMP, ARP</td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>데이터링크 계층 (Data Link)</td>
-					<td>Ethernet, MAC, Wi-Fi</td>
-			</tr>
-			<tr>
-					<td>1</td>
-					<td>물리 계층 (Physical)</td>
-					<td>케이블, 허브, 리피터</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>포워딩</strong> : 라우팅 테이블을 보고 패킷을 출력 포트로 내보내는 동작<br>
-<strong>라우팅</strong> : 목적지까지의 최적 경로를 판단하는 동작</p>
-</blockquote>
-<hr>
-<h3 id="02--인터넷과-http">02 · 인터넷과 HTTP</h3>
-<h4 id="tcpip-4계층-vs-osi-7계층">TCP/IP 4계층 vs OSI 7계층</h4>
-<table>
-	<thead>
-			<tr>
-					<th>TCP/IP 계층</th>
-					<th>OSI 대응</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>응용 계층</strong></td>
-					<td>5·6·7 계층</td>
-					<td>HTTP, FTP, SMTP, DNS</td>
-			</tr>
-			<tr>
-					<td><strong>전송 계층</strong></td>
-					<td>4 계층</td>
-					<td>TCP, UDP</td>
-			</tr>
-			<tr>
-					<td><strong>인터넷 계층</strong></td>
-					<td>3 계층</td>
-					<td>IP, ICMP</td>
-			</tr>
-			<tr>
-					<td><strong>네트워크 액세스 계층</strong></td>
-					<td>1·2 계층</td>
-					<td>이더넷, Wi-Fi</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="인터넷--인트라넷--엑스트라넷">인터넷 · 인트라넷 · 엑스트라넷</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>접근 범위</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>인터넷</strong></td>
-					<td>공개</td>
-					<td>전 세계 컴퓨터를 연결한 공개 통신망, 쌍방향</td>
-			</tr>
-			<tr>
-					<td><strong>인트라넷</strong></td>
-					<td>내부 전용</td>
-					<td>기업·조직 내 사설망</td>
-			</tr>
-			<tr>
-					<td><strong>엑스트라넷</strong></td>
-					<td>한정 공개</td>
-					<td>파트너사 등 특정 외부에 일부 개방한 내부망</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="프로토콜protocol">프로토콜(Protocol)</h4>
-<blockquote>
-<p><strong>통신의 형식·약속·규칙</strong>. 서로 다른 장치들이 데이터를 교환하기 위한 표준.</p>
-</blockquote>
-<p>프로토콜의 3요소</p>
-<table>
-	<thead>
-			<tr>
-					<th>요소</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Syntax</strong> (구문)</td>
-					<td>데이터 형식·코딩·신호 수준</td>
-			</tr>
-			<tr>
-					<td><strong>Semantics</strong> (의미)</td>
-					<td>각 비트 패턴의 의미, 오류 제어 방법</td>
-			</tr>
-			<tr>
-					<td><strong>Timing</strong> (타이밍)</td>
-					<td>전송 속도, 순서 제어</td>
-			</tr>
-	</tbody>
-</table>
-<p>주요 프로토콜 기능: 단편화, 캡슐화, 연결 제어, 순서 결정, 주소 설정, 동기화</p>
-<hr>
-<h4 id="캡슐화encapsulation--역캡슐화decapsulation">캡슐화(Encapsulation) / 역캡슐화(Decapsulation)</h4>
-<pre tabindex="0"><code>[보내는 쪽] 데이터 → 세그먼트 → 패킷 → 프레임 → 비트열
-                  (각 계층에서 헤더 추가)
-
-[받는 쪽]  비트열 → 프레임 → 패킷 → 세그먼트 → 데이터
-                  (각 계층에서 헤더 제거)
-</code></pre><hr>
-<h4 id="httphypertext-transfer-protocol">HTTP(HyperText Transfer Protocol)</h4>
-<blockquote>
-<p>웹에서 HTML 등 <strong>하이퍼텍스트 문서를 전송</strong>하기 위한 프로토콜.<br>
-<strong>무상태(Stateless)</strong> · 서버는 이전 요청을 기억하지 않는다.<br>
-<strong>클라이언트-서버 모델</strong> · 클라이언트가 요청, 서버가 응답.</p>
-</blockquote>
-<h5 id="http-메시지-구조">HTTP 메시지 구조</h5>
-<table>
-	<thead>
-			<tr>
-					<th>구성 요소</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Start Line</strong></td>
-					<td>메서드 + URL + HTTP 버전 (요청) / 버전 + 상태코드 (응답)</td>
-			</tr>
-			<tr>
-					<td><strong>Header</strong></td>
-					<td>메타 정보 (Content-Type, Authorization 등)</td>
-			</tr>
-			<tr>
-					<td><strong>Empty Line</strong></td>
-					<td>헤더와 바디 구분</td>
-			</tr>
-			<tr>
-					<td><strong>Message Body</strong></td>
-					<td>실제 전송 데이터</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="http-메서드crud-대응">HTTP 메서드(CRUD 대응)</h5>
-<p>웹에서 무언가를 다루는 행위는 결국 <strong>만들고(Create)·읽고(Read)·고치고(Update)·지우는(Delete)</strong> 네 가지로 정리되는데, HTTP 메서드가 이 CRUD에 그대로 대응한다. 그래서 메서드만 봐도 &ldquo;이 요청이 무슨 일을 하려는지&rdquo; 짐작할 수 있다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>메서드</th>
-					<th>CRUD</th>
-					<th>동작</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>GET</strong></td>
-					<td>Read</td>
-					<td>데이터 조회</td>
-			</tr>
-			<tr>
-					<td><strong>POST</strong></td>
-					<td>Create</td>
-					<td>데이터 생성</td>
-			</tr>
-			<tr>
-					<td><strong>PUT</strong></td>
-					<td>Update</td>
-					<td>데이터 전체 수정</td>
-			</tr>
-			<tr>
-					<td><strong>DELETE</strong></td>
-					<td>Delete</td>
-					<td>데이터 삭제</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="http-상태-코드">HTTP 상태 코드</h5>
-<table>
-	<thead>
-			<tr>
-					<th>코드</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>2xx</strong></td>
-					<td>성공 (200 OK, 201 Created)</td>
-			</tr>
-			<tr>
-					<td><strong>3xx</strong></td>
-					<td>리다이렉션 (301 Moved Permanently)</td>
-			</tr>
-			<tr>
-					<td><strong>4xx</strong></td>
-					<td>클라이언트 오류 (400 Bad Request, 404 Not Found)</td>
-			</tr>
-			<tr>
-					<td><strong>5xx</strong></td>
-					<td>서버 오류 (500 Internal Server Error)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>실무에서 상태코드 읽는 법 · 어느 쪽 잘못인지부터 가린다</strong><br>
-웹 개발을 하다 에러를 만나면, 상태코드의 <strong>앞자리 숫자</strong>만으로 &ldquo;내(클라이언트) 잘못이냐, 서버 잘못이냐&quot;를 먼저 가르는 게 가장 빠른 디버깅 출발점이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>코드 대역</th>
-					<th>누구 책임?</th>
-					<th>실무 해석</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>2xx</strong></td>
-					<td>·</td>
-					<td>정상 성공. 요청이 잘 처리됨</td>
-			</tr>
-			<tr>
-					<td><strong>403 / 404</strong></td>
-					<td><strong>클라이언트(요청자)</strong></td>
-					<td>403 = 권한 없음(접근 금지), 404 = 경로·주소가 잘못됨(없는 페이지). 즉 <strong>요청을 잘못 보낸 쪽</strong> 문제</td>
-			</tr>
-			<tr>
-					<td><strong>5xx (500 등)</strong></td>
-					<td><strong>서버</strong></td>
-					<td>서버 내부 오류·점검·장애. 요청은 멀쩡한데 <strong>받는 쪽 서버</strong>가 처리하다 터진 것</td>
-			</tr>
-	</tbody>
-</table>
-<p>한 줄로 외우면: <strong>4xx는 &ldquo;네가 잘못 요청했어&rdquo;, 5xx는 &ldquo;내(서버)가 고장났어&rdquo;.</strong> 사이트가 안 열릴 때 404가 뜨면 주소부터 확인하고, 500이 뜨면 서버/백엔드 상태를 점검하면 된다.</p>
-</blockquote>
-<hr>
-<h3 id="03--주요-프로토콜">03 · 주요 프로토콜</h3>
-<h4 id="ipinternet-protocol">IP(Internet Protocol)</h4>
-<blockquote>
-<p>네트워크 계층에서 <strong>패킷 주소 지정 및 경로 설정</strong> 담당.</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>특성</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>비신뢰성</strong></td>
-					<td>패킷 전달 보장 안 함</td>
-			</tr>
-			<tr>
-					<td><strong>비연결형</strong></td>
-					<td>연결 설정 없이 전송</td>
-			</tr>
-			<tr>
-					<td><strong>주소 지정</strong></td>
-					<td>출발지·목적지 IP 주소 기록</td>
-			</tr>
-			<tr>
-					<td><strong>경로 설정</strong></td>
-					<td>라우팅을 통해 최적 경로 선택</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="dnsdomain-name-system">DNS(Domain Name System)</h4>
-<blockquote>
-<p><strong>도메인 이름 → IP 주소</strong> 변환 서비스.<br>
-예: <code>www.google.com</code> → <code>142.250.x.x</code></p>
-</blockquote>
-<p><strong>DNS 질의 방식</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>방식</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>재귀적 질의</strong></td>
-					<td>DNS 서버가 대신 다른 서버에 질의하고 최종 결과 반환</td>
-			</tr>
-			<tr>
-					<td><strong>반복적 질의</strong></td>
-					<td>클라이언트가 직접 각 DNS 서버에 순차적으로 질의</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="dhcpdynamic-host-configuration-protocol">DHCP(Dynamic Host Configuration Protocol)</h4>
-<blockquote>
-<p>IP 주소·서브넷 마스크·게이트웨이 등을 <strong>자동으로 할당</strong>하는 프로토콜.</p>
-</blockquote>
-<pre tabindex="0"><code>클라이언트 → (Discover) → DHCP 서버
-클라이언트 ← (Offer)    ← DHCP 서버
-클라이언트 → (Request)  → DHCP 서버
-클라이언트 ← (Ack)      ← DHCP 서버
-</code></pre><hr>
-<h4 id="tcptransmission-control-protocol">TCP(Transmission Control Protocol)</h4>
-<blockquote>
-<p><strong>연결형·신뢰성</strong> 전송 프로토콜. 데이터 순서·오류·흐름을 제어한다.</p>
-</blockquote>
-<h5 id="3-way-handshake-연결-수립">3-way Handshake (연결 수립)</h5>
-<pre tabindex="0"><code>클라이언트 → SYN      → 서버
-클라이언트 ← SYN/ACK  ← 서버
-클라이언트 → ACK      → 서버
-</code></pre><h5 id="4-way-handshake-연결-종료">4-way Handshake (연결 종료)</h5>
-<pre tabindex="0"><code>클라이언트 → FIN  → 서버
-클라이언트 ← ACK  ← 서버
-클라이언트 ← FIN  ← 서버
-클라이언트 → ACK  → 서버
-</code></pre><blockquote>
-<p><strong>Full-Duplex</strong> : 양방향 동시 통신 지원</p>
-</blockquote>
-<hr>
-<h4 id="udpuser-datagram-protocol">UDP(User Datagram Protocol)</h4>
-<blockquote>
-<p><strong>비연결형·고속</strong> 전송 프로토콜. 신뢰성보다 속도가 중요한 경우 사용.</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>TCP</th>
-					<th>UDP</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>연결 방식</td>
-					<td>연결형</td>
-					<td>비연결형</td>
-			</tr>
-			<tr>
-					<td>신뢰성</td>
-					<td>높음 (재전송 보장)</td>
-					<td>낮음 (손실 허용)</td>
-			</tr>
-			<tr>
-					<td>속도</td>
-					<td>상대적으로 느림</td>
-					<td>빠름</td>
-			</tr>
-			<tr>
-					<td>오류 제어</td>
-					<td>있음</td>
-					<td>체크섬만</td>
-			</tr>
-			<tr>
-					<td>사용 예</td>
-					<td>HTTP, 이메일, 파일 전송</td>
-					<td>동영상 스트리밍, DNS, 게임</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="ftp--sftp">FTP / SFTP</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>FTP</th>
-					<th>SFTP</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>정의</td>
-					<td>File Transfer Protocol</td>
-					<td>SSH File Transfer Protocol</td>
-			</tr>
-			<tr>
-					<td>보안</td>
-					<td>평문 전송</td>
-					<td>SSH 기반 암호화</td>
-			</tr>
-			<tr>
-					<td>포트</td>
-					<td>21 (제어), 20 (데이터)</td>
-					<td>22</td>
-			</tr>
-			<tr>
-					<td>모드</td>
-					<td>Active / Passive</td>
-					<td>-</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>Active 모드</strong> : 서버가 클라이언트에 데이터 연결 시도<br>
-<strong>Passive 모드</strong> : 클라이언트가 서버에 데이터 연결 요청 (방화벽 환경에 유리)</p>
-</blockquote>
-<hr>
-<h4 id="sshsecure-shell">SSH(Secure Shell)</h4>
-<blockquote>
-<p><strong>내 컴퓨터(로컬)에서 멀리 떨어진 서버(원격)에 안전하게 접속</strong>하기 위한 프로토콜.</p>
-</blockquote>
-<p>서버는 보통 우리 옆에 있지 않고 데이터센터·클라우드 어딘가에 있다. 그 서버에 모니터·키보드를 직접 꽂을 수 없으니, <strong>내 노트북에서 명령어로 원격 서버를 조종</strong>해야 한다. 이때 쓰는 게 SSH다. 주고받는 내용이 모두 암호화되므로 비밀번호나 명령이 도청당하지 않는다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>항목</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>역할</strong></td>
-					<td>로컬 ↔ 원격 서버 접속(원격 제어) 프로토콜</td>
-			</tr>
-			<tr>
-					<td><strong>포트</strong></td>
-					<td>22 (SFTP도 SSH 위에서 동작)</td>
-			</tr>
-			<tr>
-					<td><strong>준비물</strong></td>
-					<td>원격 서버 쪽에 <strong>SSH 서버</strong>가 설치·실행되어 있어야 함 (예: OpenSSH)</td>
-			</tr>
-			<tr>
-					<td><strong>클라이언트</strong></td>
-					<td>Windows → PuTTY 사용 가능 / macOS·Linux → 터미널에 기본 내장된 <code>ssh</code> 사용</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>우리가 평소 쓰는 SFTP(보안 파일 전송)도 결국 SSH(22번 포트) 위에서 도는 것이다. <strong>&ldquo;원격 서버를 다룬다&quot;는 거의 모든 작업의 출입문이 SSH</strong>라고 생각하면 된다. AI 모델을 직접 돌리거나 오픈소스 서비스를 띄우려면 결국 원격 서버에 접속해야 하고, 그 첫 관문이 바로 이 SSH다.</p>
-</blockquote>
-<hr>
-<h3 id="04--보안">04 · 보안</h3>
-<h4 id="인증authentication-vs-인가authorization">인증(Authentication) vs 인가(Authorization)</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>인증 (Authentication)</th>
-					<th>인가 (Authorization)</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>목적</strong></td>
-					<td>신원 검증 (&ldquo;당신이 누구냐?&rdquo;)</td>
-					<td>권한 확인 (&ldquo;무엇을 할 수 있냐?&rdquo;)</td>
-			</tr>
-			<tr>
-					<td><strong>과정</strong></td>
-					<td>로그인, 비밀번호, OTP, 생체인식</td>
-					<td>자원 접근 권한 검사</td>
-			</tr>
-			<tr>
-					<td><strong>순서</strong></td>
-					<td>먼저 수행</td>
-					<td>인증 후 수행</td>
-			</tr>
-			<tr>
-					<td><strong>예시</strong></td>
-					<td>비밀번호 입력, 지문 인식</td>
-					<td>관리자 페이지 접근 허용 여부</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="암호화">암호화</h4>
-<blockquote>
-<p><strong>평문(PlainText) → 암호화 → 암호문(CipherText)</strong></p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>설명</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>단방향</strong></td>
-					<td>암호화만 가능, 복호화 불가</td>
-					<td>해시 함수</td>
-			</tr>
-			<tr>
-					<td><strong>양방향</strong></td>
-					<td>암호화·복호화 모두 가능</td>
-					<td>AES, RSA</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="해시hash">해시(Hash)</h4>
-<blockquote>
-<p>임의의 데이터를 <strong>고정 길이의 해시값</strong>으로 변환하는 단방향 암호화 함수.</p>
-</blockquote>
-<h5 id="해시-알고리즘">해시 알고리즘</h5>
-<table>
-	<thead>
-			<tr>
-					<th>알고리즘</th>
-					<th>해시 길이</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>MD5</strong></td>
-					<td>128 bit</td>
-					<td>빠르나 충돌 취약점 있어 보안용 비권장</td>
-			</tr>
-			<tr>
-					<td><strong>SHA-1</strong></td>
-					<td>160 bit</td>
-					<td>MD5보다 안전하나 현재 비권장</td>
-			</tr>
-			<tr>
-					<td><strong>SHA-2</strong></td>
-					<td>224–512 bit</td>
-					<td>현재 가장 많이 사용 (SHA-256, SHA-512)</td>
-			</tr>
-			<tr>
-					<td><strong>SHA-3</strong></td>
-					<td>224–512 bit</td>
-					<td>Keccak 알고리즘 기반, 최신 표준</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="해시-함수의-특징">해시 함수의 특징</h5>
-<table>
-	<thead>
-			<tr>
-					<th>특징</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>단방향성</strong></td>
-					<td>해시값으로 원본 데이터 역산 불가</td>
-			</tr>
-			<tr>
-					<td><strong>충돌 저항성</strong></td>
-					<td>같은 해시값을 가진 두 데이터 찾기 불가</td>
-			</tr>
-			<tr>
-					<td><strong>제1 역상 저항성</strong></td>
-					<td>해시값 → 원본 복원 불가</td>
-			</tr>
-			<tr>
-					<td><strong>제2 역상 저항성</strong></td>
-					<td>같은 해시를 만드는 다른 입력 찾기 불가</td>
-			</tr>
-			<tr>
-					<td><strong>압축 효과</strong></td>
-					<td>어떤 크기의 입력이든 고정 길이 출력</td>
-			</tr>
-			<tr>
-					<td><strong>눈사태 효과</strong></td>
-					<td>입력 1비트 변경 시 출력 절반 이상 변경</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="해시-함수-활용">해시 함수 활용</h5>
-<table>
-	<thead>
-			<tr>
-					<th>활용</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>무결성 검증</strong></td>
-					<td>파일·메시지 전송 전후 해시값 비교로 변조 여부 확인</td>
-			</tr>
-			<tr>
-					<td><strong>전자서명 생성·검증</strong></td>
-					<td>작고 안전한 크기의 해시값으로 서명 생성</td>
-			</tr>
-			<tr>
-					<td><strong>패스워드 검증</strong></td>
-					<td>비밀번호 해시값 저장 → 유출돼도 원본 노출 없음</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="쿠키cookie">쿠키(Cookie)</h4>
-<blockquote>
-<p>HTTP의 <strong>Stateless 특성을 보완</strong>하기 위해 서버가 클라이언트(브라우저)에 저장하는 작은 데이터.</p>
-</blockquote>
-<h5 id="쿠키의-특징">쿠키의 특징</h5>
-<ul>
-<li>한 개당 최대 <strong>4KB</strong>, 최대 <strong>300개</strong> 저장 가능</li>
-<li><strong>클라이언트(브라우저)</strong> 에 저장</li>
-<li>이름, 값, <strong>만료날짜</strong>, 경로 정보 포함</li>
-<li>기본적으로 브라우저 종료 시 삭제</li>
-</ul>
-<h5 id="쿠키의-종류">쿠키의 종류</h5>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>세션 쿠키</strong> (Session Cookie)</td>
-					<td>브라우저 열려 있는 동안 유효, 종료 시 삭제</td>
-			</tr>
-			<tr>
-					<td><strong>영구 쿠키</strong> (Persistent Cookie)</td>
-					<td>하드디스크에 유효기간 동안 저장, 재방문 시 유지</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="쿠키-작동-원리">쿠키 작동 원리</h5>
-<pre tabindex="0"><code>1. 클라이언트 → HTTP 요청 → 서버
-2. 서버 → 쿠키를 HTTP 헤더(Set-Cookie)에 담아 응답
-3. 클라이언트가 쿠키 저장, 이후 요청마다 쿠키 포함
-4. 서버 → 쿠키 업데이트 시 응답에 전달
-</code></pre><h5 id="쿠키의-장단점">쿠키의 장단점</h5>
-<p><strong>장점</strong></p>
-<ul>
-<li>서버에 추가 저장 불필요 → 서버 Scale-out 부담 없음</li>
-<li>사용자 로컬 저장 → 빠른 속도</li>
-</ul>
-<p><strong>단점</strong></p>
-<ul>
-<li>매 요청에 민감 정보 포함 → <strong>보안 취약</strong></li>
-<li>용량 제한으로 많은 정보 저장 불가</li>
-<li>브라우저마다 지원 방식 달라 공유 불가</li>
-</ul>
-<hr>
-<h4 id="세션session">세션(Session)</h4>
-<blockquote>
-<p>서버 측에 사용자 정보를 저장하고, 클라이언트에는 <strong>세션 ID만</strong> 발급하는 방식.</p>
-</blockquote>
-<pre tabindex="0"><code>1. 클라이언트 → 로그인 요청
-2. 서버 → 세션 생성 + 세션 ID 쿠키로 전달
-3. 클라이언트 → 이후 요청마다 세션 ID 전송
-4. 서버 → 세션 ID로 사용자 정보 조회
-</code></pre><table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>쿠키</th>
-					<th>세션</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>저장 위치</td>
-					<td>클라이언트</td>
-					<td>서버</td>
-			</tr>
-			<tr>
-					<td>보안</td>
-					<td>상대적으로 낮음</td>
-					<td>상대적으로 높음</td>
-			</tr>
-			<tr>
-					<td>서버 부하</td>
-					<td>없음</td>
-					<td>세션 저장 부하 발생</td>
-			</tr>
-			<tr>
-					<td>속도</td>
-					<td>빠름</td>
-					<td>서버 조회 필요</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h4 id="토큰token--jwt">토큰(Token) &amp; JWT</h4>
-<blockquote>
-<p><strong>토큰(Token)</strong> : 사용자 인증 정보를 담은 문자열. 서버에 저장하지 않아도 됨.</p>
-</blockquote>
-<p><strong>JWT(JSON Web Token)</strong></p>
-<pre tabindex="0"><code>[Header].[Payload].[Signature]
-</code></pre><table>
-	<thead>
-			<tr>
-					<th>구성</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Header</strong></td>
-					<td>토큰 타입(JWT), 서명 알고리즘</td>
-			</tr>
-			<tr>
-					<td><strong>Payload</strong></td>
-					<td>사용자 정보, 만료 시간 등 클레임(Claims)</td>
-			</tr>
-			<tr>
-					<td><strong>Signature</strong></td>
-					<td>Header + Payload를 비밀키로 서명</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>JWT는 <strong>Stateless</strong> · 서버가 세션을 저장하지 않아 Scale-out에 유리하다.</p>
-</blockquote>
-<hr>
-<h3 id="05--실습-보강-개발환경--vi-편집기--path">05 · (실습 보강) 개발환경 · vi 편집기 · PATH</h3>
-<p>네트워크 이론과 별개로, 이날 오후 실습에서는 개발환경을 직접 만지며 <strong>vi 편집기</strong>와 <strong>PATH 환경변수</strong>를 다뤘다. 다른 날 리눅스/환경 실습과도 이어지는 기본기라 함께 정리해 둔다.</p>
-<h4 id="vi-편집기-기초">vi 편집기 기초</h4>
-<p>리눅스/터미널에서 텍스트 파일을 편집하는 기본 도구가 <strong>vi</strong>다. 처음엔 &ldquo;글자가 안 써진다&quot;며 당황하기 쉬운데, 모드(mode)가 나뉘어 있기 때문이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>동작</th>
-					<th>명령</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>파일 열기</td>
-					<td><code>vi memo.txt</code></td>
-					<td>해당 파일을 vi로 연다(없으면 새로 생성)</td>
-			</tr>
-			<tr>
-					<td>입력 시작</td>
-					<td><code>i</code> 또는 <code>a</code></td>
-					<td>입력 모드(INSERT)로 전환 → 이제 글자 입력 가능</td>
-			</tr>
-			<tr>
-					<td>입력 끝</td>
-					<td><code>ESC</code></td>
-					<td><strong>명령 모드</strong>로 복귀</td>
-			</tr>
-			<tr>
-					<td>저장</td>
-					<td><code>:w</code></td>
-					<td>저장(write)</td>
-			</tr>
-			<tr>
-					<td>종료</td>
-					<td><code>:q</code></td>
-					<td>종료(quit)</td>
-			</tr>
-			<tr>
-					<td>저장 후 종료</td>
-					<td><code>:wq</code></td>
-					<td>저장하고 나가기</td>
-			</tr>
-			<tr>
-					<td>저장 없이 종료</td>
-					<td><code>:q!</code></td>
-					<td>변경 버리고 강제 종료</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: vi의 핵심은 &ldquo;지금 입력 모드인가 명령 모드인가&quot;다. 글자가 안 써지면 <code>i</code>를 눌러 INSERT로, 저장·종료가 안 되면 <code>ESC</code>로 명령 모드로 돌아온 뒤 <code>:wq</code>를 치자.</p>
-</blockquote>
-<h4 id="vs-code-code--가-안-될-때--path-등록">VS Code <code>code .</code> 가 안 될 때 · PATH 등록</h4>
-<p>터미널에서 <code>code .</code>(현재 폴더를 VS Code로 열기)가 <code>command not found</code>로 안 될 때가 있다. 이건 <strong>PATH 환경변수</strong>에 VS Code 실행 경로가 등록돼 있지 않아서다.</p>
-<ul>
-<li><strong>PATH란?</strong> 터미널이 명령어(<code>code</code>, <code>node</code> 등)를 <strong>어느 폴더에서 찾을지</strong> 적어둔 목록이다. 여기 등록돼 있어야 어디서든 그 명령을 쓸 수 있다.</li>
-<li><strong>Windows / macOS 차이:</strong> 설치 방식·경로가 달라 등록 방법이 다르다. (VS Code는 명령 팔레트의 &ldquo;Shell Command: Install &lsquo;code&rsquo; command in PATH&quot;로 등록하는 방법도 있다.)</li>
-</ul>
-<blockquote>
-<p>팁: <code>command not found</code>가 뜨면 십중팔구 PATH 문제다. 프로그램 자체는 설치돼 있는데 터미널이 위치를 모르는 상태다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 이 실습이 &ldquo;5/27 리눅스&rdquo; 범위인지 &ldquo;5/28 네트워크&rdquo; 범위인지는 자료상 모호하다. 일단 그날(5/28) 실제로 다뤘으므로 이 글에 보강했다 <code>[원문 확인 필요]</code>.</p>
-</blockquote>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice 네트워크 개요 강의 자료</li>
-<li>Elice 인터넷과 HTTP 강의 자료</li>
-<li>Elice 주요 프로토콜 강의 자료</li>
-<li>Elice 보안 강의 자료</li>
-</ul>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>파일을 찾을 수 없다는 404 응답과 응답 시간 초과를 구별해 보세요. 첫 번째는 요청한 주소부터 대조할 수 있습니다. 두 번째는 어디까지 연결됐는지 추가 정보가 필요합니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">5/27 핵심 운영체제와 리눅스 기초</a> · 네트워크와 연동되는 OS·리눅스 기초</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">5/28 리눅스 연습 (Linux 왕초보 기초 명령어)</a> · 서버 접속·운영의 출발점인 터미널 명령어 실습</li>
-</ul>
+<p><a href="/lab/http/">서버가 주고받는 HTTP 본문</a> · <a href="/lab/cache/">같은 주소에서 다른 그림이 보이는 이유</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">← 이전 글<strong>리눅스에서 경로와 파일 확인하기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>문자열과 숫자, 조건문과 리스트</strong></a></div>
+<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">← 이전 글<strong>리눅스에서 경로와 파일 확인하기</strong></a><a href="/lab/strings/">다음 글 →<strong>2와 3을 더했는데 왜 ‘23’이 나올까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--네트워크-개요">01 · 네트워크 개요</a></li>
-        <li><a href="#02--인터넷과-http">02 · 인터넷과 HTTP</a></li>
-        <li><a href="#03--주요-프로토콜">03 · 주요 프로토콜</a></li>
-        <li><a href="#04--보안">04 · 보안</a></li>
-        <li><a href="#05--실습-보강-개발환경--vi-편집기--path">05 · (실습 보강) 개발환경 · vi 편집기 · PATH</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</a></li>
+    <li><a href="#내-기기에서-서버까지">내 기기에서 서버까지</a></li>
+    <li><a href="#같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</a></li>
+    <li><a href="#같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</a></li>
+    <li><a href="#사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

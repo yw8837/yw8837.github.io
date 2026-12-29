@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두 가게를 한 표에 넣었더니 그래프가 뒤집혔다 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/points/">
+<meta name="description" content="빵값을 올리면 더 잘 팔릴까요? 여섯 점을 한꺼번에 읽을 때와 가게별로 읽을 때 선이 다르게 기웁니다.">
+<meta property="og:title" content="두 가게를 한 표에 넣었더니 그래프가 뒤집혔다 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/points/">
+<meta property="og:description" content="빵값을 올리면 더 잘 팔릴까요? 여섯 점을 한꺼번에 읽을 때와 가게별로 읽을 때 선이 다르게 기웁니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/points.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/points.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="두 가게를 한 표에 넣었더니 그래프가 뒤집혔다 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/points.jpg"><meta name="twitter:image:alt" content="두 가게를 한 표에 넣었더니 그래프가 뒤집혔다 · 이어드림 노트"><meta name="twitter:title" content="두 가게를 한 표에 넣었더니 그래프가 뒤집혔다 · 이어드림 노트"><meta name="twitter:description" content="빵값을 올리면 더 잘 팔릴까요? 여섯 점을 한꺼번에 읽을 때와 가게별로 읽을 때 선이 다르게 기웁니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="points">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</h1><p class="entry">빵값을 올리면 더 잘 팔릴까요? 여섯 점을 한꺼번에 읽을 때와 가게별로 읽을 때 선이 다르게 기웁니다.</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</a></li>
+    <li><a href="#상관계수를-직접-구하기">상관계수를 직접 구하기</a></li>
+    <li><a href="#컴퓨터에서-네-종류의-그림-비교하기">컴퓨터에서 네 종류의 그림 비교하기</a></li>
+    <li><a href="#함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>같은 빵을 파는 가게 두 곳에서 가격과 하루 판매량을 사흘씩 기록했다고 합시다. 점 하나가 가게 한 곳의 하루입니다. 아래 그래프에서 가격이 비싼 쪽으로 갈수록 몇 개나 팔렸는지 보세요.</p>
+<figure class="points-lab" data-mode="together" aria-labelledby="chart-question">
+  <figcaption id="chart-question">가격과 판매량을 어떻게 비교할까요?</figcaption>
+  <div class="point-mode" role="group" aria-label="산점도 보기 방식" hidden>
+    <button type="button" data-mode="together" aria-pressed="true">두 곳 합쳐서</button>
+    <button type="button" data-mode="apart" aria-pressed="false">가게별로</button>
+  </div>
+  <svg viewBox="0 0 360 272" role="img" aria-label="가격과 판매량 산점도. 아래 설명과 표에서 같은 값을 읽을 수 있습니다.">
+    <g font-size="14" fill="#38506a">
+      <text x="12" y="17">판매량(개)</text>
+      <g text-anchor="end"><text x="28" y="59">60</text><text x="28" y="111">40</text><text x="28" y="163">20</text><text x="28" y="215">0</text></g>
+      <g text-anchor="middle">
+        <text x="48" y="233">1,000</text><text x="183" y="233">1,500</text><text x="318" y="233">2,000</text>
+        <text x="183" y="262">가격(원)</text>
+      </g>
+    </g>
+    <path d="M36 54H338 M36 106H338 M36 158H338 M36 210H338" fill="none" stroke="#d5dfed" />
+    <path d="M36 32V210H338" fill="none" stroke="#688098"/>
+    <path class="pooled" d="M48 148.12L318 58.68" stroke="#65758c" stroke-width="2.5" stroke-dasharray="5 4" />
+    <g class="separate" fill="none" stroke-width="2.5">
+      <path d="M42 129.7L108 155.1" stroke="#2257b4"/>
+      <path d="M258 51.7L324 77.1" stroke="#b8491d"/>
+      <g font-size="15" font-weight="640">
+        <text x="57" y="117" fill="#17488a">가게 가</text><text x="238" y="35" fill="#9c3815">가게 나</text>
+      </g>
+    </g>
+    <g fill="#2257b4" stroke="white" stroke-width="1.7">
+      <circle cx="48" cy="132" r="6.5"/><circle cx="75" cy="142.4" r="6.5"/><circle cx="102" cy="152.8" r="6.5"/>
+    </g>
+    <g class="right-set" stroke="white" stroke-width="1.7">
+      <rect x="258" y="48" width="12" height="12" rx="1"/><rect x="285" y="58.4" width="12" height="12" rx="1"/><rect x="312" y="68.8" width="12" height="12" rx="1"/>
+    </g>
+  </svg>
+  <output aria-live="polite">여섯 점을 모아 그린 점선은 오른쪽 위로 향합니다. 전체의 상관계수는 약 0.915입니다.</output>
+  <noscript>가게 ‘가’의 동그라미 세 개와 가게 ‘나’의 네모 세 개를 따로 이어 보면 두 선 모두 오른쪽 아래로 향합니다.</noscript>
+</figure>
+
+<p>‘가게별로’를 누르면 같은 여섯 점 사이에 두 줄이 생깁니다. 점의 위치는 한 번도 바뀌지 않았습니다.</p>
+<h2 id="점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</h2>
+<table>
+	<thead>
+			<tr>
+					<th>가게</th>
+					<th>가격(원)</th>
+					<th>하루 판매량(개)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>가</td>
+					<td>1,000</td>
+					<td>30</td>
+			</tr>
+			<tr>
+					<td>가</td>
+					<td>1,100</td>
+					<td>26</td>
+			</tr>
+			<tr>
+					<td>가</td>
+					<td>1,200</td>
+					<td>22</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td>1,800</td>
+					<td>60</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td>1,900</td>
+					<td>56</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td>2,000</td>
+					<td>52</td>
+			</tr>
+	</tbody>
+</table>
+<p>두 열을 한꺼번에 그린 그림이 <strong class="compact">산점도</strong>입니다. 오른쪽 위에 있는 네모 세 개는 모두 ‘나’의 기록입니다. ‘나’는 가장 저렴한 날에도 ‘가’의 어느 날보다 가격이 높습니다. 손님 수도 원래 많은 상권일지 모릅니다. 표에는 손님 수나 상권 정보가 없어 확인할 수 없습니다.</p>
+<p>그래서 “가게 ‘가’에서 가격을 100원 올리면 더 많이 팔릴까요?”에 답할 때는 두 가게의 차이와 같은 가게 안에서의 차이를 구분해야 합니다. 묶어서 본 경향이 집단별로 보았을 때 뒤집히는 현상을 <strong class="compact">심슨의 역설</strong>이라고 부릅니다.</p>
+<h2 id="상관계수를-직접-구하기">상관계수를 직접 구하기</h2>
+<p>피어슨 상관계수는 두 값이 얼마나 직선에 가깝게 함께 움직이는지를 −1부터 1 사이로 나타냅니다. 오른쪽 위로 올라가는 직선에 가까우면 1 쪽, 오른쪽 아래로 내려가는 직선에 가까우면 −1 쪽입니다. 0에 가깝더라도 곡선 모양의 관계가 있을 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> correlation
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>price <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1000</span>, <span style="color:#a5d6ff">1100</span>, <span style="color:#a5d6ff">1200</span>, <span style="color:#a5d6ff">1800</span>, <span style="color:#a5d6ff">1900</span>, <span style="color:#a5d6ff">2000</span>]
+</span></span><span style="display:flex;"><span>sold <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">26</span>, <span style="color:#a5d6ff">22</span>, <span style="color:#a5d6ff">60</span>, <span style="color:#a5d6ff">56</span>, <span style="color:#a5d6ff">52</span>]
+</span></span><span style="display:flex;"><span>print(round(correlation(price, sold), <span style="color:#a5d6ff">3</span>))
+</span></span><span style="display:flex;"><span>print(correlation(price[:<span style="color:#a5d6ff">3</span>], sold[:<span style="color:#a5d6ff">3</span>]))
+</span></span><span style="display:flex;"><span>print(correlation(price[<span style="color:#a5d6ff">3</span>:], sold[<span style="color:#a5d6ff">3</span>:]))
+</span></span></code></pre></div><p>출력은 0.915, −1, −1입니다. 사흘이라는 짧은 기간에 두 가게 모두 정확히 네 개씩 차이가 나도록 만든 가상 데이터입니다. 실제 가격을 정하려면 요일, 방문자 수, 품절 시점도 함께 기록하세요.</p>
+<details><summary>같은 가게에서 사흘 내내 가격이 1,000원이라면 상관계수는 0일까요?</summary>가격 차이가 없어서 계산할 수 없습니다. 첫 세 가격을 모두 1000으로 바꾸면 파이썬이 StatisticsError를 내는 이유입니다.</details>
+
+<h2 id="컴퓨터에서-네-종류의-그림-비교하기">컴퓨터에서 네 종류의 그림 비교하기</h2>
+<p><a href="/yd/experiments.zip">데이터와 모델 실습 파일</a>의 <code>01-table/scatter.py</code>를 실행합니다. 왼쪽 위에는 합쳐서 그린 추세선이, 오른쪽 위에는 가게별 선이 있습니다. 아래에는 자료를 어느 정도 모았는지와 값의 분포를 함께 그렸습니다.</p>
+<p>아래 왼쪽 <strong class="compact">countplot</strong>에 막대가 둘 다 3까지 올라갑니다. 팔린 빵을 센 것이 아니라 기록한 날짜가 세 개씩이라서 그렇습니다. 오른쪽 <strong class="compact">상자그림</strong>에는 수량이 들어갑니다. 각 상자 가운데 선은 중앙값입니다. 여기서는 자료가 세 개씩이므로 원래 점도 꼭 살펴보세요.</p>
+<p><a href="https://seaborn.pydata.org/tutorial/relational.html">Seaborn으로 두 변수의 관계 그리기</a> · <a href="https://seaborn.pydata.org/tutorial/categorical.html">범주에 따라 나눠 그리기</a></p>
+<h2 id="함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</h2>
+<p>매일의 가격에서 평균 가격을 빼고 판매량에서도 평균 판매량을 뺍니다. 두 차이를 곱해 더한 뒤 나누는 계산이 <strong class="compact">공분산</strong>입니다. 표본 공분산은 관측 수에서 1을 뺀 값으로 나눕니다. 원 대신 천 원 단위로 바꾸면 가격 차이가 1,000분의 1이 되고 공분산도 1,000분의 1이 됩니다.</p>
+<p>공분산을 두 표준편차의 곱으로 나눠 구하는 피어슨 상관계수는 단위를 바꿔도 그대로입니다. 그래도 가게를 섞은 문제는 남습니다. 매장 크기처럼 두 수치에 함께 작용하는 조건 때문에 생긴 <strong class="compact">허위 상관</strong>을 인과관계로 해석하지 않도록 주의하세요.</p>
+<p>평균과 상관계수가 비슷해도 전혀 다른 점 그림이 나올 수 있습니다. 이 현상을 보여 주는 네 자료를 <strong class="compact">앤스컴 콰르텟</strong>이라고 부릅니다. <a href="/lab/bars/">숫자가 그대로인데 막대 길이의 비가 달라지는 경우</a>도 확인해 보세요.</p>
+</div>
+
+<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/inventory/">← 이전 글<strong>어제의 최저가와 오늘의 품절을 한 표에 놓으면</strong></a><a href="/lab/bars/">다음 글 →<strong>수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</a></li>
+    <li><a href="#상관계수를-직접-구하기">상관계수를 직접 구하기</a></li>
+    <li><a href="#컴퓨터에서-네-종류의-그림-비교하기">컴퓨터에서 네 종류의 그림 비교하기</a></li>
+    <li><a href="#함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

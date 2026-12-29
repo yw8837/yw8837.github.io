@@ -6,70 +6,68 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/async/">
 <meta property="og:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/async.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/async.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/async.jpg"><meta name="twitter:title" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/async.jpg"><meta name="twitter:image:alt" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:title" content="비동기 요청에서 늦게 도착한 응답 다루기 · 이어드림 노트"><meta name="twitter:description" content="검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="async">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 심화</div>
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-async">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>비동기 요청에서 늦게 도착한 응답 다루기</h1><p class="entry">검색어를 바꿨는데 이전 결과가 뒤늦게 덮어쓰는 현상을 재현합니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</a></li>
   </ul>
 </nav></details>
+
 <div class="prose"><h2 id="도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</h2>
 <p>사용자가 ‘강’을 입력하고 바로 ‘강남’을 입력했습니다. 첫 요청이 더 오래 걸리면 두 번째 결과를 화면에 그린 뒤 첫 결과가 도착합니다. 마지막으로 요청한 번호를 저장해 두면 오래된 응답을 걸러낼 수 있습니다.</p>
 <p>실제 fetch에서는 응답의 ok를 확인한 다음 JSON을 읽습니다. HTTP 404도 응답 객체가 반환될 수 있으므로 catch만으로는 부족합니다. 로딩 중, 빈 결과, 실패를 별도 화면으로 준비하세요.</p>
-<h2 id="직접-계산하기">직접 계산하기</h2>
-<p>JavaScript · Node.js 또는 브라우저 콘솔</p>
+<h2 id="강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</h2>
+<p>검색어를 한 글자씩 바꿀 때마다 번호를 붙였습니다. 두 번째로 보낸 요청이 먼저 돌아옵니다. 화면에 남아야 할 마지막 검색어는 무엇일까요?</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> latest <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span>;
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> arrived <span style="color:#ff7b72;font-weight:bold">=</span> [{id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">2</span>, q<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;강남&#39;</span>}, {id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">1</span>, q<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">&#39;강&#39;</span>}];
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> reply <span style="color:#ff7b72">of</span> arrived) {
 </span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (reply.id <span style="color:#ff7b72;font-weight:bold">===</span> latest) console.log(reply.q);
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+</span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>강남
 </span></span></code></pre></div><p>먼저 도착한 응답의 번호가 최신 번호와 일치하므로 강남만 출력됩니다. 응답 순서를 바꾸어도 같은지 확인하세요.</p>
-<h2 id="스스로-확인하기">스스로 확인하기</h2>
-<p>요청을 취소할 수 있으면 번호 확인도 필요할까요?</p>
-<details><summary>풀이 보기</summary>취소 전에 이미 처리가 끝났거나 후처리가 남을 수 있습니다. 화면을 바꾸기 직전 최신 요청인지 다시 확인하면 안전합니다.</details>
+<details><summary>요청을 취소할 수 있으면 번호 확인도 필요할까요?</summary>취소 전에 이미 처리가 끝났거나 후처리가 남을 수 있습니다. 화면을 바꾸기 직전 최신 요청인지 다시 확인하면 안전합니다.</details>
 
-<h2 id="참고자료">참고자료</h2>
-<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch 사용법</a></p>
-<h2 id="연관-노트">연관 노트</h2>
-<ul>
-<li><a href="/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li>
-<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
-</ul>
+<hr>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch 사용법</a> · <a href="/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></p>
 </div>
 
-<div class="next"><a href="/lab/dom/">← 이전 글<strong>클릭 한 번에 결과가 두 번 바뀌는 이유</strong></a><a href="/lab/react/">다음 글 →<strong>React 상태를 교체할 때 원본이 변하지 않게 하기</strong></a></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/failure/">← 이전 글<strong>요청은 끝났는데 화면은 계속 불러오는 중</strong></a><a href="/lab/component/">다음 글 →<strong>리액트 화면에서 숫자 3의 출처 찾기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#도착한-순서와-요청한-순서-구별하기">도착한 순서와 요청한 순서 구별하기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#강남을-다-썼는데-강이-뒤늦게-도착했다">‘강남’을 다 썼는데 ‘강’이 뒤늦게 도착했다</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

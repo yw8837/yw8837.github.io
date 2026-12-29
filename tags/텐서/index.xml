@@ -10,15 +10,22 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%ED%85%90%EC%84%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>TensorFlow가 세 점을 보고 직선을 고치는 과정</title>
+				<link>https://yw8837.github.io/lab/tensorflow/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/tensorflow/</guid>
+				<description>&lt;p&gt;0을 넣으면 1, 1을 넣으면 3, 2를 넣으면 5입니다. 사람은 여기서 “두 배 해서 1을 더하네” 하고 규칙을 떠올릴 수 있습니다. 컴퓨터에는 입력과 정답만 건네고 &lt;code&gt;예측 = w × 입력 + b&lt;/code&gt;라는 틀에서 두 숫자를 찾게 하겠습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;첫-번째-계산은-손으로&#34;&gt;첫 번째 계산은 손으로&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;w&lt;/code&gt;와 &lt;code&gt;b&lt;/code&gt;를 둘 다 0에서 시작합니다. 예측이 전부 0입니다. 정답과의 차이를 각각 제곱해 평균을 내면 &lt;code&gt;(1 + 9 + 25) / 3&lt;/code&gt;, 약 11.67입니다. 이 값을 작게 만들려면 첫발을 어느 쪽으로 떼야 할까요?&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>MNIST 손글씨 분류에서 점수 10개 읽기</title>
 				<link>https://yw8837.github.io/lab/mnist/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/mnist/</guid>
-				<description>&lt;h2 id=&#34;축을-잃어버리지-않기&#34;&gt;축을 잃어버리지 않기&lt;/h2&gt;&#xA;&lt;p&gt;흑백 이미지 32장을 PyTorch로 쌓으면 보통 모양은 [32, 1, 28, 28]입니다. 앞에서부터 배치, 채널, 높이, 너비입니다. 각 이미지를 펼쳐도 배치 크기는 남깁니다.&lt;/p&gt;&#xA;&lt;p&gt;마지막 층의 출력이 [32, 10]이면 한 행은 이미지 한 장에 해당합니다. 왼쪽부터 숫자 0에서 9까지의 점수입니다. 이 점수를 로짓이라고 부릅니다. 확률로 바꾸기 전에도 어느 숫자의 점수가 가장 높은지 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;직접-계산하기&#34;&gt;직접 계산하기&lt;/h2&gt;&#xA;&lt;p&gt;Python 3 · 별도 패키지 없이 실행할 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rows &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; [[&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;9&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;],[&lt;span style=&#34;color:#a5d6ff&#34;&gt;7&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;]]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print([row&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;index(max(row)) &lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; row &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; rows])&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;실행 결과&lt;/strong&gt;&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;축을-잃어버리지-않기&#34;&gt;축을 잃어버리지 않기&lt;/h2&gt;&#xA;&lt;p&gt;흑백 이미지 32장을 PyTorch로 쌓으면 보통 모양은 [32, 1, 28, 28]입니다. 앞에서부터 배치, 채널, 높이, 너비입니다. 각 이미지를 펼쳐도 배치 크기는 남깁니다.&lt;/p&gt;&#xA;&lt;p&gt;마지막 층의 출력이 [32, 10]이면 한 행은 이미지 한 장에 해당합니다. 왼쪽부터 숫자 0에서 9까지의 점수입니다. 이 점수를 로짓이라고 부릅니다. 확률로 바꾸기 전에도 어느 숫자의 점수가 가장 높은지 찾을 수 있습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;9점이-나왔는데-답은-왜-3일까&#34;&gt;9점이 나왔는데 답은 왜 3일까?&lt;/h2&gt;&#xA;&lt;p&gt;아래의 두 행은 손글씨 두 장을 읽었다고 가정한 점수표입니다. 행마다 가장 큰 &lt;strong&gt;값&lt;/strong&gt;을 먼저 찾고, 그 값이 들어 있는 &lt;strong&gt;자리 번호&lt;/strong&gt;를 읽습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

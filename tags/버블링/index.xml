@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>버블링 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B2%84%EB%B8%94%EB%A7%81/</link>
+		<description>Recent content in 버블링 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B2%84%EB%B8%94%EB%A7%81/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>‘담기’를 한 번 눌렀는데 수량이 2가 됐다</title>
+				<link>https://yw8837.github.io/lab/bubbles/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/bubbles/</guid>
+				<description>&lt;h2 id=&#34;클릭은-어디까지-올라갈까&#34;&gt;클릭은 어디까지 올라갈까?&lt;/h2&gt;&#xA;&lt;p&gt;브라우저는 버튼에서 시작한 클릭을 버튼이 들어 있는 요소에도 전합니다. 이 동작을 &lt;strong&gt;이벤트 버블링&lt;/strong&gt;이라고 합니다. 같은 함수가 두 번 등록됐을 때와는 원인이 다릅니다.&lt;/p&gt;&#xA;&lt;div class=&#34;try-step&#34; data-branch=&#34;evt&#34; role=&#34;group&#34; aria-label=&#34;상품 목록 안의 ‘담기’ 버튼을 한 번 눌렀습니다.&#34;&gt;&#xA;&lt;p&gt;&lt;b&gt;상품 목록 안의 ‘담기’ 버튼을 한 번 눌렀습니다.&lt;/b&gt;&lt;/p&gt;&#xA;&lt;p&gt;버튼과 목록이 클릭을 어떻게 처리할지 선택하세요.&lt;/p&gt;&#xA;&lt;div class=&#34;way&#34; hidden&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;둘 다 1을 더함&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;목록에서만 담기 처리&lt;/button&gt;&lt;button type=&#34;button&#34; aria-pressed=&#34;false&#34;&gt;버튼에서 전파를 막음&lt;/button&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;paths&#34; aria-live=&#34;polite&#34; aria-atomic=&#34;true&#34;&gt;&#xA;&lt;div class=&#34;path-choice&#34;&gt;&lt;p class=&#34;situation&#34;&gt;둘 다 1을 더함&lt;/p&gt;&lt;strong&gt;장바구니가 2개 늘었습니다.&lt;/strong&gt;&lt;p&gt;버튼에서 처리한 클릭이 부모인 목록으로 전달됩니다. 두 곳이 같은 일에 반응합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

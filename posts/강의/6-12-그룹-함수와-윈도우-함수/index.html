@@ -6,55 +6,73 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">
 <meta property="og:description" content="주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note15.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note15.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="그룹 함수와 윈도우 함수 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note15.jpg"><meta name="twitter:title" content="그룹 함수와 윈도우 함수 · 이어드림 노트"><meta name="twitter:description" content="주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note15.jpg"><meta name="twitter:image:alt" content="그룹 함수와 윈도우 함수 · 이어드림 노트"><meta name="twitter:title" content="그룹 함수와 윈도우 함수 · 이어드림 노트"><meta name="twitter:description" content="주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.">
+<meta property="article:published_time" content="2026-06-12T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note15">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-rank">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-12"><span class="sr-only">기록일 </span>2026. 6. 12.</time></div>
 <h1>그룹 함수와 윈도우 함수</h1><p class="entry">주문 행을 유지한 채 고객별 합계를 옆에 쓰는 방법입니다.</p>
-<div class="tools"><span>약 16분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--워밍업--이탈고객churn-분석-실전">01 · 워밍업 · 이탈고객(Churn) 분석 실전</a></li>
-        <li><a href="#02--윈도우-함수란--행을-줄이지-않고-통계를-옆에-붙이기">02 · 윈도우 함수란 · 행을 줄이지 않고 통계를 옆에 붙이기</a></li>
-        <li><a href="#03--순위-함수--rank--dense_rank--row_number">03 · 순위 함수 · RANK / DENSE_RANK / ROW_NUMBER</a></li>
-        <li><a href="#04--partition-by--칸막이를-치고-그-안에서-다시-순위-매기기">04 · PARTITION BY · 칸막이를 치고 그 안에서 다시 순위 매기기</a></li>
-        <li><a href="#05--서브쿼리-vs-윈도우-함수--같은-결과-더-간결한-길">05 · 서브쿼리 vs 윈도우 함수 · 같은 결과, 더 간결한 길</a></li>
-        <li><a href="#06--누적합running-total--창의-범위가-결과를-바꾼다">06 · 누적합(Running Total) · 창의 범위가 결과를 바꾼다</a></li>
-        <li><a href="#07--first_value--last_value--그룹의-첫-값마지막-값">07 · FIRST_VALUE / LAST_VALUE · 그룹의 첫 값·마지막 값</a></li>
-        <li><a href="#08--lag--lead--이전-행다음-행을-옆-컬럼으로">08 · LAG / LEAD · 이전 행·다음 행을 옆 컬럼으로</a></li>
-        <li><a href="#09--비율-함수--ratio_to_report--percent_rank--cume_dist--ntile">09 · 비율 함수 · RATIO_TO_REPORT / PERCENT_RANK / CUME_DIST / NTILE</a></li>
-        <li><a href="#10---강사-정정--grandtotal전체합은-스칼라-서브쿼리로">10 · ⚠ 강사 정정 · GrandTotal(전체합)은 스칼라 서브쿼리로</a></li>
-        <li><a href="#11--그룹-함수--rollup--cube--grouping-sets-sqlite는-union-대체">11 · 그룹 함수 · ROLLUP / CUBE / GROUPING SETS (SQLite는 UNION 대체)</a></li>
-        <li><a href="#12--classicmodels-실전--지역별-순위와-1등-뽑기">12 · classicmodels 실전 · 지역별 순위와 1등 뽑기</a></li>
-        <li><a href="#13--classicmodels-실전--재주문-간격으로-이탈-위험군-탐지">13 · classicmodels 실전 · 재주문 간격으로 이탈 위험군 탐지</a></li>
-        <li><a href="#14--강사님이-강조한-포인트-정리">14 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문-세-줄에-각자의-합계를-붙이기">주문 세 줄에 각자의 합계를 붙이기</a></li>
+    <li><a href="#over-안을-세-덩어리로-읽기">OVER 안을 세 덩어리로 읽기</a></li>
+    <li><a href="#합계-줄도-따로-보고-싶다면">합계 줄도 따로 보고 싶다면</a></li>
+    <li><a href="#이탈-고객을-찾으려면-며칠을-기다려야-할까">이탈 고객을 찾으려면 며칠을 기다려야 할까</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>세 주문에 모두 고객별 합계를 붙이려면 어떤 문법이 맞을까요?</summary>SUM(amount) OVER (PARTITION BY customer_id)를 사용합니다. GROUP BY만 쓰면 고객별 한 행으로 줄어듭니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="주문-세-줄에-각자의-합계를-붙이기">주문 세 줄에 각자의 합계를 붙이기</h2>
+<p>첫 손님이 800원과 900원을 냈고 두 번째 손님은 500원을 냈습니다. 손님마다 얼마를 냈는지만 보려면 <code>GROUP BY</code>로 두 줄을 만듭니다. 주문 내역 세 줄을 모두 보면서 합계도 옆에 적으려면 <strong class="compact">윈도우 함수</strong>를 씁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>buyer,<span style="color:#6e7681"> </span>won)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#a5d6ff">900</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">13</span>,<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#a5d6ff">500</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>buyer,<span style="color:#6e7681"> </span>won,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>buyer)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>buyer_total,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>running<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>첫 손님 두 행에 <code>1700</code>이 함께 적힙니다. 마지막 열은 전체 주문의 누적 합계라서 800, 1700, 2200입니다. 손님별 합계 열을 아래로 또 더하면 첫 손님의 돈을 두 번 세게 됩니다.</p>
+<h2 id="over-안을-세-덩어리로-읽기">OVER 안을 세 덩어리로 읽기</h2>
+<ul>
+<li><code>PARTITION BY</code>는 누구끼리 계산할지 정합니다. 손님이 바뀌면 계산을 처음부터 시작합니다.</li>
+<li><code>ORDER BY</code>는 계산할 때 어떤 순서로 줄을 세울지 정합니다. 결과 자체를 보여 줄 순서는 마지막 <code>ORDER BY</code>에서 다시 지정합니다.</li>
+<li><code>ROWS BETWEEN ...</code>은 지금 행을 기준으로 얼마만큼 볼지 정합니다. 위 예는 첫 행부터 현재 행까지입니다. <code>1 PRECEDING</code>으로 시작하면 바로 앞과 현재 행만 봅니다.</li>
+</ul>
+<details><summary>세 주문에 모두 고객별 합계를 붙이려면 어떤 문법이 맞을까요?</summary>SUM(amount) OVER (PARTITION BY customer_id)를 사용합니다. GROUP BY만 쓰면 고객별 한 행으로 줄어듭니다.</details>
+
+<h2 id="합계-줄도-따로-보고-싶다면">합계 줄도 따로 보고 싶다면</h2>
+<p>어떤 데이터베이스에서는 <code>ROLLUP</code>이나 <code>GROUPING SETS</code>로 여러 단계의 소계를 한 번에 구할 수 있습니다. 여기서 사용하는 SQLite에서는 묶음별 합계와 전체 합계를 따로 구한 뒤 세로로 붙여 봅니다. 두 가지 기준의 가능한 조합마다 소계를 만드는 방식은 <code>CUBE</code>라고 부릅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(buyer,<span style="color:#6e7681"> </span>won)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#a5d6ff">900</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#a5d6ff">500</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">level</span>,<span style="color:#6e7681"> </span>buyer,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>total<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>buyer<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;전체&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">level</span>,<span style="color:#6e7681"> </span>buyer;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>level</code>이 0인 두 행은 손님별 합계입니다. 1인 줄은 전체 2,200원입니다. 이 표를 다시 분석할 때는 소계와 상세를 함께 합치지 않도록 구분한 값을 남겨 둡니다.</p>
+<h2 id="이탈-고객을-찾으려면-며칠을-기다려야-할까">이탈 고객을 찾으려면 며칠을 기다려야 할까</h2>
+<p>마지막 주문부터 30일 동안 다음 주문이 없는 사람을 이탈 고객으로 정의해 보겠습니다. <code>LEAD</code>라는 윈도우 함수(window function)로 사람별 다음 주문 날짜를 붙일 수 있습니다. 그런데 6월 30일까지 모은 주문표에서 6월 29일에 처음 온 사람이 또 올지는 아직 모릅니다.</p>
+<p>다음 날짜가 비었다는 이유만으로 이탈로 분류하지 마세요. 분석을 멈춘 날과 마지막 주문일 사이에 30일을 관찰했는지 확인합니다. <a href="/lab/series/">기준 시점을 옮겨 가며 검증하는 법</a>으로 이어집니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>주문별 금액 옆에 고객별 총액을 적습니다. 결과에 A가 왜 두 번 나타날까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -65,608 +83,27 @@
 A | 5 | 7
 B | 4 | 4</code></pre><p>창 함수는 각 행을 남겨 두고 계산값을 붙입니다. A의 두 주문 옆에는 같은 합계가 붙습니다. 이 열을 다시 더하면 A의 합계를 두 번 세게 됩니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　고객마다 한 행만 필요하다면 SELECT who, SUM(n) FROM t GROUP BY who로 바꾸세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　고객마다 한 행만 필요하다면 SELECT who, SUM(n) FROM t GROUP BY who로 바꾸세요.</p>
+  <p><a href="/yd/review.html#note15">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>어제(6/11)까지는 <strong>JOIN</strong>으로 테이블을 가로로 잇고 <strong>서브쿼리</strong>로 쿼리 안에 쿼리를 품었다. 오늘은 통계·분석 쿼리의 두 기둥을 세운다 · <strong>윈도우 함수</strong>(순위·누적·이전/이후 참조를 <em>원본 행을 줄이지 않고</em> 계산)와 <strong>그룹 함수</strong>(소계·총계를 더하는 ROLLUP/CUBE/GROUPING SETS). 그런데 <strong>실제 수업은 자료 목차대로 흐르지 않았다.</strong> 강사님은 어제 이어 <strong>이탈고객 분석 실전</strong>으로 몸을 풀고 → <strong>윈도우 함수</strong>를 한참 파고 → 마지막에 <strong>그룹 함수</strong>와 <strong>classicmodels 실전</strong>을 붙였다. 이 글은 그 <strong>라이브 진행순서 그대로</strong> 따라가는 복습 노트다. 그리고 함정도 어제와 같다 · <strong>이론 슬라이드는 Oracle/MariaDB 기준인데 실습은 SQLite</strong>라 일부 기능이 다르게 동작한다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘의 <strong>실제 진행 흐름</strong>은 이랬다.</p>
-<ol>
-<li><strong>이탈고객(Churn) 분석 실전</strong> · 어제 서브쿼리·JOIN 복습 겸, 마지막 주문일 + 날짜 차이로 떠난 고객 찾기</li>
-<li><strong>윈도우 함수 시작</strong> · &ldquo;GROUP BY는 행을 압축하지만 윈도우 함수는 원본 행을 유지한다&quot;는 핵심 개념</li>
-<li><strong>윈도우 함수 실습 행진</strong> · 순위(RANK 계열) → PARTITION BY → 서브쿼리 vs 윈도우 → 누적합 → FIRST/LAST_VALUE → LAG/LEAD → 비율(PERCENT_RANK·NTILE)</li>
-<li><strong>⚠ GrandTotal 출제 오류 정정</strong> · 전체합은 <code>SUM() OVER()</code> 말고 스칼라 서브쿼리로</li>
-<li><strong>그룹 함수</strong> · ROLLUP/CUBE/GROUPING SETS 개념 + SQLite는 UNION으로 대체</li>
-<li><strong>classicmodels 실전</strong> · territory별 매출 순위, 각 지역 1등 뽑기, 재주문 간격으로 이탈 위험군 탐지</li>
-</ol>
-<blockquote>
-<p><strong>DB가 2종이라 코드마다 라벨을 단다 · 컬럼 이름 규칙이 다르다.</strong></p>
-<ul>
-<li><strong>chinook</strong> · 음악 스토어 샘플 DB. 컬럼이 <code>CustomerId</code>, <code>Total</code>처럼 <strong>PascalCase</strong>.</li>
-<li><strong>classicmodels</strong> · 자동차 모형 판매 샘플 DB. 컬럼이 <code>customerNumber</code>, <code>orderDate</code>처럼 <strong>camelCase</strong>.</li>
-</ul>
-<p>둘을 섞으면 컬럼명 때문에 바로 에러가 나니, &ldquo;이 쿼리는 어느 DB?&ldquo;를 항상 먼저 본다. 그리고 <strong>윈도우 함수는 SQLite 3.25.0 이상</strong>에서만 된다(<code>SELECT sqlite_version();</code>으로 확인).</p>
-</blockquote>
-<hr>
-<h3 id="01--워밍업--이탈고객churn-분석-실전">01 · 워밍업 · 이탈고객(Churn) 분석 실전</h3>
-<p>수업은 윈도우 함수가 아니라 <strong>어제 배운 서브쿼리·JOIN의 실전 응용</strong>으로 시작했다. 주제는 <strong>이탈고객 분석</strong> · 마케팅·쇼핑몰 분석에서 가장 자주 나오는 문제다. &ldquo;한동안 안 산 고객&quot;을 어떻게 SQL로 골라낼까?</p>
-<blockquote>
-<p>DB: <strong>classicmodels</strong> / 출처: 노션 Day04-answers [답5] 노션 정답</p>
-</blockquote>
-<p>핵심 아이디어는 세 단계다.</p>
-<ol>
-<li>고객별 <strong>마지막 주문일</strong>을 구한다 → <code>MAX(orderDate)</code></li>
-<li>기준일과의 <strong>날짜 차이</strong>를 구한다 → <code>julianday(기준일) - julianday(마지막 주문일)</code></li>
-<li>&ldquo;오래 안 산&rdquo; 고객만 <strong>필터</strong>한다 → <code>HAVING</code></li>
-</ol>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.customerName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.country,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">MAX</span>(o.orderDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>LastOrderDate,<span style="color:#6e7681">                       </span><span style="color:#8b949e;font-style:italic">-- 고객별 마지막 주문일
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">CAST</span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span>julianday(<span style="color:#a5d6ff">&#39;2005-05-31&#39;</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#6e7681"> </span>julianday(<span style="color:#ff7b72">MAX</span>(o.orderDate))<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>INTEGER)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>DaysSinceLastOrder<span style="color:#6e7681">                         </span><span style="color:#8b949e;font-style:italic">-- 기준일과의 일수 차
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.customerNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.country<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(o.orderDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2005-01-01&#39;</span><span style="color:#6e7681">                       </span><span style="color:#8b949e;font-style:italic">-- 2005-01-01 이후 구매 없음 = 이탈 후보
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>DaysSinceLastOrder<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">15</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong>기준일 <code>2005-05-31</code></strong> : 주문 테이블에서 가장 마지막 주문일(데이터의 &ldquo;오늘&rdquo;). 실제 오늘 날짜가 아니라 데이터 안의 마지막 시점을 기준으로 잡는 게 포인트다.</li>
-<li><strong><code>julianday</code></strong> : SQLite에서 날짜를 숫자(율리우스일)로 바꿔 빼면 <strong>일수 차이</strong>가 나온다.</li>
-<li><strong><code>HAVING MAX(o.orderDate) &lt; '2005-01-01'</code></strong> : 2005년 들어 한 번도 안 산 고객만 = 이탈 후보. 그룹 집계 결과에 거는 조건이라 <code>WHERE</code>가 아니라 <code>HAVING</code>이다.</li>
-</ul>
-<blockquote>
-<p>팁: 강사님은 이어서 <strong>약 60줄짜리 종합 쿼리</strong>(셀프조인 + EXISTS + 인라인뷰 서브쿼리 총망라)도 보여줬다. &ldquo;전체 이탈자&quot;가 아니라 <strong>같은 국가 안에서 상대 비교</strong>해 &ldquo;진짜 이탈자&quot;만 더 정밀하게 거르는 버전이다. 다만 &ldquo;이건 풀라고 낸 게 아니라 <strong>현업에서 마주칠 쿼리의 길이·복잡도를 체감</strong>하라고 보여주는 것&quot;이라고 했다. (전체 코드는 코드 노트 참고.)</p>
-</blockquote>
-<hr>
-<h3 id="02--윈도우-함수란--행을-줄이지-않고-통계를-옆에-붙이기">02 · 윈도우 함수란 · 행을 줄이지 않고 통계를 옆에 붙이기</h3>
-<p>이제 오늘의 본론. 강사님이 윈도우 함수를 한 문장으로 요약했다.</p>
-<blockquote>
-<p><strong>&ldquo;GROUP BY는 결과를 압축(행이 줄어듦)하지만, 윈도우 함수는 집계를 해도 원본 행 수를 그대로 유지한다.&rdquo;</strong></p>
-</blockquote>
-<p>무슨 뜻일까? 예를 들어 &ldquo;부서 평균 급여&quot;를 구한다고 하자.</p>
-<ul>
-<li><strong>GROUP BY</strong>: 부서당 한 줄로 <strong>압축</strong>된다. 개별 직원 정보는 사라지고 부서별 평균만 남는다.</li>
-<li><strong>윈도우 함수</strong>: 직원 한 명 한 명 <strong>그대로 두고</strong>, 그 옆에 &ldquo;네 부서의 평균은 이거야&quot;라는 컬럼을 하나 <strong>더 붙인다.</strong></li>
-</ul>
-<p>즉 윈도우 함수는 <strong>&ldquo;행과 행 사이의 관계&quot;를 정의</strong>해 순위·누적·이전값 같은 걸 계산하면서도 원본 데이터를 통째로 보존한다. 그래서 &ldquo;각 고객의 구매액 <strong>+ 전체 순위</strong>&rdquo;, &ldquo;각 달 매출 <strong>+ 누적합</strong>&ldquo;처럼 <strong>개별 + 통계를 한 화면에</strong> 보여줄 때 압도적으로 편하다.</p>
-<h4 id="기본-문법">기본 문법</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#f85149">윈도우함수</span>(<span style="color:#f85149">인수</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681"> </span>[PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">컬럼</span>]<span style="color:#6e7681"> </span>[<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">절</span>]<span style="color:#6e7681"> </span>[WINDOWING<span style="color:#6e7681"> </span><span style="color:#f85149">절</span>]<span style="color:#6e7681"> </span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th>구성요소</th>
-					<th>역할</th>
-					<th>비유</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>OVER</code></strong></td>
-					<td>윈도우 함수임을 알리는 필수 키워드</td>
-					<td>&ldquo;이건 창문 너머로 본다&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong><code>PARTITION BY</code></strong></td>
-					<td>전체를 소그룹으로 나누는 기준</td>
-					<td><strong>칸막이</strong>를 친다</td>
-			</tr>
-			<tr>
-					<td><strong><code>ORDER BY</code></strong></td>
-					<td>소그룹 안에서의 정렬</td>
-					<td>칸막이 안에서 줄 세우기</td>
-			</tr>
-			<tr>
-					<td><strong><code>WINDOWING</code>(프레임)</strong></td>
-					<td>계산에 포함할 행의 범위</td>
-					<td>어디서 어디까지 볼지</td>
-			</tr>
-	</tbody>
-</table>
-<ul>
-<li><strong><code>PARTITION BY</code></strong> : 강사님 표현으로 <strong>&ldquo;칸막이를 치고 그 안에서 다시 계산&rdquo;</strong>. 없으면 전체가 하나의 그룹.</li>
-<li><strong><code>WINDOWING</code>(ROWS 절)</strong> : <code>UNBOUNDED PRECEDING</code>(맨 첫 행) / <code>CURRENT ROW</code>(현재 행) / <code>UNBOUNDED FOLLOWING</code>(맨 마지막 행)을 조합해 &ldquo;창의 범위&quot;를 정한다. 이 범위에 따라 결과가 <strong>크게 달라진다</strong>(누적합 절에서 확인).</li>
-</ul>
-<blockquote>
-<p>팁: 윈도우 함수는 <strong>MySQL 8.0.22+, MariaDB 10.2.0+, SQLite 3.25.0+</strong> 부터 지원한다. 실습 전에 <code>SELECT sqlite_version();</code>으로 버전부터 확인하는 습관을 들이자.</p>
-</blockquote>
-<hr>
-<h3 id="03--순위-함수--rank--dense_rank--row_number">03 · 순위 함수 · RANK / DENSE_RANK / ROW_NUMBER</h3>
-<p>윈도우 함수 첫 실습은 <strong>순위 매기기</strong>다. 세 함수가 비슷해 보이지만 <strong>동률(같은 값)을 처리하는 방식</strong>이 다르다. 이게 시험에도 잘 나오는 핵심.</p>
-<table>
-	<thead>
-			<tr>
-					<th>함수</th>
-					<th>동률 처리</th>
-					<th>예시 (값이 같을 때)</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>RANK</code></strong></td>
-					<td>같은 순위 부여, 다음 순위는 <strong>건너뜀</strong></td>
-					<td>1, 2, 3, <strong>3</strong>, 5</td>
-			</tr>
-			<tr>
-					<td><strong><code>DENSE_RANK</code></strong></td>
-					<td>같은 순위 부여, <strong>건너뛰지 않음</strong></td>
-					<td>1, 2, 3, <strong>3</strong>, 4</td>
-			</tr>
-			<tr>
-					<td><strong><code>ROW_NUMBER</code></strong></td>
-					<td>동률이어도 <strong>무조건 고유 번호</strong></td>
-					<td>1, 2, 3, 4, 5</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제1] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">  </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CustomerName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.Country,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(i.Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">            </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TotalPurchase,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>RANK()<span style="color:#6e7681">       </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>Rank,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>DENSE_RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>DenseRank,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROW_NUMBER()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>RowNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">  </span>i<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>i.CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.FirstName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.Country<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>TotalPurchase<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>여기서 강사님이 강조한 패턴이 있다. <strong>&ldquo;먼저 <code>GROUP BY</code>로 고객별 구매액을 집계한 뒤, 그 결과 위에 윈도우 함수로 순위 컬럼만 얹는다.&rdquo;</strong> 집계 결과를 해치지 않고 순위 컬럼 하나만 더하는 것 · 이게 윈도우 함수의 전형적인 사용법이다.</p>
-<blockquote>
-<p>팁: 외우는 법 · <strong>RANK는 건너뛰고(레이스 순위: 공동 3위면 4위 없이 5위), DENSE_RANK는 촘촘하게(3위 다음 4위), ROW_NUMBER는 무조건 줄번호.</strong> &ldquo;동점자 처리를 어떻게?&ldquo;라는 질문에 답하는 게 순위 함수다.</p>
-</blockquote>
-<hr>
-<h3 id="04--partition-by--칸막이를-치고-그-안에서-다시-순위-매기기">04 · PARTITION BY · 칸막이를 치고 그 안에서 다시 순위 매기기</h3>
-<p>위 [문제1]은 <strong>전체 고객</strong> 중 순위였다. 그런데 &ldquo;<strong>국가별로</strong> 1등, 2등을 다시 매기고 싶다&quot;면? 여기서 <code>PARTITION BY</code>가 등장한다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제2] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.Country,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">  </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CustomerName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(i.Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">            </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TotalPurchase,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span>PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.Country<span style="color:#6e7681">               </span><span style="color:#8b949e;font-style:italic">-- 국가별로 칸막이
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">           </span><span style="color:#8b949e;font-style:italic">-- 칸막이 안에서 구매액 내림차순
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryRank<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">  </span>i<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>i.CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.Country,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.FirstName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.Country,<span style="color:#6e7681"> </span>CountryRank;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong><code>OVER (ORDER BY ...)</code></strong> 만 쓰면 → <strong>전체 데이터 기준</strong> 순위 (앞 [문제1]).</li>
-<li><strong><code>OVER (PARTITION BY 국가 ORDER BY ...)</code></strong> → <strong>국가마다 1위부터 다시</strong> 매김.</li>
-</ul>
-<p>강사님 비유 그대로 <strong>&ldquo;국가별로 칸막이를 치고, 그 칸 안에서만 순위를 다시 센다.&rdquo;</strong> 그러니 각 국가마다 <code>CountryRank = 1</code>이 하나씩 나온다.</p>
-<blockquote>
-<p>팁: <code>PARTITION BY</code>는 GROUP BY와 헷갈리기 쉬운데 결정적 차이는 <strong>행이 안 줄어든다</strong>는 것. GROUP BY는 국가당 한 줄로 압축하지만, <code>PARTITION BY</code>는 모든 고객을 그대로 두고 &ldquo;네 국가 안 순위&quot;만 옆에 붙인다.</p>
-</blockquote>
-<hr>
-<h3 id="05--서브쿼리-vs-윈도우-함수--같은-결과-더-간결한-길">05 · 서브쿼리 vs 윈도우 함수 · 같은 결과, 더 간결한 길</h3>
-<p>&ldquo;각 청구서 옆에 그 나라의 평균 청구금액을 붙이기&quot;를 두 가지 방법으로 비교했다. 어제 배운 <strong>스칼라 서브쿼리</strong>로도 되지만, 윈도우 함수가 훨씬 짧다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제3] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (방법 A) 서브쿼리 방식 — 행마다 서브쿼리 재실행
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>i.InvoiceId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>i.BillingCountry,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>i.Total,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">AVG</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">     </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681"> </span>i2<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">     </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681">  </span>i2.BillingCountry<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>i.BillingCountry)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryAvgTotal<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681"> </span>i<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>i.BillingCountry,<span style="color:#6e7681"> </span>i.Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (방법 B) 윈도우 함수 방식 — 한 줄로 끝
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>BillingCountry,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>Total,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">AVG</span>(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryAvgTotal<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry,<span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>두 쿼리는 <strong>같은 결과</strong>를 낸다. 하지만 (A)는 행마다 서브쿼리를 다시 돌리는 연관 서브쿼리라 길고 느릴 수 있고, (B)는 <code>AVG(Total) OVER (PARTITION BY BillingCountry)</code> 한 줄이면 끝이다.</p>
-<blockquote>
-<p>팁: <strong>일반 집계함수(SUM/AVG/MAX/MIN/COUNT)도 <code>OVER</code>만 붙이면 윈도우 함수가 된다.</strong> &ldquo;각 행 옆에 그룹 통계를 붙이고 싶다&quot;면 서브쿼리보다 <code>집계함수() OVER (PARTITION BY ...)</code>를 먼저 떠올리자.</p>
-</blockquote>
-<hr>
-<h3 id="06--누적합running-total--창의-범위가-결과를-바꾼다">06 · 누적합(Running Total) · 창의 범위가 결과를 바꾼다</h3>
-<p>이번엔 <code>WINDOWING</code>(프레임)이 주인공. <strong>누적합</strong>(running total)은 &ldquo;첫 행부터 현재 행까지 다 더한 값&quot;이다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제4] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceDate,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>Total,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">               </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>GrandTotal,<span style="color:#6e7681">        </span><span style="color:#8b949e;font-style:italic">-- 전체합(⚠ 아래 정정 참고)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>InvoiceDate<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681">        </span><span style="color:#8b949e;font-style:italic">-- 맨 첫 행부터
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">             </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span><span style="color:#6e7681">                    </span><span style="color:#8b949e;font-style:italic">-- 현재 행까지
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">                                      </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>RunningTotal<span style="color:#6e7681">       </span><span style="color:#8b949e;font-style:italic">-- 누적합
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>InvoiceDate<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong><code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></strong> : &ldquo;맨 처음부터 지금 행까지&rdquo; = <strong>누적합</strong>.</li>
-<li>강사님이 직접 실험한 포인트 · 프레임을 <strong><code>CURRENT ROW AND UNBOUNDED FOLLOWING</code></strong>(현재 행부터 끝까지)으로 바꾸면 값이 잔여합(뒤에서부터 더한 형태)으로 완전히 달라진다. 그래서 &ldquo;<strong>창(window)의 너비·범위 개념을 잡는 게 중요</strong>&ldquo;하다고 강조했다.</li>
-</ul>
-<blockquote>
-<p>팁: &ldquo;<strong>누적</strong>&rdquo;, &ldquo;<strong>전월 대비</strong>&rdquo; 같은 키워드가 문제에 나오면 윈도우 함수를 떠올리면 된다. 누적합의 정석 프레임은 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. 통째로 외워두면 편하다.</p>
-</blockquote>
-<hr>
-<h3 id="07--first_value--last_value--그룹의-첫-값마지막-값">07 · FIRST_VALUE / LAST_VALUE · 그룹의 첫 값·마지막 값</h3>
-<p>행 순서 함수 첫 번째. <strong><code>FIRST_VALUE</code></strong>(정렬 후 가장 먼저 나온 값), <strong><code>LAST_VALUE</code></strong>(가장 나중 값)로 국가별 최소·최대 청구금액을 한 줄에 붙인다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제5] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>BillingCountry,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>Total,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>FIRST_VALUE(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span>PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">ASC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>FOLLOWING<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 창 전체 명시!
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryMinTotal,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>LAST_VALUE(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span>PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">ASC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>FOLLOWING<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 창 전체 명시!
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryMaxTotal<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry,<span style="color:#6e7681"> </span>Total;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>🚨 <strong>LAST_VALUE의 함정 · 프레임을 반드시 명시하라.</strong> <code>ORDER BY</code>만 쓰면 기본 프레임이 &ldquo;첫 행 ~ <strong>현재 행까지</strong>&ldquo;라서, <code>LAST_VALUE</code>가 &ldquo;마지막 값&quot;이 아니라 &ldquo;현재 행 값&quot;을 돌려준다(= 최대값이 안 나옴). 그래서 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>으로 <strong>창 전체를 명시</strong>해야 의도대로 마지막 값이 나온다.</p>
-</blockquote>
-<blockquote>
-<p>팁: <code>Total ASC</code>(오름차순)로 정렬했으니 <code>FIRST_VALUE</code> = 최소, <code>LAST_VALUE</code> = 최대. 정렬 방향을 바꾸면 의미도 뒤집힌다. <code>FIRST_VALUE</code>는 프레임에 덜 민감하지만 <strong><code>LAST_VALUE</code>는 거의 항상 프레임을 명시</strong>해야 한다고 기억하자.</p>
-</blockquote>
-<hr>
-<h3 id="08--lag--lead--이전-행다음-행을-옆-컬럼으로">08 · LAG / LEAD · 이전 행·다음 행을 옆 컬럼으로</h3>
-<p>행 순서 함수의 핵심. <strong><code>LAG</code></strong>(이전 N번째 행 값), <strong><code>LEAD</code></strong>(이후 N번째 행 값)는 &ldquo;앞뒤 행을 끌어와 옆에 붙이는&rdquo; 함수다. 전월 대비, 주문 간격, 이동평균 등 <strong>시계열 분석의 단골</strong>이다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제6] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>InvoiceDate,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>Total,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>LAG(Total,<span style="color:#6e7681">  </span><span style="color:#a5d6ff">1</span>)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>PrevInvoiceTotal,<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 이전 청구액
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>LEAD(Total,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>NextInvoiceTotal<span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- 다음 청구액
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>InvoiceDate<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong><code>LAG(Total, 1)</code></strong> : 한 행 <strong>앞</strong>의 Total을 가져온다. 맨 첫 행은 앞이 없어 <strong>NULL</strong>.</li>
-<li><strong><code>LEAD(Total, 1)</code></strong> : 한 행 <strong>뒤</strong>의 Total을 가져온다. 맨 마지막 행은 뒤가 없어 <strong>NULL</strong>.</li>
-</ul>
-<blockquote>
-<p>팁: &ldquo;이전/이후 값을 옆에 붙이고 싶다&rdquo; = LAG/LEAD. 경계(첫·마지막 행)는 NULL이 나오니, 뒤에서 계산(증감액 등)할 때 NULL 처리를 염두에 둬야 한다. 4-6교시에 강사님이 &ldquo;<strong>누적/전월 대비 키워드가 나오면 윈도우 함수</strong>&ldquo;라고 못 박았다.</p>
-</blockquote>
-<hr>
-<h3 id="09--비율-함수--ratio_to_report--percent_rank--cume_dist--ntile">09 · 비율 함수 · RATIO_TO_REPORT / PERCENT_RANK / CUME_DIST / NTILE</h3>
-<p>마지막 윈도우 함수 묶음은 <strong>비율·분위</strong> 계열이다. 문법 위주로 빠르게 소개됐다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>함수</th>
-					<th>의미</th>
-					<th>비고</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>RATIO_TO_REPORT</code></strong></td>
-					<td>파티션 전체 합 대비 내 비율</td>
-					<td>Oracle 전용. SQLite/MariaDB는 <code>값/SUM()OVER()</code>로 대체</td>
-			</tr>
-			<tr>
-					<td><strong><code>PERCENT_RANK</code></strong></td>
-					<td>순위 백분율 <code>[0, 1]</code>, 최고=0</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td><strong><code>CUME_DIST</code></strong></td>
-					<td>누적 백분율 <code>(0, 1]</code></td>
-					<td>나보다 작거나 같은 비율</td>
-			</tr>
-			<tr>
-					<td><strong><code>NTILE(N)</code></strong></td>
-					<td>정렬 후 <strong>N등분</strong> 그룹 번호</td>
-					<td>등급 나누기</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>(1) RATIO_TO_REPORT는 SQLite에 없다 → 직접 나눈다.</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- SQLite/MariaDB 대체: 값 / 전체합
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ID,<span style="color:#6e7681"> </span>NAME,<span style="color:#6e7681"> </span>SALARY,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SUM</span>(SALARY)<span style="color:#6e7681"> </span>OVER()<span style="color:#6e7681"> </span>TOTAL_SALARY,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>(SALARY<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(SALARY)<span style="color:#6e7681"> </span>OVER())<span style="color:#6e7681"> </span>RATIO_TO_REPORT<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>EMPLOYEE;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>(2) PERCENT_RANK / CUME_DIST · chinook 상위 10고객</strong> (출처: chinook.sql [문제9] 강사 정답)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">c</span>.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">  </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CustomerName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(i.Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">            </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TotalPurchase,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(PERCENT_RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>PctRank,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(CUME_DIST()<span style="color:#6e7681">    </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(i.Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CumeDist<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">  </span>i<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>i.CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.CustomerId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.FirstName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>TotalPurchase<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>(3) NTILE(3) · 직원을 고용일 기준 3그룹으로</strong> (출처: chinook.sql [문제10] 강사 정답)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>EmployeeId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>LastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>EmployeeName,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>Title,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>HireDate,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>NTILE(<span style="color:#a5d6ff">3</span>)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>HireDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>HireGroup<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 고용일순 3등분
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>HireDate;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 강사님 학습법 권장 · <strong>모르는 함수(예: NTILE)는 ① 공식 문서부터 → ② 그래도 안 되면 LLM에 질문</strong> 순서로 익히라고 했다. &ldquo;코드를 통째로 외우기&quot;보다 <strong>용어·개념을 알고 문제를 정의하는 능력</strong>이 더 중요하다는 점을 거듭 강조했다.</p>
-</blockquote>
-<hr>
-<h3 id="10---강사-정정--grandtotal전체합은-스칼라-서브쿼리로">10 · ⚠ 강사 정정 · GrandTotal(전체합)은 스칼라 서브쿼리로</h3>
-<p>여기서 <strong>반드시 짚어야 할 정정 공지</strong>가 있었다. 4-6교시에 강사님이 직접 <strong>출제 오류를 인정</strong>한 부분이다.</p>
-<blockquote>
-<p>🚨 <strong>GrandTotal 출제 오류 정정 (라이브 4-6교시):</strong>
-앞의 [문제4]·[문제8]에서 전체합(GrandTotal)을 <code>SUM(Total) OVER ()</code>로 구했는데, <strong>GROUP BY로 이미 묶인 결과 위에 다시 <code>SUM() OVER()</code>를 쓰면 값이 의도와 다르게 나오는 문제</strong>가 있었다. 강사님은 이를 출제 오류로 인정하고, 대안으로 <strong>전체합은 스칼라 서브쿼리 <code>(SELECT SUM(...) FROM ...)</code>로 따로 구해 분모로 쓰는 방법</strong>을 권장했다.</p>
-</blockquote>
-<p>문제가 됐던 [문제8](국가별 매출비율)을 보자.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제8] 강사 정답(단, GrandTotal은 정정 권장)</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>BillingCountry,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">                           </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryTotal,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">                   </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>GrandTotal,<span style="color:#6e7681">      </span><span style="color:#8b949e;font-style:italic">-- ⚠ 이 부분이 문제
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681">      </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>RevenueRatio<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CountryTotal<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><code>GROUP BY BillingCountry</code>로 이미 국가별로 묶인 상태에서 <code>SUM(Total) OVER ()</code>를 쓰면, &ldquo;전체 원본 합&quot;이 아니라 &ldquo;국가별 합들의 합&rdquo; 같은 의도치 않은 값이 될 수 있다. <strong>안전한 방법</strong>은 전체합을 스칼라 서브쿼리로 분리하는 것이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 정정 권장 형태: 전체합을 스칼라 서브쿼리로
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>BillingCountry,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">                                   </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CountryTotal,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices)<span style="color:#6e7681">            </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>GrandTotal,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>RevenueRatio<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CountryTotal<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 윈도우 함수로 <strong>꼭</strong> 처리하려면 인라인뷰(서브쿼리로 한 번 감싸기) 등으로 복잡해진다. 비율의 분모처럼 <strong>&ldquo;전체에 대한 단일 값&quot;이 필요할 땐 스칼라 서브쿼리가 단순하고 안전</strong>하다 · 강사님 결론. 모순처럼 보이지만 &ldquo;윈도우 함수가 만능은 아니다&quot;라는 좋은 교훈이다.</p>
-</blockquote>
-<hr>
-<h3 id="11--그룹-함수--rollup--cube--grouping-sets-sqlite는-union-대체">11 · 그룹 함수 · ROLLUP / CUBE / GROUPING SETS (SQLite는 UNION 대체)</h3>
-<p>윈도우 함수를 마치고 <strong>그룹 함수</strong>로 넘어왔다. 그룹 함수는 <code>GROUP BY</code> 집계에 <strong>소계·중계·총계</strong> 같은 <strong>집계 레벨</strong>을 더하는 기능이다. &ldquo;장르별 트랙 수&quot;뿐 아니라 &ldquo;전체 합계 행&quot;까지 한 번에 뽑고 싶을 때 쓴다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>함수</th>
-					<th>만드는 집계 레벨</th>
-					<th>SQLite 대체</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong><code>ROLLUP(A, B)</code></strong></td>
-					<td>(A,B) + (A) + 전체 = <strong>3레벨</strong> (소계+총계)</td>
-					<td><code>UNION ALL</code></td>
-			</tr>
-			<tr>
-					<td><strong><code>CUBE(A, B)</code></strong></td>
-					<td>(A,B) + (A) + (B) + 전체 = <strong>4레벨</strong> (모든 조합)</td>
-					<td><code>UNION</code></td>
-			</tr>
-			<tr>
-					<td><strong><code>GROUPING SETS(A, B)</code></strong></td>
-					<td>A별 + B별 = <strong>2레벨</strong> (각각 개별 통계)</td>
-					<td><code>UNION ALL</code></td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>🚨 <strong>SQLite 제약 · ROLLUP/CUBE/GROUPING SETS 미지원.</strong> 슬라이드는 Oracle/MariaDB 문법으로 설명하지만, <strong>실습 SQLite에서는 이 함수들을 쓸 수 없다.</strong> 대신 각 집계 레벨을 따로 구해 <strong><code>UNION</code>/<code>UNION ALL</code>로 합치는 방식</strong>이 정답이다(코드가 길어진다). 그룹 함수 자체 실습은 Elice 플랫폼 예제를 참고하라고 안내했다.</p>
-</blockquote>
-<p>예를 들어 <strong>ROLLUP을 SQLite에서 흉내 내기</strong> · (장르,미디어타입) 조합 + 장르별 소계 + 전체를 <code>UNION ALL</code>로 쌓는다.</p>
-<blockquote>
-<p>DB: <strong>chinook</strong> / 출처: <code>Day05_lecture_chinook.sql</code> [문제12] 강사 정답 (SQLite UNION 대체)</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (1) (장르, 미디어타입) 조합
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>Genre,<span style="color:#6e7681"> </span>mt.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>MediaType,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(t.TrackId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TrackCount,<span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">AVG</span>(t.UnitPrice),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>AvgPrice<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.GenreId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>media_types<span style="color:#6e7681"> </span>mt<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.MediaTypeId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>mt.MediaTypeId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name,<span style="color:#6e7681"> </span>mt.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (2) 장르별 소계 (MediaType = NULL)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(t.TrackId),<span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">AVG</span>(t.UnitPrice),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>t.GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.GenreId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">g</span>.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- (3) 전체 합계 (둘 다 NULL)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(TrackId),<span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">AVG</span>(UnitPrice),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Genre,<span style="color:#6e7681"> </span>MediaType;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong>(1) 조합 + (2) 소계 + (3) 전체</strong> 세 쿼리를 <code>UNION ALL</code>로 세로로 쌓으면 ROLLUP과 같은 결과 모양이 된다.</li>
-<li>소계·전체 행은 빠진 컬럼을 <strong><code>NULL</code>로 채워</strong> 컬럼 수를 맞춘다(UNION은 컬럼 수·순서가 같아야 한다).</li>
-<li><strong>CUBE</strong>는 여기에 &ldquo;미디어타입별 소계&quot;까지 추가(<code>UNION</code> 하나 더), <strong>GROUPING SETS</strong>는 소계 두 개만(<code>UNION ALL</code>).</li>
-</ul>
-<blockquote>
-<p>팁: 이게 어제 배운 <strong>UNION의 실전 활용</strong>이다. &ldquo;ROLLUP = 소계+총계&rdquo;, &ldquo;CUBE = 모든 조합&rdquo;, &ldquo;GROUPING SETS = 각각 따로&quot;라는 <strong>의미만 잡으면</strong> SQLite에서는 그 의미대로 쿼리를 UNION으로 쌓으면 된다. Oracle을 쓰면 함수 한 줄로 끝나지만, SQLite의 한계를 우회하는 법을 익히는 셈.</p>
-</blockquote>
-<hr>
-<h3 id="12--classicmodels-실전--지역별-순위와-1등-뽑기">12 · classicmodels 실전 · 지역별 순위와 1등 뽑기</h3>
-<p>이제 <strong>classicmodels DB</strong>(camelCase 주의!)로 실전 쿼리를 다뤘다. 5개 테이블 JOIN + 윈도우 함수 조합이다.</p>
-<blockquote>
-<p>DB: <strong>classicmodels</strong> / 출처: <code>Day05_lecture_classicmodels_lecture.sql</code> [실전1] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.firstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>e.lastName<span style="color:#6e7681">          </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>SalesRep,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">off</span>.territory,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber)<span style="color:#6e7681">          </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>CustomerCount,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>ROUND(<span style="color:#ff7b72">SUM</span>(od.quantityOrdered<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>od.priceEach),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TotalSales,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory<span style="color:#6e7681">                                    </span><span style="color:#8b949e;font-style:italic">-- 지역(NA/EMEA/APAC)별 칸막이
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(od.quantityOrdered<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>od.priceEach)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>)<span style="color:#6e7681">                                         </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TerritoryRank<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>employees<span style="color:#6e7681">   </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>offices<span style="color:#6e7681">     </span><span style="color:#ff7b72">off</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.officeCode<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.officeCode<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>customers<span style="color:#6e7681">   </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">   </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.employeeNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.salesRepEmployeeNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>orders<span style="color:#6e7681">      </span>o<span style="color:#6e7681">   </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.customerNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>orderdetails<span style="color:#6e7681"> </span>od<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>o.orderNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>od.orderNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681">  </span>e.jobTitle<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIKE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;%Sales Rep%&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681">  </span>o.status<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Shipped&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>e.employeeNumber,<span style="color:#6e7681"> </span>e.firstName,<span style="color:#6e7681"> </span>e.lastName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory,<span style="color:#6e7681"> </span>TerritoryRank;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>영업사원별 매출을 구해 <strong>지역(territory: NA/EMEA/APAC)별로 순위</strong>를 매긴다. 그럼 <strong>&ldquo;각 지역 1등만&rdquo;</strong> 뽑으려면? 윈도우 함수 결과는 <code>SELECT</code> 단계에서 계산되므로 같은 레벨의 <code>WHERE</code>로는 못 거른다. 그래서 인라인뷰로 한 번 감싼 뒤 <code>WHERE rank = 1</code>을 건다.</p>
-<blockquote>
-<p>DB: <strong>classicmodels</strong> / 출처: 노션 Day05 변형</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>e.firstName<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39; &#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span>e.lastName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>SalesRep,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span><span style="color:#ff7b72">off</span>.territory,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>...<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>RANK()<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.territory<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">                        </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(od.quantityOrdered<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>od.priceEach)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TerritoryRank<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681"> </span>e<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>offices<span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>e.officeCode<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">off</span>.officeCode<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>...<span style="color:#6e7681"> </span>(<span style="color:#f85149">위</span><span style="color:#6e7681"> </span><span style="color:#f85149">실전</span><span style="color:#a5d6ff">1</span><span style="color:#f85149">과</span><span style="color:#6e7681"> </span><span style="color:#f85149">동일</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span>a<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>a.TerritoryRank<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>;<span style="color:#6e7681">          </span><span style="color:#8b949e;font-style:italic">-- 인라인뷰로 감싼 뒤 1등만 필터
-</span></span></span></code></pre></div><blockquote>
-<p>팁: <strong>&ldquo;윈도우 함수 결과로 필터링하려면 인라인뷰/서브쿼리로 감싸야 한다&rdquo;</strong> · 오늘의 중요한 패턴이다. 윈도우 함수는 <code>WHERE</code>보다 나중 단계에 계산되기 때문에, 그 결과(순위 등)를 조건으로 쓰려면 한 겹 감싸서 그 바깥에서 <code>WHERE</code>를 걸어야 한다.</p>
-</blockquote>
-<hr>
-<h3 id="13--classicmodels-실전--재주문-간격으로-이탈-위험군-탐지">13 · classicmodels 실전 · 재주문 간격으로 이탈 위험군 탐지</h3>
-<p>오늘의 마지막. 첫 시간 <strong>이탈고객 분석</strong>과 수미상관을 이룬다 · 이번엔 윈도우 함수(LAG)로 &ldquo;고객이 얼마 만에 다시 주문했나&rdquo;(재주문 간격)를 구해 이탈 위험군을 찾는다.</p>
-<blockquote>
-<p>DB: <strong>classicmodels</strong> / 출처: <code>Day05_lecture_classicmodels_lecture.sql</code> [시계열2] 강사 정답</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>customerName,<span style="color:#6e7681"> </span>country,<span style="color:#6e7681"> </span>orderDate,<span style="color:#6e7681"> </span>orderRevenue,<span style="color:#6e7681"> </span>prevOrderDate,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">CAST</span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>julianday(orderDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#6e7681"> </span>julianday(prevOrderDate)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>INTEGER)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>DaysSincePrevOrder<span style="color:#6e7681">              </span><span style="color:#8b949e;font-style:italic">-- 직전 주문과의 간격(일)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.country,<span style="color:#6e7681"> </span>o.orderDate,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>ROUND(<span style="color:#ff7b72">SUM</span>(od.quantityOrdered<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>od.priceEach),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>orderRevenue,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>LAG(o.orderDate,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">               </span>PARTITION<span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber<span style="color:#6e7681">          </span><span style="color:#8b949e;font-style:italic">-- 고객별로
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">               </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>o.orderDate<span style="color:#6e7681">                   </span><span style="color:#8b949e;font-style:italic">-- 주문일순
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>prevOrderDate<span style="color:#6e7681">                          </span><span style="color:#8b949e;font-style:italic">-- 직전 주문일
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681">   </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>orders<span style="color:#6e7681"> </span>o<span style="color:#6e7681">       </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.customerNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681">   </span>orderdetails<span style="color:#6e7681"> </span>od<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>o.orderNumber<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>od.orderNumber<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681">  </span>o.status<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Shipped&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerNumber,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.customerName,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.country,<span style="color:#6e7681"> </span>o.orderNumber,<span style="color:#6e7681"> </span>o.orderDate<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span>order_gap<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681">  </span>prevOrderDate<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">                       </span><span style="color:#8b949e;font-style:italic">-- 첫 주문은 비교 대상 없음 → 제외
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>DaysSincePrevOrder<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><ul>
-<li><strong><code>LAG(o.orderDate, 1) OVER (PARTITION BY 고객 ORDER BY 주문일)</code></strong> : 고객별로 <strong>직전 주문일</strong>을 끌어온다.</li>
-<li><strong><code>julianday(이번 주문) - julianday(직전 주문)</code></strong> : 두 주문 사이의 <strong>간격(일수)</strong>.</li>
-<li><strong><code>WHERE prevOrderDate IS NOT NULL</code></strong> : 고객의 <strong>첫 주문</strong>은 직전 주문이 없어 LAG 결과가 NULL → 비교 대상에서 제외.</li>
-</ul>
-<blockquote>
-<p>팁: 주문 간격이 <strong>유독 긴 고객</strong>이 이탈 위험군·리텐션 마케팅 대상이다. 1교시의 이탈 분석(<code>MAX(orderDate)</code> + 날짜차 + HAVING)이 &ldquo;마지막 주문 기준&quot;이라면, 이건 <strong>LAG로 주문 사이 간격</strong>을 본다 · 같은 이탈 문제를 윈도우 함수로 푸는 또 다른 각도다.</p>
-</blockquote>
-<hr>
-<h3 id="14--강사님이-강조한-포인트-정리">14 · 강사님이 강조한 포인트 (정리)</h3>
-<ul>
-<li><strong>윈도우 함수 = 행을 줄이지 않고 통계 컬럼을 옆에 붙인다.</strong> GROUP BY는 압축(행 감소), 윈도우는 원본 행 유지. 기본형 <code>OVER(PARTITION BY ... ORDER BY ... [ROWS ...])</code>.</li>
-<li><strong>순위 3종:</strong> RANK(건너뜀 1,2,3,3,5) / DENSE_RANK(촘촘 1,2,3,3,4) / ROW_NUMBER(고유 1,2,3,4,5). 동률 처리 방식이 핵심.</li>
-<li><strong>PARTITION BY = 칸막이.</strong> 그 안에서 순위·집계를 다시 계산하되 행은 보존.</li>
-<li><strong>누적합 = <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>.</strong> 프레임을 바꾸면 결과가 크게 달라진다 · &ldquo;창의 범위&rdquo; 개념이 중요.</li>
-<li><strong>LAST_VALUE는 프레임 명시 필수</strong>(<code>UNBOUNDED PRECEDING ~ UNBOUNDED FOLLOWING</code>). 안 그러면 최대값이 안 나온다.</li>
-<li><strong>LAG/LEAD = 이전/이후 행 참조.</strong> 경계는 NULL. &ldquo;누적/전월 대비&rdquo; 키워드 = 윈도우 함수.</li>
-<li><strong>⚠ 전체합(GrandTotal)은 <code>SUM() OVER()</code> 대신 스칼라 서브쿼리</strong> <code>(SELECT SUM(...) FROM ...)</code>로(강사 출제오류 정정).</li>
-<li><strong>SQLite 제약:</strong> 윈도우 함수는 3.25+. ROLLUP/CUBE/GROUPING SETS는 <strong>미지원 → UNION/UNION ALL 대체.</strong></li>
-<li><strong>윈도우 결과로 필터링하려면 인라인뷰로 감싼 뒤 <code>WHERE rank=1</code>.</strong></li>
-<li><strong>학습법:</strong> 모르는 함수는 공식 문서 → LLM 순. 코드 암기보다 <strong>개념·문제 정의 능력</strong>.</li>
-<li><strong>시험 공지:</strong> 다음 주 월요일 윈도우 함수 중심 &ldquo;라이트&rdquo; 테스트, 화요일 종합시험. 서브쿼리보다 <strong>오늘 범위(윈도우)</strong> 위주 출제 예고.</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「SQL로 데이터 다루기 2 / 04 그룹함수 &amp; 윈도우함수」 강의 자료 (슬라이드 35p)</li>
-<li>실습 정답본: <code>Day05_lecture_chinook.sql</code>(chinook, 윈도우·그룹 함수 14문제), <code>Day05_lecture_classicmodels_lecture.sql</code>(classicmodels, 실전 6문제) · 모두 강사 정답</li>
-<li>문제 스켈레톤: <code>Day05_student_chinook.sql</code> / <code>Day05_quiz.sql</code>(빈 문제지)</li>
-<li>노션 정답: Day04-answers 6문제(서브쿼리·JOIN·이탈고객), Day05 &ldquo;지역별 매출 1등&rdquo; 변형</li>
-<li>실습 DB: <code>chinook.db</code>(PascalCase), <code>classicmodels.db</code>(camelCase) · 모두 SQLite 3.25+</li>
-<li>SQLite 공식 문서 · Window Functions (sqlite.org/windowfunctions.html)</li>
-</ul>
-<blockquote>
-<p><strong>파일명 참고:</strong> 파일명은 &ldquo;Day05&quot;인데 내부 주석은 &ldquo;Day 04&rdquo;, 노션은 시험을 &ldquo;Day04-quiz&quot;로 부른다(강사 파일명 정정 공지 있었음). 이 글은 <strong>강의일 기준 Day05 수업</strong>으로 통일했다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>고객별 합계를 구한 다음 주문 번호가 남아 있어야 하는지 물어보세요. 고객 한 명에 한 줄이면 그룹 집계가 맞고, 개별 주문마다 합계를 붙이려면 창 함수를 씁니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/12 그룹 함수 &amp; 윈도우 함수 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(chinook·classicmodels, 거의 전부 강사 정답본 반영, 강사 GrandTotal 정정 포함)</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">6/11 JOIN &amp; 서브쿼리 심화</a> · 어제 강의(JOIN 분류·서브쿼리·VIEW). 오늘 이탈고객 분석·실전 쿼리의 토대</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">6/10 집합 연산자와 계층형 질의</a> · UNION/INTERSECT(오늘 그룹함수 UNION 대체의 기반)·재귀 CTE</li>
-</ul>
+<p><a href="https://www.sqlite.org/windowfunctions.html">SQLite 윈도우 함수</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">그룹별 순위와 이동 합계 구하기</a></p>
 </div>
 
-<div class="next"><a href="/lab/station/">← 이전 글<strong>지하철 안내판 ① SQL로 승하차 집계하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>그룹별 순위와 이동 합계 구하기</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/station/">← 이전 글<strong>지하철 안내판 ① SQL로 승하차 집계하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>그룹별 순위와 이동 합계 구하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--워밍업--이탈고객churn-분석-실전">01 · 워밍업 · 이탈고객(Churn) 분석 실전</a></li>
-        <li><a href="#02--윈도우-함수란--행을-줄이지-않고-통계를-옆에-붙이기">02 · 윈도우 함수란 · 행을 줄이지 않고 통계를 옆에 붙이기</a></li>
-        <li><a href="#03--순위-함수--rank--dense_rank--row_number">03 · 순위 함수 · RANK / DENSE_RANK / ROW_NUMBER</a></li>
-        <li><a href="#04--partition-by--칸막이를-치고-그-안에서-다시-순위-매기기">04 · PARTITION BY · 칸막이를 치고 그 안에서 다시 순위 매기기</a></li>
-        <li><a href="#05--서브쿼리-vs-윈도우-함수--같은-결과-더-간결한-길">05 · 서브쿼리 vs 윈도우 함수 · 같은 결과, 더 간결한 길</a></li>
-        <li><a href="#06--누적합running-total--창의-범위가-결과를-바꾼다">06 · 누적합(Running Total) · 창의 범위가 결과를 바꾼다</a></li>
-        <li><a href="#07--first_value--last_value--그룹의-첫-값마지막-값">07 · FIRST_VALUE / LAST_VALUE · 그룹의 첫 값·마지막 값</a></li>
-        <li><a href="#08--lag--lead--이전-행다음-행을-옆-컬럼으로">08 · LAG / LEAD · 이전 행·다음 행을 옆 컬럼으로</a></li>
-        <li><a href="#09--비율-함수--ratio_to_report--percent_rank--cume_dist--ntile">09 · 비율 함수 · RATIO_TO_REPORT / PERCENT_RANK / CUME_DIST / NTILE</a></li>
-        <li><a href="#10---강사-정정--grandtotal전체합은-스칼라-서브쿼리로">10 · ⚠ 강사 정정 · GrandTotal(전체합)은 스칼라 서브쿼리로</a></li>
-        <li><a href="#11--그룹-함수--rollup--cube--grouping-sets-sqlite는-union-대체">11 · 그룹 함수 · ROLLUP / CUBE / GROUPING SETS (SQLite는 UNION 대체)</a></li>
-        <li><a href="#12--classicmodels-실전--지역별-순위와-1등-뽑기">12 · classicmodels 실전 · 지역별 순위와 1등 뽑기</a></li>
-        <li><a href="#13--classicmodels-실전--재주문-간격으로-이탈-위험군-탐지">13 · classicmodels 실전 · 재주문 간격으로 이탈 위험군 탐지</a></li>
-        <li><a href="#14--강사님이-강조한-포인트-정리">14 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문-세-줄에-각자의-합계를-붙이기">주문 세 줄에 각자의 합계를 붙이기</a></li>
+    <li><a href="#over-안을-세-덩어리로-읽기">OVER 안을 세 덩어리로 읽기</a></li>
+    <li><a href="#합계-줄도-따로-보고-싶다면">합계 줄도 따로 보고 싶다면</a></li>
+    <li><a href="#이탈-고객을-찾으려면-며칠을-기다려야-할까">이탈 고객을 찾으려면 며칠을 기다려야 할까</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

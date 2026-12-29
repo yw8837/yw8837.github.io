@@ -6,23 +6,31 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/station/">
 <meta property="og:description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/station.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/station.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/station.jpg"><meta name="twitter:title" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트"><meta name="twitter:description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/station.jpg"><meta name="twitter:image:alt" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트"><meta name="twitter:title" content="지하철 안내판 ① SQL로 승하차 집계하기 · 이어드림 노트"><meta name="twitter:description" content="두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?">
+<meta property="article:published_time" content="2026-12-29T15:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="station">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 실습</div>
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>지하철 안내판 ① SQL로 승하차 집계하기</h1><p class="entry">두 역의 아침 승하차가 각각 100건입니다. 출구 쪽으로 사람이 더 몰리는 역은 어디일까요?</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</a></li>
@@ -31,10 +39,11 @@
     <li><a href="#다음-실습">다음 실습</a></li>
   </ul>
 </nav></details>
+
 <div class="prose"><p><a href="/first/">첫 실습</a>에서는 한 역의 승차와 하차를 더했습니다. 이번에는 역마다 두 시간대의 기록이 있습니다. 아침 출구 안내를 어디서 시작할지 정해 봅시다.</p>
-<p><strong>직접 실습</strong>을 누른 뒤 <strong>실행</strong>을 누르세요. 이 페이지의 SQL 예제마다 아래 <a href="/yd/stations.sql">연습용 표 두 개</a>를 새로 만듭니다. SQLite에서 조회문을 하나씩 실행할 수 있습니다. 역 이름과 숫자는 모두 가상입니다.</p>
+<p><strong class="compact">직접 실습</strong>을 누른 뒤 <strong class="compact">실행</strong>을 누르세요. 이 페이지의 SQL 예제마다 아래 <a href="/yd/stations.sql">연습용 표 두 개</a>를 새로 만듭니다. SQLite에서 조회문을 하나씩 실행할 수 있습니다. 역 이름과 숫자는 모두 가상입니다.</p>
 <h2 id="한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</h2>
-<p>stations에는 역 번호와 이름이 있고, trips에는 몇 시에 몇 명이 타고 내렸는지 적혀 있습니다. 한 줄은 <strong>한 역의 한 시간대</strong>입니다. 8은 오전 8시부터 9시 직전까지, 18은 오후 6시부터 7시 직전까지를 뜻합니다.</p>
+<p>stations에는 역 번호와 이름이 있고, trips에는 몇 시에 몇 명이 타고 내렸는지 적혀 있습니다. 한 줄은 <strong class="compact">한 역의 한 시간대</strong>입니다. 8은 오전 8시부터 9시 직전까지, 18은 오후 6시부터 7시 직전까지를 뜻합니다.</p>
 <table>
 	<thead>
 			<tr>
@@ -120,7 +129,9 @@
 </ul>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>JOIN과 뷰를 파이썬에서 쓰기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">다음 글 →<strong>그룹 함수와 윈도우 함수</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/unpaired/">← 이전 글<strong>신청서와 출석부, 양쪽에만 있는 이름 찾기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">다음 글 →<strong>그룹 함수와 윈도우 함수</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#한-줄이-무엇을-뜻하는지-살펴보기">한 줄이 무엇을 뜻하는지 살펴보기</a></li>
@@ -128,9 +139,9 @@
     <li><a href="#기록이-없는-역까지-남기기">기록이 없는 역까지 남기기</a></li>
     <li><a href="#다음-실습">다음 실습</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

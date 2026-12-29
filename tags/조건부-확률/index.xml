@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>조건부 확률 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%A1%B0%EA%B1%B4%EB%B6%80-%ED%99%95%EB%A5%A0/</link>
+		<description>Recent content in 조건부 확률 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%A1%B0%EA%B1%B4%EB%B6%80-%ED%99%95%EB%A5%A0/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>표본에서 모집단을 추론하는 법</title>
+				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</link>
+				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
+				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
+			</item>
+			<item>
+				<title>민원에 ‘정류장’이 보이면 어디로 보낼까?</title>
+				<link>https://yw8837.github.io/lab/bayes/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/bayes/</guid>
+				<description>&lt;h2 id=&#34;먼저-세어-보기&#34;&gt;먼저 세어 보기&lt;/h2&gt;&#xA;&lt;p&gt;가상의 접수함에 교통 민원 4건과 조명 민원 6건이 있습니다. 그중 ‘정류장’이 들어간 글은 교통 3건과 조명 1건입니다. 여기서 나눗셈을 두 번 해 봅니다.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;교통 민원 &lt;strong&gt;안에서&lt;/strong&gt; ‘정류장’이 보이는 비율은 4건 중 3건입니다.&lt;/li&gt;&#xA;&lt;li&gt;‘정류장’이 보인 &lt;strong&gt;글 중에서&lt;/strong&gt; 교통 민원인 비율도 4건 중 3건입니다.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;분모가 우연히 같았습니다. 교통 민원 중 ‘정류장’이 없는 글 한 건을 추가하면 첫 비율은 5분의 3이 되지만 둘째 비율은 그대로입니다. 들어온 글을 어디에 보낼지 고를 때 필요한 것은 둘째입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

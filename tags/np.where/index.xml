@@ -1,24 +1,2 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>Np.where on 이어드림 노트</title>
-		<link>https://yw8837.github.io/tags/np.where/</link>
-		<description>Recent content in Np.where on 이어드림 노트</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-		
-			<lastBuildDate>Wed, 17 Jun 2026 09:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://yw8837.github.io/tags/np.where/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>NumPy로 배열 계산하기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Wed, 17 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.</description>
-			</item>
-	</channel>
-</rss>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0"><channel><title>np.where · 이어드림 노트</title><link>https://yw8837.github.io/tags/np.where/</link><description>이전 분류에서 읽던 글을 모았습니다.</description><language>ko</language><ns0:link rel="self" type="application/rss+xml" href="https://yw8837.github.io/tags/np.where/index.xml" /><item><title>재고표 두 줄에 가격표 한 줄을 어떻게 곱할까</title><link>https://yw8837.github.io/lab/masking/</link><guid>https://yw8837.github.io/lab/masking/</guid><description>물건 세 가지의 가격표를 두 매장에 같이 씁니다. 빈 진열대를 표시하고 매장마다 남은 물건의 금액을 계산합니다.</description></item><item><title>두 매장의 이틀치 표를 어느 방향으로 붙일까</title><link>https://yw8837.github.io/lab/stack/</link><guid>https://yw8837.github.io/lab/stack/</guid><description>가로로 긴 표와 세로로 긴 표를 만들어 보고, 날짜를 따로 남기면 어디가 편해지는지 계산으로 확인합니다.</description></item><item><title>NumPy로 배열 계산하기</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid><description>배열을 잘라 값을 바꿨을 때 원본도 함께 바뀌는 경우를 확인합니다.</description></item></channel></rss>

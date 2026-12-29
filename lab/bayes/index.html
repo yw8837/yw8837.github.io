@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>민원에 ‘정류장’이 보이면 어디로 보낼까? · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/bayes/">
+<meta name="description" content="버스 도착 안내를 고쳐 달라는 글과 정류장 옆 가로등을 고쳐 달라는 글에는 같은 낱말이 들어 있습니다. 어떤 단서를 더 볼 수 있을까요?">
+<meta property="og:title" content="민원에 ‘정류장’이 보이면 어디로 보낼까? · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/bayes/">
+<meta property="og:description" content="버스 도착 안내를 고쳐 달라는 글과 정류장 옆 가로등을 고쳐 달라는 글에는 같은 낱말이 들어 있습니다. 어떤 단서를 더 볼 수 있을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/bayes.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/bayes.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="민원에 ‘정류장’이 보이면 어디로 보낼까? · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/bayes.jpg"><meta name="twitter:image:alt" content="민원에 ‘정류장’이 보이면 어디로 보낼까? · 이어드림 노트"><meta name="twitter:title" content="민원에 ‘정류장’이 보이면 어디로 보낼까? · 이어드림 노트"><meta name="twitter:description" content="버스 도착 안내를 고쳐 달라는 글과 정류장 옆 가로등을 고쳐 달라는 글에는 같은 낱말이 들어 있습니다. 어떤 단서를 더 볼 수 있을까요?">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="bayes">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-classify">머신러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>민원에 ‘정류장’이 보이면 어디로 보낼까?</h1><p class="entry">버스 도착 안내를 고쳐 달라는 글과 정류장 옆 가로등을 고쳐 달라는 글에는 같은 낱말이 들어 있습니다. 어떤 단서를 더 볼 수 있을까요?</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#먼저-세어-보기">먼저 세어 보기</a></li>
+    <li><a href="#불빛이라는-단서가-더-있다면">‘불빛’이라는 단서가 더 있다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="먼저-세어-보기">먼저 세어 보기</h2>
+<p>가상의 접수함에 교통 민원 4건과 조명 민원 6건이 있습니다. 그중 ‘정류장’이 들어간 글은 교통 3건과 조명 1건입니다. 여기서 나눗셈을 두 번 해 봅니다.</p>
+<ul>
+<li>교통 민원 <strong class="compact">안에서</strong> ‘정류장’이 보이는 비율은 4건 중 3건입니다.</li>
+<li>‘정류장’이 보인 <strong class="compact">글 중에서</strong> 교통 민원인 비율도 4건 중 3건입니다.</li>
+</ul>
+<p>분모가 우연히 같았습니다. 교통 민원 중 ‘정류장’이 없는 글 한 건을 추가하면 첫 비율은 5분의 3이 되지만 둘째 비율은 그대로입니다. 들어온 글을 어디에 보낼지 고를 때 필요한 것은 둘째입니다.</p>
+<h2 id="불빛이라는-단서가-더-있다면">‘불빛’이라는 단서가 더 있다면</h2>
+<p>교통 민원에서 불빛 언급은 4건 중 1건, 조명 민원에서는 6건 중 5건입니다. 아래 코드는 각 분류의 원래 비율과 두 단어가 나타날 비율을 곱합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>traffic <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">4</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">10</span>) <span style="color:#ff7b72;font-weight:bold">*</span> (<span style="color:#a5d6ff">3</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">4</span>) <span style="color:#ff7b72;font-weight:bold">*</span> (<span style="color:#a5d6ff">1</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">4</span>)
+</span></span><span style="display:flex;"><span>light <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">6</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">10</span>) <span style="color:#ff7b72;font-weight:bold">*</span> (<span style="color:#a5d6ff">1</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">6</span>) <span style="color:#ff7b72;font-weight:bold">*</span> (<span style="color:#a5d6ff">5</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">6</span>)
+</span></span><span style="display:flex;"><span>print(round(traffic, <span style="color:#a5d6ff">4</span>), round(light, <span style="color:#a5d6ff">4</span>))
+</span></span><span style="display:flex;"><span>print(round(light <span style="color:#ff7b72;font-weight:bold">/</span> (traffic <span style="color:#ff7b72;font-weight:bold">+</span> light), <span style="color:#a5d6ff">3</span>))
+</span></span></code></pre></div><p>점수는 약 0.075와 0.0833입니다. 둘을 더한 값으로 나누면 조명 쪽이 약 0.526입니다. 차이가 작으므로 자동 배정하기 전 내용을 읽어 보는 편이 낫겠습니다.</p>
+<p>이 방식은 부서가 정해졌을 때 두 단어가 서로 독립적으로 나온다고 단순화합니다. <strong class="compact">나이브 베이즈</strong>의 ‘나이브’는 이 단순한 가정을 가리킵니다. 실제로 ‘가로’와 ‘등’처럼 자주 붙는 말은 이 가정과 어긋납니다.</p>
+<details><summary>한 번도 본 적 없는 단어를 곱한다면?</summary>한 비율이 0이면 곱 전체가 0입니다. 단어가 지나치게 드물 때는 작은 가상의 관측 수를 더하고 분모도 그에 맞게 늘리는 평활화를 쓸 수 있습니다.</details>
+
+<p>자동 분류를 평가할 때는 실제 부서와 배정 부서를 행과 열에 각각 두고 건수를 셉니다. 그 표가 <strong class="compact">혼동 행렬</strong>입니다. 교통에서 조명으로 잘못 간 건과 반대로 간 건을 구별할 수 있습니다.</p>
+<p><a href="https://scikit-learn.org/stable/modules/naive_bayes.html">나이브 베이즈가 세는 값</a> · <a href="/lab/threshold/">분류의 기준선 바꾸기</a></p>
+</div>
+
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/resample/">← 이전 글<strong>드문 사례를 복사하기 전에 표부터 나누기</strong></a><a href="/lab/features/">다음 글 →<strong>배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#먼저-세어-보기">먼저 세어 보기</a></li>
+    <li><a href="#불빛이라는-단서가-더-있다면">‘불빛’이라는 단서가 더 있다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

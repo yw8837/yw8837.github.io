@@ -1,707 +1,120 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>생성형 AI의 답을 검증하는 법 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">
-<meta name="description" content="출력에서 사실 주장과 해석을 분리합니다. 입력에는 가짜 예시를 씁니다.">
+<meta name="description" content="공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다.">
 <meta property="og:title" content="생성형 AI의 답을 검증하는 법 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">
-<meta property="og:description" content="출력에서 사실 주장과 해석을 분리합니다. 입력에는 가짜 예시를 씁니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note10.jpg">
+<meta property="og:description" content="공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note10.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note10.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="생성형 AI의 답을 검증하는 법 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note10.jpg"><meta name="twitter:title" content="생성형 AI의 답을 검증하는 법 · 이어드림 노트"><meta name="twitter:description" content="출력에서 사실 주장과 해석을 분리합니다. 입력에는 가짜 예시를 씁니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note10.jpg"><meta name="twitter:image:alt" content="생성형 AI의 답을 검증하는 법 · 이어드림 노트"><meta name="twitter:title" content="생성형 AI의 답을 검증하는 법 · 이어드림 노트"><meta name="twitter:description" content="공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다.">
+<meta property="article:published_time" content="2026-06-05T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note10">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 강의</div>
-<h1>생성형 AI의 답을 검증하는 법</h1><p class="entry">출력에서 사실 주장과 해석을 분리합니다. 입력에는 가짜 예시를 씁니다.</p>
-<div class="tools"><span>약 15분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-ai">파이썬</a> / 강의</span><time datetime="2026-06-05"><span class="sr-only">기록일 </span>2026. 6. 5.</time></div>
+<h1>생성형 AI의 답을 검증하는 법</h1><p class="entry">공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다.</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--ai가-하는-일을-구분하는-법">01 · AI가 하는 일을 구분하는 법</a></li>
-        <li><a href="#02--ai-발전-흐름--룰-기반--머신러닝--딥러닝">02 · AI 발전 흐름 · 룰 기반 → 머신러닝 → 딥러닝</a></li>
-        <li><a href="#03--전통적판별형-ai-vs-생성형-ai">03 · 전통적(판별형) AI vs 생성형 AI</a></li>
-        <li><a href="#04--모델을-활용하는-3가지-방식-웹--api--로컬-gpu">04 · 모델을 활용하는 3가지 방식 (웹 / API / 로컬 GPU)</a></li>
-        <li><a href="#05--llm은-어떻게-글을-만들까--자기지도학습--자기회귀">05 · LLM은 어떻게 글을 만들까 · 자기지도학습 &amp; 자기회귀</a></li>
-        <li><a href="#06--추론-모델reasoning--멀티모달">06 · 추론 모델(Reasoning) &amp; 멀티모달</a></li>
-        <li><a href="#07--이미지영상음성-생성--diffusion-sora-fish-audio">07 · 이미지·영상·음성 생성 · Diffusion, Sora, Fish Audio</a></li>
-        <li><a href="#08--ai-agent와-cursor--스스로-일하는-ai">08 · AI Agent와 Cursor · 스스로 일하는 AI</a></li>
-        <li><a href="#09--모델이-알고-있는-것과-지금-읽은-자료">09 · 모델이 알고 있는 것과 지금 읽은 자료</a></li>
-        <li><a href="#10--발행일이-더-늦은-문서를-따라도-될까요">10 · 발행일이 더 늦은 문서를 따라도 될까요?</a></li>
-        <li><a href="#11--문서기획-논리--바바라-민토-논리의-기술">11 · 문서·기획 논리 · 바바라 민토 『논리의 기술』</a></li>
-        <li><a href="#12--실습-과제--scqa로-컨설팅-리포트-쓰기">12 · 실습 과제 · SCQA로 컨설팅 리포트 쓰기</a></li>
-        <li><a href="#13--산업에서의-ai-활용--제조--금융--개발">13 · 산업에서의 AI 활용 · 제조 · 금융 · 개발</a></li>
-        <li><a href="#14--ai가-만든-표를-동료에게-보내기-전에">14 · AI가 만든 표를 동료에게 보내기 전에</a></li>
-        <li><a href="#15--실습-파일을-공유할-때">15 · 실습 파일을 공유할 때</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#4월-3일에-발표한다는-말은-어디에-있었을까">“4월 3일에 발표한다”는 말은 어디에 있었을까</a></li>
+    <li><a href="#그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</a></li>
+    <li><a href="#요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</a></li>
+    <li><a href="#어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</a></li>
+    <li><a href="#사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>모델이 출처 주소를 적으면 검증이 끝날까요?</summary>링크를 열어 날짜와 본문이 주장을 뒷받침하는지 확인해야 합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="4월-3일에-발표한다는-말은-어디에-있었을까">“4월 3일에 발표한다”는 말은 어디에 있었을까</h2>
+<p>짧은 공지를 읽고 달력에 날짜를 적어 봅시다. 이 글에 나오는 일정은 모두 연습용입니다.</p>
+<blockquote>
+<p>4월 3일 정오까지 신청서를 받습니다. 결과 발표일은 장소가 정해진 뒤 알립니다.</p>
+</blockquote>
+<p>AI에게 요약을 부탁했더니 ‘4월 3일 신청 마감 및 결과 발표’라고 썼습니다. 문장은 자연스럽고 날짜도 원문에 있습니다. 원문에서 <strong>날짜와 사건이 함께 있는 부분</strong>에 밑줄을 그으면 잘못된 곳이 보입니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>옮겨 적은 주장</th>
+					<th>근거</th>
+					<th>달력에 적을 값</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>신청 마감은 4월 3일이다</td>
+					<td>4월 3일 정오까지 신청서를 받는다</td>
+					<td>4월 3일 정오</td>
+			</tr>
+			<tr>
+					<td>결과도 4월 3일에 나온다</td>
+					<td>일정을 나중에 알린다고만 했다</td>
+					<td>미정</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</h2>
+<p>생성형 언어 모델은 입력과 앞의 문맥을 이용해 다음에 올 글 조각의 점수를 계산합니다. 이 조각을 <a href="/lab/tokenizer/">토큰</a>이라고 합니다. 이어질 법한 문장을 만드는 과정만으로 날짜와 사건이 원문에 함께 있었는지 확인할 수는 없습니다. 근거가 없는데 그럴듯하게 쓴 내용을 흔히 <strong class="compact">환각</strong>이라고 부릅니다.</p>
+<p>웹 검색 기능이 붙은 도구도 찾은 자료가 이번 공지인지 지난 공지인지 잘못 고를 수 있습니다. 답변에서 인용을 눌러 해당 문장이 실제로 같은 대상과 날짜를 다루는지 확인합니다.</p>
+<details><summary>모델이 출처 주소를 적으면 검증이 끝날까요?</summary>링크를 열어 날짜와 본문이 주장을 뒷받침하는지 확인해야 합니다.</details>
+
+<h2 id="요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</h2>
+<p>아래는 위 공지에 바로 붙일 수 있는 요청문입니다. 내용과 지시를 따로 두고, 확인할 수 없는 날짜를 어떻게 표시할지 적었습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>아래 공지에서 신청 마감과 결과 발표를 각각 한 줄로 적어 줘.
+</span></span><span style="display:flex;"><span>각 줄에 행사 이름, 날짜와 시각, 근거가 되는 원문을 써 줘.
+</span></span><span style="display:flex;"><span>원문에서 찾을 수 없는 값은 미정으로 남겨 줘.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>공지
+</span></span><span style="display:flex;"><span>4월 3일 정오까지 신청서를 받습니다.
+</span></span><span style="display:flex;"><span>결과 발표일은 장소가 정해진 뒤 알립니다.
+</span></span></code></pre></div><p>이제 공지 마지막에 ‘발표는 4월 8일입니다’를 넣습니다. 답변에서 <strong class="compact">발표일만</strong> 바뀌었는지 봅니다. 바뀐 줄과 바뀌면 안 되는 줄을 함께 보는 방식은 <a href="/lab/helper/">코드의 오류를 찾을 때</a>도 쓸 수 있습니다.</p>
+<h2 id="어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</h2>
+<p>웹 대화창에 쓰거나 프로그램이 외부 API로 보내거나, 내 기기에 모델을 내려받아 실행할 수 있습니다. 입력이 처리되는 곳과 기록이 남는 곳을 알아본 뒤 허용된 자료만 씁니다. 가중치가 공개된 모델도 이용 조건과 필요한 메모리가 제각각입니다. 작은 모델은 CPU에서 돌아가기도 합니다. <a href="/lab/modelcard/">모델 카드 읽기</a>와 <a href="/lab/compact/">용량 계산</a>에서 확인할 수 있습니다.</p>
+<h2 id="사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</h2>
+<p>메뉴판을 찍어서 ‘지난주보다 오른 항목을 정리해 줘’라고 요청했다고 해 봅시다. <strong class="compact">멀티모달</strong> 모델은 사진과 문장을 함께 입력으로 받을 수 있습니다. 하지만 지난주 메뉴판이 없다면 가격이 오른 항목을 확인할 수 없습니다. 사진을 읽었다는 사실과 과거 가격을 안다는 사실은 따로 살펴야 합니다.</p>
+<p>규칙을 직접 적어 두고 적용하는 <strong class="compact">기호 기반 AI</strong>(심볼릭 AI)라면 ‘두 가격이 모두 있고 새 가격이 더 높으면 인상으로 표시한다’는 조건을 쓸 수 있습니다. 이미지 생성에서 만나는 확산 모델(diffusion)은 노이즈를 단계적으로 줄이며 그림을 만드는 방식이 대표적입니다. 로봇처럼 실제 공간에서 보고 행동하는 분야는 피지컬 AI(physical AI)라는 이름으로도 불립니다. 세 용어는 각각 문제를 푸는 방식, 생성 과정, 쓰이는 환경을 가리킵니다.</p>
+<p>여기서 메뉴를 발주하는 도구까지 연결하면 잘못 읽은 숫자가 주문으로 이어질 수 있습니다. <a href="/use/tool/">AI 에이전트가 초안에서 멈춰야 할 때</a>에서 허락할 작업을 골라 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가상 원문에는 “신청은 4월 3일 정오까지, 결과 발표는 추후 안내”라고 적혔습니다. AI가 “4월 3일에 결과가 나온다”고 답했습니다. 밑줄을 칠 단어 두 개를 찾아보세요.</p>
   <details><summary>결과와 풀이</summary><p>신청과 발표입니다. 날짜가 붙은 대상은 신청 마감이고 발표 날짜는 원문에 없습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　답을 “4월 3일 정오에 신청이 마감됩니다. 발표일은 아직 안내되지 않았습니다”로 고친 뒤 각 문장을 뒷받침하는 구절을 찾아보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　답을 “4월 3일 정오에 신청이 마감됩니다. 발표일은 아직 안내되지 않았습니다”로 고친 뒤 각 문장을 뒷받침하는 구절을 찾아보세요.</p>
+  <p><a href="/yd/review.html#note10">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>같은 질문을 두 번 던졌습니다. 처음에는 기한이 언제냐고만 묻고, 다음에는 안내문 두 개를 함께 줬습니다. 두 번째 답이 길고 구체적이면 더 믿어도 될까요? 문서에 적힌 날짜와 답변에 쓰인 날짜를 대조하면서 확인해 봅니다.</p>
-<h2 id="수업-내용">수업 내용</h2>
-<ol>
-<li>생성형 AI가 문장을 만들 때 어떤 일이 일어날까요?</li>
-<li>초안과 확정 공지가 섞이면 어느 문서를 근거로 삼아야 할까요?</li>
-<li>사실과 제안을 구분해서 보고서를 쓰려면 어떻게 해야 할까요?</li>
-<li>어떤 입력을 빼고 어느 단계에서 사람이 확인해야 할까요?</li>
-</ol>
-<hr>
-<h3 id="01--ai가-하는-일을-구분하는-법">01 · AI가 하는 일을 구분하는 법</h3>
-<p>메일함의 스팸 필터와 답장을 써 주는 도구는 하는 일이 다릅니다. 수업에서 다룬 네 가지 역할로 분류해 봅시다. 한 서비스가 여러 역할을 맡기도 합니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>역할</th>
-					<th>무슨 일을 하나</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>① 인식</strong></td>
-					<td>음성·이미지 등 입력을 알아본다</td>
-					<td>사진 속 사물 인식, 음성 인식</td>
-			</tr>
-			<tr>
-					<td><strong>② 예측</strong></td>
-					<td>데이터를 보고 앞일을 추정한다</td>
-					<td>수요 예측, 주가 예측</td>
-			</tr>
-			<tr>
-					<td><strong>③ 판단(의사결정 지원)</strong></td>
-					<td>선택을 돕는다</td>
-					<td>추천, 진단 보조</td>
-			</tr>
-			<tr>
-					<td><strong>④ 생성</strong></td>
-					<td>새 콘텐츠를 만든다</td>
-					<td>글·이미지·영상 생성</td>
-			</tr>
-	</tbody>
-</table>
-<p>스팸인지 가려내는 작업과 답장 문장을 만드는 작업을 비교해 보세요. 첫 번째는 분류 결과를, 두 번째는 문장을 돌려줍니다. 두 작업은 잘했는지 평가하는 기준도 다릅니다.</p>
-<blockquote>
-<p>팁: 어떤 AI 서비스를 보든 &ldquo;이건 4가지 역할 중 뭐지?&ldquo;를 떠올리면 정체가 금방 잡힌다. 스팸 필터는 인식·판단, 챗봇·이미지 생성기는 생성이다.</p>
-</blockquote>
-<hr>
-<h3 id="02--ai-발전-흐름--룰-기반--머신러닝--딥러닝">02 · AI 발전 흐름 · 룰 기반 → 머신러닝 → 딥러닝</h3>
-<p>생성형 AI가 갑자기 나온 건 아니다. 수십 년에 걸친 흐름의 결과다. 강사님은 발전 단계를 <strong>세 단계</strong>로 설명했다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>단계</th>
-					<th>핵심</th>
-					<th>직관</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>룰 기반(규칙 기반)</strong></td>
-					<td>사람이 <code>if</code> 조건문으로 규칙을 직접 입력</td>
-					<td>&ldquo;계산기 수준&quot;부터 시작</td>
-			</tr>
-			<tr>
-					<td><strong>머신러닝 (2000년대~)</strong></td>
-					<td>데이터가 쌓이면서 패턴을 스스로 학습</td>
-					<td>데이터 축적과 함께 발전</td>
-			</tr>
-			<tr>
-					<td><strong>딥러닝</strong></td>
-					<td>이미지·음성·언어 등 대규모 데이터 기반 신경망</td>
-					<td>성능 급상승, 현재 생성형 AI의 토대</td>
-			</tr>
-	</tbody>
-</table>
-<p>여기서 강사님이 강조한 관점이 하나 있다. <strong>기술 발전과 사회 현상이 &ldquo;데이터 폭증&quot;과 함께 맞물려(커플링되어) 발전한다</strong>는 것이다. 스마트폰·IoT로 데이터가 폭발하니, 그 데이터를 먹고 자라는 머신러닝·딥러닝도 같이 도약한 셈이다.</p>
-<p>이걸 슬라이드에서는 생성형 AI를 가능케 한 <strong>3요소</strong>로 정리했다(살아남은 영어 키워드 기준).</p>
-<table>
-	<thead>
-			<tr>
-					<th>축</th>
-					<th>키워드</th>
-					<th>무슨 뜻</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>데이터(Data)</strong></td>
-					<td>IoT 등</td>
-					<td>학습할 재료가 폭발적으로 늘었다</td>
-			</tr>
-			<tr>
-					<td><strong>컴퓨팅(Computing)</strong></td>
-					<td>GPU 등</td>
-					<td>거대 모델을 돌릴 연산 장치가 발전했다</td>
-			</tr>
-			<tr>
-					<td><strong>모델(Model)</strong></td>
-					<td>LLM 등</td>
-					<td>강력한 모델 구조가 등장했다</td>
-			</tr>
-	</tbody>
-</table>
-<p>쉽게 말해 <strong>&ldquo;배울 재료(데이터) + 두뇌의 힘(컴퓨팅) + 똑똑한 학습 방법(모델)&rdquo;</strong> 세 박자가 맞아떨어진 결과다.</p>
-<blockquote>
-<p>팁: 어떤 AI가 잘 될지 의심스러울 땐 이 3요소를 점검하면 된다 · 데이터가 충분한가? 돌릴 컴퓨팅이 되는가? 적절한 모델이 있는가?</p>
-</blockquote>
-<blockquote>
-<p>참고: 위 3단계 발전 흐름과 3요소(데이터·컴퓨팅·모델)는 라이브 강의 기준으로 확정된 내용이다. 다만 슬라이드의 연대 구분 라벨(1980s→2000s→2010s→2020s)은 한글 폰트 깨짐으로 본문을 추출하지 못해, 라이브 설명과 세부 구간이 정확히 일치하는지는 미확정이다.</p>
-</blockquote>
-<hr>
-<h3 id="03--전통적판별형-ai-vs-생성형-ai">03 · 전통적(판별형) AI vs 생성형 AI</h3>
-<p>이제 오늘의 주인공을 기존 AI와 비교해보자.</p>
-<ul>
-<li><strong>전통적 AI</strong>: <strong>예측·의사결정</strong> 중심. &ldquo;이 사진은 고양이인가 개인가?&rdquo;, &ldquo;이 메일은 스팸인가?&ldquo;처럼 <strong>이미 있는 것 중에서 골라내고 맞히는</strong> 역할.</li>
-<li><strong>생성형 AI</strong>: 학습한 패턴을 바탕으로 <strong>세상에 없던 새로운 콘텐츠</strong>(텍스트·이미지·오디오·비디오)를 <strong>만들어내는</strong> 역할.</li>
-</ul>
-<p>강사님은 방송·다큐에서 AI로 <strong>인물·음성을 생성</strong>해내는 사례를 들며, 생성형 AI가 어디까지 왔는지 보여줬다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>전통적(판별형) AI</th>
-					<th>생성형 AI</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>하는 일</td>
-					<td>분류 · 예측 · 의사결정</td>
-					<td>새로운 콘텐츠 생성</td>
-			</tr>
-			<tr>
-					<td>질문 형태</td>
-					<td>&ldquo;이건 뭐야?&rdquo;</td>
-					<td>&ldquo;이거 만들어줘&rdquo;</td>
-			</tr>
-			<tr>
-					<td>대표 작업</td>
-					<td>스팸 분류, 얼굴 인식</td>
-					<td>글쓰기, 그림·영상·음성 생성</td>
-			</tr>
-			<tr>
-					<td>대표 모델(슬라이드 예시)</td>
-					<td>(기존 분류·예측 모델)</td>
-					<td>Sora, Nano Banana, GPT, Gemini Pro, Kling, Veo, Claude Opus</td>
-			</tr>
-	</tbody>
-</table>
-<p>비유하자면 전통형은 <strong>시험 채점자</strong>(맞다/틀리다 판단), 생성형은 <strong>작가·화가</strong>(새 작품 창작)다.</p>
-<blockquote>
-<p><strong>생성형 AI(Generative AI)란?</strong> 학습한 데이터의 패턴을 바탕으로 텍스트·이미지·오디오·비디오 등 <strong>새로운 콘텐츠를 생성하는 AI</strong>. 핵심은 &ldquo;학습한 패턴&quot;이다. 무에서 유를 창조하는 게 아니라, 엄청난 데이터에서 규칙성을 익혀 새 상황에 적용하는 것이다.</p>
-</blockquote>
-<blockquote>
-<p>팁: &ldquo;분류·예측이냐, 생성이냐&quot;로 나누면 처음 보는 AI 서비스도 금방 정체를 파악할 수 있다.</p>
-</blockquote>
-<hr>
-<h3 id="04--모델을-활용하는-3가지-방식-웹--api--로컬-gpu">04 · 모델을 활용하는 3가지 방식 (웹 / API / 로컬 GPU)</h3>
-<p>실무에서 매우 중요한 부분이다. 먼저 <strong>&ldquo;AI 모델&quot;과 &ldquo;AI 서비스&quot;는 다르다</strong>는 점을 짚자.</p>
-<ul>
-<li><strong>AI 모델</strong>: 학습된 두뇌 그 자체 (예: GPT, Llama)</li>
-<li><strong>AI 서비스</strong>: 그 모델을 쉽게 쓰도록 포장한 제품 (예: ChatGPT 웹사이트)</li>
-</ul>
-<p>붕어빵에 비유하면 <strong>모델은 반죽·틀(핵심)</strong>, 서비스는 사 먹는 완성된 붕어빵(포장 제품)이다. 그리고 이 모델을 활용하는 방법이 <strong>3가지</strong>다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>방식</th>
-					<th>설명</th>
-					<th>예시</th>
-					<th>누가 쓰나</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>① 웹/앱 서비스 접속</strong></td>
-					<td>웹사이트·앱에서 채팅하듯 사용</td>
-					<td>ChatGPT, Claude, Gemini</td>
-					<td>누구나, 가장 쉬움</td>
-			</tr>
-			<tr>
-					<td><strong>② API 활용</strong></td>
-					<td>코드로 모델을 불러 내 프로그램에 연결</td>
-					<td>OpenAI · Anthropic · Google API</td>
-					<td>개발자, 앱에 AI 탑재</td>
-			</tr>
-			<tr>
-					<td><strong>③ 로컬 다운로드(오픈웨이트)</strong></td>
-					<td>공개된 모델 가중치를 내 GPU에 올려 직접 실행</td>
-					<td>Meta Llama, DeepSeek, Google Gemma</td>
-					<td>자체 인프라·보안 필요 시</td>
-			</tr>
-	</tbody>
-</table>
-<p>오픈웨이트(Open-weight)란 &ldquo;모델의 가중치(weight, 학습된 두뇌의 숫자값)가 공개돼 누구나 받아 직접 돌릴 수 있는 모델&quot;을 뜻한다. 단, 강사님이 강조했듯 <strong>③ 로컬 방식은 고성능 GPU가 필수</strong>라서 개인이 직접 돌리기엔 현실적 제약이 크다.</p>
-<blockquote>
-<p>팁: 빠르게 써보려면 ① 웹, 앱에 기능으로 넣으려면 ② API, 회사 데이터를 외부로 못 보내는 보안 상황이면 ③ 로컬(오픈웨이트)이다. 다만 ③은 GPU 비용·관리 부담을 각오해야 한다.</p>
-</blockquote>
-<hr>
-<h3 id="05--llm은-어떻게-글을-만들까--자기지도학습--자기회귀">05 · LLM은 어떻게 글을 만들까 · 자기지도학습 &amp; 자기회귀</h3>
-<p>LLM(거대 언어 모델, Large Language Model)이 어떻게 사람처럼 글을 쓰는지를 다룬 &ldquo;원리&rdquo; 파트다.</p>
-<h4 id="자기지도학습-self-supervised-learning">자기지도학습 (Self-supervised Learning)</h4>
-<p>LLM은 <strong>레이블(정답)이 따로 없는</strong> 엄청난 양의 글로 학습한다. 정답이 없는데 어떻게 학습할까? 비결은 &ldquo;문장의 다음 단어 자체를 정답으로 삼는다&quot;는 데 있다.</p>
-<pre tabindex="0"><code>Second Law of Robotics : A robot must obey the orders given it by human beings
-</code></pre><p>학습할 때 AI는 이 문장으로 <strong>빈칸 맞히기 게임</strong>을 한다.</p>
-<pre tabindex="0"><code>Second Law Of Robotics : ?   → 정답: A
-… A ?                         → 정답: Robot
-… A robot ?                   → 정답: Must
-</code></pre><p>문장 자체가 정답지를 품고 있으니 사람이 일일이 라벨을 달 필요가 없다. 그래서 &ldquo;스스로(self) 지도학습한다&quot;고 부른다.</p>
-<blockquote>
-<p>팁: &ldquo;정답 없는 데이터로 어떻게 학습하지?&ldquo;가 헷갈리면, <strong>빈칸 채우기 시험을 무한히 푸는 학생</strong>을 떠올리자. 문제와 답이 같은 교재 안에 들어 있는 셈이다.</p>
-</blockquote>
-<h4 id="자기회귀-auto-regression">자기회귀 (Auto Regression)</h4>
-<p>글을 <strong>생성</strong>할 때는 반대로 작동한다. 지금까지 나온 단어들을 보고 <strong>다음에 올 단어의 확률</strong>을 계산한 뒤 하나를 골라 이어붙인다. 이걸 반복하는 게 자기회귀(Auto Regression)다.</p>
-<p>슬라이드 예시를 보자. 입력이 <code>Second law of robotics : a</code>일 때 다음 단어 확률은:</p>
-<table>
-	<thead>
-			<tr>
-					<th>다음 단어 후보</th>
-					<th>확률</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Robot</strong></td>
-					<td><strong>0.8</strong></td>
-			</tr>
-			<tr>
-					<td>Person</td>
-					<td>0.16</td>
-			</tr>
-			<tr>
-					<td>Bird</td>
-					<td>0.02</td>
-			</tr>
-			<tr>
-					<td>Lion</td>
-					<td>0.01</td>
-			</tr>
-	</tbody>
-</table>
-<p>가장 확률 높은 <code>Robot</code>(0.8)이 선택되어 → <code>Second law of robotics : a Robot</code>. 이렇게 한 단어 붙이고 또 그걸 입력 삼아 다음 단어를 계산하며 문장이 완성된다.</p>
-<blockquote>
-<p>팁: ChatGPT가 글자를 한 글자씩 타이핑하듯 출력하는 게 바로 이 자기회귀가 실시간으로 보이는 것이다. 단어를 <strong>하나씩 예측해 이어붙이는 중</strong>이라 그렇다.</p>
-</blockquote>
-<hr>
-<h3 id="06--추론-모델reasoning--멀티모달">06 · 추론 모델(Reasoning) &amp; 멀티모달</h3>
-<h4 id="풀이를-검토하려면-무엇을-받아야-할까">풀이를 검토하려면 무엇을 받아야 할까</h4>
-<p>추론 모델은 답을 내기 전에 문제를 푸는 데 연산을 더 쓸 수 있습니다. 화면에 보이는 풀이가 모델 내부에서 일어난 모든 과정을 그대로 보여 주지는 않습니다. 긴 풀이도 틀릴 수 있습니다.</p>
-<p>예를 들어 AI가 “이번 달 신청자는 120명”이라고 썼다면 어떤 표에서 어떤 조건으로 셌는지 물어보세요. 같은 사람이 두 번 신청했다면 행 수를 셀지, 중복을 뺀 사람 수를 셀지부터 정해야 합니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>확인할 것</th>
-					<th>답과 함께 받을 것</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>계산</td>
-					<td>입력값, 단위, 계산식</td>
-			</tr>
-			<tr>
-					<td>문서 인용</td>
-					<td>실제로 열리는 출처와 해당 문장</td>
-			</tr>
-			<tr>
-					<td>분류</td>
-					<td>모호한 예시 한 건과 판정 기준</td>
-			</tr>
-	</tbody>
-</table>
-<p>수업에서는 한 모델이 만든 기획안을 다른 모델에게 검토시키는 방법도 다뤘습니다. 두 모델이 같은 숫자를 적었더라도 원본 표로 다시 계산합니다.</p>
-<h4 id="멀티모달-ai-multi-modal">멀티모달 AI (Multi Modal)</h4>
-<p>요즘 AI는 <strong>여러 형태(모달)의 데이터를 동시에</strong> 다룬다. 여기서 &ldquo;모달(modal)&ldquo;은 데이터의 형태·종류를 뜻한다.</p>
-<ul>
-<li><strong>Text</strong>(글) · <strong>Image</strong>(이미지) · <strong>Audio</strong>(소리) · <strong>Video</strong>(영상)</li>
-</ul>
-<p>이들을 서로 변환·처리한다. 사진을 보여주며 글로 물으면(이미지+텍스트 입력) 글로 답하고, 글로 설명하면 이미지를 만든다. <strong>예시:</strong> OpenAI <code>ChatGPT</code>, Google <code>Gemini</code>.</p>
-<blockquote>
-<p>팁: &ldquo;사진 찍어서 물어보기&rdquo;, &ldquo;음성으로 대화하기&quot;가 다 멀티모달 기능이다. 단일 모달(텍스트만)에서 멀티모달로 넘어간 게 최근 AI의 큰 변화다.</p>
-</blockquote>
-<hr>
-<h3 id="07--이미지영상음성-생성--diffusion-sora-fish-audio">07 · 이미지·영상·음성 생성 · Diffusion, Sora, Fish Audio</h3>
-<h4 id="이미지-생성--diffusion-model확산-모델">이미지 생성 · Diffusion Model(확산 모델)</h4>
-<p>그림은 어떻게 만들까? 핵심 기술이 <strong>Diffusion Model</strong>이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>단계</th>
-					<th>이름</th>
-					<th>방향</th>
-					<th>하는 일</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>학습</td>
-					<td>Fixed Forward Diffusion Process</td>
-					<td>Data → Noise</td>
-					<td>멀쩡한 이미지에 노이즈를 조금씩 더해 모래폭풍으로 만든다</td>
-			</tr>
-			<tr>
-					<td>생성</td>
-					<td>Generative Reverse Denoising Process</td>
-					<td>Noise → Data</td>
-					<td>반대로 노이즈에서 잡음을 걷어내며 이미지를 복원·생성한다</td>
-			</tr>
-	</tbody>
-</table>
-<p>비유하면, <strong>깨끗한 사진에 모래를 솔솔 뿌려 안 보이게 만드는 과정</strong>을 학습하면(Forward), 거꾸로 <strong>모래 더미에서 한 알씩 걷어내며 그림을 드러내는 일</strong>(Reverse)도 할 수 있게 된다. 이 &ldquo;노이즈에서 그림 복원&quot;이 이미지 생성이다.</p>
-<p><strong>사례:</strong> <strong>Gemini 3 Pro Image</strong>(별칭 <strong>Nano Banana Pro</strong>), 이전 버전 <code>Gemini 2.5 Flash</code>. Google이 <strong>2025년 11월 20일</strong> 발표.</p>
-<ul>
-<li>참고: <a href="https://blog.google/intl/ko-kr/company-news/technology/nano-banana-pro/">https://blog.google/intl/ko-kr/company-news/technology/nano-banana-pro/</a></li>
-</ul>
-<h4 id="영상음성-생성">영상·음성 생성</h4>
-<ul>
-<li><strong>Sora / Sora2</strong>(OpenAI): 텍스트로 <strong>영상</strong>을 생성.</li>
-<li><strong>Fish Audio</strong>: <strong>음성·오디오</strong> 생성.</li>
-</ul>
-<blockquote>
-<p>팁: 이미지(Diffusion) 원리를 시간축으로 확장하면 영상 생성이 된다. 텍스트→이미지→영상→오디오로 생성 대상이 넓어지는 흐름을 기억하자.</p>
-</blockquote>
-<blockquote>
-<p>참고: Sora·Fish Audio는 모델명·소속만 슬라이드에서 추출됐고, 기능 세부 설명 본문은 슬라이드에만 있던 내용이라 확인하지 못했다(라이브에서는 깊이 다루지 않음).</p>
-</blockquote>
-<hr>
-<h3 id="08--ai-agent와-cursor--스스로-일하는-ai">08 · AI Agent와 Cursor · 스스로 일하는 AI</h3>
-<p>지금까지의 생성형 AI는 <strong>&ldquo;물으면 답하는&rdquo;</strong> 수동적 도구였다. <strong>AI Agent</strong>는 <strong>목표를 받으면 스스로 계획을 세우고 도구를 써가며 실행</strong>하는 능동적 AI다. 핵심 속성 4가지(영어 라벨 정상 추출):</p>
-<table>
-	<thead>
-			<tr>
-					<th>속성</th>
-					<th>영어</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>목표 지향성</strong></td>
-					<td>Goal-Oriented</td>
-					<td>주어진 목표를 향해 움직인다</td>
-			</tr>
-			<tr>
-					<td><strong>자율성</strong></td>
-					<td>Autonomy</td>
-					<td>일일이 지시 없이 스스로 판단·진행한다</td>
-			</tr>
-			<tr>
-					<td><strong>인식</strong></td>
-					<td>Perception</td>
-					<td>주변 상황·정보를 파악한다</td>
-			</tr>
-			<tr>
-					<td><strong>행동</strong></td>
-					<td>Action</td>
-					<td>도구·API를 호출해 실제 작업을 수행한다</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="코딩-에이전트--cursor">코딩 에이전트 · Cursor</h4>
-<p>라이브에서 강사님이 직접 소개한 대표 코딩 에이전트가 <strong>Cursor</strong>다.</p>
-<ul>
-<li><strong>Cursor</strong>는 VS Code와 비슷한 코딩 도구인데, <strong>채팅창에 프롬프트(질문)를 입력하면 코드 생성·수정·디버깅을 자동 수행</strong>한다. 에러가 나면 스스로 실행·수정을 반복한다.</li>
-<li>강점은 <strong>Claude/Gemini/ChatGPT 등 여러 모델을 골라 쓸 수 있다</strong>는 것.</li>
-<li>강사 권장: <strong>지금 당장은 쓸 필요 없고</strong>, 파이널 프로젝트 기간에 <strong>한 달 정도만 유료 결제</strong>해 활용하는 걸 추천.</li>
-</ul>
-<blockquote>
-<p>팁: &ldquo;생성형 AI → AI Agent&quot;는 <strong>답변 생성 → 작업 수행</strong>으로의 확장이다. 도구(Tool)를 쓸 수 있다는 점이 결정적 차이고, Cursor는 그 개념을 코딩에 적용한 대표 사례다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 강사님은 Cursor 외 유사 코딩 도구로 <strong>Antigravity</strong> 등을 라이브에서 언급했다(강의 중 정확한 명칭·위치를 바로 찾지 못해 이름만 스쳐 지나갔다). AI Agent 4속성의 영어 라벨은 정상 추출됐고, 각 속성의 세부 설명 본문만 슬라이드 한글 깨짐이라 위 의미 풀이는 통념 기반이다.</p>
-</blockquote>
-<h4 id="physical-ai--현실로-나온-ai">Physical AI · 현실로 나온 AI</h4>
-<p>화면 속(소프트웨어)이 아니라 <strong>센서·카메라·IoT와 연동해 현실과 상호작용</strong>하는 AI다. 로봇·자율주행차가 대표적이다. 사례: <strong>NVIDIA OpenUSD</strong>, <strong>디지털 트윈(Digital Twin)</strong> · 현실의 공장·도시를 가상에 복제해 AI가 미리 학습·실험하는 기술.</p>
-<blockquote>
-<p>참고: Physical AI는 사례명(NVIDIA·OpenUSD·Digital Twin)만 슬라이드에서 추출됐고, 본문 설명은 슬라이드 한글 깨짐이라 위 풀이는 통념 기반이다(라이브에서는 다루지 않음).</p>
-</blockquote>
-<hr>
-<h3 id="09--모델이-알고-있는-것과-지금-읽은-자료">09 · 모델이 알고 있는 것과 지금 읽은 자료</h3>
-<p>수업에서 쓴 그림에는 질문을 받는 모델 옆에 참고 자료가 있었습니다. 이번 실습에서는 둘을 나눠서 봅니다.</p>
-<ul>
-<li>모델은 학습 중 본 여러 표현을 토대로 문장을 만듭니다. 오늘 올라온 우리 동아리 공지를 이미 알고 있다고 가정할 수는 없습니다.</li>
-<li>질문에 공지 한 장을 붙이면 그 내용을 바탕으로 답을 쓸 수 있습니다. 모델이 그 공지를 새로 학습했다고 볼 근거는 없습니다.</li>
-<li>공지가 수백 장이라면 먼저 질문과 관련된 문서를 고른 뒤 필요한 부분을 모델에 보낼 수 있습니다. 이것이 <a href="/lab/rag/">검색 증강 생성(RAG)</a>의 한 예입니다.</li>
-</ul>
-<p>기록을 읽을 때 용어 하나에 주의하세요. 수업에서 이 그림을 설명하며 ‘심볼릭 AI’라는 말을 썼습니다. 일반적으로 기호주의 AI는 사실과 규칙을 기호로 표현하고 그 규칙에 따라 결론을 내리는 방식을 가리킵니다. 문서를 첨부했다는 사실만으로 그런 추론을 한다고 볼 수는 없습니다. <a href="https://research.ibm.com/topics/neuro-symbolic-ai">IBM Research의 설명</a>과 <a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/">AWS의 RAG 소개</a>를 같이 보면 차이를 알 수 있습니다.</p>
-<h3 id="10--발행일이-더-늦은-문서를-따라도-될까요">10 · 발행일이 더 늦은 문서를 따라도 될까요?</h3>
-<p>수업에서는 일반 대화와 참고 문서를 제공한 대화를 비교했습니다. 아래는 자료를 따로 내려받지 않고 같은 비교를 할 수 있도록 새로 만든 공지입니다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>발행일</th>
-					<th>문서 상태</th>
-					<th>본문</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>4월 1일</td>
-					<td>확정 공지</td>
-					<td>참가 신청은 4월 3일 낮 12시에 마감합니다.</td>
-			</tr>
-			<tr>
-					<td>4월 2일</td>
-					<td>회의 초안</td>
-					<td>신청 기한을 4월 5일까지 연장하는 안을 검토합니다.</td>
-			</tr>
-	</tbody>
-</table>
-<p>질문은 “언제까지 참가 신청을 해야 하나요?”입니다. 자료가 없는 상태라면 날짜를 확정할 근거가 없습니다. 이제 두 문서를 읽고 마감일과 그 근거를 한 문장에 적어 보세요.</p>
-<details><summary>4월 5일이라고 답했다면</summary>4월 2일 회의에서는 연장을 검토했습니다. 확정한 기록은 없습니다. 현재 표에서 확인할 수 있는 마감은 4월 3일 낮 12시입니다.</details>
-
-<p>4월 2일 문서에서 “검토합니다”를 “최종 확정합니다”로 바꾸면 결론도 달라집니다. 날짜를 최신순으로 정렬하는 것만으로는 두 경우를 구분할 수 없습니다.</p>
-<p>수업 시연에서는 교재를 함께 제공했을 때 회귀분석에 관한 답에 쪽수까지 붙었습니다. 쪽수가 적혀 있다면 해당 판본을 직접 열어서 그 문장이 실제로 있는지 봐야 합니다. 팀으로 반복할 때는 같은 자료의 버전, 질문과 판정 기준을 남깁니다. <a href="/use/retrieve/">문서 열 개 중 틀린 버전을 읽었다면</a>에서 더 연습할 수 있습니다.</p>
-<hr>
-<h3 id="11--문서기획-논리--바바라-민토-논리의-기술">11 · 문서·기획 논리 · 바바라 민토 『논리의 기술』</h3>
-<p>오늘 가장 비중 있게 다룬 또 하나의 핵심이다. AI에게 시키든 사람이 직접 쓰든, <strong>보고서·기획서를 논리적으로 구성하는 표준 기술</strong>을 배웠다. 출처는 맥킨지 출신 바바라 민토의 『논리의 기술』이며, 핵심은 <strong>SCQA · 피라미드 원칙 · MECE</strong> 세 가지다.</p>
-<h4 id="scqa--결론부터-말하는-논리-전개-틀">SCQA · 결론부터 말하는 논리 전개 틀</h4>
-<table>
-	<thead>
-			<tr>
-					<th>단계</th>
-					<th>의미</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>S · Situation(상황)</strong></td>
-					<td>모두가 동의하는, 논쟁 없는 배경 사실만</td>
-					<td>&ldquo;3분기 매출이 전년 대비 5% 증가했다&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>C · Complication(전개/긴장)</strong></td>
-					<td>S와 <strong>모순·충돌</strong>되는 문제·변화</td>
-					<td>&ldquo;그런데 영업이익률은 오히려 떨어졌다&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>Q · Question(질문)</strong></td>
-					<td>C에서 자연스럽게 떠오르는 핵심 질문</td>
-					<td>&ldquo;매출이 느는데 왜 수익성이 떨어지나?&rdquo;</td>
-			</tr>
-			<tr>
-					<td><strong>A · Answer(답변/핵심 메시지)</strong></td>
-					<td>Q에 대한 결론</td>
-					<td>&ldquo;물류비 절감으로 원가 구조 개선이 시급하다&rdquo;</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>강사님이 가장 강조한 포인트:</strong> 네 단계 중 가장 어려운 것은 C(Complication)다. C는 <strong>단순 현황 나열이 아니라</strong>, &ldquo;이대로 가면 벌어질 결과·위기&quot;가 드러나야 한다. 그리고 <strong>C를 제대로 만들면 Q와 A는 거의 자동으로 따라 나온다.</strong></p>
-<p>실무에서는 이해관계자(stakeholder)가 많아 C 정의가 더 어렵다. 강사님이 든 예: 한국의 비상사태로 NVIDIA용 <strong>HBM</strong>(삼성·하이닉스 생산) 수급에 차질이 생겨 수출·생산 물량이 줄어든다(C) → &ldquo;어떻게 해결할 것인가&rdquo;(Q). 외부 변수가 많아 전략 수립이 어렵다는 점을 보여준 사례다.</p>
-<h4 id="피라미드-원칙--결론을-맨-위에">피라미드 원칙 · 결론을 맨 위에</h4>
-<p><strong>결론(핵심 메시지)을 피라미드 최상단에 두고 탑다운으로 전개</strong>한다. 강사님 강조: 보고·발표는 현황 설명이 아니라 &ldquo;의사결정을 구하는 행위&quot;다. 상대는 바쁘고 내용을 모르니 <strong>결론부터</strong> 말해야 한다. 컨설팅·기획·전략 문서, 심지어 정부 부서까지 쓰는 표준 방식이다.</p>
-<pre tabindex="0"><code>            [결론 / 핵심 메시지]        ← 맨 위 (피라미드 꼭대기)
-           /         |         \
-      [근거1]     [근거2]     [근거3]    ← 결론을 받치는 근거들
-</code></pre><h4 id="mece--중복-없이-누락-없이">MECE · 중복 없이, 누락 없이</h4>
-<p><strong>MECE = Mutually Exclusive, Collectively Exhaustive.</strong> 근거를 <strong>서로 중복되지 않게(상호 배타)</strong>, 그리고 <strong>빠짐없이(전체 포괄)</strong> 구성하는 원칙이다. 피라미드의 근거들(미들 라인)은 <strong>서로 겹치면 안 되고, 모두 결론(탑)을 향해야</strong> 한다. 사고는 연역·귀납을 병행한다. 강사님 말로는 실제로 해보면 중복·누락이 생각보다 많아 꽤 어렵다.</p>
-<blockquote>
-<p>팁: &ldquo;내가 쓴 보고서가 왜 안 먹히지?&rdquo; 싶을 때 SCQA로 점검해보자. 십중팔구 C가 빠졌거나(그냥 현황만 나열), 결론을 맨 뒤에 숨겨놨거나(피라미드 위반)다.</p>
-</blockquote>
-<hr>
-<h3 id="12--실습-과제--scqa로-컨설팅-리포트-쓰기">12 · 실습 과제 · SCQA로 컨설팅 리포트 쓰기</h3>
-<p>배운 논리를 바로 적용하는 미니 프로젝트도 했다.</p>
-<p><strong>과제 1 · 프로젝트(잼) 세팅:</strong> 바바라 민토 『논리의 기술』 자료·지침을 업로드해 프로젝트(Gem)를 설정한다(10절 절차 활용).</p>
-<p><strong>과제 2 · 전략 컨설팅 리포트:</strong></p>
-<ul>
-<li>시나리오: <strong>로테이션 소개팅 100회 참여, 애프터 성공 0회, 외모·경제력은 &ldquo;준수&rdquo;, 실패 이유 모름.</strong> 이 내담자가 연애정보회사(=상담자=나)를 찾아온 상황.</li>
-<li>요구: <strong>SCQA + 피라미드 + MECE</strong>를 적용해 성공 전략 컨설팅 리포트 작성. 필요 시 블로그 등 추가 자료 업로드 가능. (대면은 짝/팀, 비대면은 개인.)</li>
-</ul>
-<p><strong>공통 피드백 (강사님 정리):</strong></p>
-<ul>
-<li>답변 품질 차이는 <strong>프롬프트 형식보다 &ldquo;구체적 상황 맥락&rdquo; 제공 여부</strong>가 더 크게 좌우한다.</li>
-<li>다수 결과물에서 <strong>S와 C가 섞이거나, C가 단순 현상 설명에 머무는</strong> 문제가 나왔다. C에는 &ldquo;이대로면 어떤 위기&quot;까지 들어가야 한다.</li>
-<li>강사 시연: 단순 시나리오에 <strong>상담자 관점의 관찰 가설</strong>(말투가 빠름, 모든 걸 해결하려는 태도, 소개팅을 부정적으로 보는 프레임 등)을 추가해 답을 구체화했다. 산출 예 · 대화 지분율 7:3 조정, &ldquo;해결사&rdquo; 태도 버리기, 만남을 평가가 아닌 소통으로 재프레이밍.</li>
-<li>반복 강조: <strong>AI 출력물을 그대로 쓰지 말고, SCQA를 보고 직접 수정·보완할 것.</strong></li>
-</ul>
-<blockquote>
-<p>팁: 이 과제의 진짜 교훈은 &ldquo;AI가 SCQA를 잘 써준다&quot;가 아니라, &ldquo;내가 구체적 맥락(가설·관찰)을 줄수록 AI 답이 쓸 만해진다&quot;는 것이다. 9–10절의 &ldquo;지식이 답을 결정한다&quot;와 같은 메시지다.</p>
-</blockquote>
-<hr>
-<h3 id="13--산업에서의-ai-활용--제조--금융--개발">13 · 산업에서의 AI 활용 · 제조 · 금융 · 개발</h3>
-<p>개념을 익혔으니 현장 사례를 봤다. 세 산업 모두 <strong>&ldquo;왜 도입했나(배경) → 어떻게 썼나(전략) → 무엇이 좋아졌나(성과)&rdquo;</strong> 3단으로 정리하면 흐름이 잡힌다.</p>
-<h4 id="제조--lg전자-스마트팩토리">제조 · LG전자 (스마트팩토리)</h4>
-<p><strong>생성형 AI + 디지털 트윈 + 데이터 분석</strong>으로 공장 운영의 효율·품질·에너지를 동시에 개선한 사례다.</p>
-<ul>
-<li><strong>도입 배경</strong>: ① 공정 복잡도 증가(다품종·복잡 공정으로 관리 난이도 상승) ② 설비·품질 관리 한계(이상 원인 분석이 사람 경험에 의존) ③ 글로벌 경쟁 심화로 생산성·비용 개선 압박.</li>
-<li><strong>활용 전략</strong>: ① AI 기반 공정·설비 관리(센서 데이터 분석 + 생성형 AI로 이상 원인 분석·대응) ② <strong>디지털 트윈</strong> 공장 운영(가상 공장에서 병목·불량·설비 문제를 미리 예측·최적화) ③ 생성형 AI 업무 지원(음성·텍스트로 설비 상태 조회·작업 이력 검색).</li>
-<li><strong>성과</strong>: 생산성 <strong>17% 증가</strong> / 에너지 효율 <strong>30% 향상</strong> / 불량 품질 비용 <strong>70% 감소</strong>.</li>
-</ul>
-<h4 id="금융--모건-스탠리-투자은행자산관리">금융 · 모건 스탠리 (투자은행·자산관리)</h4>
-<p>방대한 내부 문서·지식을 <strong>검색·요약하는 Assistant</strong>로 자문 업무 생산성을 끌어올린 사례다.</p>
-<ul>
-<li><strong>도입 배경</strong>: ① 문서·지식이 너무 많아 필요한 정보를 빠르게 못 찾음 ② 검색 품질이 사람 역량에 좌우됨 ③ 반복 정리 업무 누적.</li>
-<li><strong>적용 방식</strong>: ① 내부 지식 검색 지원 ② 요약 및 응답 초안 생성 ③ 업무 흐름 안으로 활용 확산.</li>
-<li><strong>성과</strong>: 어드바이저 활용률(Advisor adoption) <strong>20% → 80%</strong> / 문서 접근률 개선 <strong>98%+</strong> / 문서 검색 시간 감소.</li>
-</ul>
-<h4 id="it개발--채널코퍼레이션-ai-agent-기반-개발">IT·개발 · 채널코퍼레이션 (AI Agent 기반 개발)</h4>
-<p><strong>AI Agent가 직접 구현·리팩토링·PR</strong>을 수행하는 개발 시스템을 구축한 사례다(앱 설치·결제·웹훅·OAuth·MCP 등 핵심 시스템 개발).</p>
-<ul>
-<li><strong>도입 배경</strong>: ① 대규모 코드베이스 수정·리팩토링·PR의 생산성 한계 ② 여러 레포·다수 파일에 걸친 복잡한 코드 변경 관리 ③ CI·코드리뷰가 길어지는 피드백 루프 지연.</li>
-<li><strong>활용 전략</strong>: ① Agent 기반 개발(구현·리팩토링·PR은 에이전트가, 개발자는 설계·판단에 집중) ② CI 피드백 루프 자동화 ③ <strong>다중 Agent 병렬 개발</strong>(worktree로 여러 작업을 동시에).</li>
-<li><strong>성과</strong>: 약 <strong>97만 줄</strong> 코드 수정 / <strong>560개 이상</strong> PR 자동 머지 / CI 실행 시간 <strong>80% 감소</strong>.</li>
-</ul>
-<table>
-	<thead>
-			<tr>
-					<th>산업</th>
-					<th>기업</th>
-					<th>핵심 활용</th>
-					<th>성과</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>제조</td>
-					<td>LG전자</td>
-					<td>생성형 AI + 디지털 트윈 스마트팩토리</td>
-					<td>생산성 17%↑ / 에너지효율 30%↑ / 불량비용 70%↓</td>
-			</tr>
-			<tr>
-					<td>금융</td>
-					<td>모건 스탠리</td>
-					<td>내부 지식 검색·요약 Assistant</td>
-					<td>Advisor 활용 20→80% / 문서 접근률 98%+</td>
-			</tr>
-			<tr>
-					<td>IT·개발</td>
-					<td>채널코퍼레이션</td>
-					<td>AI Agent 기반 개발(구현·PR·CI 자동화)</td>
-					<td>97만 줄 수정 / 560+ PR 자동 머지 / CI 80%↓</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: <code>worktree</code>로 여러 AI Agent를 <strong>병렬 실행</strong>해 코드를 동시에 작업시키는 흐름은 요즘 개발 생산성에서 가장 뜨거운 주제 중 하나다. 채널코퍼레이션의 &ldquo;97만 줄 / 560+ PR&quot;이 그 규모를 잘 보여준다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 위 배경·전략·성과 수치는 강의 슬라이드를 비전 OCR로 복원해 확정한 값이다. 라이브에서는 강사님이 이 슬라이드를 빠르게 넘겨 구체 설명을 하지 않았다.</p>
-</blockquote>
-<hr>
-<h3 id="14--ai가-만든-표를-동료에게-보내기-전에">14 · AI가 만든 표를 동료에게 보내기 전에</h3>
-<p>동아리 접수 내역을 요약한다고 합시다. 필요한 값은 날짜와 대여 건수뿐입니다. 실명과 연락처를 지워도 “유일한 3학년 방송부장”처럼 한 사람만 가리키는 설명이 남을 수 있습니다. 처음에는 이름과 배경을 지어낸 서너 줄로 진행하세요.</p>
-<h4 id="원문-계산-제안으로-나누기">원문, 계산, 제안으로 나누기</h4>
-<table>
-	<thead>
-			<tr>
-					<th>초안에 적힌 문장</th>
-					<th>확인할 일</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>신청은 4월 3일에 마감한다.</td>
-					<td>확정 안내문에서 마감 시각까지 찾습니다.</td>
-			</tr>
-			<tr>
-					<td>신청자가 지난달보다 20% 늘었다.</td>
-					<td>지난달 10명과 이번 달 12명이라는 두 수를 확인합니다. 증가율은 2를 10으로 나눈 값입니다.</td>
-			</tr>
-			<tr>
-					<td>다음 달부터 접수 시간을 늘린다.</td>
-					<td>승인한 사람이 있는지 봅니다. 아직 의견이라면 ‘제안’이라고 표시합니다.</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>환각</strong>은 실제로 확인할 수 없는 날짜나 출처를 사실처럼 적는 경우를 말합니다. <strong>아첨</strong>은 사용자의 주장에 과도하게 맞춰 답하는 경향입니다. “5일까지 연장된 게 맞지?” 대신 “기한이 달라졌다고 볼 근거와 아직 불확실한 부분을 나눠 줘”라고 물어보세요. 마지막에는 문서로 돌아가 직접 확인합니다.</p>
-<h4 id="사람의-평가가-모델에-쓰이는-방식">사람의 평가가 모델에 쓰이는 방식</h4>
-<p>사람이 두 답 중 더 좋은 쪽을 고른 기록은 모델의 답변을 개선하기 위한 학습 자료로 쓸 수 있습니다. <a href="https://arxiv.org/abs/2203.02155">사람의 피드백을 활용한 강화학습 연구</a>에서는 이런 비교를 이용해 보상을 추정하고 모델을 조정했습니다. 한 사용자가 평가 버튼을 눌렀을 때 지금 대화의 모델이 즉시 바뀐다고 기대할 수는 없습니다.</p>
-<h4 id="검토한-사람과-범위를-남기기">검토한 사람과 범위를 남기기</h4>
-<p>최종 표에는 원본 날짜, 제외한 행과 제외 이유, 검토한 사람이 확인한 항목을 적습니다. 저작물이나 사람의 사진을 첨부해야 한다면 먼저 사용할 수 있는 범위를 확인하세요. 공개용으로는 직접 만든 예시를 써도 충분합니다.</p>
-<blockquote>
-<p>이번 표는 가상의 신청 기록으로 만들었습니다. AI로 초안을 만들고 사람이 마감일과 신청자 수를 대조했습니다. 접수 시간 연장은 아직 제안입니다.</p>
-</blockquote>
-<p>이렇게 초안을 만든 단계와 사람이 판단한 단계를 구분하는 방법을 <a href="/use/tool/">AI 도구에서 초안과 실행 나누기</a>에서 연습할 수 있습니다.</p>
-<hr>
-<h3 id="15--실습-파일을-공유할-때">15 · 실습 파일을 공유할 때</h3>
-<ul>
-<li>다음 사람이 다시 실행할 수 있도록 프로그램 버전과 예시 입력을 적어 둡니다.</li>
-<li>내 컴퓨터에서만 쓰는 설정 파일과 실제 접수 내역이 커밋 목록에 들어가지 않았는지 확인합니다.</li>
-<li>오류가 났다면 전체 화면을 공유하기 전에 <a href="/errors/">마지막 줄에서 오류 이름을 찾아봅니다</a>.</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「생성형 AI란」 강의 자료 (<code>01_생성형 AI란.pdf</code> / 통합본 p1-31)</li>
-<li>Elice, 「다양한 산업에서 활용되는 AI」 강의 자료 (<code>02</code> / 통합본 p32-44)</li>
-<li>Elice, 「윤리적인 AI 활용 가이드」 강의 자료 (<code>03</code> / 통합본 p45-75)</li>
-<li>라이브 수업 문서화본 (1-3교시 / 4-6교시) · 심볼릭 AI 아키텍처, SCQA, 윤리·보안 등 라이브 핵심</li>
-<li>바바라 민토, 『논리의 기술(The Pyramid Principle)』 · SCQA·피라미드·MECE의 출처</li>
-<li>Google, &ldquo;Nano Banana Pro&rdquo; 발표 · <a href="https://blog.google/intl/ko-kr/company-news/technology/nano-banana-pro/">https://blog.google/intl/ko-kr/company-news/technology/nano-banana-pro/</a></li>
-<li>OpenAI 이용약관 · <a href="https://openai.com/ko-KR/policies/terms-of-use/">https://openai.com/ko-KR/policies/terms-of-use/</a></li>
-</ul>
-<blockquote>
-<p>기존 수업 기록에는 슬라이드의 글자를 읽기 어려워 수업 중 필기와 문자 인식으로 보완한 부분이 있습니다. 날짜를 비교하는 공지와 검토용 표는 개인 자료 없이 다시 풀 수 있게 새로 만든 예시입니다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>답변에서 날짜 한 개를 고르고 원문에서 같은 날짜를 찾으세요. 옆에 붙은 말이 접수 마감인지, 발표 시각인지도 확인합니다. 근거 문장을 찾지 못한 칸은 비워 두고 무엇을 더 알아봐야 하는지 기록하세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/5 생성형 AI 기초 코드 노트</a> · 오늘 개념·워크플로를 직접 따라 해보는 실습 노트</li>
-</ul>
+<p><a href="/ai/">AI 활용 연습장</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">생성형 AI에 보낼 텍스트 정리하기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>파이썬 패키지 만들고 배포하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/streamlit/">← 이전 글<strong>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--ai가-하는-일을-구분하는-법">01 · AI가 하는 일을 구분하는 법</a></li>
-        <li><a href="#02--ai-발전-흐름--룰-기반--머신러닝--딥러닝">02 · AI 발전 흐름 · 룰 기반 → 머신러닝 → 딥러닝</a></li>
-        <li><a href="#03--전통적판별형-ai-vs-생성형-ai">03 · 전통적(판별형) AI vs 생성형 AI</a></li>
-        <li><a href="#04--모델을-활용하는-3가지-방식-웹--api--로컬-gpu">04 · 모델을 활용하는 3가지 방식 (웹 / API / 로컬 GPU)</a></li>
-        <li><a href="#05--llm은-어떻게-글을-만들까--자기지도학습--자기회귀">05 · LLM은 어떻게 글을 만들까 · 자기지도학습 &amp; 자기회귀</a></li>
-        <li><a href="#06--추론-모델reasoning--멀티모달">06 · 추론 모델(Reasoning) &amp; 멀티모달</a></li>
-        <li><a href="#07--이미지영상음성-생성--diffusion-sora-fish-audio">07 · 이미지·영상·음성 생성 · Diffusion, Sora, Fish Audio</a></li>
-        <li><a href="#08--ai-agent와-cursor--스스로-일하는-ai">08 · AI Agent와 Cursor · 스스로 일하는 AI</a></li>
-        <li><a href="#09--모델이-알고-있는-것과-지금-읽은-자료">09 · 모델이 알고 있는 것과 지금 읽은 자료</a></li>
-        <li><a href="#10--발행일이-더-늦은-문서를-따라도-될까요">10 · 발행일이 더 늦은 문서를 따라도 될까요?</a></li>
-        <li><a href="#11--문서기획-논리--바바라-민토-논리의-기술">11 · 문서·기획 논리 · 바바라 민토 『논리의 기술』</a></li>
-        <li><a href="#12--실습-과제--scqa로-컨설팅-리포트-쓰기">12 · 실습 과제 · SCQA로 컨설팅 리포트 쓰기</a></li>
-        <li><a href="#13--산업에서의-ai-활용--제조--금융--개발">13 · 산업에서의 AI 활용 · 제조 · 금융 · 개발</a></li>
-        <li><a href="#14--ai가-만든-표를-동료에게-보내기-전에">14 · AI가 만든 표를 동료에게 보내기 전에</a></li>
-        <li><a href="#15--실습-파일을-공유할-때">15 · 실습 파일을 공유할 때</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#4월-3일에-발표한다는-말은-어디에-있었을까">“4월 3일에 발표한다”는 말은 어디에 있었을까</a></li>
+    <li><a href="#그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</a></li>
+    <li><a href="#요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</a></li>
+    <li><a href="#어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</a></li>
+    <li><a href="#사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

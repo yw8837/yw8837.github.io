@@ -6,68 +6,66 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/ensemble/">
 <meta property="og:description" content="모델을 바꿀 때 데이터 분할까지 바꾸면 무엇이 좋아졌는지 알기 어렵습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/ensemble.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/ensemble.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="랜덤 포레스트와 부스팅을 비교하는 순서 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/ensemble.jpg"><meta name="twitter:title" content="랜덤 포레스트와 부스팅을 비교하는 순서 · 이어드림 노트"><meta name="twitter:description" content="모델을 바꿀 때 데이터 분할까지 바꾸면 무엇이 좋아졌는지 알기 어렵습니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/ensemble.jpg"><meta name="twitter:image:alt" content="랜덤 포레스트와 부스팅을 비교하는 순서 · 이어드림 노트"><meta name="twitter:title" content="랜덤 포레스트와 부스팅을 비교하는 순서 · 이어드림 노트"><meta name="twitter:description" content="모델을 바꿀 때 데이터 분할까지 바꾸면 무엇이 좋아졌는지 알기 어렵습니다.">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="ensemble">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step4">머신러닝</a> / 심화</div>
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-many">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>랜덤 포레스트와 부스팅을 비교하는 순서</h1><p class="entry">모델을 바꿀 때 데이터 분할까지 바꾸면 무엇이 좋아졌는지 알기 어렵습니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기 ↗</a></div>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#독립-투표와-오차-보정">독립 투표와 오차 보정</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#평균을-낼까-틀린-만큼-더할까">평균을 낼까, 틀린 만큼 더할까?</a></li>
   </ul>
 </nav></details>
+
 <div class="prose"><h2 id="독립-투표와-오차-보정">독립 투표와 오차 보정</h2>
 <p>랜덤 포레스트는 서로 다른 표본과 특성의 일부를 이용해 여러 나무를 만들고 예측을 모읍니다. 회귀라면 각 나무의 예측 평균을 구한다고 생각하면 됩니다.</p>
 <p>제곱 손실을 쓰는 경사 부스팅에서는 이전 예측에서 남은 오차를 다음 나무가 근사합니다. XGBoost와 LightGBM을 비교할 때는 같은 입력 열, 같은 분할, 같은 지표부터 고정하세요.</p>
-<h2 id="직접-계산하기">직접 계산하기</h2>
-<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<h2 id="평균을-낼까-틀린-만큼-더할까">평균을 낼까, 틀린 만큼 더할까?</h2>
+<p>주문 수를 8건으로 예측한 첫 모델이 실제보다 적게 예측하는 경향이 있었다고 합시다. 다음 모델이 4건을 더하라고 제안합니다. 그중 4분의 1만 반영하면 몇 건이 될까요?</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>votes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">8</span>,<span style="color:#a5d6ff">12</span>,<span style="color:#a5d6ff">10</span>]
 </span></span><span style="display:flex;"><span>base, correction, rate <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">.25</span>
 </span></span><span style="display:flex;"><span>print(sum(votes)<span style="color:#ff7b72;font-weight:bold">/</span>len(votes), base<span style="color:#ff7b72;font-weight:bold">+</span>rate<span style="color:#ff7b72;font-weight:bold">*</span>correction)
-</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+</span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>10.0 9.0
 </span></span></code></pre></div><p>왼쪽은 세 예측의 평균, 오른쪽은 기존 값에 보정량의 일부를 더한 값입니다. 계산 원리를 비교하는 예제라 이 값만으로 승자를 고를 수 없습니다.</p>
-<h2 id="스스로-확인하기">스스로 확인하기</h2>
-<p>예측 시간이 중요한 서비스에서 점수 외에 무엇을 적을까요?</p>
-<details><summary>풀이 보기</summary>같은 장비에서의 처리 시간, 메모리, 실패율과 지연이 긴 요청의 분포도 기록합니다.</details>
+<details><summary>예측 시간이 중요한 서비스에서 점수 외에 무엇을 적을까요?</summary>같은 장비에서의 처리 시간, 메모리, 실패율과 지연이 긴 요청의 분포도 기록합니다.</details>
 
-<h2 id="참고자료">참고자료</h2>
-<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">앙상블</a></p>
-<h2 id="연관-노트">연관 노트</h2>
-<ul>
-<li><a href="/lab/trees/">의사결정나무가 고르는 첫 질문</a></li>
-<li><a href="/#step4">머신러닝 학습 순서</a></li>
-</ul>
+<hr>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">앙상블</a> · <a href="/lab/blend/">앙상블을 하기 전에 두 모델의 오답 비교하기</a></p>
 </div>
 
-<div class="next"><a href="/lab/trees/">← 이전 글<strong>의사결정나무가 고르는 첫 질문</strong></a><a href="/lab/perceptron/">다음 글 →<strong>퍼셉트론으로 두 조건을 함께 판정하기</strong></a></div>
+<div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/trees/">← 이전 글<strong>의사결정나무가 고르는 첫 질문</strong></a><a href="/lab/cluster/">다음 글 →<strong>라벨 없이 역을 두 무리로 묶기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#독립-투표와-오차-보정">독립 투표와 오차 보정</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#평균을-낼까-틀린-만큼-더할까">평균을 낼까, 틀린 만큼 더할까?</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

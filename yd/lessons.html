@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>학습 자료 대조표 · 이어드림 노트</title>
+<link rel="canonical" href="https://yw8837.github.io/yd/lessons.html">
+<meta property="og:site_name" content="이어드림 노트"><meta property="og:image:alt" content="학습 자료 대조표"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:description" content="주차별 질문과 풀이를 검색해 관련 글을 찾아보세요.">
+<meta name="description" content="주차별 학습 목표와 연습 문제에서 관련 글과 옵시디언 노트를 찾습니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="학습 자료 대조표 · 이어드림 노트"><meta property="og:url" content="https://yw8837.github.io/yd/lessons.html">
+<meta property="og:image" content="https://yw8837.github.io/yd/cover/lessons.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/lessons.jpg">
+<style>
+:root{--sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--navy:#132947;--muted:#49617b;--blue:#134d9c;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);background:white;font:16px/1.74 var(--sans);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em}
+header,main,footer{width:min(91%,1040px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:80px;border-bottom:1px solid var(--line)}
+header b,header a{display:inline-flex;align-items:center;line-height:1.4;min-height:44px}header b{font-size:20px;font-weight:780;letter-spacing:-.05em}
+header svg{width:32px;height:32px;margin-right:8px}a{color:var(--blue);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:#1938e2}a:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2757ba;outline-offset:3px}
+p{margin:0}h1{font-size:clamp(31px,4.5vw,46px);line-height:1.3;margin:1em 0 12px;letter-spacing:-.052em}h2{font-size:22px;line-height:1.47;margin:0 0 9px;letter-spacing:-.035em}
+.filters{display:grid;grid-template-columns:1fr 198px auto;gap:8px;margin:26px 0 18px}input,select,button{font:inherit;min-width:0;min-height:46px;padding:9px 14px;background:white;border-radius:6px;border:1px solid #afc2d6;color:inherit}
+button{cursor:pointer;color:#193f74;font-weight:650;background:#f1f6fc;border-color:#d6e3ee} a,summary,button,input,select{-webkit-tap-highlight-color:#ccdff9}
+#info,small,footer,header a{color:var(--muted);font-size:15px}#info{display:block;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.lead{max-width:48em;color:#3f556e}#results{border-top:2px solid var(--navy)}
+article{padding:27px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(130px,.9fr) minmax(0,3fr);gap:30px}
+article:target{background:#f5f8fc}article[hidden]{display:none}article small{display:block;line-height:1.64;color:var(--muted);margin-bottom:8px}.where{font-size:15px;line-height:1.56;color:var(--blue);font-weight:680;padding-top:4px}
+.where a{display:block;min-height:44px;font-weight:550;padding:8px 0}.entry p{margin-bottom:6px}summary{cursor:pointer;font-weight:635;min-height:44px;padding:8px 0}
+.answer{background:#f1f6fb;padding:16px 20px;border-radius:5px;margin:4px 0 15px}.answer a{display:inline-block;padding-top:6px}
+ul{list-style:none;padding:0;margin:9px 0 2px;display:grid;gap:2px}li a{display:inline-block;padding:6px 0;min-height:36px}
+footer{padding:23px 0 65px}footer a{display:inline-block;padding:10px 0}noscript{display:block;color:#5c4e1b}
+@media(max-width:720px){header{min-height:66px}header b{font-size:18px}header a{font-size:14px}header svg{width:28px;height:28px;margin-right:6px}h1{margin-top:.85em}h2{font-size:20px}.filters{grid-template-columns:1fr auto;margin-block:20px 14px}.filters input{grid-column:1/-1}article{display:block;padding:19px 0 23px}
+.where{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:3px;padding:0}.where a{padding:10px 0;font-size:14px}li a{min-height:44px;padding:8px 0}.answer{padding:13px 15px}.entry p{line-height:1.74}}
+@media print{header a,.filters,footer,#info{display:none}article{break-inside:avoid;padding:10px 0}}
+</style></head>
+<body><header><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H35v29H9a3 3 0 0 0 0 6h26H9a4 4 0 0 1-4-4Z" fill="#112944"/>
+<path d="M9 32h25v5H9a2.5 2.5 0 0 1 0-5" fill="#fdfefe" stroke="#112944" stroke-width="2"/>
+<path fill="#2860db" d="M12 3h23v27H12z"/>
+<path d="M17 10h12m-12 5h9" stroke="white" stroke-width="2.4"/>
+<path d="M25 25h6v14l-3-2.7-3 2.7z" fill="#f8b54c"/>
+</svg>이어드림 노트</b><a href="https://yw8837.github.io/course/">주차별 목차 ↗</a></header>
+<main><h1>학습 자료 대조표</h1>
+<p class="lead">배운 내용을 다시 찾을 때 단원이나 질문에 나온 단어를 넣어 보세요. 각 글의 제목은 옵시디언에서도 검색할 수 있습니다. 앞에 붙은 YD는 이어드림 노트의 표시입니다.</p>
+<div class="filters" role="search"><input type="search" id="query" placeholder="주제, 글 제목, 질문, 풀이 검색" maxlength="112" aria-label="단원 검색"><select id="source" aria-label="공부할 분야"><option value="">전체 분야</option><option>공통 기초</option><option>공통 심화</option><option>웹과 리액트</option><option>서버와 배포</option><option>검색과 AI 평가</option><option>코딩 테스트</option><option>일지와 발표</option></select><button>검색 초기화</button></div>
+<noscript>모든 단원이 아래에 있습니다. 브라우저에서 페이지 내 검색을 이용하세요.</noscript>
+<output id="info" aria-live="polite">전체 118개 단원</output>
+<section id="results" aria-label="단원과 글"><article data-filter="공통 기초" id="section-1-0">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-1-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹과 파이썬</small><h2>웹 주소에서 화면까지</h2>
+<p>버스 앱을 지웠다가 다시 설치했는데 예전 즐겨찾기가 남았습니다. 어디에 저장됐을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>계정에 연결된 서버나 기기 백업에서 복원됐을 수 있습니다. 설치만으로 위치를 단정하기 어렵습니다. 다른 기기에서도 같은 계정으로 보이는지 확인해 보세요.</p><a href="https://yw8837.github.io/yd/review.html#section-1-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/5-26-it-리터러시/">인터넷에 주소를 입력한 뒤 일어나는 일</a></li><li><a href="https://yw8837.github.io/begin/">코딩을 시작하기 전에, 어떤 창을 열까요?</a></li><li><a href="https://yw8837.github.io/terms/">처음 만나는 용어</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-1-1">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-1-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹과 파이썬</small><h2>프로그램과 실행 중인 작업</h2>
+<p>메모장을 두 번 열었습니다. 메모장 프로그램 파일도 두 개가 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>한 파일에서 여러 실행 작업이 생길 수 있습니다. 창과 프로세스 수도 항상 같지는 않습니다. 작업 관리자에서 이름과 프로세스 번호를 같이 보세요.</p><a href="https://yw8837.github.io/yd/review.html#section-1-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/5-27-운영체제와-리눅스/">운영체제와 리눅스가 맡는 일</a></li><li><a href="https://yw8837.github.io/posts/실습/5-28-리눅스-연습/">리눅스에서 경로와 파일 확인하기</a></li><li><a href="https://yw8837.github.io/lab/workspace/">어제 저장한 파일인데 왜 예전 답이 나올까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-1-2">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-1-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹과 파이썬</small><h2>주소와 응답 읽기</h2>
+<p>사이트 첫 화면은 열리는데 특정 글만 404가 나옵니다. 맨 먼저 무엇을 볼까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>서버에서 응답을 받은 흔적이 있습니다. 요청한 글의 주소, 경로 대소문자와 이동 여부부터 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-1-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/5-28-네트워크-개론/">네트워크에서 주소와 응답 구분하기</a></li><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-1-3">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-1-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹과 파이썬</small><h2>문자와 숫자로 주문 받기</h2>
+<p>사물함 번호 003과 대여 수량 003을 함께 저장합니다. 어느 쪽의 0을 남길까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>사물함 번호는 세 자리인 문자열로, 더할 수량은 정수 3으로 둡니다.</p><a href="https://yw8837.github.io/yd/review.html#section-1-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/strings/">2와 3을 더했는데 왜 ‘23’이 나올까?</a></li><li><a href="https://yw8837.github.io/posts/강의/5-29-파이썬-기초/">문자열과 숫자, 조건문과 리스트</a></li><li><a href="https://yw8837.github.io/posts/실습/5-29-파이썬-코드-노트/">파이썬 첫 계산과 조건문</a></li><li><a href="https://yw8837.github.io/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li><li><a href="https://yw8837.github.io/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-1-4">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-1-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹과 파이썬</small><h2>반복문을 짧은 함수로 나누기</h2>
+<p>목록에 담긴 값이 하나도 없을 때 합계를 구하는 함수는 무엇을 돌려줄까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>합계를 0부터 시작하면 반복문을 한 번도 돌지 않아도 0을 돌려줍니다. 평균이라면 개수가 0인지 먼저 물어야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-1-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-01-파이썬-기초2/">반복문과 함수로 중복 줄이기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-01-파이썬-코드-노트2/">반복문과 함수로 목록 다루기</a></li><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li><li><a href="https://yw8837.github.io/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li><li><a href="https://yw8837.github.io/lab/scope/">할인한 가격은 함수가 끝나면 어디로 갈까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-2-0">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-2-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 패키지, 앱과 SQL</small><h2>파일과 객체로 나누는 기준</h2>
+<p>장바구니 두 개가 같은 목록을 함께 쓰고 있습니다. 한쪽에 귤을 담으면 어떻게 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>두 바구니가 같은 목록을 가리키므로 양쪽에 보입니다. 바구니를 만들 때마다 새 목록을 생성해야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-2-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-02-모듈과-패키지/">모듈과 패키지로 파일 나누기</a></li><li><a href="https://yw8837.github.io/posts/강의/6-02-파이썬-클래스/">클래스로 상태와 동작 묶기</a></li><li><a href="https://yw8837.github.io/posts/강의/6-04-실무-문법-패턴/">정렬과 컴프리헨션 읽는 순서</a></li><li><a href="https://yw8837.github.io/posts/실습/6-02-클래스-코드-노트/">클래스와 인스턴스 만들기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-04-실무-문법-패턴-코드-노트/">정렬과 컴프리헨션 연습</a></li><li><a href="https://yw8837.github.io/lab/draw/">오늘 뽑은 발표 순서를 내일 다시 만들기</a></li><li><a href="https://yw8837.github.io/lab/spelling/">같은 ‘가방’인데 검색 결과가 두 줄인 이유</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-2-1">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-2-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 패키지, 앱과 SQL</small><h2>설치한 패키지를 찾지 못할 때</h2>
+<p>터미널에는 설치됐다고 나오는데 노트북에서 import에 실패합니다. 무엇을 비교할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>각 환경에서 sys.executable로 파이썬 실행 파일 위치를 봅니다. 패키지를 설치한 환경과 노트북 커널이 다를 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-2-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-04-파이썬-라이브러리-활용/">라이브러리 설치부터 배포까지</a></li><li><a href="https://yw8837.github.io/posts/실습/6-04-파이썬-라이브러리-배포-실습-코드-노트/">파이썬 패키지 만들고 배포하기</a></li><li><a href="https://yw8837.github.io/posts/실습/5-29-개발환경-설정/">파이썬 실행 환경 준비하기</a></li><li><a href="https://yw8837.github.io/lab/workspace/">어제 저장한 파일인데 왜 예전 답이 나올까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-2-2">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-2-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 패키지, 앱과 SQL</small><h2>AI와 함께 첫 화면 만들기</h2>
+<p>수량을 바꿔도 금액이 그대로입니다. AI에게 어떤 사례를 보여 줄까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>단가 800원, 수량 1개와 3개를 넣은 두 번의 결과를 보여 줍니다. 기대 금액은 800원과 2,400원입니다. 달라진 입력 하나가 드러납니다.</p><a href="https://yw8837.github.io/yd/review.html#section-2-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-05-생성형-ai-기초/">생성형 AI의 답을 검증하는 법</a></li><li><a href="https://yw8837.github.io/posts/실습/6-05-생성형-ai-기초-코드-노트/">생성형 AI에 보낼 텍스트 정리하기</a></li><li><a href="https://yw8837.github.io/lab/helper/">AI가 만든 합계 함수에서 빠진 한 줄</a></li><li><a href="https://yw8837.github.io/lab/streamlit/">빵 수량을 바꾸면 금액도 바뀌는 작은 앱</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-2-3">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-2-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 패키지, 앱과 SQL</small><h2>저장한 행 중 한 줄만 바꾸기</h2>
+<p>동명이인 두 명 중 한 명의 주문만 취소하려면 이름으로 찾아도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>같은 이름을 가진 행이 둘 다 바뀔 수 있습니다. 고유한 주문 번호로 먼저 조회하고 대상이 한 건인지 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-2-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-08-sql-시작하기/">SQL로 표에서 필요한 행 꺼내기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-08-sql-시작하기-코드-노트/">SELECT와 데이터 변경 연습</a></li><li><a href="https://yw8837.github.io/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li><li><a href="https://yw8837.github.io/lab/filters/">조건 세 개로 오늘 구울 빵 고르기</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-2-4">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-2-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 패키지, 앱과 SQL</small><h2>합계를 낼 때 빠진 값 다루기</h2>
+<p>배송비가 0원, 3천 원, 미입력인 세 건입니다. SQL의 AVG는 얼마를 돌려줄까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>NULL을 제외한 두 건으로 3천 원을 나눠 1,500원입니다. 미입력을 무료라고 가정하면 1,000원으로 달라집니다.</p><a href="https://yw8837.github.io/yd/review.html#section-2-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-09-sql-함수와-서브쿼리/">집계 함수와 서브쿼리</a></li><li><a href="https://yw8837.github.io/posts/실습/6-09-sql-함수와-서브쿼리-코드-노트/">집계와 서브쿼리 연습</a></li><li><a href="https://yw8837.github.io/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li><li><a href="https://yw8837.github.io/lab/filters/">조건 세 개로 오늘 구울 빵 고르기</a></li><li><a href="https://yw8837.github.io/lab/anyall/">한 번이라도 늦은 팀과 매번 늦은 팀</a></li><li><a href="https://yw8837.github.io/lab/unpaired/">신청서와 출석부, 양쪽에만 있는 이름 찾기</a></li><li><a href="https://yw8837.github.io/lab/buckets/">다섯 주문을 세 묶음으로 나누는 SQL</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-3-0">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-3-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 표를 연결하고 설계하기</small><h2>중복을 남기고 없애는 연산</h2>
+<p>월요일과 화요일 방문 기록에 같은 사람이 하루씩 있습니다. 방문 횟수를 세려면 두 표를 어떻게 합칠까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>두 기록을 보존하는 UNION ALL로 합칩니다. 방문자 수를 구할 때에만 사람을 식별하는 값의 중복을 제거합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-3-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-10-집합-연산자와-계층형-질의/">집합 연산과 계층형 질의</a></li><li><a href="https://yw8837.github.io/posts/실습/6-10-집합-연산자와-계층형-질의-코드-노트/">집합과 계층형 질의 연습</a></li><li><a href="https://yw8837.github.io/lab/recursive/">폴더 안의 폴더를 SQL로 끝까지 펼치기</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-3-1">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-3-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 표를 연결하고 설계하기</small><h2>표를 붙였더니 두 번 집계된 금액</h2>
+<p>주문 한 건에 품목 세 줄입니다. 연결한 표에서 주문의 배송비를 합치면 몇 번 더해질까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>배송비가 세 행에 들어가면 세 번입니다. 품목을 주문 단위로 집계한 뒤 배송비를 연결합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-3-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-11-join과-서브쿼리-심화/">JOIN으로 두 표 연결하기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-11-join과-서브쿼리-심화-코드-노트/">JOIN과 뷰를 파이썬에서 쓰기</a></li><li><a href="https://yw8837.github.io/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li><li><a href="https://yw8837.github.io/lab/anyall/">한 번이라도 늦은 팀과 매번 늦은 팀</a></li><li><a href="https://yw8837.github.io/lab/unpaired/">신청서와 출석부, 양쪽에만 있는 이름 찾기</a></li><li><a href="https://yw8837.github.io/lab/mentor/">명단 한 장으로 내 멘토의 이름 찾기</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-3-2">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-3-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 표를 연결하고 설계하기</small><h2>동점과 누적 합계</h2>
+<p>점수가 90, 90, 80인 세 명입니다. 마지막 사람은 2등일까요, 3등일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>앞선 점수의 종류를 세는 DENSE_RANK는 2등입니다. 두 사람이 앞선 자리를 모두 차지하는 RANK는 3등입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-3-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-12-그룹-함수와-윈도우-함수/">그룹 함수와 윈도우 함수</a></li><li><a href="https://yw8837.github.io/posts/실습/6-12-그룹-함수와-윈도우-함수-코드-노트/">그룹별 순위와 이동 합계 구하기</a></li><li><a href="https://yw8837.github.io/lab/windows/">점수가 같은 두 사람 다음은 몇 등일까?</a></li><li><a href="https://yw8837.github.io/lab/buckets/">다섯 주문을 세 묶음으로 나누는 SQL</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-3-3">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-3-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 표를 연결하고 설계하기</small><h2>규칙을 어긴 입력 막기</h2>
+<p>품목 번호는 비어 있으면 안 되고 같은 번호가 두 번 와도 안 됩니다. 어느 제약이 필요할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>기본 키로 지정할 수 있습니다. 두 조건을 따로 적용한다면 NOT NULL과 UNIQUE를 함께 씁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-3-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-15-데이터베이스-개요와-구성하기/">데이터베이스와 제약 조건</a></li><li><a href="https://yw8837.github.io/posts/실습/6-15-데이터베이스-개요와-구성하기-코드-노트/">테이블과 제약 조건 만들기</a></li><li><a href="https://yw8837.github.io/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li><li><a href="https://yw8837.github.io/lab/keys/">강좌 번호가 같은데 두 수업을 열어도 될까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-3-4">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-3-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 표를 연결하고 설계하기</small><h2>주문이 끝나도 보존할 값</h2>
+<p>상품 가격이 내일 바뀝니다. 어제 주문의 영수증은 어느 가격을 보여 줄까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>구매 당시의 가격을 주문 항목에 별도로 남깁니다. 상품의 현재 가격으로 과거 주문을 다시 계산하지 않습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-3-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-16-정규화와-데이터베이스-구현/">정규화로 중복 줄이기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-16-정규화와-데이터베이스-구현-코드-노트/">정규화한 표 구현하기</a></li><li><a href="https://yw8837.github.io/lab/wifi/">Team WiFi에서 상품과 공동구매를 분리한 이유</a></li><li><a href="https://yw8837.github.io/lab/forms/">표를 셋으로 나눴더니 없는 예약이 생겼다</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-4-0">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-4-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 통계와 자료 읽기</small><h2>한 행의 뜻과 배열의 방향</h2>
+<p>행은 세 지점, 열은 네 달입니다. 월별 전체 매출을 구하면 숫자가 몇 개 남을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>각 달마다 세 지점을 합쳐 네 개입니다. NumPy에서는 행 방향을 줄이는 axis=0을 씁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-4-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/read-data/">표 한 줄과 AI의 답을 어디까지 믿을까요?</a></li><li><a href="https://yw8837.github.io/posts/강의/6-17-데이터-리터러시와-numpy-기초/">NumPy 배열의 모양과 축</a></li><li><a href="https://yw8837.github.io/posts/실습/6-17-데이터-리터러시와-numpy-기초-코드-노트/">NumPy로 배열 계산하기</a></li><li><a href="https://yw8837.github.io/lab/stack/">두 매장의 이틀치 표를 어느 방향으로 붙일까</a></li><li><a href="https://yw8837.github.io/lab/scales/">버스 번호의 평균을 내도 될까</a></li><li><a href="https://yw8837.github.io/lab/masking/">재고표 두 줄에 가격표 한 줄을 어떻게 곱할까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-4-1">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-4-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 통계와 자료 읽기</small><h2>표와 그래프 사이 확인하기</h2>
+<p>월별 매출을 그렸더니 10월이 2월보다 앞에 있습니다. 이유는 무엇일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>월을 글자로 정렬했는지 확인합니다. 숫자나 날짜로 바꾼 뒤 다시 정렬하고, 빠진 달을 0으로 채울지도 별도로 결정합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-4-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-18-pandas와-데이터-시각화/">pandas로 표 고치고 그래프 그리기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-18-pandas와-데이터-시각화-코드-노트/">pandas로 표를 읽고 시각화하기</a></li><li><a href="https://yw8837.github.io/lab/inventory/">어제의 최저가와 오늘의 품절을 한 표에 놓으면</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/pricelist/">가격표를 붙였더니 주문이 한 건 늘었다</a></li><li><a href="https://yw8837.github.io/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li><li><a href="https://yw8837.github.io/lab/pivot/">첫날 B 매장은 한 개도 못 팔았을까</a></li><li><a href="https://yw8837.github.io/lab/bars/">수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-4-2">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-4-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 통계와 자료 읽기</small><h2>평균으로 놓치는 긴 기다림</h2>
+<p>열 번 가운데 아홉 번은 1분, 한 번은 31분입니다. 평균과 중앙값은 각각 얼마일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>합계 40분을 열 번으로 나눠 평균은 4분입니다. 5번째와 6번째가 모두 1분이므로 중앙값은 1분입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-4-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/waiting/">점심 줄에서 기다린 시간, 평균 18분의 함정</a></li><li><a href="https://yw8837.github.io/posts/강의/6-19-통계-자료의-요약과-시각화/">평균과 중앙값을 고르는 기준</a></li><li><a href="https://yw8837.github.io/posts/실습/6-19-통계-자료의-요약과-시각화-코드-노트/">통계량과 분포 그리기</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/percentile/">아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</a></li><li><a href="https://yw8837.github.io/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li><li><a href="https://yw8837.github.io/lab/outliers/">24분을 기다렸다는 기록을 지워도 될까</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-4-3">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-4-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 통계와 자료 읽기</small><h2>어떤 집단에서 뽑은 표본인가</h2>
+<p>점심 시간에 식당 앞에서 물은 선호도로 전교생을 설명해도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>그 식당에 오지 않는 학생은 빠집니다. 장소와 시간대를 바꾸고 학년별 참여도도 살펴야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-4-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/강의/6-22-확률과-통계적-추론/">표본에서 모집단을 추론하는 법</a></li><li><a href="https://yw8837.github.io/lab/urn/">뽑은 공을 돌려넣으면 확률이 얼마나 달라질까</a></li><li><a href="https://yw8837.github.io/lab/expectation/">쿠폰은 한 장에 300원일까</a></li><li><a href="https://yw8837.github.io/lab/arrivals/">평균 두 통이면 한 통도 안 오는 날은 드물까</a></li><li><a href="https://yw8837.github.io/lab/sampling/">백 명에게 물어도 놓치는 사람들</a></li><li><a href="https://yw8837.github.io/lab/interval/">평균 12분 뒤에 붙은 ±1.96은 어디서 왔을까</a></li><li><a href="https://yw8837.github.io/lab/signals/">동전 여섯 번으로 정한 경보가 놓치는 것</a></li><li><a href="https://yw8837.github.io/posts/실습/6-22-확률과-통계적-추론-코드-노트/">검정 방법을 고르고 결과 읽기</a></li><li><a href="https://yw8837.github.io/lab/groups/">세 창구의 평균을 두 곳씩 비교해도 될까</a></li><li><a href="https://yw8837.github.io/lab/counts/">참석자 42명을 두 신청 경로에 나눠 보면</a></li></ul></div></article>
+<article data-filter="공통 기초" id="section-4-4">
+<div class="where">공통 기초<a href="https://yw8837.github.io/course/basics/#section-4-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 통계와 자료 읽기</small><h2>처음 보는 코딩 문제 풀기</h2>
+<p>입력 목록에서 가장 큰 수를 찾을 때 처음 값을 0으로 두면 언제 틀릴까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>모두 음수인 목록에서 입력에도 없던 0이 나옵니다. 먼저 빈 목록의 규칙을 정한 뒤 실제 첫 값으로 시작합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-4-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-01-파이썬-코드-노트2/">반복문과 함수로 목록 다루기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-04-실무-문법-패턴-코드-노트/">정렬과 컴프리헨션 연습</a></li><li><a href="https://yw8837.github.io/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li><li><a href="https://yw8837.github.io/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li><li><a href="https://yw8837.github.io/lab/draw/">오늘 뽑은 발표 순서를 내일 다시 만들기</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-5-0">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-5-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 자료 분석과 선형대수</small><h2>모델을 고르기 전에 표 읽기</h2>
+<p>승객 번호가 같은 두 줄에서 나이만 다릅니다. 바로 한 줄을 지워도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>수정 이력인지, 입력 오류인지, 서로 다른 여행인지 확인합니다. 한 행이 승객 한 명인지 탑승 한 건인지 정해야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-5-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/explore/">표를 합치고 나서 줄 수부터 세는 이유</a></li><li><a href="https://yw8837.github.io/posts/강의/6-18-pandas와-데이터-시각화/">pandas로 표 고치고 그래프 그리기</a></li><li><a href="https://yw8837.github.io/posts/강의/6-29-로지스틱-회귀-타이타닉-생존-예측/">로지스틱 회귀로 타이타닉 생존 분류하기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-29-로지스틱-회귀-타이타닉-생존-예측-코드-노트/">타이타닉 생존 분류 코드 따라가기</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/stack/">두 매장의 이틀치 표를 어느 방향으로 붙일까</a></li><li><a href="https://yw8837.github.io/lab/pricelist/">가격표를 붙였더니 주문이 한 건 늘었다</a></li><li><a href="https://yw8837.github.io/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-5-1">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-5-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 자료 분석과 선형대수</small><h2>가격과 재고의 관측 시각</h2>
+<p>어제 1,500원과 오늘 1,550원 중 지금 더 싼 곳은 어디인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>어제 가격이 지금도 유효한지 모릅니다. 같은 시간대의 관측값을 구하거나 갱신 시각을 같이 적습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-5-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/inventory/">어제의 최저가와 오늘의 품절을 한 표에 놓으면</a></li><li><a href="https://yw8837.github.io/lab/subway/">서울 지하철 승하차 기록으로 혼잡도를 알 수 있을까?</a></li><li><a href="https://yw8837.github.io/lab/station/">지하철 안내판 ① SQL로 승하차 집계하기</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-5-2">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-5-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 자료 분석과 선형대수</small><h2>예측할 값부터 정하기</h2>
+<p>비가 올 확률과 하루 강수량을 예측할 때 필요한 정답 열이 같을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>첫 질문에는 비가 왔는지 여부를, 둘째에는 내린 양을 기록해야 합니다. 비가 온 기준도 미리 정합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-5-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/mlplan/">머신러닝을 시작하기 전에 질문 세 개</a></li><li><a href="https://yw8837.github.io/posts/강의/6-17-데이터-리터러시와-numpy-기초/">NumPy 배열의 모양과 축</a></li><li><a href="https://yw8837.github.io/posts/강의/6-18-pandas와-데이터-시각화/">pandas로 표 고치고 그래프 그리기</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/stack/">두 매장의 이틀치 표를 어느 방향으로 붙일까</a></li><li><a href="https://yw8837.github.io/lab/pricelist/">가격표를 붙였더니 주문이 한 건 늘었다</a></li><li><a href="https://yw8837.github.io/lab/urn/">뽑은 공을 돌려넣으면 확률이 얼마나 달라질까</a></li><li><a href="https://yw8837.github.io/lab/expectation/">쿠폰은 한 장에 300원일까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-5-3">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-5-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 자료 분석과 선형대수</small><h2>벡터의 성분을 맞추기</h2>
+<p>사과·귤 수량은 2, 3인데 단가는 귤·사과 순으로 500, 800입니다. 곧바로 곱할 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>두 목록의 순서를 맞춥니다. 사과 2개에 1,600원, 귤 3개에 1,500원, 합계 3,100원입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-5-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li><li><a href="https://yw8837.github.io/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li><li><a href="https://yw8837.github.io/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-5-4">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-5-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 자료 분석과 선형대수</small><h2>행렬이 늘리는 방향</h2>
+<p>가로 길이만 세 배로 만드는 변환에서 세로 화살표는 어떻게 바뀔까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>방향도 길이도 같습니다. 가로축의 고윳값은 3, 세로축의 고윳값은 1입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-5-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li><li><a href="https://yw8837.github.io/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li><li><a href="https://yw8837.github.io/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-6-0">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-6-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 전처리와 회귀</small><h2>확률과 기울기로 이해하는 예측</h2>
+<p>오차를 나타내는 곡선이 오른쪽으로 갈수록 올라갑니다. 작은 한 걸음은 어느 쪽으로 옮길까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>지금 기울기가 양수라면 왼쪽입니다. 너무 크게 이동하면 낮은 지점을 건너뛸 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-6-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li><li><a href="https://yw8837.github.io/lab/descent/">미분과 경사 하강법으로 오차 줄이기</a></li><li><a href="https://yw8837.github.io/lab/sampling/">백 명에게 물어도 놓치는 사람들</a></li><li><a href="https://yw8837.github.io/lab/urn/">뽑은 공을 돌려넣으면 확률이 얼마나 달라질까</a></li><li><a href="https://yw8837.github.io/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li><li><a href="https://yw8837.github.io/lab/neighbours/">t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까</a></li><li><a href="https://yw8837.github.io/lab/expectation/">쿠폰은 한 장에 300원일까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-6-1">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-6-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 전처리와 회귀</small><h2>예측 전에 기준 시점 고정하기</h2>
+<p>고객이 다음 달에 떠날지 예측하려고 탈퇴 사유를 입력에 넣었습니다. 무엇이 문제일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>탈퇴 사유는 이미 떠난 사람만 남깁니다. 예측을 내려야 했던 날로 돌아가 그때 보이던 값만 남깁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-6-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/explore/">표를 합치고 나서 줄 수부터 세는 이유</a></li><li><a href="https://yw8837.github.io/lab/series/">시계열에서 미래를 가리는 방법</a></li><li><a href="https://yw8837.github.io/lab/mlplan/">머신러닝을 시작하기 전에 질문 세 개</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/curve/">직선을 그었더니 양 끝에서 크게 틀렸다</a></li><li><a href="https://yw8837.github.io/lab/percentile/">아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-6-2">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-6-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 전처리와 회귀</small><h2>결측치와 이상치 다루기</h2>
+<p>키가 1.72와 172로 적혀 있습니다. 작은 값을 이상치로 삭제할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>미터와 센티미터를 섞었는지 먼저 확인합니다. 키의 단위를 통일하고 나서 분포를 다시 봅니다.</p><a href="https://yw8837.github.io/yd/review.html#section-6-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/clean/">결측값을 채우기 전에 표부터 나누기</a></li><li><a href="https://yw8837.github.io/lab/features/">배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</a></li><li><a href="https://yw8837.github.io/posts/실습/6-18-pandas와-데이터-시각화-코드-노트/">pandas로 표를 읽고 시각화하기</a></li><li><a href="https://yw8837.github.io/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li><li><a href="https://yw8837.github.io/lab/pricelist/">가격표를 붙였더니 주문이 한 건 늘었다</a></li><li><a href="https://yw8837.github.io/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li><li><a href="https://yw8837.github.io/lab/outliers/">24분을 기다렸다는 기록을 지워도 될까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-6-3">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-6-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 전처리와 회귀</small><h2>불균형과 특성의 영향</h2>
+<p>드문 사례를 복제해 놓고 무작위로 나누면 어떤 일이 생길까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>한 사례의 사본이 양쪽에 들어갈 수 있습니다. 원본을 먼저 나누고 학습용 부분에서만 표본 수를 조정합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-6-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/imbalance/">99% 정확도에 가려진 한 건 찾기</a></li><li><a href="https://yw8837.github.io/lab/features/">배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</a></li><li><a href="https://yw8837.github.io/lab/trees/">의사결정나무가 고르는 첫 질문</a></li><li><a href="https://yw8837.github.io/lab/margin/">여섯 점에서 SVM의 경계를 정한 두 점</a></li><li><a href="https://yw8837.github.io/lab/resample/">드문 사례를 복사하기 전에 표부터 나누기</a></li><li><a href="https://yw8837.github.io/lab/knn/">가장 가까운 주문 하나와 세 개가 다른 답을 내놓는다</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-6-4">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-6-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 전처리와 회귀</small><h2>회귀식의 복잡도 고르기</h2>
+<p>학습 오차는 줄었는데 검증 오차는 커졌습니다. 항을 더 넣어야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>먼저 같은 분할에서 단순한 식과 비교합니다. 항을 줄이거나 계수에 벌점을 줘 과도한 변화를 줄일 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-6-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/regression/">회귀에서 큰 실수 한 번의 비용</a></li><li><a href="https://yw8837.github.io/lab/penalties/">회귀식에 항을 더하면 언제 멈춰야 할까?</a></li><li><a href="https://yw8837.github.io/lab/cv/">교차 검증과 OOF 예측표 만들기</a></li><li><a href="https://yw8837.github.io/lab/curve/">직선을 그었더니 양 끝에서 크게 틀렸다</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-7-0">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-7-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 분류와 군집</small><h2>분류 확률을 결정으로 바꾸기</h2>
+<p>누수 점수가 0.6입니다. 기준을 0.5에서 0.7로 올리면 예측은 어떻게 달라지나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>기준 이상을 누수로 본다면 첫 기준에서는 누수, 다음 기준에서는 정상으로 바뀝니다. 실제 누수였는지도 따로 확인해야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-7-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/threshold/">분류 기준선을 움직여 정밀도와 재현율 보기</a></li><li><a href="https://yw8837.github.io/lab/bayes/">민원에 ‘정류장’이 보이면 어디로 보낼까?</a></li><li><a href="https://yw8837.github.io/posts/강의/6-29-로지스틱-회귀-타이타닉-생존-예측/">로지스틱 회귀로 타이타닉 생존 분류하기</a></li><li><a href="https://yw8837.github.io/lab/margin/">여섯 점에서 SVM의 경계를 정한 두 점</a></li><li><a href="https://yw8837.github.io/lab/knn/">가장 가까운 주문 하나와 세 개가 다른 답을 내놓는다</a></li><li><a href="https://yw8837.github.io/lab/odds/">신청 확률은 두 배인데 오즈는 왜 3.5배일까</a></li><li><a href="https://yw8837.github.io/lab/ranking/">같은 점수표에서 F1은 바뀌고 AUC는 그대로인 이유</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-7-1">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-7-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 분류와 군집</small><h2>정답 없이 비슷한 것끼리 묶기</h2>
+<p>두 무리 한가운데 있는 점을 무조건 한쪽에 넣어야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>K-means는 하나를 고릅니다. 가우시안 혼합 모형이라면 두 무리에 속할 확률을 함께 기록할 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-7-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/cluster/">라벨 없이 역을 두 무리로 묶기</a></li><li><a href="https://yw8837.github.io/lab/softcluster/">두 무리의 한가운데 놓인 점은 누구 편일까?</a></li><li><a href="https://yw8837.github.io/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li><li><a href="https://yw8837.github.io/lab/neighbours/">t-SNE 그림에서 원래 이웃은 몇 명이나 남았을까</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-7-2">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-7-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 분류와 군집</small><h2>여러 나무에 같은 질문 하기</h2>
+<p>세 나무가 각각 A, A, B라고 답했습니다. 다수결은 무엇이고 무엇을 놓칠까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>결과는 A입니다. 나무 셋이 비슷한 자료로 같은 실수를 하는 상황은 표 수만 봐서는 알 수 없습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-7-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/trees/">의사결정나무가 고르는 첫 질문</a></li><li><a href="https://yw8837.github.io/lab/ensemble/">랜덤 포레스트와 부스팅을 비교하는 순서</a></li><li><a href="https://yw8837.github.io/lab/blend/">앙상블을 하기 전에 두 모델의 오답 비교하기</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-7-3">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-7-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 분류와 군집</small><h2>여행비와 민원, 누수의 정답 설계</h2>
+<p>여행비 예측을 예산 초과 여부로 바꾸면 무엇이 사라지나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>1원 초과와 10만 원 초과가 같은 분류로 묶입니다. 얼마나 초과했는지도 필요하다면 금액 오차를 함께 기록합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-7-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/targets/">여행비를 예측할까, 예산을 넘길지 맞힐까?</a></li><li><a href="https://yw8837.github.io/lab/bayes/">민원에 ‘정류장’이 보이면 어디로 보낼까?</a></li><li><a href="https://yw8837.github.io/lab/imbalance/">99% 정확도에 가려진 한 건 찾기</a></li><li><a href="https://yw8837.github.io/lab/curve/">직선을 그었더니 양 끝에서 크게 틀렸다</a></li><li><a href="https://yw8837.github.io/lab/margin/">여섯 점에서 SVM의 경계를 정한 두 점</a></li><li><a href="https://yw8837.github.io/lab/resample/">드문 사례를 복사하기 전에 표부터 나누기</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-7-4">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-7-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 분류와 군집</small><h2>한 직선으로 나눌 수 없는 경우</h2>
+<p>두 스위치 중 하나만 켜졌을 때 불이 들어오게 하려면 모두 켠 상태는 어떻게 처리하나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>두 개가 함께 켜진 경우를 제외합니다. 적어도 하나가 켜졌다는 조건과 둘 다 켜지진 않았다는 조건을 결합합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-7-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/perceptron/">퍼셉트론으로 두 조건을 함께 판정하기</a></li><li><a href="https://yw8837.github.io/lab/relu/">신경망에 비선형 함수가 필요한 이유</a></li><li><a href="https://yw8837.github.io/lab/xor/">스위치 하나만 켜졌을 때 불이 들어오게 하기</a></li><li><a href="https://yw8837.github.io/lab/tensorflow/">TensorFlow가 세 점을 보고 직선을 고치는 과정</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-8-0">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-8-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 딥러닝과 소재 데이터</small><h2>한 번의 학습을 거꾸로 따라가기</h2>
+<p>학습 예시 10개를 한 묶음에 4개씩 넣습니다. 마지막 묶음을 버리지 않으면 몇 번 갱신할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>4개, 4개, 2개로 나눠 묶음마다 한 번씩 세 번입니다. 기울기를 여러 묶음에 걸쳐 모아 쓰면 횟수가 달라집니다.</p><a href="https://yw8837.github.io/yd/review.html#section-8-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/batch/">TensorFlow 학습 로그의 epoch와 batch 읽기</a></li><li><a href="https://yw8837.github.io/lab/backward/">예측은 2인데 정답은 6, 어느 숫자를 고칠까?</a></li><li><a href="https://yw8837.github.io/lab/descent/">미분과 경사 하강법으로 오차 줄이기</a></li><li><a href="https://yw8837.github.io/lab/init/">같은 신경망인데 첫 계산부터 값이 다르다</a></li><li><a href="https://yw8837.github.io/lab/tensorflow/">TensorFlow가 세 점을 보고 직선을 고치는 과정</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-8-1">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-8-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 딥러닝과 소재 데이터</small><h2>학습이 불안정할 때 볼 기록</h2>
+<p>학습 손실은 계속 떨어지지만 검증 손실은 세 번째부터 커집니다. 어느 시점을 보관할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>검증 손실이 가장 낮았던 시점을 후보로 저장합니다. 검증 기준으로 고른 뒤 마지막 확인용 자료로 평가합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-8-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/overfit/">학습 손실은 내려가는데 검증 손실은 오른다면</a></li><li><a href="https://yw8837.github.io/lab/momentum/">기울기가 번갈아 바뀌면 이전 걸음을 기억할까?</a></li><li><a href="https://yw8837.github.io/lab/relu/">신경망에 비선형 함수가 필요한 이유</a></li><li><a href="https://yw8837.github.io/lab/init/">같은 신경망인데 첫 계산부터 값이 다르다</a></li><li><a href="https://yw8837.github.io/lab/tensorflow/">TensorFlow가 세 점을 보고 직선을 고치는 과정</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-8-2">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-8-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 딥러닝과 소재 데이터</small><h2>PyTorch로 예측과 오차 잇기</h2>
+<p>한 장의 손글씨에 점수 열 개가 나왔습니다. 가장 큰 값이 3번 자리에 있으면 정답도 3일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>3은 모델의 예측입니다. 정답은 그림에 붙은 라벨과 대조해야 알 수 있습니다. 번호는 0부터 시작합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-8-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/torch/">PyTorch 학습 루프를 손으로 한 번 돌리기</a></li><li><a href="https://yw8837.github.io/lab/backward/">예측은 2인데 정답은 6, 어느 숫자를 고칠까?</a></li><li><a href="https://yw8837.github.io/lab/mnist/">MNIST 손글씨 분류에서 점수 10개 읽기</a></li></ul></div></article>
+<article data-filter="공통 심화" id="section-8-3">
+<div class="where">공통 심화<a href="https://yw8837.github.io/course/models/#section-8-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 딥러닝과 소재 데이터</small><h2>실험 시료가 겹치지 않게 나누기</h2>
+<p>시료 하나를 세 번 측정했습니다. 두 번을 학습에, 한 번을 검증에 넣으면 무엇을 알기 어렵나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>처음 보는 시료에 대한 성능입니다. 같은 시료의 세 측정값이 한쪽에만 가도록 묶어서 나눕니다.</p><a href="https://yw8837.github.io/yd/review.html#section-8-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/material/">양극 소재 분류에서 같은 시료를 나누지 않는 법</a></li><li><a href="https://yw8837.github.io/lab/specimens/">시료 A를 세 번 재면 데이터가 세 배일까?</a></li><li><a href="https://yw8837.github.io/lab/features/">배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</a></li><li><a href="https://yw8837.github.io/lab/init/">같은 신경망인데 첫 계산부터 값이 다르다</a></li><li><a href="https://yw8837.github.io/lab/tensorflow/">TensorFlow가 세 점을 보고 직선을 고치는 과정</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-9-0">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-9-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹 문서와 브라우저</small><h2>팀원과 같은 환경에서 시작하기</h2>
+<p>같은 파일을 저장할 때마다 줄바꿈이 달라집니다. 먼저 어떤 약속을 맞출까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>사용하는 코드 정리 도구와 버전, 설정 파일을 맞춥니다. 형식 변경과 기능 수정은 따로 남겨야 검토하기 쉽습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-9-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li><li><a href="https://yw8837.github.io/posts/실습/6-01-git-github-첫-실습/">Git 커밋부터 GitHub에 올리기까지</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-9-1">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-9-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹 문서와 브라우저</small><h2>화면의 구조와 크기</h2>
+<p>너비가 300px인 상자에 안쪽 여백을 좌우 16px씩 줬습니다. 내용 너비만 300px라면 바깥은 얼마인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>테두리가 없다면 332px입니다. border-box를 쓰면 안쪽 여백까지 지정한 너비에 포함됩니다.</p><a href="https://yw8837.github.io/yd/review.html#section-9-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/markup/">클릭할 곳을 파란 글씨로만 만들면</a></li><li><a href="https://yw8837.github.io/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-9-2">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-9-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹 문서와 브라우저</small><h2>휴대폰에서 잘리지 않는 화면</h2>
+<p>큰 화면에서 포인터를 올려야 설명이 뜹니다. 손가락으로 읽는 사람은 어떻게 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>버튼을 눌러도 설명이 열리게 하고 키보드로도 접근하게 합니다. 중요한 내용을 마우스 동작에만 맡기지 않습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-9-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/web/">반응형 웹에서 가로 스크롤 없애기</a></li><li><a href="https://yw8837.github.io/lab/motion/">버튼이 움직여도 옆 글자는 제자리에 두기</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-9-3">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-9-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹 문서와 브라우저</small><h2>자바스크립트 값과 함수</h2>
+<p>수량이 문자열 2일 때 1을 더했더니 21이 됐습니다. 어디를 바꿀까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>입력을 받는 지점에서 빈칸과 허용 범위를 확인한 뒤 숫자로 바꿉니다. 이미 붙은 21을 숫자로 바꾸면 늦습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-9-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li><li><a href="https://yw8837.github.io/lab/strings/">2와 3을 더했는데 왜 ‘23’이 나올까?</a></li><li><a href="https://yw8837.github.io/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li><li><a href="https://yw8837.github.io/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-9-4">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-9-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>1주차 · 웹 문서와 브라우저</small><h2>버튼 동작과 화면 갱신</h2>
+<p>버튼을 누를 때마다 설명이 아래쪽에 한 줄씩 더 생깁니다. 같은 곳에 보여 주려면요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>기존 설명 요소를 찾아 textContent를 바꿉니다. 새 요소를 계속 추가하면 지난 결과도 화면에 남습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-9-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li><li><a href="https://yw8837.github.io/lab/nodes/">수량만 바꾸려는데 영수증이 두 장 생겼다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-10-0">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-10-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 자바스크립트의 실행 순서</small><h2>입력 폼과 클릭 전달</h2>
+<p>목록 항목 안에 있는 삭제 버튼을 눌렀더니 상세 화면까지 열렸습니다. 이유가 뭘까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>같은 클릭이 부모에게 전달됐을 수 있습니다. 부모의 처리 함수에서 어떤 버튼을 눌렀는지 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-10-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/bubbles/">‘담기’를 한 번 눌렀는데 수량이 2가 됐다</a></li><li><a href="https://yw8837.github.io/lab/nodes/">수량만 바꾸려는데 영수증이 두 장 생겼다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-10-1">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-10-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 자바스크립트의 실행 순서</small><h2>배열에서 골라 다시 계산하기</h2>
+<p>팔린 품목의 이름만 모으려면 map과 filter를 어느 순서로 쓸까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>판매 여부를 아직 볼 수 있을 때 filter로 거른 다음 map으로 이름만 꺼냅니다.</p><a href="https://yw8837.github.io/yd/review.html#section-10-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/array/">품절된 빵을 빼고 합계 구하기</a></li><li><a href="https://yw8837.github.io/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li><li><a href="https://yw8837.github.io/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li><li><a href="https://yw8837.github.io/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-10-2">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-10-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 자바스크립트의 실행 순서</small><h2>시간과 JSON을 주고받기</h2>
+<p>서울과 런던의 동료가 같은 메모를 서로 다른 시각에 봅니다. 무엇을 함께 넘겨야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>기준 시각과 시간대 정보를 남깁니다. 같은 순간을 저장한 뒤 각자 보는 화면에서 현지 시각으로 표시합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-10-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/clockjson/">자정에 쓴 메모가 어제 날짜로 보인다</a></li><li><a href="https://yw8837.github.io/lab/array/">품절된 빵을 빼고 합계 구하기</a></li><li><a href="https://yw8837.github.io/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-10-3">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-10-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 자바스크립트의 실행 순서</small><h2>메서드가 어느 물건을 가리키는지 확인하기</h2>
+<p>컵의 이름을 돌려주는 메서드를 변수에 담아 따로 호출했습니다. 원래 컵을 기억할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>일반 함수의 this는 호출 방식에 달려 있습니다. 컵을 통해 호출하거나 bind로 대상을 고정합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-10-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/binding/">함수를 꺼내자 컵의 이름이 사라졌다</a></li><li><a href="https://yw8837.github.io/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-10-4">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-10-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>2주차 · 자바스크립트의 실행 순서</small><h2>예약한 작업의 실행 순서</h2>
+<p>즉시 출력하는 줄과 이미 이행된 Promise의 then 중 무엇이 먼저일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>현재 실행 중인 코드가 끝나야 등록한 콜백을 실행합니다. 같은 차례라면 즉시 출력하는 줄이 먼저입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-10-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li><li><a href="https://yw8837.github.io/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li><li><a href="https://yw8837.github.io/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-11-0">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-11-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 서버 응답부터 리액트까지</small><h2>기다리던 작업이 실패했을 때</h2>
+<p>파일을 읽다가 실패했는데 진행 표시가 사라지지 않습니다. 어디서 꺼야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>성공과 실패 양쪽에서 실행할 정리 작업을 finally에 둡니다. 여러 요청을 겹쳐 보내면 어느 요청의 표시인지도 구분해야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-11-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li><li><a href="https://yw8837.github.io/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></li><li><a href="https://yw8837.github.io/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-11-1">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-11-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 서버 응답부터 리액트까지</small><h2>응답을 받아 화면에 표시하기</h2>
+<p>목록 요청이 성공했는데 응답은 빈 배열입니다. 오류 화면을 띄워야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>성공했지만 일치한 자료가 없는 경우입니다. 접근 실패나 서버 오류와 구분해 검색 조건을 바꾸도록 안내합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-11-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li><li><a href="https://yw8837.github.io/lab/failure/">요청은 끝났는데 화면은 계속 불러오는 중</a></li><li><a href="https://yw8837.github.io/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li><li><a href="https://yw8837.github.io/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-11-2">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-11-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 서버 응답부터 리액트까지</small><h2>객체를 여러 개 만들어 보기</h2>
+<p>독서 기록 두 개에서 읽은 쪽수를 각각 더하려면 누적값은 어디에 둘까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>각 기록 객체가 자기 쪽수를 가지게 합니다. 클래스 바깥의 변수 하나만 쓰면 서로의 합계가 섞입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-11-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/binding/">함수를 꺼내자 컵의 이름이 사라졌다</a></li><li><a href="https://yw8837.github.io/lab/objects/">장바구니 두 개가 빵을 나눠 가진 까닭</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-11-3">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-11-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 서버 응답부터 리액트까지</small><h2>리액트 프로젝트의 파일 읽기</h2>
+<p>HTML에 빈 영역 하나만 있고 실제 목록은 보입니다. 어디서 목록을 찾을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>브라우저가 자바스크립트를 실행하고 난 뒤의 요소를 확인합니다. 시작 파일에서 어떤 컴포넌트를 해당 영역에 그리는지 따라갑니다.</p><a href="https://yw8837.github.io/yd/review.html#section-11-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li><li><a href="https://yw8837.github.io/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li><li><a href="https://yw8837.github.io/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-11-4">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-11-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>3주차 · 서버 응답부터 리액트까지</small><h2>부모가 준 값과 내 화면의 상태</h2>
+<p>상품 이름과 찜 여부 중 사용자가 버튼으로 직접 바꾸는 것은 무엇인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>이름은 상위 화면에서 받습니다. 찜 여부는 버튼을 누를 때 바뀌는 상태입니다. 다른 화면과 공유한다면 공통 부모에게 맡깁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-11-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li><li><a href="https://yw8837.github.io/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-12-0">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-12-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 상태와 화면 테스트</small><h2>입력과 화면 밖의 작업 구분하기</h2>
+<p>검색어가 바뀔 때마다 화면 목록을 다시 거릅니다. 매번 결과를 별도 상태로 저장해야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>원본과 검색어로 즉시 계산할 수 있으면 그 값을 사용합니다. 외부 연결이나 타이머처럼 정리가 필요한 작업과 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-12-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li><li><a href="https://yw8837.github.io/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li><li><a href="https://yw8837.github.io/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-12-1">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-12-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 상태와 화면 테스트</small><h2>뒤로 가도 열리는 상세 화면</h2>
+<p>상세 화면을 새로 고치면 404가 뜹니다. 앱 안에서만 이동할 때와 무엇이 다를까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>새로 고침은 서버에 그 경로를 직접 요청합니다. 해당 주소로 HTML을 주는지, 앱 안의 경로 해석과 맞는지 봅니다.</p><a href="https://yw8837.github.io/yd/review.html#section-12-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/routes/">클릭하면 보이는데 새로 고치면 404가 뜬다</a></li><li><a href="https://yw8837.github.io/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-12-2">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-12-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 상태와 화면 테스트</small><h2>한 화면에서 여러 변경 관리하기</h2>
+<p>목록에서 한 건을 지웠는데 선택 표시가 남았습니다. 함께 바뀌어야 할 두 값은 무엇인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>목록과 선택한 항목의 번호입니다. 삭제 동작을 처리할 때 두 상태가 일치하도록 한곳에서 갱신합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-12-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li><li><a href="https://yw8837.github.io/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li><li><a href="https://yw8837.github.io/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-12-3">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-12-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 상태와 화면 테스트</small><h2>화면 테스트부터 빌드까지</h2>
+<p>버튼은 보이지만 눌러도 반응이 없습니다. 화면 캡처만으로 이 문제를 잡을 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>누르기 전후 수량을 확인하는 동작 테스트가 필요합니다. 서버가 그린 첫 화면과 브라우저가 연결한 동작을 따로 봅니다.</p><a href="https://yw8837.github.io/yd/review.html#section-12-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/render/">보이는 버튼이 정말 눌리는지 확인하는 법</a></li><li><a href="https://yw8837.github.io/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li></ul></div></article>
+<article data-filter="웹과 리액트" id="section-12-4">
+<div class="where">웹과 리액트<a href="https://yw8837.github.io/course/browser/#section-12-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>4주차 · 상태와 화면 테스트</small><h2>작은 앱을 처음부터 다시 그리기</h2>
+<p>새로 고쳐도 남을 값과 탭을 닫으면 지워질 값을 하나씩 고른다면요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>공유할 검색 조건은 주소에 둘 수 있습니다. 아직 제출하지 않은 임시 입력은 메모리에 두면 새로 고칠 때 사라집니다. 사용자가 기대하는 보존 범위부터 정합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-12-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/routes/">클릭하면 보이는데 새로 고치면 404가 뜬다</a></li><li><a href="https://yw8837.github.io/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-13-0">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-13-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>5주차 · 협업과 게시판 서버</small><h2>저장소와 브랜치의 차이</h2>
+<p>커밋까지 마쳤는데 동료가 변경을 볼 수 없습니다. 어떤 단계를 확인할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>로컬에만 남았는지 보고, 원격에 올린 브랜치가 동료가 보고 있는 브랜치와 같은지도 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-13-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/실습/6-01-git-github-첫-실습/">Git 커밋부터 GitHub에 올리기까지</a></li><li><a href="https://yw8837.github.io/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-13-1">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-13-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>5주차 · 협업과 게시판 서버</small><h2>두 사람이 같은 줄을 고쳤을 때</h2>
+<p>한쪽은 할인율을, 다른 쪽은 반올림 방식을 바꿨습니다. 파일 하나를 통째로 고르면 어떻게 되나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>한 동료의 의도가 사라질 수 있습니다. 두 조건을 분리해 계산하고 할인 전후의 경계값으로 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-13-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/conflict/">두 사람이 고친 할인식에서 한쪽을 버리지 않으려면</a></li><li><a href="https://yw8837.github.io/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-13-2">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-13-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>5주차 · 협업과 게시판 서버</small><h2>브라우저와 Node에서 나눠 쓸 코드</h2>
+<p>가격을 더하는 함수에 document가 들어 있습니다. 터미널에서도 쓸 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>일반 Node 실행 환경에는 브라우저 문서가 없습니다. 숫자를 받아 합계를 돌려주는 부분과 화면에 표시하는 부분을 분리합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-13-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li><li><a href="https://yw8837.github.io/lab/nodefiles/">화면에서만 되던 빵값 계산을 터미널로 옮기기</a></li><li><a href="https://yw8837.github.io/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li><li><a href="https://yw8837.github.io/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-13-3">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-13-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>5주차 · 협업과 게시판 서버</small><h2>요청을 받아 응답을 보내는 순서</h2>
+<p>정상 요청은 200인데 잘못된 입력은 답이 오지 않습니다. 어느 분기를 살펴볼까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>잘못된 값을 발견한 분기에서 응답을 끝냈는지, 다음 처리 함수로 넘겼는지 확인합니다. 둘 다 빠지면 기다리게 됩니다.</p><a href="https://yw8837.github.io/yd/review.html#section-13-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-13-4">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-13-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>5주차 · 협업과 게시판 서버</small><h2>게시글과 댓글을 저장하는 구조</h2>
+<p>게시글에 붙는 댓글이 수만 개까지 늘어난다면 한 문서에 전부 넣어도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>한 번에 읽는 범위와 증가량을 봅니다. 독립적으로 계속 늘어나는 댓글은 게시글 번호로 연결하고 페이지 단위로 읽는 방법을 검토합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-13-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li><li><a href="https://yw8837.github.io/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-14-0">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-14-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>6주차 · 로그인과 모델 선택</small><h2>로그인 뒤에도 확인할 권한</h2>
+<p>다른 사람의 글도 읽을 수 있는 게시판입니다. 로그인했다면 모든 글을 수정할 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>읽기와 수정은 다른 권한입니다. 서버가 매번 글의 소유자나 허용된 역할인지 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-14-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></li><li><a href="https://yw8837.github.io/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-14-1">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-14-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>6주차 · 로그인과 모델 선택</small><h2>내 자료에 맞는 모델 찾기</h2>
+<p>영어 상품평 점수가 높은 모델을 한국어 채팅에 바로 붙여도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>지원 언어와 평가 분야, 사용 조건을 먼저 확인합니다. 한국어의 줄임말과 반어가 든 작은 확인 목록으로 다시 비교합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-14-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-14-2">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-14-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>6주차 · 로그인과 모델 선택</small><h2>글을 토큰으로 자르고 길이 맞추기</h2>
+<p>최대 길이를 넘겨 문장 끝의 ‘아니다’가 잘렸습니다. 결과를 믿어도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>부정 표현이 사라지면 뜻이 뒤집힙니다. 실제로 모델에 들어간 토큰을 보고 자르는 방향이나 분할 방식을 바꿉니다.</p><a href="https://yw8837.github.io/yd/review.html#section-14-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li><li><a href="https://yw8837.github.io/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li><li><a href="https://yw8837.github.io/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-14-3">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-14-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>6주차 · 로그인과 모델 선택</small><h2>모델이 내놓은 점수 해석하기</h2>
+<p>출력값에 2.7이 있습니다. 이 숫자를 270%라고 읽어도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>로짓은 확률로 정규화하기 전의 점수입니다. 한 범주만 고르는 문제라면 전체 후보를 함께 보고 소프트맥스를 적용합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-14-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/logits/">배송 문의에 1002점이 나왔다</a></li><li><a href="https://yw8837.github.io/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li><li><a href="https://yw8837.github.io/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-14-4">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-14-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>6주차 · 로그인과 모델 선택</small><h2>훈련용 데이터와 평가용 데이터</h2>
+<p>같은 후기의 문장 부호만 고친 버전이 두 묶음에 나뉘어 들어갔습니다. 어떤 문제가 생기나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>본 문장을 기억한 결과가 새 문장에 대한 실력처럼 보일 수 있습니다. 같은 원본에서 나온 예시를 묶고 나눕니다.</p><a href="https://yw8837.github.io/yd/review.html#section-14-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li><li><a href="https://yw8837.github.io/lab/finetune/">영업시간이 바뀔 때마다 다시 학습해야 할까?</a></li><li><a href="https://yw8837.github.io/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-15-0">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-15-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>7주차 · 모델을 연결하고 응답 나누기</small><h2>모델을 가볍게 만들고 확인하기</h2>
+<p>파일 크기가 줄었습니다. 응답도 빨라졌다고 말할 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>같은 기기에서 같은 입력과 출력 길이로 시간을 재야 합니다. 큰 모델을 작게 바꾸는 과정에서 생기는 변환 비용도 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-15-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li><li><a href="https://yw8837.github.io/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li><li><a href="https://yw8837.github.io/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-15-1">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-15-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>7주차 · 모델을 연결하고 응답 나누기</small><h2>누가 어떤 요청을 보냈나</h2>
+<p>주소는 같지만 하나는 글 보기, 하나는 새 글 쓰기입니다. 무엇부터 구분할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>메서드를 봅니다. 예를 들어 GET으로 목록을 읽고 POST로 글 추가를 요청할 수 있습니다. 주소와 메서드를 한 쌍으로 적습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-15-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li><li><a href="https://yw8837.github.io/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-15-2">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-15-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>7주차 · 모델을 연결하고 응답 나누기</small><h2>서버가 기대하는 입력 정하기</h2>
+<p>수량이 음수인데 정수이기는 합니다. 자료형을 맞추면 통과시켜도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>자료형과 허용 범위는 다른 조건입니다. 수량은 1 이상이라는 규칙을 선언하고 0, 1, 빈 값으로 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-15-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-15-3">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-15-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>7주차 · 모델을 연결하고 응답 나누기</small><h2>AI 응답을 서비스 형식으로 바꾸기</h2>
+<p>모델이 답하지 못했는데 빈 문자열을 성공으로 넘기면 화면에서는 무엇을 알 수 없나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>검색된 내용이 없는지, 시간이 초과됐는지 알 수 없습니다. 재시도할 오류와 정상적인 답변 보류를 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-15-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li><li><a href="https://yw8837.github.io/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-15-4">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-15-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>7주차 · 모델을 연결하고 응답 나누기</small><h2>조각으로 온 답변 다시 잇기</h2>
+<p>처음 받은 조각이 줄바꿈 없이 끝났습니다. 지금 한 줄로 저장해도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>다음 조각에 같은 줄의 뒷부분이 올 수 있습니다. 합의한 구분자를 만날 때까지 미완성 조각을 보관합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-15-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/utf8/">한글 한 글자가 두 번에 나뉘어 도착하면</a></li><li><a href="https://yw8837.github.io/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-16-0">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-16-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>8주차 · 서버 배포와 저장소</small><h2>작은 질의응답 서버 조립하기</h2>
+<p>외부 모델 없이 화면과 서버를 먼저 연결하려면 무엇만 대신 만들면 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>질문을 받으면 정해 둔 답을 반환하는 함수를 같은 자리에 끼웁니다. 성공과 실패, 중단을 모두 재현합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-16-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li><li><a href="https://yw8837.github.io/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li><li><a href="https://yw8837.github.io/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-16-1">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-16-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>8주차 · 서버 배포와 저장소</small><h2>서버를 빌렸을 때 누가 무엇을 관리하나</h2>
+<p>가상 머신을 빌렸습니다. 내 프로그램이 중지돼도 공급자가 자동으로 고쳐 줄까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>계약한 서비스의 책임 범위를 봅니다. 보통 가상 머신 안의 앱과 그 설정은 사용하는 쪽에서 점검해야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-16-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-16-2">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-16-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>8주차 · 서버 배포와 저장소</small><h2>서버 여러 대에 같은 버전 놓기</h2>
+<p>서버가 한 대에서 세 대로 늘었습니다. 업로드 파일은 어디에 둘까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>다른 서버도 요청을 받을 수 있습니다. 각 서버의 임시 디스크에만 두면 찾지 못할 수 있어 공유 저장소를 검토합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-16-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li><li><a href="https://yw8837.github.io/lab/docker/">Docker에서 내 컴퓨터와 서버의 차이 찾기</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-16-3">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-16-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>8주차 · 서버 배포와 저장소</small><h2>가상 서버의 권한과 수명</h2>
+<p>읽기만 하는 서버에 전체 관리자 권한이 필요할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>읽어야 할 저장소와 동작을 먼저 적고 필요한 권한만 연결합니다. 실습을 마치면 남아 있는 디스크와 유료 자원도 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-16-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li><li><a href="https://yw8837.github.io/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li></ul></div></article>
+<article data-filter="서버와 배포" id="section-16-4">
+<div class="where">서버와 배포<a href="https://yw8837.github.io/course/server/#section-16-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>8주차 · 서버 배포와 저장소</small><h2>사용자가 보는 파일이 예전 것일 때</h2>
+<p>원본 이미지는 바뀌었는데 일부 지역에서만 옛 그림이 보입니다. 어디를 확인할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>주소와 캐시의 유효 기간을 확인합니다. 배포한 파일에 새 이름을 쓰거나 필요한 캐시만 갱신합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-16-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/cache/">메뉴 사진을 교체했는데 예전 가격이 보인다</a></li><li><a href="https://yw8837.github.io/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-17-0">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-17-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>9주차 · 컨테이너와 문서 검색</small><h2>컨테이너 안팎의 주소</h2>
+<p>컨테이너는 8000번을 듣고 바깥은 8080번으로 연결했습니다. 브라우저에는 어느 번호를 쓸까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>바깥에서 공개한 8080번입니다. 내부 8000번이 실제 앱이 대기하는 번호와 맞는지도 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-17-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/docker/">Docker에서 내 컴퓨터와 서버의 차이 찾기</a></li><li><a href="https://yw8837.github.io/lab/container/">FastAPI 서버를 Docker로 옮기는 순서</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-17-1">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-17-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>9주차 · 컨테이너와 문서 검색</small><h2>질문을 받아 정해진 모양으로 답하기</h2>
+<p>모델에게 숫자만 달라고 했는데 ‘3개’가 왔습니다. 다음 계산에 넣어도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>출력 형식 검사에서 걸러야 합니다. 질문, 모델 응답, 파싱 결과 중 어디서 기대를 벗어났는지 구분해 둡니다.</p><a href="https://yw8837.github.io/yd/review.html#section-17-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/chain/">반납일을 물었는데 휴관일을 알려 줬다</a></li><li><a href="https://yw8837.github.io/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li><li><a href="https://yw8837.github.io/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-17-2">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-17-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>9주차 · 컨테이너와 문서 검색</small><h2>검색과 답변 사이에 갈림길 만들기</h2>
+<p>자료가 없을 때 무조건 같은 단어로 다시 검색하면 언제 끝날까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>끝나지 않을 수 있습니다. 다른 검색어를 쓸 수 있는지 확인하고 횟수 제한과 보류 조건을 둡니다.</p><a href="https://yw8837.github.io/yd/review.html#section-17-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/graph/">LangGraph로 재검색에 끝을 정하기</a></li><li><a href="https://yw8837.github.io/lab/topic/">마지막 질문에 답했더니 엉뚱한 서식이 떴다</a></li><li><a href="https://yw8837.github.io/lab/chain/">반납일을 물었는데 휴관일을 알려 줬다</a></li><li><a href="https://yw8837.github.io/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-17-3">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-17-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>9주차 · 컨테이너와 문서 검색</small><h2>질문에 맞는 자료 고르기</h2>
+<p>이번 달 판매 총액을 묻는데 상품 설명서만 나왔습니다. 다음에 무엇을 바꿀까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>정확한 합계는 주문 표의 행을 집계해야 합니다. 문서 검색과 표 계산을 나눠 보냅니다.</p><a href="https://yw8837.github.io/yd/review.html#section-17-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/rag/">RAG에서 검색 실패와 답변 실패 나누기</a></li><li><a href="https://yw8837.github.io/lab/routequery/">월요일에 팔린 빵은 몇 개인가요?</a></li><li><a href="https://yw8837.github.io/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-17-4">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-17-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>9주차 · 컨테이너와 문서 검색</small><h2>찾은 문서를 다시 정렬하기</h2>
+<p>정답 문서가 첫 후보 10개에 없습니다. 순서만 다시 매기면 해결될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>후보 안에 있어야 순위를 올릴 수 있습니다. 자료 누락, 필터와 최초 검색이 먼저입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-17-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/rerank/">검색 후보를 다시 정렬하고 근거 평가하기</a></li><li><a href="https://yw8837.github.io/lab/retrieve/">검색 기준을 높이면 더 정확해질까?</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-18-0">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-18-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>10주차 · 검색 비교와 추가 학습</small><h2>같은 질문으로 검색기 비교하기</h2>
+<p>한쪽만 최신 문서를 넣고 비교했다면 결과 차이는 무엇 때문일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>문서 차이와 검색기 차이가 섞였습니다. 같은 시점의 문서와 질문을 사용하고 하나씩 바꿉니다.</p><a href="https://yw8837.github.io/yd/review.html#section-18-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/retrieve/">검색 기준을 높이면 더 정확해질까?</a></li><li><a href="https://yw8837.github.io/lab/rerank/">검색 후보를 다시 정렬하고 근거 평가하기</a></li><li><a href="https://yw8837.github.io/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-18-1">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-18-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>10주차 · 검색 비교와 추가 학습</small><h2>검색으로 고칠지 다시 학습할지</h2>
+<p>매주 바뀌는 운영 시간을 기억하게 만들려면 매주 모델을 다시 학습해야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>갱신되는 시간표에서 값을 찾아 인용하는 쪽을 먼저 시험합니다. 형식이나 반복되는 행동을 바꾸는 일과 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-18-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/finetune/">영업시간이 바뀔 때마다 다시 학습해야 할까?</a></li><li><a href="https://yw8837.github.io/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-18-2">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-18-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>10주차 · 검색 비교와 추가 학습</small><h2>모범 답안과 선호 쌍 정리하기</h2>
+<p>같은 질문에 더 나은 답 하나와 덜 나은 답 하나가 있습니다. 무엇을 같이 남길까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>어느 답을 왜 골랐는지 판단 기준을 적습니다. 질문과 조건을 같게 두고 답의 순서도 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-18-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/pairs/">좋은 답과 덜 좋은 답을 한 쌍으로 묶기</a></li><li><a href="https://yw8837.github.io/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-18-3">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-18-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>10주차 · 검색 비교와 추가 학습</small><h2>학습하는 부분과 저장하는 부분</h2>
+<p>어댑터 파일 하나로 원래 모델 없이 답변할 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>보통 어댑터는 기준 모델에 붙여 씁니다. 기준 모델의 정확한 버전, 토크나이저와 함께 기록합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-18-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li><li><a href="https://yw8837.github.io/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-18-4">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-18-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>10주차 · 검색 비교와 추가 학습</small><h2>학습 단계를 바꿔 가며 비교하기</h2>
+<p>추가 학습 뒤에 점수가 올랐습니다. 어느 단계 덕분인지 알려면 어떤 결과가 더 필요할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>기본 모델, 예시 학습 직후, 선호 학습 직후를 같은 평가 묶음으로 재서 나란히 둡니다.</p><a href="https://yw8837.github.io/yd/review.html#section-18-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/pairs/">좋은 답과 덜 좋은 답을 한 쌍으로 묶기</a></li><li><a href="https://yw8837.github.io/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li><li><a href="https://yw8837.github.io/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-19-0">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-19-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>11주차 · 평가 기준과 운영 기록</small><h2>양자화 전후에 놓친 질문</h2>
+<p>총정답 수가 같으면 같은 질문에 모두 맞았을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>이전에 맞던 한 건을 틀리고, 틀리던 한 건을 맞힐 수 있습니다. 질문 번호별로 바뀐 방향을 비교합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-19-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/comparellm/">둘 다 네 문제 중 세 개를 맞혔다</a></li><li><a href="https://yw8837.github.io/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-19-1">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-19-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>11주차 · 평가 기준과 운영 기록</small><h2>사용자가 기다린 시간 나누기</h2>
+<p>검색 0.2초, 생성 1.3초가 순서대로 실행됐는데 전체는 2초입니다. 나머지는 어디에 있나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>측정 구간이 겹치지 않는다면 0.5초가 설명되지 않았습니다. 요청 대기, 전처리, 전송 구간의 시작과 끝을 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-19-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/spans/">0.7초와 0.5초를 더했는데 왜 0.8초일까?</a></li><li><a href="https://yw8837.github.io/lab/graph/">LangGraph로 재검색에 끝을 정하기</a></li><li><a href="https://yw8837.github.io/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-19-2">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-19-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>11주차 · 평가 기준과 운영 기록</small><h2>두 사람이 같은 답을 채점하려면</h2>
+<p>‘정확한 답’이라는 말만으로 둘의 판정이 일치할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>날짜 일치, 인용 근거, 모를 때 보류처럼 따로 관찰할 조건으로 나눕니다. 애매한 답을 함께 채점하고 기준을 고칩니다.</p><a href="https://yw8837.github.io/yd/review.html#section-19-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/rubric/">맞는 날짜를 말했는데 출처가 틀리면 몇 점일까?</a></li><li><a href="https://yw8837.github.io/lab/comparellm/">둘 다 네 문제 중 세 개를 맞혔다</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-19-3">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-19-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>11주차 · 평가 기준과 운영 기록</small><h2>실험별 오답 다시 찾기</h2>
+<p>실험 이름만 남아 있고 질문 목록이 바뀌었습니다. 다음 실행과 차이를 설명할 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>입력 자료 버전, 평가 규칙, 실행 설정과 질문별 출력을 함께 보관합니다. 같은 조건에서 바꾼 부분을 하나로 좁힙니다.</p><a href="https://yw8837.github.io/yd/review.html#section-19-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/opik/">실험 이름은 남았는데 무엇을 바꿨는지 모르겠다</a></li><li><a href="https://yw8837.github.io/lab/rubric/">맞는 날짜를 말했는데 출처가 틀리면 몇 점일까?</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-19-4">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-19-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>11주차 · 평가 기준과 운영 기록</small><h2>운영 중 좋은 질문까지 막는 경우</h2>
+<p>차단 규칙을 바꾼 뒤 위험한 답은 줄고 정상 질문 거절도 늘었습니다. 성공일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>정상 질문을 잘못 막은 비율을 함께 봅니다. 미리 정한 허용 범위를 넘으면 이전 규칙으로 되돌릴 수 있어야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-19-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/guard/">민감한 질문을 막다가 이용 안내까지 막았다</a></li><li><a href="https://yw8837.github.io/lab/spans/">0.7초와 0.5초를 더했는데 왜 0.8초일까?</a></li></ul></div></article>
+<article data-filter="검색과 AI 평가" id="section-20-0">
+<div class="where">검색과 AI 평가<a href="https://yw8837.github.io/course/evaluation/#section-20-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>12주차 · 발표자료 제출</small><h2>발표를 다음 사람이 실행할 수 있게 남기기</h2>
+<p>그래프 하나만 받은 팀원이 같은 수치를 만들려면 무엇이 더 필요할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>입력 자료의 판본, 실행 순서, 제외한 행의 조건과 비교 기준을 남깁니다. 별도 수업 대신 발표자료를 제출하던 주입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-20-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li><li><a href="https://yw8837.github.io/lab/journal/">다음 월요일의 나를 위한 작업 일지</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-0">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>파이썬으로 입력 다루기</small><h2>입력과 출력 예를 먼저 적기</h2>
+<p>합계 계산에 숫자가 하나만 들어오면 어떻게 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>그 숫자 자체가 합계여야 합니다. 값 하나와 빈 목록을 나눠 처음의 가정을 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/posts/실습/5-29-파이썬-코드-노트/">파이썬 첫 계산과 조건문</a></li><li><a href="https://yw8837.github.io/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-1">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>파이썬으로 입력 다루기</small><h2>같은 코드를 두 번 실행해 보기</h2>
+<p>함수의 첫 실행은 맞지만 두 번째 값이 더 큽니다. 어디를 볼까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>이전 호출의 합계나 목록이 함수 바깥에 남아 있는지 확인합니다. 독립적인 계산이라면 호출할 때 새로 시작합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-01-파이썬-코드-노트2/">반복문과 함수로 목록 다루기</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-2">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>파이썬으로 입력 다루기</small><h2>묶음별로 횟수 세기</h2>
+<p>사과, 귤, 사과를 처음 본 순서대로 한 번만 적으려면요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>이미 본 이름인지 확인한 뒤 처음일 때만 목록에 넣습니다. 빈도도 필요하다면 사전에 횟수를 기록합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-04-실무-문법-패턴-코드-노트/">정렬과 컴프리헨션 연습</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-3">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>파이썬으로 입력 다루기</small><h2>틀린 입력을 줄여 가며 원인 찾기</h2>
+<p>길이 100인 목록에서 실패했습니다. 99개를 지워도 같은 오류가 난다면요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>남은 한 항목으로 먼저 고칩니다. 고친 뒤 처음 100개를 다시 넣어 같은 문제가 사라졌는지 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li><li><a href="https://yw8837.github.io/errors/">파이썬이 멈췄을 때 오류 메시지 읽는 법</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-4">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>파이썬으로 입력 다루기</small><h2>정렬과 동점 처리</h2>
+<p>점수가 같을 때 접수 순서를 지키려면 어떤 정보가 필요할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>이미 접수 순이라면 같은 점수의 순서를 보존하는 정렬을 씁니다. 순서가 바뀌었다면 접수 번호를 함께 남겨야 합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/posts/실습/6-04-실무-문법-패턴-코드-노트/">정렬과 컴프리헨션 연습</a></li><li><a href="https://yw8837.github.io/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-5">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-5">단원 바로가기 ↗</a></div>
+<div class="entry"><small>행렬과 데이터</small><h2>내적의 단위 읽기</h2>
+<p>개당 가격에 수량을 곱해 더했습니다. 답의 단위가 무엇인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>각 항의 단위가 원입니다. 항목이 몇 가지여도 합계의 단위 역시 원입니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-5">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li><li><a href="https://yw8837.github.io/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-6">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-6">단원 바로가기 ↗</a></div>
+<div class="entry"><small>행렬과 데이터</small><h2>곱할 수 있는 행렬 고르기</h2>
+<p>가게 3곳과 물건 2종의 수량표에 가격표를 곱합니다. 가격표는 몇 행이어야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>수량표가 3행 2열이면 가격표는 2행이어야 합니다. 물건의 순서까지 같아야 의미가 맞습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-6">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li><li><a href="https://yw8837.github.io/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li><li><a href="https://yw8837.github.io/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-7">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-7">단원 바로가기 ↗</a></div>
+<div class="entry"><small>행렬과 데이터</small><h2>줄인 데이터에서 잃은 차이</h2>
+<p>두 열이 항상 같다면 한 열을 보관해도 원래 표를 만들 수 있을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>나머지 열도 같다는 규칙을 알면 복원할 수 있습니다. 거의 같을 뿐이라면 차이만큼 복원 오차가 남습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-7">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li><li><a href="https://yw8837.github.io/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-8">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-8">단원 바로가기 ↗</a></div>
+<div class="entry"><small>분석 코드와 화면 확인</small><h2>분석 코드에서 값과 위치 구분하기</h2>
+<p>중간 행을 삭제한 뒤 행 번호 2가 반드시 세 번째 행인가요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>인덱스에 빈 번호가 남을 수 있습니다. 이름으로 찾는 loc와 위치로 찾는 iloc를 구분합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-8">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/clean/">결측값을 채우기 전에 표부터 나누기</a></li><li><a href="https://yw8837.github.io/posts/실습/6-18-pandas와-데이터-시각화-코드-노트/">pandas로 표를 읽고 시각화하기</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-9">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-9">단원 바로가기 ↗</a></div>
+<div class="entry"><small>분석 코드와 화면 확인</small><h2>오답 한 건을 기록하는 방법</h2>
+<p>예측값이 80이고 실제가 100일 때 20만 남기면 무엇을 잃나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>절대오차는 크기만 남깁니다. 예측이 20만큼 작았는지 컸는지 확인하려면 예측값과 실제값을 나란히 기록합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-9">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/threshold/">분류 기준선을 움직여 정밀도와 재현율 보기</a></li><li><a href="https://yw8837.github.io/lab/regression/">회귀에서 큰 실수 한 번의 비용</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-10">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-10">단원 바로가기 ↗</a></div>
+<div class="entry"><small>분석 코드와 화면 확인</small><h2>버튼 한 개부터 시험하기</h2>
+<p>스타일을 다 뺀 뒤에도 버튼이 동작하지 않습니다. 어디를 볼까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>요소가 존재할 때 이벤트를 연결했는지, 처리 함수가 값을 고치는지, 새 값을 다시 그리는지 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-10">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/web/">반응형 웹에서 가로 스크롤 없애기</a></li><li><a href="https://yw8837.github.io/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-11">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-11">단원 바로가기 ↗</a></div>
+<div class="entry"><small>웹과 서버 복습</small><h2>목록을 화면으로 바꾸기</h2>
+<p>목록 중간의 상품을 지웠더니 체크 표시가 다른 상품으로 옮겨 갔습니다. 무엇이 바뀌었나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>행의 위치가 바뀌었습니다. 위치 번호 대신 항목마다 변하지 않는 고유한 키를 사용합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-11">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li><li><a href="https://yw8837.github.io/lab/array/">품절된 빵을 빼고 합계 구하기</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-12">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-12">단원 바로가기 ↗</a></div>
+<div class="entry"><small>웹과 서버 복습</small><h2>상태 변화 종이에 쓰기</h2>
+<p>수량이 0인 상태에서 두 번 추가하고 한 번 지웠습니다. 과정은 어떻게 되나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>0에서 1, 2, 1 순입니다. 중간 결과를 적으면 어떤 동작에서 예상과 달라졌는지 좁힐 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-12">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li><li><a href="https://yw8837.github.io/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-13">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-13">단원 바로가기 ↗</a></div>
+<div class="entry"><small>웹과 서버 복습</small><h2>요청별 기대 결과 나누기</h2>
+<p>등록된 번호, 없는 번호, 형식이 잘못된 번호에 같은 답을 줘야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>성공, 찾지 못함, 잘못된 입력 세 가지를 구분합니다. 사용할 상태 코드와 응답 형식을 미리 합의합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-13">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li><li><a href="https://yw8837.github.io/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li></ul></div></article>
+<article data-filter="코딩 테스트" id="section-0-14">
+<div class="where">코딩 테스트<a href="https://yw8837.github.io/course/extra/#section-0-14">단원 바로가기 ↗</a></div>
+<div class="entry"><small>웹과 서버 복습</small><h2>다음 사람이 다시 돌릴 예시 고르기</h2>
+<p>가장 잘된 결과 한 건만 남기면 고친 코드가 나빠졌는지 알 수 있나요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>정상 입력 외에 빈칸, 경계값, 과거에 실패한 입력도 남깁니다. 수정 전후를 같은 입력으로 비교합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-0-14">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/comparellm/">둘 다 네 문제 중 세 개를 맞혔다</a></li><li><a href="https://yw8837.github.io/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-0">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>처음 만난 동료와 약속 정하기</h2>
+<p>팀 채팅에서 파일 제목만 보내면 받는 사람이 무엇을 모를까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>어느 판본을 언제까지 어떻게 확인할지 모릅니다. 요청한 작업, 기한, 회신 위치를 함께 씁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/team/">“금요일까지”를 서로 다르게 들었다</a></li><li><a href="https://yw8837.github.io/lab/feedback/">“글씨 좀 크게”라는 말 뒤에 있던 문제</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-1">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-1">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>감정과 관찰 나누기</h2>
+<p>“설명을 안 읽었다”는 내 추측일 수 있습니다. 관찰한 문장으로 바꾸면요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>“설치 안내 3단계에서 같은 질문이 두 번 나왔다”라고 적을 수 있습니다. 먼저 그 단계에서 무엇이 보였는지 묻습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-1">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/team/">“금요일까지”를 서로 다르게 들었다</a></li><li><a href="https://yw8837.github.io/lab/journal/">다음 월요일의 나를 위한 작업 일지</a></li><li><a href="https://yw8837.github.io/lab/feedback/">“글씨 좀 크게”라는 말 뒤에 있던 문제</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-2">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-2">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>긴 글에서 근거 찾기</h2>
+<p>슬라이드에 ‘오류 절반’이라고 적혀 있다면 무엇을 더 읽을까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>비교한 두 시점의 전체 처리 건수와 오류 수, 같은 유형을 센 것인지 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-2">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/reading/">“두 배 빨라졌다”는 글에서 먼저 찾을 숫자</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-3">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-3">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>고칠 수 있는 오류 보고서</h2>
+<p>‘저장이 안 됩니다’에 어떤 정보를 한 줄 더 붙일까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>사용한 환경과 입력, 마지막 동작, 원래 기대한 결과와 실제 안내를 넣습니다. 계정 정보와 개인 파일은 예시로 바꿉니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-3">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/reading/">“두 배 빨라졌다”는 글에서 먼저 찾을 숫자</a></li><li><a href="https://yw8837.github.io/lab/team/">“금요일까지”를 서로 다르게 들었다</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-4">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-4">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>서로 다르게 들은 일정 맞추기</h2>
+<p>“금요일까지 준비”를 들었습니다. 무엇을 되물어야 할까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>금요일 몇 시에 검토본을 볼지, 제출할 완성본을 볼지 자신의 말로 확인합니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-4">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/team/">“금요일까지”를 서로 다르게 들었다</a></li><li><a href="https://yw8837.github.io/lab/feedback/">“글씨 좀 크게”라는 말 뒤에 있던 문제</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-21-5">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-21-5">단원 바로가기 ↗</a></div>
+<div class="entry"><small>의견을 주고받을 때</small><h2>설명할 때 듣는 사람이 할 일 정하기</h2>
+<p>발표를 듣고 한 명이 실행해 봐야 합니다. 어떤 화면으로 끝낼까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>첫 파일 이름, 실행 방법, 성공 여부를 알 수 있는 출력 한 줄을 함께 보여 줍니다.</p><a href="https://yw8837.github.io/yd/review.html#section-21-5">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-22-0">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-22-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>특강에서 본 사례 읽기</small><h2>생성한 화면과 센서의 관측 비교하기</h2>
+<p>로봇이 움직이는 영상을 보고 실제로 장애물을 피한다고 판단해도 될까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>시뮬레이션, 합성 영상, 실물 촬영 중 무엇인지 확인합니다. 센서 기록과 실패한 시도까지 봐야 조건을 알 수 있습니다.</p><a href="https://yw8837.github.io/yd/review.html#section-22-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/media/">로봇이 컵을 놓았다는 걸 어떻게 확인할까?</a></li></ul></div></article>
+<article data-filter="일지와 발표" id="section-23-0">
+<div class="where">일지와 발표<a href="https://yw8837.github.io/course/writing/#section-23-0">단원 바로가기 ↗</a></div>
+<div class="entry"><small>산업 연계 프로젝트</small><h2>핀테크 프로젝트의 기록과 인수인계</h2>
+<p>지난주와 이번 주 숫자가 다릅니다. 개발을 개선한 결과라고 말하려면 무엇부터 맞출까요?</p>
+<details><summary>풀이 보기</summary><div class="answer"><p>대상 기간, 누가 포함되는지, 분모와 집계 코드를 맞춥니다. 구분하지 못한 원인은 다음 작업자에게 확인 항목으로 남깁니다.</p><a href="https://yw8837.github.io/yd/review.html#section-23-0">복습장에 적기 ↗</a></div></details>
+<ul><li><a href="https://yw8837.github.io/lab/wifi/">Team WiFi에서 상품과 공동구매를 분리한 이유</a></li><li><a href="https://yw8837.github.io/lab/journal/">다음 월요일의 나를 위한 작업 일지</a></li><li><a href="https://yw8837.github.io/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li></ul></div></article></section>
+</main>
+<footer><p>단원마다 질문과 풀이를 새로 썼습니다. 더 읽을 글과 복습장은 인터넷에 연결한 뒤 열 수 있습니다.</p><a href="#query">다시 찾기 ↑</a></footer>
+<script>
+if (location.protocol==='https:'||location.protocol==='http:') {
+ const fonts=document.createElement('style');
+ fonts.textContent="@font-face{font-family:StudyNotes;src:url('/yd/PretendardVariable.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:100 900}:root{--sans:StudyNotes,Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}";
+ document.head.append(fonts);
+}
+const q=document.querySelector('#query'), filter=document.querySelector('#source'), list=[...document.querySelectorAll('article')], msg=document.querySelector('#info');
+const flat=x=>x.normalize('NFC').toLowerCase().replace(/\s/g,'');
+const docs=list.map(d=>[d,flat(d.textContent)]);
+function show(){
+ const parts=q.value.trim().split(/\s+/).map(flat).filter(Boolean);
+ let visible=0;
+ for(const [el,text] of docs){
+  el.hidden=!!((filter.value && el.dataset.filter!==filter.value)||parts.some(p=>!text.includes(p)));
+  if(!el.hidden)visible++;
+ }
+ msg.textContent=visible?visible+'개 단원 · 전체 '+docs.length+'개':'일치하는 단원이 없습니다. 분야를 바꾸거나 더 짧게 찾아보세요.';
+}
+q.oninput=filter.onchange=show;
+document.querySelector('button').onclick=()=>{q.value=filter.value='';show();q.focus()};
+show();
+</script></body></html>

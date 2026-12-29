@@ -6,433 +6,94 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">
 <meta property="og:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note9.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="라이브러리 설치부터 배포까지 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta name="twitter:title" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note9.jpg"><meta name="twitter:image:alt" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:title" content="라이브러리 설치부터 배포까지 · 이어드림 노트"><meta name="twitter:description" content="설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.">
+<meta property="article:published_time" content="2026-06-04T11:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note9">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 강의</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 강의</span><time datetime="2026-06-04"><span class="sr-only">기록일 </span>2026. 6. 4.</time></div>
 <h1>라이브러리 설치부터 배포까지</h1><p class="entry">설치한 곳과 실행하는 곳이 같은지 확인하는 습관부터 익힙니다.</p>
-<div class="tools"><span>약 7분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--라이브러리모듈패키지프레임워크">01 · 라이브러리·모듈·패키지·프레임워크</a></li>
-        <li><a href="#02--라이브러리-고르기--좋은-도구-판별법">02 · 라이브러리 고르기 · 좋은 도구 판별법</a></li>
-        <li><a href="#03--라이브러리-설치사용--pip-그리고-uv">03 · 라이브러리 설치·사용 · <code>pip</code> 그리고 <code>uv</code></a></li>
-        <li><a href="#04--왜-배포를-하나--오픈소스의-의미">04 · 왜 &ldquo;배포&quot;를 하나 · 오픈소스의 의미</a></li>
-        <li><a href="#05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
-        <li><a href="#06--한눈에-정리">06 · 한눈에 정리</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#모듈패키지-vs-라이브러리">모듈/패키지 vs 라이브러리</a></li>
-        <li><a href="#버전-표기-시맨틱-버저닝">버전 표기 (시맨틱 버저닝)</a></li>
-        <li><a href="#pypirc가-노출되면"><code>.pypirc</code>가 노출되면?</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#설치는-됐다는데-왜-못-찾을까">설치는 됐다는데 왜 못 찾을까</a></li>
+    <li><a href="#설치-프로그램과-실행-프로그램을-짝지어-보기">설치 프로그램과 실행 프로그램을 짝지어 보기</a></li>
+    <li><a href="#어떤-코드는-왜-설치하지-않아도-될까">어떤 코드는 왜 설치하지 않아도 될까</a></li>
+    <li><a href="#다음-사람이-설치할-수-있게-남길-정보">다음 사람이 설치할 수 있게 남길 정보</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>설치했는데 import가 실패하면 무엇부터 확인할까요?</summary>실행 중인 파이썬 경로와 python -m pip의 설치 환경이 같은지 확인하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="설치는-됐다는데-왜-못-찾을까">설치는 됐다는데 왜 못 찾을까</h2>
+<p>터미널에는 “이미 설치돼 있다”는 메시지가 뜹니다. 그런데 편집기에서 <code>import numpy</code>를 실행하면 <code>ModuleNotFoundError</code>가 납니다. 다시 설치하기 전에 양쪽에서 같은 파이썬을 쓰는지부터 대조해 봅니다.</p>
+<p>하나의 컴퓨터에도 파이썬이 여러 개 있을 수 있습니다. 기본 파이썬, 프로젝트 전용 가상 환경, 노트북의 커널이 각각 다른 경로를 가리키기도 합니다.</p>
+<h2 id="설치-프로그램과-실행-프로그램을-짝지어-보기">설치 프로그램과 실행 프로그램을 짝지어 보기</h2>
+<p>터미널에서 쓰는 파이썬을 확인합니다. 명령을 <code>python3</code>로 쓰는 환경이라면 세 줄 모두 앞부분을 바꿉니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>python -c <span style="color:#a5d6ff">&#34;import sys; print(sys.executable)&#34;</span>
+</span></span><span style="display:flex;"><span>python -m pip --version
+</span></span><span style="display:flex;"><span>python -m pip show numpy
+</span></span></code></pre></div><p>첫 줄은 파이썬의 위치, 둘째는 그 파이썬으로 실행한 설치 도구의 정보입니다. 마지막은 NumPy라는 패키지의 버전과 설치 위치를 묻습니다. 설치하지 않았다면 찾지 못했다는 안내가 맞습니다.</p>
+<p>편집기의 파이썬 파일이나 노트북 코드 셀에도 다음 두 줄을 적습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">sys</span>
+</span></span><span style="display:flex;"><span>print(sys<span style="color:#ff7b72;font-weight:bold">.</span>executable)
+</span></span></code></pre></div><p>경로가 다르면 먼저 편집기나 커널의 환경을 맞추고 새로 실행합니다. 같은 환경이라면 내 폴더에 <code>numpy.py</code>처럼 가져오려는 도구와 같은 이름의 파일이 있는지도 확인합니다.</p>
+<details><summary>설치했는데 import가 실패하면 무엇부터 확인할까요?</summary>실행 중인 파이썬 경로와 python -m pip의 설치 환경이 같은지 확인하세요.</details>
+
+<h2 id="어떤-코드는-왜-설치하지-않아도-될까">어떤 코드는 왜 설치하지 않아도 될까</h2>
+<p>파이썬이 기본으로 제공하는 표준 라이브러리에는 <code>math</code>와 <code>statistics</code>가 있습니다. 아래 코드는 추가 설치 없이 세 수의 평균과 중앙값을 계산합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> mean, median
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>minutes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">20</span>]
+</span></span><span style="display:flex;"><span>print(mean(minutes), median(minutes))
+</span></span></code></pre></div><p>한 사람만 오래 기다려도 평균은 9가 됩니다. 가운데 사람은 4분을 기다렸습니다. 이처럼 기능 하나를 가져다 쓸 때 배포 파일 이름과 코드의 <code>import</code> 이름이 항상 같은 것은 아닙니다. 예를 들어 배포 이름이 <code>scikit-learn</code>인 도구는 코드에서 <code>sklearn</code>으로 가져옵니다.</p>
+<h2 id="다음-사람이-설치할-수-있게-남길-정보">다음 사람이 설치할 수 있게 남길 정보</h2>
+<ul>
+<li>파이썬 버전과 작업한 운영체제</li>
+<li>설치해야 할 패키지와 확인한 버전</li>
+<li>실행할 폴더, 첫 명령, 기대하는 출력 한 줄</li>
+</ul>
+<p>가상 환경 폴더 자체를 전달하면 그 안에 내 컴퓨터의 경로가 남아 있을 수 있습니다. 대신 새 환경에서 필요한 것만 설치해 같은 결과를 만들 수 있게 적습니다. <a href="https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/">가상 환경과 pip 사용법</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>프로젝트에는 도구 2.1이 필요합니다. A 환경에는 2.1이 있고 B에는 도구가 없습니다. 편집기 실행 경로는 B를 가리킵니다. A에 한 번 더 설치하면 해결될까요?</p>
   <details><summary>결과와 풀이</summary><p>B가 실행하는 동안에는 A에 다시 설치해도 B의 상태는 달라지지 않습니다. 이 프로젝트가 쓸 환경을 한 곳으로 정하고 설치와 실행을 그 환경에 맞춥니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　설치할 때와 실행할 때의 파이썬 경로를 나란히 적으세요. 공개 질문에는 개인 폴더 이름을 지웁니다.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　설치할 때와 실행할 때의 파이썬 경로를 나란히 적으세요. 공개 질문에는 개인 폴더 이름을 지웁니다.</p>
+  <p><a href="/yd/review.html#note9">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>이어드림스쿨 AI 과정 <strong>파이썬 라이브러리 활용</strong> 정리입니다.
-남이 만든 강력한 도구를 <strong>가져다 쓰는 법</strong>부터, 내가 만든 코드를 <strong>PyPI에 실제로 배포</strong>하는 전 과정까지 배웁니다. 📦🌍</p>
-</blockquote>
-<hr>
-<h2 id="수업-내용">수업 내용</h2>
-<h3 id="01--라이브러리모듈패키지프레임워크">01 · 라이브러리·모듈·패키지·프레임워크</h3>
-<p>코딩을 하다 보면 비슷한 말이 자꾸 나옵니다. 한 번 정리하고 넘어가요.</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">정의</th>
-					<th style="text-align: left">비유</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>모듈(Module)</strong></td>
-					<td style="text-align: left">함수·클래스·변수를 담은 <strong>파이썬 파일 하나</strong>(<code>.py</code>)</td>
-					<td style="text-align: left">책 한 권</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>패키지(Package)</strong></td>
-					<td style="text-align: left">여러 모듈을 <strong>폴더로 묶은 것</strong> (<code>__init__.py</code> 포함)</td>
-					<td style="text-align: left">책장 하나</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>라이브러리(Library)</strong></td>
-					<td style="text-align: left">패키지를 포함해 <strong>문서·매뉴얼까지 갖춘 배포 단위</strong></td>
-					<td style="text-align: left">&ldquo;상품화된&rdquo; 도서 세트</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>프레임워크(Framework)</strong></td>
-					<td style="text-align: left">여러 사람이 함께 만드는 <strong>더 큰 공동 개발 구조</strong></td>
-					<td style="text-align: left">도서관 전체</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>라이브러리</strong> = 누군가 미리 만들어 둔 코드 묶음. 바퀴를 다시 발명하지 않고 가져다 쓰는 게 핵심이에요. 시각화·크롤링·AI 같은 고급 기능은 기본 문법만으로는 한계가 있어서 라이브러리가 필수입니다.
-도서관 비유로 보면: 필요한 책만 골라 빌리듯, 필요한 라이브러리만 골라 씁니다.</p>
-</blockquote>
-<p><strong>표준 라이브러리 vs 외부 라이브러리:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">구분</th>
-					<th style="text-align: left">설명</th>
-					<th style="text-align: left">예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>표준 라이브러리</strong></td>
-					<td style="text-align: left">파이썬에 기본 내장 (설치 불필요)</td>
-					<td style="text-align: left"><code>math</code>, <code>random</code>, <code>datetime</code>, <code>os</code>, <code>json</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>외부 라이브러리</strong></td>
-					<td style="text-align: left">PyPI에서 따로 설치</td>
-					<td style="text-align: left"><code>numpy</code>, <code>pandas</code>, <code>requests</code>, <code>matplotlib</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>대표적인 외부 라이브러리:</p>
-<ul>
-<li><strong>numpy</strong> · 수치·배열 계산 / <strong>pandas</strong> · 표 데이터 분석</li>
-<li><strong>matplotlib·seaborn</strong> · 그래프 시각화 / <strong>requests</strong> · 웹 요청</li>
-<li><strong>scikit-learn</strong> · 머신러닝 / <strong>BeautifulSoup</strong> · 크롤링</li>
-</ul>
-<blockquote>
-<p>전 세계 개발자가 만든 외부 라이브러리는 <strong><a href="https://pypi.org">PyPI</a></strong> (Python Package Index)라는 거대한 창고에 모여 있어요. 여기서 내려받고, 여기에 올립니다.</p>
-</blockquote>
-<hr>
-<h3 id="02--라이브러리-고르기--좋은-도구-판별법">02 · 라이브러리 고르기 · 좋은 도구 판별법</h3>
-<p>아무 라이브러리나 쓰면 안 됩니다. <strong>GitHub / PyPI</strong>에서 이걸 확인하세요.</p>
-<ul>
-<li><strong>유지보수 여부</strong> · 최근에도 업데이트가 되고 있나? (오래 방치된 건 위험)</li>
-<li><strong>호환성</strong> · 내 파이썬 버전·의존성과 맞나?</li>
-<li><strong>대중성</strong> · &ldquo;나만 쓰는 라이브러리&quot;보다 <strong>활발하고 많이 쓰는 프로젝트</strong>가 안전</li>
-</ul>
-<blockquote>
-<p>라이브러리를 쓸 때는 <strong>버전 확인이 습관</strong>이 되어야 합니다. 문서·검색·AI 답변이 모두 &ldquo;특정 버전 기준&quot;으로 안내하기 때문이에요. 버전이 다르면 경고가 뜨거나 오작동할 수 있어요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
-</span></span><span style="display:flex;"><span>print(pd<span style="color:#ff7b72;font-weight:bold">.</span>__version__)        <span style="color:#8b949e;font-style:italic"># 예: 2.2.0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">mpl</span>
-</span></span><span style="display:flex;"><span>print(mpl<span style="color:#ff7b72;font-weight:bold">.</span>__version__)
-</span></span></code></pre></div><hr>
-<h3 id="03--라이브러리-설치사용--pip-그리고-uv">03 · 라이브러리 설치·사용 · <code>pip</code> 그리고 <code>uv</code></h3>
-<p><strong>pip</strong> = 파이썬 패키지 설치 도구.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip install pandas            <span style="color:#8b949e;font-style:italic"># 설치</span>
-</span></span><span style="display:flex;"><span>pip install <span style="color:#79c0ff">pandas</span><span style="color:#ff7b72;font-weight:bold">==</span>2.2.0     <span style="color:#8b949e;font-style:italic"># 특정 버전</span>
-</span></span><span style="display:flex;"><span>pip install --upgrade pandas  <span style="color:#8b949e;font-style:italic"># 업그레이드</span>
-</span></span><span style="display:flex;"><span>pip list                      <span style="color:#8b949e;font-style:italic"># 설치 목록</span>
-</span></span></code></pre></div><p><strong>가상환경 + requirements.txt</strong> (전통적인 팀 협업 방식):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip freeze &gt; requirements.txt     <span style="color:#8b949e;font-style:italic"># 현재 설치 목록을 파일로 저장</span>
-</span></span><span style="display:flex;"><span>pip install -r requirements.txt   <span style="color:#8b949e;font-style:italic"># 그 목록대로 한 번에 설치</span>
-</span></span></code></pre></div><blockquote>
-<p>⚠<code>pip install -r requirements.txt</code>는 <strong>느릴 수 있습니다.</strong> 구형 PC에선 수십 분이 걸린 사례도 있어요. 그래서 우리 과정은 <strong>uv</strong>를 씁니다 · 같은 일을 훨씬 빠르게 처리해요.</p>
-</blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv add pandas      <span style="color:#8b949e;font-style:italic"># 패키지 추가 (pyproject.toml에 기록됨)</span>
-</span></span><span style="display:flex;"><span>uv sync            <span style="color:#8b949e;font-style:italic"># pyproject.toml / uv.lock 대로 환경 맞추기</span>
-</span></span></code></pre></div><p>설치한 라이브러리는 <code>import</code>로 불러옵니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>            <span style="color:#8b949e;font-style:italic"># 관례적 별칭(as)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>df <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;이름&#34;</span>: [<span style="color:#a5d6ff">&#34;Alice&#34;</span>, <span style="color:#a5d6ff">&#34;Bob&#34;</span>], <span style="color:#a5d6ff">&#34;점수&#34;</span>: [<span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">82</span>]})
-</span></span><span style="display:flex;"><span>print(df[<span style="color:#a5d6ff">&#34;점수&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean())       <span style="color:#8b949e;font-style:italic"># 88.5</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>arr <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>])
-</span></span><span style="display:flex;"><span>print(arr<span style="color:#ff7b72;font-weight:bold">.</span>mean())              <span style="color:#8b949e;font-style:italic"># 2.5</span>
-</span></span></code></pre></div><blockquote>
-<p><code>import 라이브러리 as 별칭</code>은 관례예요 (<code>pandas</code>→<code>pd</code>, <code>numpy</code>→<code>np</code>). 공식 문서·예제도 이 별칭을 씁니다. 막히면 <strong>공식 문서</strong>를 보는 습관을 들이세요.
-<strong>가상환경</strong>을 쓰면 프로젝트마다 라이브러리 버전이 안 섞입니다. → <a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">개발 환경 설정(uv)</a></p>
-</blockquote>
-<hr>
-<h3 id="04--왜-배포를-하나--오픈소스의-의미">04 · 왜 &ldquo;배포&quot;를 하나 · 오픈소스의 의미</h3>
-<p>내 코드를 PyPI에 올리는 게 &ldquo;배포(packaging)&ldquo;입니다. 왜 굳이 공개할까요?</p>
-<ul>
-<li><strong>커뮤니티 기여</strong> · 내가 만든 도구를 남들이 쓰고, 남들이 개선해줍니다.</li>
-<li><strong>포트폴리오·명성</strong> · 취업 경쟁력. &ldquo;잘 배우겠습니다&quot;라는 말보다, <strong>실제로 배포한 패키지</strong>가 훨씬 확실한 증거예요.</li>
-<li><strong>GitHub Issues 생태계</strong> · 사용자가 버그 제보·기능 제안을 하고, 개발자가 대응하며 라이브러리가 발전합니다.</li>
-</ul>
-<blockquote>
-<p>강사님 권장: 개발자 지망이라면 <strong>작은 라이브러리 1개를 만들어 배포</strong>해보세요. <code>src</code> 레이아웃 + pytest 통과 + 버전을 조금씩 올려가며(0.0.1 → 0.0.2 …) 키우는 경험이 그대로 포트폴리오가 됩니다.</p>
-</blockquote>
-<hr>
-<h3 id="05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</h3>
-<p>이번 수업에서 실제로 다룬 패키지 <code>mathlib-evanjjh</code>를 예로 전 과정을 봅니다. 이 패키지는 정말로 PyPI에 올라가 있어서 누구나 <code>pip install mathlib-evanjjh</code>로 받을 수 있어요(설치 시 <strong>0.1.5</strong> 버전 확인). 배포본에는 <code>arithmetic</code>, <code>geometric</code>, <code>trigonometry</code> <strong>세 모듈</strong>이 들어 있습니다.</p>
-<blockquote>
-<p>ℹ<strong>수업 중 라이브 배포 시연은 실패했습니다.</strong> 새 디바이스 인증 메일이 안 와서요. 하지만 패키지 자체는 사전/이후에 실제로 배포되어 PyPI에 존재합니다(0.1.5). 그래서 이 글은 &ldquo;흐름 설명 + 실제 결과물&rdquo; 기준으로 정리합니다.</p>
-</blockquote>
-<h4 id="-pypi-계정--api-토큰">① PyPI 계정 · API 토큰</h4>
-<ol>
-<li><a href="https://pypi.org">pypi.org</a> 회원가입</li>
-<li>계정 설정 → <strong>API tokens</strong> → &ldquo;Add API token&rdquo;</li>
-<li>토큰 이름(예: <code>mathlib-evanjjh</code>), scope는 전체 계정</li>
-<li>발급된 토큰은 <code>pypi-...</code>로 시작하며 <strong>딱 한 번만 표시됩니다</strong> → 즉시 안전하게 보관</li>
-</ol>
-<h4 id="-github-repo-만들기">② GitHub repo 만들기</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">항목</th>
-					<th style="text-align: left">값</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">이름</td>
-					<td style="text-align: left"><code>mathlib-evanjjh</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">공개</td>
-					<td style="text-align: left"><strong>Public</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">.gitignore</td>
-					<td style="text-align: left"><strong>Python</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">License</td>
-					<td style="text-align: left"><strong>MIT</strong></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="-src-레이아웃-구조">③ <code>src</code> 레이아웃 구조</h4>
-<pre tabindex="0"><code>mathlib-evanjjh/
-├─ src/
-│  └─ mathlib_evanjjh/
-│     ├─ __init__.py
-│     ├─ arithmetic.py
-│     ├─ geometric.py        # 실제 배포본에 포함
-│     └─ trigonometry.py     # 실제 배포본에 포함
-├─ tests/
-│  ├─ __init__.py
-│  └─ test_arithmetic.py
-├─ pyproject.toml
-└─ README.md
-</code></pre><blockquote>
-<p>⚠<strong>배포명 vs import명이 다릅니다.</strong> 배포명은 하이픈 <code>mathlib-evanjjh</code>, 하지만 파이썬은 import에 하이픈을 못 쓰므로 폴더(import 이름)는 언더스코어 <code>mathlib_evanjjh</code>로 만듭니다.</p>
-</blockquote>
-<h4 id="-uv로-초기화--개발-도구-설치">④ uv로 초기화 + 개발 도구 설치</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv init .                          <span style="color:#8b949e;font-style:italic"># pyproject.toml 등 기본 골격 생성</span>
-</span></span><span style="display:flex;"><span>uv add --dev pytest twine          <span style="color:#8b949e;font-style:italic"># 테스트·업로드 도구를 개발용으로 추가</span>
-</span></span></code></pre></div><blockquote>
-<p><code>--dev</code>는 &ldquo;개발할 때만 필요한 도구&quot;라는 뜻. pytest(테스트)와 twine(업로드)은 패키지를 쓰는 사람에겐 필요 없으니 개발 의존성으로 분리합니다.</p>
-</blockquote>
-<h4 id="-pyprojecttoml--빌드-설정hatchling">⑤ <code>pyproject.toml</code> · 빌드 설정(hatchling)</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[build-system]
-</span></span><span style="display:flex;"><span>requires = [<span style="color:#a5d6ff">&#34;hatchling&#34;</span>]
-</span></span><span style="display:flex;"><span>build-backend = <span style="color:#a5d6ff">&#34;hatchling.build&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[project]
-</span></span><span style="display:flex;"><span>name = <span style="color:#a5d6ff">&#34;mathlib-evanjjh&#34;</span>
-</span></span><span style="display:flex;"><span>version = <span style="color:#a5d6ff">&#34;0.1.0&#34;</span>
-</span></span><span style="display:flex;"><span>authors = [{ name = <span style="color:#a5d6ff">&#34;EvanJJH&#34;</span>, email = <span style="color:#a5d6ff">&#34;you@example.com&#34;</span> }]
-</span></span><span style="display:flex;"><span>description = <span style="color:#a5d6ff">&#34;A class-based Python utility package for arithmetic, geometric sequences, and trigonometry&#34;</span>
-</span></span><span style="display:flex;"><span>readme = <span style="color:#a5d6ff">&#34;README.md&#34;</span>
-</span></span><span style="display:flex;"><span>requires-python = <span style="color:#a5d6ff">&#34;&gt;=3.8&#34;</span>
-</span></span></code></pre></div><blockquote>
-<p><code>[build-system]</code>에 <strong>hatchling</strong>을 빌드 백엔드로 지정합니다. <code>version</code>은 곧 보게 될 &ldquo;지속 업데이트&quot;의 핵심이에요.</p>
-</blockquote>
-<h4 id="-pypirc--인증-정보-절대-git-커밋-금지">⑥ <code>.pypirc</code> · 인증 정보 (절대 git 커밋 금지)</h4>
-<p>홈 디렉터리에 <code>~/.pypirc</code>를 만들어 토큰을 넣습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[pypi]</span>
-</span></span><span style="display:flex;"><span>username <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">__token__</span>
-</span></span><span style="display:flex;"><span>password <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">pypi-...        # ②에서 발급받은 토큰 (자리표시자)</span>
-</span></span></code></pre></div><blockquote>
-<p><strong><code>.pypirc</code>는 git에 절대 커밋하지 마세요.</strong> 토큰이 노출되면 누구나 여러분 이름으로 패키지를 올릴 수 있습니다. <code>.gitignore</code>에 포함됐는지 꼭 확인하세요.
-vi로 작성 시: <code>i</code>(입력 모드) → 내용 작성 → <code>Esc</code> → <code>:wq</code>(저장 후 종료).</p>
-</blockquote>
-<h4 id="-arithmetic-클래스-작성">⑦ Arithmetic 클래스 작성</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># src/mathlib_evanjjh/arithmetic.py</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Arithmetic</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, a, b):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">=</span> a
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>b <span style="color:#ff7b72;font-weight:bold">=</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">+</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">subtract</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">-</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">multiply</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">*</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">divide</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">ValueError</span>(<span style="color:#a5d6ff">&#34;0으로 나눌 수 없습니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">/</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span></code></pre></div><blockquote>
-<p>ℹ<code>geometric</code>(등비수열)·<code>trigonometry</code>(삼각함수) 모듈도 실제 배포본에 포함되지만, <strong>수업 자료에 소스가 없어</strong> 여기서는 다루지 않습니다. 사용법은 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">실습 코드 노트</a>에서 시그니처·출력만 확인하세요.</p>
-</blockquote>
-<h4 id="-pytest로-검증--통과-후-배포">⑧ pytest로 검증 · 통과 후 배포</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># tests/test_arithmetic.py</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pytest</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">mathlib_evanjjh.arithmetic</span> <span style="color:#ff7b72">import</span> Arithmetic
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TestArithmetic</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_add</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">assert</span> Arithmetic(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>add() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">5</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_divide_by_zero</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">with</span> pytest<span style="color:#ff7b72;font-weight:bold">.</span>raises(<span style="color:#f0883e;font-weight:bold">ValueError</span>):
-</span></span><span style="display:flex;"><span>            Arithmetic(<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">0</span>)<span style="color:#ff7b72;font-weight:bold">.</span>divide()
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run pytest        <span style="color:#8b949e;font-style:italic"># 통과 확인 후에만 배포로 진행</span>
-</span></span></code></pre></div><blockquote>
-<p><strong>테스트를 통과한 코드만 배포</strong>하는 게 기본 관행입니다. <code>pytest.raises</code>는 &ldquo;이 코드가 정말 에러를 내는지&quot;까지 검증해줘요.</p>
-</blockquote>
-<h4 id="-버전을-올리며-twine으로-업로드-핵심-개념">⑨ 버전을 올리며 twine으로 업로드 (핵심 개념)</h4>
-<p>배포의 진짜 핵심은 <strong>버전을 계속 올리는 것</strong>입니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run twine upload dist/*
-</span></span></code></pre></div><ul>
-<li>기능을 추가/수정할 때마다 <code>pyproject.toml</code>의 <code>version</code>을 올립니다. 개념상 예시: <strong>0.1.0 → 0.2.0 → 0.3.0 …</strong></li>
-<li><strong>같은 버전은 다시 올릴 수 없습니다.</strong> 무언가 바꿨다면 반드시 버전을 bump 해야 해요.</li>
-<li>이번 <code>mathlib-evanjjh</code>는 실제로 <strong>0.1.5</strong>까지 올라갔습니다 · 수업 중 점진적 버전 업이 실제로 일어났다는 증거예요.</li>
-</ul>
-<blockquote>
-<p>&ldquo;개념 설명용 예시 버전(0.1.0→0.2.0→0.3.0)&ldquo;과 &ldquo;실제 배포가 도달한 버전(0.1.5)&ldquo;은 다른 얘기입니다. 핵심은 숫자가 아니라 &ldquo;바꿀 때마다 버전을 올린다&quot;는 원칙이에요.</p>
-</blockquote>
-<blockquote>
-<p>참고: uv 없이 표준 도구만 쓰려면 <code>pip install build twine</code> → <code>python -m build</code> → <code>twine upload dist/*</code> 흐름도 가능합니다. 이번 수업의 메인은 <strong>uv + hatchling + twine</strong>입니다.
-처음엔 <a href="https://test.pypi.org">TestPyPI</a>에 먼저 올려 연습하는 걸 권장 · 실수해도 안전해요.</p>
-</blockquote>
-<hr>
-<h3 id="06--한눈에-정리">06 · 한눈에 정리</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">단계</th>
-					<th style="text-align: left">명령 · 설정</th>
-					<th style="text-align: left">핵심</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>고르기</strong></td>
-					<td style="text-align: left">GitHub/PyPI 확인</td>
-					<td style="text-align: left">유지보수·호환성·대중성</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>설치</strong></td>
-					<td style="text-align: left"><code>uv add 이름</code> / <code>pip install 이름</code></td>
-					<td style="text-align: left">uv가 pip보다 빠름</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>사용</strong></td>
-					<td style="text-align: left"><code>import 이름 as 별칭</code></td>
-					<td style="text-align: left"><code>__version__</code>로 버전 확인 습관</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>구조</strong></td>
-					<td style="text-align: left"><code>src/패키지_언더스코어/</code></td>
-					<td style="text-align: left">배포명(하이픈)≠import명(언더스코어)</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>빌드</strong></td>
-					<td style="text-align: left"><code>pyproject.toml</code> (hatchling)</td>
-					<td style="text-align: left"><code>uv init</code> + <code>uv add --dev pytest twine</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>인증</strong></td>
-					<td style="text-align: left"><code>~/.pypirc</code></td>
-					<td style="text-align: left">git 커밋 절대 금지</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>검증</strong></td>
-					<td style="text-align: left"><code>uv run pytest</code></td>
-					<td style="text-align: left">통과 후 배포</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>배포</strong></td>
-					<td style="text-align: left"><code>uv run twine upload dist/*</code></td>
-					<td style="text-align: left"><strong>버전 bump 필수</strong> (0.1.0→…→0.1.5)</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<blockquote>
-<p>수업에 더해 공식 문서로 보충: <a href="https://pypi.org">PyPI</a> · <a href="https://packaging.python.org/en/latest/">패키징 가이드</a> · <a href="https://docs.astral.sh/uv/">uv 문서</a> · <a href="https://docs.pytest.org/">pytest 문서</a></p>
-</blockquote>
-<h3 id="모듈패키지-vs-라이브러리">모듈/패키지 vs 라이브러리</h3>
-<ul>
-<li><strong>모듈</strong> = <code>.py</code> 파일 하나 / <strong>패키지</strong> = 모듈 담은 폴더(<code>__init__.py</code>) / <strong>라이브러리</strong> = 패키지(들)을 묶어 배포한 것. → <a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">모듈과 패키지</a></li>
-</ul>
-<h3 id="버전-표기-시맨틱-버저닝">버전 표기 (시맨틱 버저닝)</h3>
-<p><code>major.minor.patch</code> (예: <code>0.1.5</code>). 큰 변화=major, 기능 추가=minor, 버그 수정=patch. <strong>같은 버전은 재업로드 불가</strong> → 바꿨으면 무조건 올린다.</p>
-<h3 id="pypirc가-노출되면"><code>.pypirc</code>가 노출되면?</h3>
-<p>토큰이 들어 있어 누구나 내 이름으로 배포 가능. 즉시 PyPI에서 토큰 폐기(revoke) 후 재발급. 애초에 <code>.gitignore</code>로 커밋을 막는 게 1순위.</p>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>다른 사람이 내 패키지를 설치할 수 있는지 확인하려면 작업하던 폴더 밖에서 새 환경을 엽니다. 방금 만든 배포 파일을 설치하고 함수 하나를 불러 보세요. 패키지를 공개하지 않아도 이 과정까지 시험할 수 있습니다.</p>
-<p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 파이썬 라이브러리 활용 수업 자료 (Elice)</em></p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/4 파이썬 라이브러리 배포 실습 (코드 노트)</a> · mathlib-evanjjh 배포 전 과정 손코드</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">6/2 모듈과 패키지</a> · 모듈·패키지 기초 (라이브러리의 토대)</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">개발 환경 설정 (uv)</a> · uv로 패키지 설치·관리</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">6/4 파이썬 중급 문법2 · 실무 문법 패턴</a> · 직전 강의</li>
-</ul>
+<p><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">파이썬 실행 환경 준비하기</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 패키지 만들고 배포하기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>정렬과 컴프리헨션 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>파이썬 패키지 만들고 배포하기</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">← 이전 글<strong>Git 커밋부터 GitHub에 올리기까지</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>파이썬 패키지 만들고 배포하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--라이브러리모듈패키지프레임워크">01 · 라이브러리·모듈·패키지·프레임워크</a></li>
-        <li><a href="#02--라이브러리-고르기--좋은-도구-판별법">02 · 라이브러리 고르기 · 좋은 도구 판별법</a></li>
-        <li><a href="#03--라이브러리-설치사용--pip-그리고-uv">03 · 라이브러리 설치·사용 · <code>pip</code> 그리고 <code>uv</code></a></li>
-        <li><a href="#04--왜-배포를-하나--오픈소스의-의미">04 · 왜 &ldquo;배포&quot;를 하나 · 오픈소스의 의미</a></li>
-        <li><a href="#05--실전-내-패키지를-pypi에-배포하기-mathlib-evanjjh">05 · 실전: 내 패키지를 PyPI에 배포하기 (mathlib-evanjjh)</a></li>
-        <li><a href="#06--한눈에-정리">06 · 한눈에 정리</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#모듈패키지-vs-라이브러리">모듈/패키지 vs 라이브러리</a></li>
-        <li><a href="#버전-표기-시맨틱-버저닝">버전 표기 (시맨틱 버저닝)</a></li>
-        <li><a href="#pypirc가-노출되면"><code>.pypirc</code>가 노출되면?</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#설치는-됐다는데-왜-못-찾을까">설치는 됐다는데 왜 못 찾을까</a></li>
+    <li><a href="#설치-프로그램과-실행-프로그램을-짝지어-보기">설치 프로그램과 실행 프로그램을 짝지어 보기</a></li>
+    <li><a href="#어떤-코드는-왜-설치하지-않아도-될까">어떤 코드는 왜 설치하지 않아도 될까</a></li>
+    <li><a href="#다음-사람이-설치할-수-있게-남길-정보">다음 사람이 설치할 수 있게 남길 정보</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

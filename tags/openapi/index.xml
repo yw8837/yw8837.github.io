@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>OpenAPI on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/openapi/</link>
+		<description>Recent content in OpenAPI on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/openapi/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>공백만 보낸 질문은 어디서 멈출까?</title>
+				<link>https://yw8837.github.io/lab/fastapi/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/fastapi/</guid>
+				<description>&lt;h2 id=&#34;준비할-파일&#34;&gt;준비할 파일&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;빵집 실습 파일&lt;/a&gt;을 풀어 &lt;code&gt;04-chat&lt;/code&gt; 폴더로 들어갑니다. 파이썬 3.13과 인터넷 연결이 있어야 처음에 패키지를 설치할 수 있습니다. 설치하기 어려운 환경이라면 아래 표에서 시작해도 됩니다.&lt;/p&gt;&#xA;&lt;p&gt;Windows에서 이 폴더를 연 다음 탐색기 주소창에 &lt;code&gt;powershell&lt;/code&gt;을 입력합니다. 검사를 먼저 하고, 마지막 줄로 내 컴퓨터에서만 접속할 수 있는 서버를 켭니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-powershell&#34; data-lang=&#34;powershell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;python -m venv .&lt;span style=&#34;color:#79c0ff&#34;&gt;venv&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.\.venv\Scripts\python.&lt;span style=&#34;color:#79c0ff&#34;&gt;exe&lt;/span&gt; -m pip install -r requirements.&lt;span style=&#34;color:#79c0ff&#34;&gt;txt&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.\.venv\Scripts\python.&lt;span style=&#34;color:#79c0ff&#34;&gt;exe&lt;/span&gt; -m unittest -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;.\.venv\Scripts\python.&lt;span style=&#34;color:#79c0ff&#34;&gt;exe&lt;/span&gt; -m uvicorn main&lt;span style=&#34;color:#f85149&#34;&gt;:&lt;/span&gt;app --host &lt;span style=&#34;color:#a5d6ff&#34;&gt;127.0&lt;/span&gt;.&lt;span style=&#34;color:#79c0ff&#34;&gt;0&lt;/span&gt;.&lt;span style=&#34;color:#79c0ff&#34;&gt;1&lt;/span&gt; --port &lt;span style=&#34;color:#a5d6ff&#34;&gt;8124&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;macOS와 Linux의 터미널에서는 첫 줄의 &lt;code&gt;python&lt;/code&gt;을 &lt;code&gt;python3&lt;/code&gt;로, 그 아래의 파이썬 실행 경로를 &lt;code&gt;.venv/bin/python&lt;/code&gt;으로 바꿉니다. &lt;code&gt;main:app&lt;/code&gt;은 &lt;code&gt;main.py&lt;/code&gt;에서 &lt;code&gt;app&lt;/code&gt;이라는 이름을 찾으라는 뜻입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

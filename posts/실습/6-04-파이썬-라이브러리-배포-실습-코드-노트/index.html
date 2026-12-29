@@ -6,383 +6,96 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice8.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice8.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice8.jpg"><meta name="twitter:title" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트"><meta name="twitter:description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice8.jpg"><meta name="twitter:image:alt" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트"><meta name="twitter:title" content="파이썬 패키지 만들고 배포하기 · 이어드림 노트"><meta name="twitter:description" content="로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.">
+<meta property="article:published_time" content="2026-06-04T13:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice8">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step1">파이썬</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 실습</span><time datetime="2026-06-04"><span class="sr-only">기록일 </span>2026. 6. 4.</time></div>
 <h1>파이썬 패키지 만들고 배포하기</h1><p class="entry">로컬에서 만든 패키지를 빈 환경에 설치해 봅니다. 공개 전에 설치 여부부터 확인하세요.</p>
-<div class="tools"><span>약 6분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#0-준비물--pypi-계정--api-토큰">0. 준비물 · PyPI 계정 &amp; API 토큰</a></li>
-        <li><a href="#1-github-repo-만들기">1. GitHub repo 만들기</a></li>
-        <li><a href="#2-src-레이아웃-디렉터리-구조">2. src 레이아웃 디렉터리 구조</a></li>
-        <li><a href="#3-uv로-초기화--개발-도구-설치">3. uv로 초기화 + 개발 도구 설치</a></li>
-        <li><a href="#4-pyprojecttoml-작성-hatchling-빌드">4. <code>pyproject.toml</code> 작성 (hatchling 빌드)</a></li>
-        <li><a href="#5-pypirc-인증-파일-git-커밋-절대-금지">5. <code>.pypirc</code> 인증 파일 (git 커밋 절대 금지)</a></li>
-        <li><a href="#6-arithmetic-클래스-작성">6. Arithmetic 클래스 작성</a></li>
-        <li><a href="#7-pytest-테스트-작성--실행">7. pytest 테스트 작성 &amp; 실행</a></li>
-        <li><a href="#8-버전-올리며-twine으로-업로드">8. 버전 올리며 twine으로 업로드</a></li>
-        <li><a href="#9-설치--작동-확인-배포-후-3모듈-전체">9. 설치 &amp; 작동 확인 (배포 후, 3모듈 전체)</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#보충">보충</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#다른-폴더에서도-내-함수를-부를-수-있을까">다른 폴더에서도 내 함수를 부를 수 있을까</a></li>
+    <li><a href="#설치부터-시험까지">설치부터 시험까지</a></li>
+    <li><a href="#시험-파일-안의-작은-주문-다섯-건">시험 파일 안의 작은 주문 다섯 건</a></li>
+    <li><a href="#공유할-파일을-고를-때">공유할 파일을 고를 때</a></li>
+    <li><a href="#내-컴퓨터에서만-되던-패키지">내 컴퓨터에서만 되던 패키지</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>파일을 고치고 같은 버전 번호로 다시 배포하면요?</summary>PyPI는 이미 쓴 배포 파일 이름을 다시 받지 않습니다. 수정본은 새 버전으로 준비합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="다른-폴더에서도-내-함수를-부를-수-있을까">다른 폴더에서도 내 함수를 부를 수 있을까</h2>
+<p><a href="/yd/first-steps.zip">처음 배우는 코드 묶음</a>을 내려받아 풉니다. <code>01-files</code>에서 <code>python receipt.py</code>를 실행하면 바로 옆에 있는 <code>bread_price.py</code>를 찾습니다. 다른 프로젝트에도 그 파일을 계속 복사하면 어느 버전을 고쳤는지 헷갈립니다. 이번에는 설치할 수 있는 형태로 묶어 보겠습니다.</p>
+<p><code>02-package</code>를 엽니다. 여기서 필요한 것은 파이썬 3.10 이상과 첫 설치 때의 인터넷 연결입니다. 공개 저장소에 올리는 과정은 없습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>02-package/
+</span></span><span style="display:flex;"><span>  pyproject.toml
+</span></span><span style="display:flex;"><span>  src/
+</span></span><span style="display:flex;"><span>    crumb_total/
+</span></span><span style="display:flex;"><span>      __init__.py
+</span></span><span style="display:flex;"><span>  test_total.py
+</span></span><span style="display:flex;"><span>  CHANGELOG.md
+</span></span></code></pre></div><p><code>pyproject.toml</code>은 설치 도구가 읽을 설정입니다. 설치 목록에 보일 이름은 <code>crumb-total-learning-example</code>이고 버전은 <code>0.1.0</code>입니다. 코드에서 불러올 모듈의 이름은 폴더 이름과 같은 <code>crumb_total</code>입니다.</p>
+<h2 id="설치부터-시험까지">설치부터 시험까지</h2>
+<p>새로 압축을 푼 <code>02-package</code> 폴더의 터미널에서 다음 네 줄을 실행합니다. Windows PowerShell에서 쓰는 명령입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>python -m venv .<span style="color:#79c0ff">venv</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m pip install .
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> test_total.<span style="color:#79c0ff">py</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -c <span style="color:#a5d6ff">&#34;from crumb_total import amount; print(amount(8))&#34;</span>
+</span></span></code></pre></div><p>macOS와 Linux에서는 첫 줄에 <code>python3</code>를 쓰고, 아래 세 줄의 실행 경로를 <code>.venv/bin/python</code>으로 바꿉니다.</p>
+<p>둘째 줄 끝의 점은 <strong>지금 있는 폴더의 프로젝트</strong>를 설치하라는 뜻입니다. 셋째 줄에서 두 종류의 검사가 끝나면 <code>OK</code>가 보입니다. 네 번째 줄은 8개 중 2개 값을 빼서 <code>4800</code>을 출력합니다.</p>
+<h2 id="시험-파일-안의-작은-주문-다섯-건">시험 파일 안의 작은 주문 다섯 건</h2>
+<p><code>test_total.py</code>를 엽니다. 개수 0, 3, 4, 7, 8을 차례로 확인합니다. 할인 직전과 할인이 적용된 직후의 가격이 같아야 합니다. 음수와 문자열, 참·거짓, 소수를 거절하는 검사도 있습니다.</p>
+<p><code>src/crumb_total/__init__.py</code>를 고친 뒤에도 예전 값이 나오면 어느 폴더의 코드를 읽었는지 살펴봅니다. 일반 설치는 원본을 수정했다고 설치본이 함께 바뀌지 않습니다. 새 버전을 설치한 뒤 테스트를 반복하세요. <a href="https://pip.pypa.io/en/stable/topics/local-project-installs/">일반 설치와 편집 가능 설치</a></p>
+<h2 id="공유할-파일을-고를-때">공유할 파일을 고를 때</h2>
+<p>배포 파일 중 <code>.whl</code>은 설치용 휠, <code>.tar.gz</code>는 소스 배포본에 흔히 쓰입니다. 빌드를 하려면 이 환경에 <code>build</code> 도구를 설치한 뒤 같은 환경의 파이썬으로 <code>-m build</code>를 실행합니다. 결과는 보통 <code>dist</code>에 생깁니다. 배포 전에는 새 환경에 휠만 설치하고 같은 검사를 해 봅니다. <a href="https://packaging.python.org/en/latest/tutorials/packaging-projects/">파이썬 패키지 제작 가이드</a></p>
+<details><summary>파일을 고치고 같은 버전 번호로 다시 배포하면요?</summary>PyPI는 이미 쓴 배포 파일 이름을 다시 받지 않습니다. 수정본은 새 버전으로 준비합니다.</details>
+
+<h2 id="내-컴퓨터에서만-되던-패키지">내 컴퓨터에서만 되던 패키지</h2>
+<p>코드를 한 폴더에 넣어 배포할 수 있게 묶는 일을 <strong class="compact">패키징</strong>이라고 합니다. <code>pyproject.toml</code>의 빌드 설정에서 만나는 Hatchling은 배포용 파일을 만드는 도구 중 하나입니다. Twine은 만들어진 배포 파일을 검사하거나 저장소로 전송할 때 씁니다. 파일을 만들었다는 것과 외부에 공개했다는 것은 서로 다른 단계입니다.</p>
+<p>연습할 때는 빈 가상환경에 방금 만든 파일을 설치하고, 소스가 들어 있지 않은 다른 폴더로 옮겨 같은 예제를 실행하세요. 작업 폴더에서만 실행된다면 패키지에 들어가야 할 모듈이나 자료가 빠졌을 수 있습니다. <a href="https://packaging.python.org/en/latest/tutorials/packaging-projects/">파이썬 패키징 튜토리얼</a>의 빌드 결과와 이름을 비교해 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>패키지 0.1.0을 이미 공유했습니다. 오타를 고친 뒤 같은 버전 번호를 다시 쓰면 팀원이 어떤 파일을 받았는지 구별할 수 있을까요?</p>
   <details><summary>결과와 풀이</summary><p>버전 번호만으로 두 파일을 구분할 수 없습니다. 이 연습에서는 수정본을 0.1.1로 구분하고 바뀐 내용을 함께 적습니다. 실제로 업로드할 필요는 없습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　변경 기록에 이전 버전, 수정한 동작, 확인 방법을 한 줄씩 적어 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　변경 기록에 이전 버전, 수정한 동작, 확인 방법을 한 줄씩 적어 보세요.</p>
+  <p><a href="/yd/review.html#practice8">복습장에 내 답 적기</a></p>
 </section>
 
 
-<p>내가 만든 패키지를 <strong>PyPI에 실제로 배포</strong>하는 전 과정을 손으로 따라가는 실습 노트입니다. 예제 패키지는 수업에서 다룬 <code>mathlib-evanjjh</code>예요. 이론은 <a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">라이브러리 활용 강의 노트</a>에서, 여기서는 명령·코드 중심으로 갑니다. 📦</p>
-<blockquote>
-<p>ℹ수업 중 라이브 배포 시연은 인증 메일 문제로 실패했지만, 패키지 자체는 실제 PyPI에 존재합니다(<code>pip install mathlib-evanjjh</code> 시 <strong>0.1.5</strong> 설치). 아래 흐름은 그 실제 결과물 기준입니다.
-토큰·이메일은 모두 자리표시자(예제값)입니다. 실제 값을 그대로 쓰지 마세요.</p>
-</blockquote>
-<hr>
-<h3 id="0-준비물--pypi-계정--api-토큰">0. 준비물 · PyPI 계정 &amp; API 토큰</h3>
-<p>① <a href="https://pypi.org">pypi.org</a> 회원가입 → 계정 설정 → <strong>API tokens</strong> → &ldquo;Add API token&rdquo;</p>
-<p>② 토큰 이름(예: <code>mathlib-evanjjh</code>), scope는 전체 계정으로 발급</p>
-<p>③ 발급된 토큰은 <code>pypi-...</code>로 시작하며 <strong>한 번만 표시</strong>됩니다 → 즉시 복사해 안전하게 보관</p>
-<blockquote>
-<p>토큰을 놓쳤다면 새로 발급하면 됩니다. 이전 토큰은 폐기(revoke)하세요.</p>
-</blockquote>
-<hr>
-<h3 id="1-github-repo-만들기">1. GitHub repo 만들기</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">항목</th>
-					<th style="text-align: left">값</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">이름</td>
-					<td style="text-align: left"><code>mathlib-evanjjh</code></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">공개</td>
-					<td style="text-align: left"><strong>Public</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">.gitignore</td>
-					<td style="text-align: left"><strong>Python</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left">License</td>
-					<td style="text-align: left"><strong>MIT</strong></td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><code>.gitignore</code>를 <strong>Python</strong>으로 잡아두면 <code>.venv</code>, <code>__pycache__</code>, <code>dist/</code> 같은 게 자동으로 커밋에서 제외됩니다. 뒤에서 <code>.pypirc</code>도 반드시 무시 대상에 넣어야 해요.</p>
-</blockquote>
-<hr>
-<h3 id="2-src-레이아웃-디렉터리-구조">2. src 레이아웃 디렉터리 구조</h3>
-<p>① 패키지는 <code>src/</code> 아래에 두는 &ldquo;src 레이아웃&quot;으로 구성합니다.</p>
-<pre tabindex="0"><code>mathlib-evanjjh/
-├─ src/
-│  └─ mathlib_evanjjh/
-│     ├─ __init__.py
-│     ├─ arithmetic.py
-│     ├─ geometric.py        # 실제 배포본에 포함 (소스는 이 노트 범위 밖)
-│     └─ trigonometry.py     # 실제 배포본에 포함 (소스는 이 노트 범위 밖)
-├─ tests/
-│  ├─ __init__.py
-│  └─ test_arithmetic.py
-├─ pyproject.toml
-└─ README.md
-</code></pre><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>src/mathlib_evanjjh/</code> · 실제 패키지 코드. <strong>폴더명은 언더스코어</strong>(import 이름).</li>
-<li><code>tests/</code> · pytest 테스트 코드.</li>
-<li><code>pyproject.toml</code> · 빌드·메타정보 설정.</li>
-</ul>
-<blockquote>
-<p>⚠<strong>배포명은 하이픈 <code>mathlib-evanjjh</code>, import명은 언더스코어 <code>mathlib_evanjjh</code>.</strong> 파이썬 import 구문에 하이픈을 못 쓰기 때문입니다.</p>
-</blockquote>
-<hr>
-<h3 id="3-uv로-초기화--개발-도구-설치">3. uv로 초기화 + 개발 도구 설치</h3>
-<p>① 프로젝트 골격을 만들고, 테스트·업로드 도구를 개발 의존성으로 추가합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv init .                    <span style="color:#8b949e;font-style:italic"># pyproject.toml 등 기본 골격 생성</span>
-</span></span><span style="display:flex;"><span>uv add --dev pytest twine    <span style="color:#8b949e;font-style:italic"># 테스트(pytest)·업로드(twine) 도구 추가</span>
-</span></span></code></pre></div><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>uv init .</code> · 현재 폴더를 uv 프로젝트로 초기화.</li>
-<li><code>uv add --dev pytest twine</code> · <code>--dev</code>는 &ldquo;개발할 때만 필요&quot;라는 뜻. 패키지 사용자에겐 필요 없으니 개발 의존성으로 분리.</li>
-</ul>
-<blockquote>
-<p>uv는 <code>pip install -r requirements.txt</code>보다 훨씬 빠릅니다. 구형 PC에서 수십 분 걸리던 설치가 크게 단축돼요.</p>
-</blockquote>
-<hr>
-<h3 id="4-pyprojecttoml-작성-hatchling-빌드">4. <code>pyproject.toml</code> 작성 (hatchling 빌드)</h3>
-<p>① 패키지 이름·버전·빌드 백엔드 등 메타정보를 정의합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[build-system]
-</span></span><span style="display:flex;"><span>requires = [<span style="color:#a5d6ff">&#34;hatchling&#34;</span>]
-</span></span><span style="display:flex;"><span>build-backend = <span style="color:#a5d6ff">&#34;hatchling.build&#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[project]
-</span></span><span style="display:flex;"><span>name = <span style="color:#a5d6ff">&#34;mathlib-evanjjh&#34;</span>
-</span></span><span style="display:flex;"><span>version = <span style="color:#a5d6ff">&#34;0.1.0&#34;</span>
-</span></span><span style="display:flex;"><span>authors = [{ name = <span style="color:#a5d6ff">&#34;EvanJJH&#34;</span>, email = <span style="color:#a5d6ff">&#34;you@example.com&#34;</span> }]
-</span></span><span style="display:flex;"><span>description = <span style="color:#a5d6ff">&#34;A class-based Python utility package for arithmetic, geometric sequences, and trigonometry&#34;</span>
-</span></span><span style="display:flex;"><span>readme = <span style="color:#a5d6ff">&#34;README.md&#34;</span>
-</span></span><span style="display:flex;"><span>requires-python = <span style="color:#a5d6ff">&#34;&gt;=3.8&#34;</span>
-</span></span></code></pre></div><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>[build-system]</code> · 빌드 도구로 <strong>hatchling</strong> 지정.</li>
-<li><code>name</code> · PyPI에 올라갈 <strong>배포명</strong>(하이픈).</li>
-<li><code>version</code> · 핵심! 바꿀 때마다 올린다 (5번 참고).</li>
-<li><code>requires-python</code> · 지원 파이썬 최소 버전.</li>
-</ul>
-<blockquote>
-<p><code>email</code>은 예제값 <code>you@example.com</code>입니다. 실제 배포 시 본인 메일을 넣되, 공개 저장소임을 감안하세요.</p>
-</blockquote>
-<hr>
-<h3 id="5-pypirc-인증-파일-git-커밋-절대-금지">5. <code>.pypirc</code> 인증 파일 (git 커밋 절대 금지)</h3>
-<p>① 홈 디렉터리에 <code>~/.pypirc</code>를 만들어 토큰을 넣습니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[pypi]</span>
-</span></span><span style="display:flex;"><span>username <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">__token__</span>
-</span></span><span style="display:flex;"><span>password <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">pypi-...        # 0번에서 발급받은 토큰 (자리표시자)</span>
-</span></span></code></pre></div><p>④ vi로 작성하기</p>
-<ul>
-<li><code>i</code> → 입력 모드 진입</li>
-<li>위 내용 작성</li>
-<li><code>Esc</code> → <code>:wq</code> → 저장 후 종료</li>
-</ul>
-<blockquote>
-<p><strong><code>.pypirc</code>는 절대 git에 커밋하지 마세요.</strong> 토큰이 노출되면 누구나 여러분 이름으로 패키지를 올릴 수 있습니다. <code>.gitignore</code>에 포함됐는지 꼭 확인하세요.</p>
-</blockquote>
-<hr>
-<h3 id="6-arithmetic-클래스-작성">6. Arithmetic 클래스 작성</h3>
-<p>① 사칙연산을 클래스로 묶습니다. 0으로 나누면 에러를 냅니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># src/mathlib_evanjjh/arithmetic.py</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Arithmetic</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, a, b):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">=</span> a
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>b <span style="color:#ff7b72;font-weight:bold">=</span> b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">add</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">+</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">subtract</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">-</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">multiply</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">*</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">divide</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>:
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">ValueError</span>(<span style="color:#a5d6ff">&#34;0으로 나눌 수 없습니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>a <span style="color:#ff7b72;font-weight:bold">/</span> self<span style="color:#ff7b72;font-weight:bold">.</span>b
-</span></span></code></pre></div><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>__init__(self, a, b)</code> · 두 숫자를 받아 인스턴스에 저장.</li>
-<li><code>add/subtract/multiply</code> · 사칙연산 반환.</li>
-<li><code>divide</code> · <code>b == 0</code>이면 <code>ValueError</code>를 던져 0으로 나누기를 막음.</li>
-</ul>
-<blockquote>
-<p>ℹ<code>geometric</code>(등비수열)·<code>trigonometry</code>(삼각함수) 모듈도 실제 배포본에 들어 있지만 <strong>수업 자료에 소스가 없어</strong> 코드는 생략합니다. 사용법(시그니처·출력)만 9번에서 확인하세요.</p>
-</blockquote>
-<hr>
-<h3 id="7-pytest-테스트-작성--실행">7. pytest 테스트 작성 &amp; 실행</h3>
-<p>① 클래스가 의도대로 동작하는지 검증합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># tests/test_arithmetic.py</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pytest</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">mathlib_evanjjh.arithmetic</span> <span style="color:#ff7b72">import</span> Arithmetic
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">TestArithmetic</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_add</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">assert</span> Arithmetic(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>add() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">5</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_subtract</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">assert</span> Arithmetic(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">4</span>)<span style="color:#ff7b72;font-weight:bold">.</span>subtract() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">6</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_multiply</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">assert</span> Arithmetic(<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">7</span>)<span style="color:#ff7b72;font-weight:bold">.</span>multiply() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">21</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_divide</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">assert</span> Arithmetic(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>divide() <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">5.0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">test_divide_by_zero</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">with</span> pytest<span style="color:#ff7b72;font-weight:bold">.</span>raises(<span style="color:#f0883e;font-weight:bold">ValueError</span>):
-</span></span><span style="display:flex;"><span>            Arithmetic(<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">0</span>)<span style="color:#ff7b72;font-weight:bold">.</span>divide()
-</span></span></code></pre></div><p>② 실행:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run pytest        <span style="color:#8b949e;font-style:italic"># (또는 pytest)</span>
-</span></span></code></pre></div><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>from mathlib_evanjjh.arithmetic import Arithmetic</code> · <strong>import명(언더스코어)</strong> 사용.</li>
-<li><code>assert ... == 값</code> · 결과가 기대값과 같은지 확인.</li>
-<li><code>with pytest.raises(ValueError):</code> · divide(0)이 <strong>정말 에러를 내는지</strong>까지 검증.</li>
-</ul>
-<blockquote>
-<p><strong>테스트가 통과한 코드만 배포</strong>합니다. 통과를 못 하면 업로드로 넘어가지 마세요.</p>
-</blockquote>
-<hr>
-<h3 id="8-버전-올리며-twine으로-업로드">8. 버전 올리며 twine으로 업로드</h3>
-<p>① 빌드 결과물(<code>dist/*</code>)을 PyPI에 올립니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uv run twine upload dist/*     <span style="color:#8b949e;font-style:italic"># (또는 twine upload dist/*)</span>
-</span></span></code></pre></div><p>② 핵심은 <strong>버전 지속 업데이트</strong>입니다.</p>
-<ul>
-<li>기능을 바꿀 때마다 <code>pyproject.toml</code>의 <code>version</code>을 올립니다. 개념상 예시: <code>0.1.0 → 0.2.0 → 0.3.0 …</code></li>
-<li><strong>같은 버전은 재업로드 불가</strong> → 바꿨으면 무조건 bump.</li>
-<li>이번 <code>mathlib-evanjjh</code>는 실제로 <strong>0.1.5</strong>까지 도달했습니다.</li>
-</ul>
-<blockquote>
-<p>&ldquo;개념 예시 버전(0.1.0→0.2.0→0.3.0)&ldquo;과 &ldquo;실제 도달 버전(0.1.5)&ldquo;은 별개입니다. 외울 건 숫자가 아니라 &ldquo;바꿀 때마다 올린다&quot;는 원칙.
-표준 도구만 쓰는 대안: <code>pip install build twine</code> → <code>python -m build</code> → <code>twine upload dist/*</code>. 이번 수업 메인은 <strong>uv + hatchling + twine</strong>.
-처음엔 <a href="https://test.pypi.org">TestPyPI</a>에 먼저 올려 연습하면 안전합니다.</p>
-</blockquote>
-<hr>
-<h3 id="9-설치--작동-확인-배포-후-3모듈-전체">9. 설치 &amp; 작동 확인 (배포 후, 3모듈 전체)</h3>
-<p>① 배포된 패키지를 받아 잘 동작하는지 확인합니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f85149">!</span>pip install mathlib<span style="color:#ff7b72;font-weight:bold">-</span>evanjjh        <span style="color:#8b949e;font-style:italic"># → mathlib_evanjjh-0.1.5 설치 확인</span>
-</span></span></code></pre></div><p>② 세 모듈을 import해 동작 확인:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">mathlib_evanjjh.arithmetic</span> <span style="color:#ff7b72">import</span> Arithmetic
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">mathlib_evanjjh.geometric</span> <span style="color:#ff7b72">import</span> GeometricSequence
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">mathlib_evanjjh.trigonometry</span> <span style="color:#ff7b72">import</span> Trigonometry
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>calc <span style="color:#ff7b72;font-weight:bold">=</span> Arithmetic(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">2</span>)
-</span></span><span style="display:flex;"><span>print(calc<span style="color:#ff7b72;font-weight:bold">.</span>add())       <span style="color:#8b949e;font-style:italic"># 12</span>
-</span></span><span style="display:flex;"><span>print(calc<span style="color:#ff7b72;font-weight:bold">.</span>subtract())  <span style="color:#8b949e;font-style:italic"># 8</span>
-</span></span><span style="display:flex;"><span>print(calc<span style="color:#ff7b72;font-weight:bold">.</span>multiply())  <span style="color:#8b949e;font-style:italic"># 20</span>
-</span></span><span style="display:flex;"><span>print(calc<span style="color:#ff7b72;font-weight:bold">.</span>divide())    <span style="color:#8b949e;font-style:italic"># 5.0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>gs <span style="color:#ff7b72;font-weight:bold">=</span> GeometricSequence(first<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>, ratio<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">2</span>, n<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">5</span>)
-</span></span><span style="display:flex;"><span>print(gs<span style="color:#ff7b72;font-weight:bold">.</span>generate())    <span style="color:#8b949e;font-style:italic"># [1, 2, 4, 8, 16]</span>
-</span></span><span style="display:flex;"><span>print(gs<span style="color:#ff7b72;font-weight:bold">.</span>nth_term(<span style="color:#a5d6ff">3</span>))   <span style="color:#8b949e;font-style:italic"># 4</span>
-</span></span><span style="display:flex;"><span>print(gs<span style="color:#ff7b72;font-weight:bold">.</span>sum())         <span style="color:#8b949e;font-style:italic"># 31.0</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>print(Trigonometry(<span style="color:#a5d6ff">30</span>)<span style="color:#ff7b72;font-weight:bold">.</span>sin())   <span style="color:#8b949e;font-style:italic"># 0.5</span>
-</span></span><span style="display:flex;"><span>print(Trigonometry(<span style="color:#a5d6ff">60</span>)<span style="color:#ff7b72;font-weight:bold">.</span>cos())   <span style="color:#8b949e;font-style:italic"># 0.5</span>
-</span></span><span style="display:flex;"><span>print(Trigonometry(<span style="color:#a5d6ff">45</span>)<span style="color:#ff7b72;font-weight:bold">.</span>tan())   <span style="color:#8b949e;font-style:italic"># 1.0</span>
-</span></span></code></pre></div><p>④ 한 줄씩 뜯어보기</p>
-<ul>
-<li><code>Arithmetic(10, 2)</code> · 6–7번에서 만든 클래스. 사칙연산 확인.</li>
-<li><code>GeometricSequence(first, ratio, n)</code> · 등비수열 생성/특정 항/합. <strong>시그니처·출력만 인용</strong> (내부 구현은 자료에 없음).</li>
-<li><code>Trigonometry(각도).sin()/cos()/tan()</code> · 도(degree) 단위 삼각함수. 역시 <strong>시그니처·출력만 인용</strong>.</li>
-</ul>
-<blockquote>
-<p>ℹ<code>GeometricSequence</code>·<code>Trigonometry</code>의 <strong>내부 구현 코드는 수업 자료에 없습니다.</strong> 위 사용법은 테스트 노트북의 실제 출력 기준이며, 구현을 지어내지 않았습니다. [원문 확인 필요: geometric/trigonometry 소스]</p>
-</blockquote>
-<hr>
-<h3 id="핵심-정리">핵심 정리</h3>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">단계</th>
-					<th style="text-align: left">명령 · 파일</th>
-					<th style="text-align: left">한 줄</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">계정</td>
-					<td style="text-align: left">API token 발급</td>
-					<td style="text-align: left"><code>pypi-...</code>, 1회만 표시</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">repo</td>
-					<td style="text-align: left">Public·MIT·.gitignore Python</td>
-					<td style="text-align: left">GitHub</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">구조</td>
-					<td style="text-align: left"><code>src/mathlib_evanjjh/</code></td>
-					<td style="text-align: left">배포명(하이픈)≠import명(언더스코어)</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">초기화</td>
-					<td style="text-align: left"><code>uv init .</code> / <code>uv add --dev pytest twine</code></td>
-					<td style="text-align: left">개발 도구 분리</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">설정</td>
-					<td style="text-align: left"><code>pyproject.toml</code></td>
-					<td style="text-align: left">hatchling 빌드</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">인증</td>
-					<td style="text-align: left"><code>~/.pypirc</code></td>
-					<td style="text-align: left">git 커밋 금지</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">검증</td>
-					<td style="text-align: left"><code>uv run pytest</code></td>
-					<td style="text-align: left">통과 후 배포</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">배포</td>
-					<td style="text-align: left"><code>uv run twine upload dist/*</code></td>
-					<td style="text-align: left"><strong>버전 bump 필수</strong></td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="보충">보충</h3>
-<blockquote>
-<p><a href="https://pypi.org">PyPI</a> · <a href="https://packaging.python.org/en/latest/">패키징 가이드</a> · <a href="https://docs.astral.sh/uv/">uv 문서</a> · <a href="https://docs.pytest.org/">pytest 문서</a> 기반.</p>
-</blockquote>
-<ul>
-<li><strong><code>uv run X</code></strong> · uv가 만든 가상환경 안에서 X를 실행. 환경 활성화 없이 바로 도구 사용 가능.</li>
-<li><strong>버전 재업로드 불가</strong> · 실수로 올렸어도 같은 번호로 덮어쓰기 안 됨. 다음 패치로 올려야 함.</li>
-<li><strong>TestPyPI</strong> · 연습용 별도 저장소. 실서비스에 영향 없이 배포 흐름을 시험할 수 있음.</li>
-</ul>
-<hr>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">6/4 파이썬 라이브러리 활용</a> · 오늘 강의 이론 정리</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">6/2 모듈과 패키지</a> · 모듈·패키지 기초</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">개발 환경 설정 (uv)</a> · uv로 패키지 설치·관리</li>
-</ul>
+<p><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">Git 커밋부터 GitHub에 올리기까지</a> · <a href="/yd/bakery/">주문 금액을 직접 고치는 계산대</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">← 이전 글<strong>라이브러리 설치부터 배포까지</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>생성형 AI의 답을 검증하는 법</strong></a></div>
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">← 이전 글<strong>라이브러리 설치부터 배포까지</strong></a><a href="/lab/streamlit/">다음 글 →<strong>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a>
-      <ul>
-        <li><a href="#0-준비물--pypi-계정--api-토큰">0. 준비물 · PyPI 계정 &amp; API 토큰</a></li>
-        <li><a href="#1-github-repo-만들기">1. GitHub repo 만들기</a></li>
-        <li><a href="#2-src-레이아웃-디렉터리-구조">2. src 레이아웃 디렉터리 구조</a></li>
-        <li><a href="#3-uv로-초기화--개발-도구-설치">3. uv로 초기화 + 개발 도구 설치</a></li>
-        <li><a href="#4-pyprojecttoml-작성-hatchling-빌드">4. <code>pyproject.toml</code> 작성 (hatchling 빌드)</a></li>
-        <li><a href="#5-pypirc-인증-파일-git-커밋-절대-금지">5. <code>.pypirc</code> 인증 파일 (git 커밋 절대 금지)</a></li>
-        <li><a href="#6-arithmetic-클래스-작성">6. Arithmetic 클래스 작성</a></li>
-        <li><a href="#7-pytest-테스트-작성--실행">7. pytest 테스트 작성 &amp; 실행</a></li>
-        <li><a href="#8-버전-올리며-twine으로-업로드">8. 버전 올리며 twine으로 업로드</a></li>
-        <li><a href="#9-설치--작동-확인-배포-후-3모듈-전체">9. 설치 &amp; 작동 확인 (배포 후, 3모듈 전체)</a></li>
-        <li><a href="#핵심-정리">핵심 정리</a></li>
-        <li><a href="#보충">보충</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#다른-폴더에서도-내-함수를-부를-수-있을까">다른 폴더에서도 내 함수를 부를 수 있을까</a></li>
+    <li><a href="#설치부터-시험까지">설치부터 시험까지</a></li>
+    <li><a href="#시험-파일-안의-작은-주문-다섯-건">시험 파일 안의 작은 주문 다섯 건</a></li>
+    <li><a href="#공유할-파일을-고를-때">공유할 파일을 고를 때</a></li>
+    <li><a href="#내-컴퓨터에서만-되던-패키지">내 컴퓨터에서만 되던 패키지</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

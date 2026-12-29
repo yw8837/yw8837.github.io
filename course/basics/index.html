@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>파이썬과 SQL, 첫 표 읽기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/course/basics/">
+<meta name="description" content="코드를 어디에 적을지 확인한 뒤 빵집의 주문 수량을 더해 봅니다. 표가 커지면 SQL로 묻고, 마지막에는 평균만으로 알 수 없는 것을 찾습니다.">
+<meta property="og:title" content="파이썬과 SQL, 첫 표 읽기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/course/basics/">
+<meta property="og:description" content="코드를 어디에 적을지 확인한 뒤 빵집의 주문 수량을 더해 봅니다. 표가 커지면 SQL로 묻고, 마지막에는 평균만으로 알 수 없는 것을 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/route-basics.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/route-basics.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="파이썬과 SQL, 첫 표 읽기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/route-basics.jpg"><meta name="twitter:image:alt" content="파이썬과 SQL, 첫 표 읽기 · 이어드림 노트"><meta name="twitter:title" content="파이썬과 SQL, 첫 표 읽기 · 이어드림 노트"><meta name="twitter:description" content="코드를 어디에 적을지 확인한 뒤 빵집의 주문 수량을 더해 봅니다. 표가 커지면 SQL로 묻고, 마지막에는 평균만으로 알 수 없는 것을 찾습니다.">
+
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="route-basics">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>파이썬과 SQL, 첫 표 읽기</h1><p class="entry">코드를 어디에 적을지 확인한 뒤 빵집의 주문 수량을 더해 봅니다. 표가 커지면 SQL로 묻고, 마지막에는 평균만으로 알 수 없는 것을 찾습니다.</p>
+<div class="tools"><span>약 6분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#1주차--웹과-파이썬">1주차 · 웹과 파이썬</a>
+      <ul>
+        <li><a href="#section-1-0">웹 주소에서 화면까지</a></li>
+        <li><a href="#section-1-1">프로그램과 실행 중인 작업</a></li>
+        <li><a href="#section-1-2">주소와 응답 읽기</a></li>
+        <li><a href="#section-1-3">문자와 숫자로 주문 받기</a></li>
+        <li><a href="#section-1-4">반복문을 짧은 함수로 나누기</a></li>
+      </ul>
+    </li>
+    <li><a href="#2주차--패키지-앱과-sql">2주차 · 패키지, 앱과 SQL</a>
+      <ul>
+        <li><a href="#section-2-0">파일과 객체로 나누는 기준</a></li>
+        <li><a href="#section-2-1">설치한 패키지를 찾지 못할 때</a></li>
+        <li><a href="#section-2-2">AI와 함께 첫 화면 만들기</a></li>
+        <li><a href="#section-2-3">저장한 행 중 한 줄만 바꾸기</a></li>
+        <li><a href="#section-2-4">합계를 낼 때 빠진 값 다루기</a></li>
+      </ul>
+    </li>
+    <li><a href="#3주차--표를-연결하고-설계하기">3주차 · 표를 연결하고 설계하기</a>
+      <ul>
+        <li><a href="#section-3-0">중복을 남기고 없애는 연산</a></li>
+        <li><a href="#section-3-1">표를 붙였더니 두 번 집계된 금액</a></li>
+        <li><a href="#section-3-2">동점과 누적 합계</a></li>
+        <li><a href="#section-3-3">규칙을 어긴 입력 막기</a></li>
+        <li><a href="#section-3-4">주문이 끝나도 보존할 값</a></li>
+      </ul>
+    </li>
+    <li><a href="#4주차--통계와-자료-읽기">4주차 · 통계와 자료 읽기</a>
+      <ul>
+        <li><a href="#section-4-0">한 행의 뜻과 배열의 방향</a></li>
+        <li><a href="#section-4-1">표와 그래프 사이 확인하기</a></li>
+        <li><a href="#section-4-2">평균으로 놓치는 긴 기다림</a></li>
+        <li><a href="#section-4-3">어떤 집단에서 뽑은 표본인가</a></li>
+        <li><a href="#section-4-4">처음 보는 코딩 문제 풀기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-1-0">연습 문제만 보기</a></p>
+<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
+<h2 id="1주차--웹과-파이썬">1주차 · 웹과 파이썬</h2>
+<h3 id="section-1-0">웹 주소에서 화면까지</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">인터넷에 주소를 입력한 뒤 일어나는 일</a></li>
+<li><a href="/begin/">코딩을 시작하기 전에, 어떤 창을 열까요?</a></li>
+<li><a href="/terms/">처음 만나는 용어</a></li>
+</ul>
+<details><summary>버스 앱을 지웠다가 다시 설치했는데 예전 즐겨찾기가 남았습니다. 어디에 저장됐을까요?</summary>계정에 연결된 서버나 기기 백업에서 복원됐을 수 있습니다. 설치만으로 위치를 단정하기 어렵습니다. 다른 기기에서도 같은 계정으로 보이는지 확인해 보세요.<p><a href="/yd/review.html#section-1-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-1-1">프로그램과 실행 중인 작업</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">운영체제와 리눅스가 맡는 일</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">리눅스에서 경로와 파일 확인하기</a></li>
+<li><a href="/lab/workspace/">어제 저장한 파일인데 왜 예전 답이 나올까</a></li>
+</ul>
+<details><summary>메모장을 두 번 열었습니다. 메모장 프로그램 파일도 두 개가 될까요?</summary>한 파일에서 여러 실행 작업이 생길 수 있습니다. 창과 프로세스 수도 항상 같지는 않습니다. 작업 관리자에서 이름과 프로세스 번호를 같이 보세요.<p><a href="/yd/review.html#section-1-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-1-2">주소와 응답 읽기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">네트워크에서 주소와 응답 구분하기</a></li>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+</ul>
+<details><summary>사이트 첫 화면은 열리는데 특정 글만 404가 나옵니다. 맨 먼저 무엇을 볼까요?</summary>서버에서 응답을 받은 흔적이 있습니다. 요청한 글의 주소, 경로 대소문자와 이동 여부부터 확인합니다.<p><a href="/yd/review.html#section-1-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-1-3">문자와 숫자로 주문 받기</h3>
+<ul>
+<li><a href="/lab/strings/">2와 3을 더했는데 왜 ‘23’이 나올까?</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">문자열과 숫자, 조건문과 리스트</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 첫 계산과 조건문</a></li>
+<li><a href="/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li>
+<li><a href="/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li>
+</ul>
+<details><summary>사물함 번호 003과 대여 수량 003을 함께 저장합니다. 어느 쪽의 0을 남길까요?</summary>사물함 번호는 세 자리인 문자열로, 더할 수량은 정수 3으로 둡니다.<p><a href="/yd/review.html#section-1-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-1-4">반복문을 짧은 함수로 나누기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">반복문과 함수로 중복 줄이기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">반복문과 함수로 목록 다루기</a></li>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li>
+<li><a href="/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li>
+<li><a href="/lab/scope/">할인한 가격은 함수가 끝나면 어디로 갈까</a></li>
+</ul>
+<details><summary>목록에 담긴 값이 하나도 없을 때 합계를 구하는 함수는 무엇을 돌려줄까요?</summary>합계를 0부터 시작하면 반복문을 한 번도 돌지 않아도 0을 돌려줍니다. 평균이라면 개수가 0인지 먼저 물어야 합니다.<p><a href="/yd/review.html#section-1-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="2주차--패키지-앱과-sql">2주차 · 패키지, 앱과 SQL</h2>
+<h3 id="section-2-0">파일과 객체로 나누는 기준</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%EB%AA%A8%EB%93%88%EA%B3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/">모듈과 패키지로 파일 나누기</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-02-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%ED%81%B4%EB%9E%98%EC%8A%A4/">클래스로 상태와 동작 묶기</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4/">정렬과 컴프리헨션 읽는 순서</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">클래스와 인스턴스 만들기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
+<li><a href="/lab/draw/">오늘 뽑은 발표 순서를 내일 다시 만들기</a></li>
+<li><a href="/lab/spelling/">같은 ‘가방’인데 검색 결과가 두 줄인 이유</a></li>
+</ul>
+<details><summary>장바구니 두 개가 같은 목록을 함께 쓰고 있습니다. 한쪽에 귤을 담으면 어떻게 될까요?</summary>두 바구니가 같은 목록을 가리키므로 양쪽에 보입니다. 바구니를 만들 때마다 새 목록을 생성해야 합니다.<p><a href="/yd/review.html#section-2-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-2-1">설치한 패키지를 찾지 못할 때</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%99%9C%EC%9A%A9/">라이브러리 설치부터 배포까지</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 패키지 만들고 배포하기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">파이썬 실행 환경 준비하기</a></li>
+<li><a href="/lab/workspace/">어제 저장한 파일인데 왜 예전 답이 나올까</a></li>
+</ul>
+<details><summary>터미널에는 설치됐다고 나오는데 노트북에서 import에 실패합니다. 무엇을 비교할까요?</summary>각 환경에서 sys.executable로 파이썬 실행 파일 위치를 봅니다. 패키지를 설치한 환경과 노트북 커널이 다를 수 있습니다.<p><a href="/yd/review.html#section-2-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-2-2">AI와 함께 첫 화면 만들기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">생성형 AI의 답을 검증하는 법</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">생성형 AI에 보낼 텍스트 정리하기</a></li>
+<li><a href="/lab/helper/">AI가 만든 합계 함수에서 빠진 한 줄</a></li>
+<li><a href="/lab/streamlit/">빵 수량을 바꾸면 금액도 바뀌는 작은 앱</a></li>
+</ul>
+<details><summary>수량을 바꿔도 금액이 그대로입니다. AI에게 어떤 사례를 보여 줄까요?</summary>단가 800원, 수량 1개와 3개를 넣은 두 번의 결과를 보여 줍니다. 기대 금액은 800원과 2,400원입니다. 달라진 입력 하나가 드러납니다.<p><a href="/yd/review.html#section-2-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-2-3">저장한 행 중 한 줄만 바꾸기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">SQL로 표에서 필요한 행 꺼내기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">SELECT와 데이터 변경 연습</a></li>
+<li><a href="/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li>
+<li><a href="/lab/filters/">조건 세 개로 오늘 구울 빵 고르기</a></li>
+</ul>
+<details><summary>동명이인 두 명 중 한 명의 주문만 취소하려면 이름으로 찾아도 될까요?</summary>같은 이름을 가진 행이 둘 다 바뀔 수 있습니다. 고유한 주문 번호로 먼저 조회하고 대상이 한 건인지 확인합니다.<p><a href="/yd/review.html#section-2-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-2-4">합계를 낼 때 빠진 값 다루기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">집계 함수와 서브쿼리</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">집계와 서브쿼리 연습</a></li>
+<li><a href="/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li>
+<li><a href="/lab/filters/">조건 세 개로 오늘 구울 빵 고르기</a></li>
+<li><a href="/lab/anyall/">한 번이라도 늦은 팀과 매번 늦은 팀</a></li>
+<li><a href="/lab/unpaired/">신청서와 출석부, 양쪽에만 있는 이름 찾기</a></li>
+<li><a href="/lab/buckets/">다섯 주문을 세 묶음으로 나누는 SQL</a></li>
+</ul>
+<details><summary>배송비가 0원, 3천 원, 미입력인 세 건입니다. SQL의 AVG는 얼마를 돌려줄까요?</summary>NULL을 제외한 두 건으로 3천 원을 나눠 1,500원입니다. 미입력을 무료라고 가정하면 1,000원으로 달라집니다.<p><a href="/yd/review.html#section-2-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="3주차--표를-연결하고-설계하기">3주차 · 표를 연결하고 설계하기</h2>
+<h3 id="section-3-0">중복을 남기고 없애는 연산</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">집합 연산과 계층형 질의</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">집합과 계층형 질의 연습</a></li>
+<li><a href="/lab/recursive/">폴더 안의 폴더를 SQL로 끝까지 펼치기</a></li>
+</ul>
+<details><summary>월요일과 화요일 방문 기록에 같은 사람이 하루씩 있습니다. 방문 횟수를 세려면 두 표를 어떻게 합칠까요?</summary>두 기록을 보존하는 UNION ALL로 합칩니다. 방문자 수를 구할 때에만 사람을 식별하는 값의 중복을 제거합니다.<p><a href="/yd/review.html#section-3-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-3-1">표를 붙였더니 두 번 집계된 금액</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">JOIN으로 두 표 연결하기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">JOIN과 뷰를 파이썬에서 쓰기</a></li>
+<li><a href="/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li>
+<li><a href="/lab/anyall/">한 번이라도 늦은 팀과 매번 늦은 팀</a></li>
+<li><a href="/lab/unpaired/">신청서와 출석부, 양쪽에만 있는 이름 찾기</a></li>
+<li><a href="/lab/mentor/">명단 한 장으로 내 멘토의 이름 찾기</a></li>
+</ul>
+<details><summary>주문 한 건에 품목 세 줄입니다. 연결한 표에서 주문의 배송비를 합치면 몇 번 더해질까요?</summary>배송비가 세 행에 들어가면 세 번입니다. 품목을 주문 단위로 집계한 뒤 배송비를 연결합니다.<p><a href="/yd/review.html#section-3-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-3-2">동점과 누적 합계</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">그룹 함수와 윈도우 함수</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">그룹별 순위와 이동 합계 구하기</a></li>
+<li><a href="/lab/windows/">점수가 같은 두 사람 다음은 몇 등일까?</a></li>
+<li><a href="/lab/buckets/">다섯 주문을 세 묶음으로 나누는 SQL</a></li>
+</ul>
+<details><summary>점수가 90, 90, 80인 세 명입니다. 마지막 사람은 2등일까요, 3등일까요?</summary>앞선 점수의 종류를 세는 DENSE_RANK는 2등입니다. 두 사람이 앞선 자리를 모두 차지하는 RANK는 3등입니다.<p><a href="/yd/review.html#section-3-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-3-3">규칙을 어긴 입력 막기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/">데이터베이스와 제약 조건</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">테이블과 제약 조건 만들기</a></li>
+<li><a href="/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li>
+<li><a href="/lab/keys/">강좌 번호가 같은데 두 수업을 열어도 될까</a></li>
+</ul>
+<details><summary>품목 번호는 비어 있으면 안 되고 같은 번호가 두 번 와도 안 됩니다. 어느 제약이 필요할까요?</summary>기본 키로 지정할 수 있습니다. 두 조건을 따로 적용한다면 NOT NULL과 UNIQUE를 함께 씁니다.<p><a href="/yd/review.html#section-3-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-3-4">주문이 끝나도 보존할 값</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84/">정규화로 중복 줄이기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정규화한 표 구현하기</a></li>
+<li><a href="/lab/wifi/">Team WiFi에서 상품과 공동구매를 분리한 이유</a></li>
+<li><a href="/lab/forms/">표를 셋으로 나눴더니 없는 예약이 생겼다</a></li>
+</ul>
+<details><summary>상품 가격이 내일 바뀝니다. 어제 주문의 영수증은 어느 가격을 보여 줄까요?</summary>구매 당시의 가격을 주문 항목에 별도로 남깁니다. 상품의 현재 가격으로 과거 주문을 다시 계산하지 않습니다.<p><a href="/yd/review.html#section-3-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="4주차--통계와-자료-읽기">4주차 · 통계와 자료 읽기</h2>
+<h3 id="section-4-0">한 행의 뜻과 배열의 방향</h3>
+<ul>
+<li><a href="/read-data/">표 한 줄과 AI의 답을 어디까지 믿을까요?</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">NumPy 배열의 모양과 축</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">NumPy로 배열 계산하기</a></li>
+<li><a href="/lab/stack/">두 매장의 이틀치 표를 어느 방향으로 붙일까</a></li>
+<li><a href="/lab/scales/">버스 번호의 평균을 내도 될까</a></li>
+<li><a href="/lab/masking/">재고표 두 줄에 가격표 한 줄을 어떻게 곱할까</a></li>
+</ul>
+<details><summary>행은 세 지점, 열은 네 달입니다. 월별 전체 매출을 구하면 숫자가 몇 개 남을까요?</summary>각 달마다 세 지점을 합쳐 네 개입니다. NumPy에서는 행 방향을 줄이는 axis=0을 씁니다.<p><a href="/yd/review.html#section-4-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-4-1">표와 그래프 사이 확인하기</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">pandas로 표 고치고 그래프 그리기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">pandas로 표를 읽고 시각화하기</a></li>
+<li><a href="/lab/inventory/">어제의 최저가와 오늘의 품절을 한 표에 놓으면</a></li>
+<li><a href="/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li>
+<li><a href="/lab/pricelist/">가격표를 붙였더니 주문이 한 건 늘었다</a></li>
+<li><a href="/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li>
+<li><a href="/lab/pivot/">첫날 B 매장은 한 개도 못 팔았을까</a></li>
+<li><a href="/lab/bars/">수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</a></li>
+</ul>
+<details><summary>월별 매출을 그렸더니 10월이 2월보다 앞에 있습니다. 이유는 무엇일까요?</summary>월을 글자로 정렬했는지 확인합니다. 숫자나 날짜로 바꾼 뒤 다시 정렬하고, 빠진 달을 0으로 채울지도 별도로 결정합니다.<p><a href="/yd/review.html#section-4-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-4-2">평균으로 놓치는 긴 기다림</h3>
+<ul>
+<li><a href="/lab/waiting/">점심 줄에서 기다린 시간, 평균 18분의 함정</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">평균과 중앙값을 고르는 기준</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">통계량과 분포 그리기</a></li>
+<li><a href="/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li>
+<li><a href="/lab/percentile/">아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</a></li>
+<li><a href="/lab/crosstab/">취소가 두 건씩인데 취소율은 왜 다를까</a></li>
+<li><a href="/lab/outliers/">24분을 기다렸다는 기록을 지워도 될까</a></li>
+</ul>
+<details><summary>열 번 가운데 아홉 번은 1분, 한 번은 31분입니다. 평균과 중앙값은 각각 얼마일까요?</summary>합계 40분을 열 번으로 나눠 평균은 4분입니다. 5번째와 6번째가 모두 1분이므로 중앙값은 1분입니다.<p><a href="/yd/review.html#section-4-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-4-3">어떤 집단에서 뽑은 표본인가</h3>
+<ul>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">표본에서 모집단을 추론하는 법</a></li>
+<li><a href="/lab/urn/">뽑은 공을 돌려넣으면 확률이 얼마나 달라질까</a></li>
+<li><a href="/lab/expectation/">쿠폰은 한 장에 300원일까</a></li>
+<li><a href="/lab/arrivals/">평균 두 통이면 한 통도 안 오는 날은 드물까</a></li>
+<li><a href="/lab/sampling/">백 명에게 물어도 놓치는 사람들</a></li>
+<li><a href="/lab/interval/">평균 12분 뒤에 붙은 ±1.96은 어디서 왔을까</a></li>
+<li><a href="/lab/signals/">동전 여섯 번으로 정한 경보가 놓치는 것</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">검정 방법을 고르고 결과 읽기</a></li>
+<li><a href="/lab/groups/">세 창구의 평균을 두 곳씩 비교해도 될까</a></li>
+<li><a href="/lab/counts/">참석자 42명을 두 신청 경로에 나눠 보면</a></li>
+</ul>
+<details><summary>점심 시간에 식당 앞에서 물은 선호도로 전교생을 설명해도 될까요?</summary>그 식당에 오지 않는 학생은 빠집니다. 장소와 시간대를 바꾸고 학년별 참여도도 살펴야 합니다.<p><a href="/yd/review.html#section-4-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-4-4">처음 보는 코딩 문제 풀기</h3>
+<ul>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">반복문과 함수로 목록 다루기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
+<li><a href="/lab/slices/">목록에서 세 번째 것부터 두 개만 꺼내려면</a></li>
+<li><a href="/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li>
+<li><a href="/lab/draw/">오늘 뽑은 발표 순서를 내일 다시 만들기</a></li>
+</ul>
+<details><summary>입력 목록에서 가장 큰 수를 찾을 때 처음 값을 0으로 두면 언제 틀릴까요?</summary>모두 음수인 목록에서 입력에도 없던 0이 나옵니다. 먼저 빈 목록의 규칙을 정한 뒤 실제 첫 값으로 시작합니다.<p><a href="/yd/review.html#section-4-4">복습장에 내 답 적기</a></p></details>
+
+<hr>
+<p><a href="/course/">주차별 목차</a> · <a href="/course/models/">데이터를 나누고 모델을 비교하는 네 주</a></p>
+</div>
+
+
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1주차--웹과-파이썬">1주차 · 웹과 파이썬</a>
+      <ul>
+        <li><a href="#section-1-0">웹 주소에서 화면까지</a></li>
+        <li><a href="#section-1-1">프로그램과 실행 중인 작업</a></li>
+        <li><a href="#section-1-2">주소와 응답 읽기</a></li>
+        <li><a href="#section-1-3">문자와 숫자로 주문 받기</a></li>
+        <li><a href="#section-1-4">반복문을 짧은 함수로 나누기</a></li>
+      </ul>
+    </li>
+    <li><a href="#2주차--패키지-앱과-sql">2주차 · 패키지, 앱과 SQL</a>
+      <ul>
+        <li><a href="#section-2-0">파일과 객체로 나누는 기준</a></li>
+        <li><a href="#section-2-1">설치한 패키지를 찾지 못할 때</a></li>
+        <li><a href="#section-2-2">AI와 함께 첫 화면 만들기</a></li>
+        <li><a href="#section-2-3">저장한 행 중 한 줄만 바꾸기</a></li>
+        <li><a href="#section-2-4">합계를 낼 때 빠진 값 다루기</a></li>
+      </ul>
+    </li>
+    <li><a href="#3주차--표를-연결하고-설계하기">3주차 · 표를 연결하고 설계하기</a>
+      <ul>
+        <li><a href="#section-3-0">중복을 남기고 없애는 연산</a></li>
+        <li><a href="#section-3-1">표를 붙였더니 두 번 집계된 금액</a></li>
+        <li><a href="#section-3-2">동점과 누적 합계</a></li>
+        <li><a href="#section-3-3">규칙을 어긴 입력 막기</a></li>
+        <li><a href="#section-3-4">주문이 끝나도 보존할 값</a></li>
+      </ul>
+    </li>
+    <li><a href="#4주차--통계와-자료-읽기">4주차 · 통계와 자료 읽기</a>
+      <ul>
+        <li><a href="#section-4-0">한 행의 뜻과 배열의 방향</a></li>
+        <li><a href="#section-4-1">표와 그래프 사이 확인하기</a></li>
+        <li><a href="#section-4-2">평균으로 놓치는 긴 기다림</a></li>
+        <li><a href="#section-4-3">어떤 집단에서 뽑은 표본인가</a></li>
+        <li><a href="#section-4-4">처음 보는 코딩 문제 풀기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>ODM on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/odm/</link>
+		<description>Recent content in ODM on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/odm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>게시글 하나에 댓글 만 개를 같이 보관할까?</title>
+				<link>https://yw8837.github.io/lab/documents/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/documents/</guid>
+				<description>&lt;h2 id=&#34;한-번에-읽는-것을-묶기&#34;&gt;한 번에 읽는 것을 묶기&lt;/h2&gt;&#xA;&lt;p&gt;MongoDB에서 한 묶음으로 저장하는 기록을 문서라고 부릅니다. 게시글에는 제목과 본문, 작성자 번호가 필요합니다. 작성자 이름을 나중에 바꾸면 모든 글에 새 이름을 보일지, 작성 당시 이름을 남길지도 정합니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;화면&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;함께 읽는 정보&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;어디에 둘 수 있나&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;글 목록&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;글 번호, 제목, 댓글 수&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;글과 자주 쓰는 요약값&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;글 상세&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;본문과 최근 댓글 열 개&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;글, 글 번호로 찾는 댓글&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;내 댓글&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;여러 글에 쓴 내용&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;작성자 번호로 찾는 댓글&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;댓글이 계속 늘고 다른 화면에서도 댓글만 따로 찾는다면 글과 댓글을 분리할 근거가 있습니다. 반대로 길이가 정해진 배송 주소처럼 늘 함께 읽는 값은 문서 안에 묶을 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

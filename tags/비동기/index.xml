@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>비동기 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B9%84%EB%8F%99%EA%B8%B0/</link>
+		<description>Recent content in 비동기 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B9%84%EB%8F%99%EA%B8%B0/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>먼저 적은 줄이 나중에 출력되는 이유</title>
+				<link>https://yw8837.github.io/lab/promises/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/promises/</guid>
+				<description>&lt;h2 id=&#34;순서를-종이에-먼저-쓰기&#34;&gt;순서를 종이에 먼저 쓰기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;Promise&lt;/code&gt;는 나중에 얻게 될 결과나 실패를 다루는 객체입니다. &lt;code&gt;Promise.resolve&lt;/code&gt;에 일반 값을 넣으면 이미 성공한 상태가 됩니다. 그런데 성공 뒤 실행할 함수는 잠시 기다립니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;접수&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; bread &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; Promise.resolve(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;빵 나왔습니다&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bread.then(message =&amp;gt; console.log(message));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;주문표 출력&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;실제 출력은 ‘접수’, ‘주문표 출력’, ‘빵 나왔습니다’입니다. &lt;code&gt;then&lt;/code&gt;에 건넨 함수는 현재 실행 중인 코드가 끝난 뒤 실행 대기 목록에서 차례를 얻습니다. 이 목록을 마이크로태스크 큐라고 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;영수증에-결과가-꼭-필요하다면&#34;&gt;영수증에 결과가 꼭 필요하다면&lt;/h2&gt;&#xA;&lt;p&gt;아래에서 &lt;code&gt;await&lt;/code&gt;는 해당 약속의 결과가 필요해 그다음 계산을 잠시 미루는 표시입니다. 브라우저 전체를 멈추는 명령이 아닙니다. 이 페이지의 실습은 각 예제를 비동기 함수 안에서 실행합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

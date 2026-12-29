@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FastAPI 서버를 Docker로 옮기는 순서 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/container/">
+<meta name="description" content="Dockerfile에서 프로그램을 설치할 때와 켤 때를 구분합니다. 8125로 접속했는데 안에서는 8000으로 받는 이유도 찾아봅니다.">
+<meta property="og:title" content="FastAPI 서버를 Docker로 옮기는 순서 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/container/">
+<meta property="og:description" content="Dockerfile에서 프로그램을 설치할 때와 켤 때를 구분합니다. 8125로 접속했는데 안에서는 8000으로 받는 이유도 찾아봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/container.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/container.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FastAPI 서버를 Docker로 옮기는 순서 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/container.jpg"><meta name="twitter:image:alt" content="FastAPI 서버를 Docker로 옮기는 순서 · 이어드림 노트"><meta name="twitter:title" content="FastAPI 서버를 Docker로 옮기는 순서 · 이어드림 노트"><meta name="twitter:description" content="Dockerfile에서 프로그램을 설치할 때와 켤 때를 구분합니다. 8125로 접속했는데 안에서는 8000으로 받는 이유도 찾아봅니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="container">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-cloud">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>FastAPI 서버를 Docker로 옮기는 순서</h1><p class="entry">Dockerfile에서 프로그램을 설치할 때와 켤 때를 구분합니다. 8125로 접속했는데 안에서는 8000으로 받는 이유도 찾아봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</a></li>
+    <li><a href="#직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</h2>
+<p><a href="/yd/bakery-kit.zip">빵집 실습 파일</a>의 <code>04-chat</code>에서 <code>Dockerfile</code>을 여세요. 이미지를 만드는 과정을 <strong class="compact">빌드</strong>라고 합니다. 만든 이미지로 프로그램을 켜야 실행 중인 컨테이너가 생깁니다. Docker가 없어도 어느 시점에 무슨 일이 일어날지 표시해 볼 수 있습니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>지시어</th>
+					<th>이 예제에서 하는 일</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>FROM</td>
+					<td>파이썬이 든 기본 이미지에서 시작</td>
+			</tr>
+			<tr>
+					<td>WORKDIR</td>
+					<td>이후 작업의 기준 폴더를 /app으로 지정</td>
+			</tr>
+			<tr>
+					<td>COPY</td>
+					<td>필요한 파일을 이미지 안에 복사</td>
+			</tr>
+			<tr>
+					<td>RUN</td>
+					<td>빌드하는 동안 패키지 설치, 이어서 다른 줄에서 테스트</td>
+			</tr>
+			<tr>
+					<td>USER</td>
+					<td>이후 실행에 사용할 사용자와 그룹 번호 지정</td>
+			</tr>
+			<tr>
+					<td>EXPOSE</td>
+					<td>프로그램이 쓸 포트 표시</td>
+			</tr>
+			<tr>
+					<td>CMD</td>
+					<td>컨테이너를 켰을 때 실행할 기본 명령 지정</td>
+			</tr>
+	</tbody>
+</table>
+<p>처음에는 패키지 목록만 복사하고 설치를 마친 뒤에 소스 코드를 복사합니다. 코드만 바뀌었다면 설치 단계를 다시 쓰기 위해서입니다. <code>.dockerignore</code>는 작업에 쓰는 파일의 범위를 좁힙니다. <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile 설명서</a> · <a href="https://docs.docker.com/build/building/context/">빌드에 포함할 파일</a></p>
+<h2 id="직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</h2>
+<p>Docker 엔진이 켜진 컴퓨터에서 <code>04-chat</code> 폴더로 들어갑니다. 처음에는 Docker Hub에서 기본 이미지를 받고 패키지도 설치해야 합니다. 디스크 공간과 네트워크가 필요합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker build -t bread-chat:study .
+</span></span><span style="display:flex;"><span>docker run --rm -p 127.0.0.1:8125:8000 bread-chat:study
+</span></span></code></pre></div><p>첫 줄 맨 뒤의 점은 현재 폴더를 뜻합니다. 테스트를 통과하고 이미지가 만들어지면 두 번째 줄을 실행합니다. <code>http://127.0.0.1:8125/docs</code>를 열어 <a href="/lab/fastapi/">가격 문의 네 건</a>을 다시 보냅니다. 끝낼 때는 터미널에서 Ctrl+C를 누릅니다.</p>
+<p>컨테이너 안의 프로그램은 8000번 포트에서 기다립니다. <code>-p</code>로 내 컴퓨터의 8125번과 연결했으므로 브라우저에서는 <strong class="compact">8125</strong>를 씁니다. <a href="https://docs.docker.com/engine/network/port-publishing/">포트 공개 범위</a></p>
+<details><summary>main.py에서 가격만 바꾼 뒤 기존 이미지를 다시 실행하면 새 가격이 보일까요?</summary>이 예제는 빌드할 때 파일을 복사합니다. 소스와 테스트의 기대값을 함께 바꾸고 이미지를 다시 만든 뒤 새 컨테이너로 확인합니다.</details>
+
+<p><a href="https://fastapi.tiangolo.com/deployment/docker/">FastAPI 컨테이너 문서</a> · <a href="/lab/docker/">컨테이너를 지워도 남길 것</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/docker/">← 이전 글<strong>Docker에서 내 컴퓨터와 서버의 차이 찾기</strong></a><a href="/lab/chain/">다음 글 →<strong>반납일을 물었는데 휴관일을 알려 줬다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</a></li>
+    <li><a href="#직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

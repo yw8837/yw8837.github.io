@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>가중치 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EA%B0%80%EC%A4%91%EC%B9%98/</link>
+		<description>Recent content in 가중치 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EA%B0%80%EC%A4%91%EC%B9%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>같은 신경망인데 첫 계산부터 값이 다르다</title>
+				<link>https://yw8837.github.io/lab/init/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/init/</guid>
+				<description>&lt;p&gt;가중치가 전부 0인 선형회귀 예제로 시작했더라도, 여러 층을 쌓을 때는 한 가지 문제가 더 생깁니다. 같은 층의 여러 칸이 같은 입력을 받아 매번 같은 계산을 하면 각자 다른 역할을 배울 기회가 줄어듭니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;입력이-많을수록-시작값을-조절하는-이유&#34;&gt;입력이 많을수록 시작값을 조절하는 이유&lt;/h2&gt;&#xA;&lt;p&gt;입력이 4개에서 400개로 바뀌었습니다. 잘게 쪼갠 수백 개의 값을 더할 때와 네 개만 더할 때 합계가 퍼지는 정도도 달라질 수 있습니다. 자주 쓰는 두 초기화의 &lt;strong&gt;목표 표준편차&lt;/strong&gt;를 계산해 봅시다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;math&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; sqrt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; inputs, outputs &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;in&lt;/span&gt; [(&lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;400&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;), (&lt;span style=&#34;color:#a5d6ff&#34;&gt;400&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;400&lt;/span&gt;)]:&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    xavier &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; sqrt(&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; (inputs &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; outputs))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    he &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; sqrt(&lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; inputs)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    print(inputs, outputs, round(xavier, &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;), round(he, &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;))&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;입력과 출력이 4개씩이면 0.5와 약 0.707입니다. &lt;strong&gt;Xavier&lt;/strong&gt; 또는 &lt;strong&gt;Glorot&lt;/strong&gt; 방식은 입력과 출력의 수를 함께 쓰고 &lt;strong&gt;He&lt;/strong&gt; 방식은 여기서 입력 수를 씁니다. &lt;a href=&#34;https://yw8837.github.io/lab/relu/&#34;&gt;ReLU&lt;/a&gt;처럼 음수 신호가 0이 되는 층에서 He 초기화를 자주 시험합니다. 실제로 뽑힌 가중치 몇 개의 표준편차는 이론값과 다를 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

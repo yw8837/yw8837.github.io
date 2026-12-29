@@ -6,49 +6,107 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0/">
 <meta property="og:description" content="잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note16.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note16.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="데이터베이스와 제약 조건 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note16.jpg"><meta name="twitter:title" content="데이터베이스와 제약 조건 · 이어드림 노트"><meta name="twitter:description" content="잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note16.jpg"><meta name="twitter:image:alt" content="데이터베이스와 제약 조건 · 이어드림 노트"><meta name="twitter:title" content="데이터베이스와 제약 조건 · 이어드림 노트"><meta name="twitter:description" content="잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.">
+<meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note16">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-build">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-15"><span class="sr-only">기록일 </span>2026. 6. 15.</time></div>
 <h1>데이터베이스와 제약 조건</h1><p class="entry">잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.</p>
-<div class="tools"><span>약 10분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--db는-왜-필요한가--파일처리-시스템의-한계">01 · DB는 왜 필요한가 · 파일처리 시스템의 한계</a></li>
-        <li><a href="#02--db의-종류--rdb-vs-nosql">02 · DB의 종류 · RDB vs NoSQL</a></li>
-        <li><a href="#03--관계형-db-만들기--create--insert--select">03 · 관계형 DB 만들기 · CREATE / INSERT / SELECT</a></li>
-        <li><a href="#04--sql-3분류--자료형--alter--drop">04 · SQL 3분류 · 자료형 · ALTER / DROP</a></li>
-        <li><a href="#05--제약조건--잘못된-데이터를-막는-마지막-방어선">05 · 제약조건 · &ldquo;잘못된 데이터를 막는 마지막 방어선&rdquo;</a></li>
-        <li><a href="#06--키와-무결성--pk--fk--후보대체슈퍼키--복합키">06 · 키와 무결성 · PK / FK / 후보·대체·슈퍼키 / 복합키</a></li>
-        <li><a href="#07--데이터-모델링--현실을-표로-옮기는-과정">07 · 데이터 모델링 · 현실을 표로 옮기는 과정</a></li>
-        <li><a href="#08--erd--테이블-관계를-그림으로-그리는-설계도">08 · ERD · 테이블 관계를 그림으로 그리는 설계도</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</a></li>
+    <li><a href="#입력을-거절하기-전에-이유를-읽어-보기">입력을 거절하기 전에 이유를 읽어 보기</a></li>
+    <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
+    <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
+    <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>주문이 존재하지 않는 고객을 가리키지 못하게 하려면요?</summary>외래 키로 고객 표를 참조합니다. 필수 관계라면 NULL도 막아야 합니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</h2>
+<p>고객 번호는 1과 2뿐인데 주문표에 9가 들어갔습니다. 결제는 끝났고 연락할 사람을 찾을 수 없습니다. 나중에 한 건씩 찾아내는 수고를 줄이려면 데이터를 받을 때 확인할 규칙을 표에 적어 둡니다.</p>
+<p>관계형 데이터베이스에서는 한 종류의 기록을 표에 모읍니다. <strong class="compact">스키마</strong>에는 표 이름, 열 이름과 값의 종류, 값 사이의 제약을 적습니다. 어떤 값이 어떤 행을 가리키는지부터 정해 봅시다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>규칙</th>
+					<th>SQL 표현</th>
+					<th>이 가게에서는</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>각 행 구별</td>
+					<td>PRIMARY KEY</td>
+					<td>서로 다른 주문 번호</td>
+			</tr>
+			<tr>
+					<td>값 중복 제한</td>
+					<td>UNIQUE</td>
+					<td>한 번만 쓰는 접수 코드</td>
+			</tr>
+			<tr>
+					<td>비우지 않기</td>
+					<td>NOT NULL</td>
+					<td>반드시 필요한 수량</td>
+			</tr>
+			<tr>
+					<td>허용 범위</td>
+					<td>CHECK</td>
+					<td>수량은 1 이상</td>
+			</tr>
+			<tr>
+					<td>다른 표의 번호 확인</td>
+					<td>FOREIGN KEY</td>
+					<td>등록된 고객만 주문 가능</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="입력을-거절하기-전에-이유를-읽어-보기">입력을 거절하기 전에 이유를 읽어 보기</h2>
+<p>아직 규칙이 없던 옛 표를 받았습니다. 주문 번호 12번과 13번에서 어떤 문제가 보일까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>people(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>),(<span style="color:#a5d6ff">2</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>orders(id,<span style="color:#6e7681"> </span>person,<span style="color:#6e7681"> </span>qty)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>),(<span style="color:#a5d6ff">12</span>,<span style="color:#a5d6ff">9</span>,<span style="color:#a5d6ff">3</span>),(<span style="color:#a5d6ff">13</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">0</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>o.id,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">CASE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span>p.id<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;고객 없음&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">            </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span>o.qty<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span>o.qty<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;수량 확인&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">            </span><span style="color:#ff7b72">ELSE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;확인&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">END</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">result</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>people<span style="color:#6e7681"> </span>p<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>p.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.person<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>o.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>CASE</code>는 위에서부터 조건을 보고 첫 번째로 맞는 결과를 고릅니다. 12번은 고객 없음, 13번은 수량 확인입니다. 같은 행에 여러 문제가 있다면 이 출력에는 한 가지밖에 표시되지 않습니다. 그때는 검사 결과를 열마다 따로 남깁니다.</p>
+<details><summary>주문이 존재하지 않는 고객을 가리키지 못하게 하려면요?</summary>외래 키로 고객 표를 참조합니다. 필수 관계라면 NULL도 막아야 합니다.</details>
+
+<h2 id="표-자체에-조건-달기">표 자체에 조건 달기</h2>
+<p>아래는 SQLite용 설계 예입니다. <code>people</code>을 먼저 만들고 새 주문이 참조할 곳을 지정합니다. 다음 실습에서는 이 코드를 메모리에서 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>CREATE TABLE people(id INTEGER PRIMARY KEY);
+</span></span><span style="display:flex;"><span>CREATE TABLE orders(
+</span></span><span style="display:flex;"><span>  id INTEGER PRIMARY KEY,
+</span></span><span style="display:flex;"><span>  person INTEGER NOT NULL REFERENCES people(id),
+</span></span><span style="display:flex;"><span>  qty INTEGER NOT NULL CHECK(qty &gt;= 1)
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p><code>CHECK(qty &gt;= 1)</code>만으로 빈칸까지 막을 수는 없습니다. SQLite에서는 식의 결과가 NULL이어도 이 검사를 통과할 수 있어 <code>NOT NULL</code>을 같이 적습니다. 수량을 반드시 정수로 제한해야 한다면 SQLite의 자료형 처리와 엄격한 표 설정까지 확인합니다.</p>
+<h2 id="기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</h2>
+<p>기존 값이 새 규칙을 만족하는지 먼저 확인합니다. 구조를 고치는 <code>ALTER TABLE</code>과 표 전체를 없애는 <code>DROP TABLE</code>은 영향 범위가 다릅니다. 설치한 데이터베이스가 지원하는 변경 범위도 제각각입니다. 연습은 별도 임시 표에서 합니다.</p>
+<h2 id="표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</h2>
+<p><code>CREATE TABLE</code>로 표 구조를 정의하는 명령을 <strong class="compact">DDL</strong>이라고 묶어 부릅니다. <code>INSERT</code>로 행을 넣고 <code>UPDATE</code>로 바꾸는 일은 <strong class="compact">DML</strong>입니다. 사용자에게 읽기 권한을 주거나 거두는 명령은 <strong class="compact">DCL</strong>로 분류합니다. 시스템에 따라 지원하는 명령이 다릅니다. 이 블로그의 SQL 칸에서는 예제 데이터를 읽는 쿼리 한 문장만 실행합니다.</p>
+<p>표 사이의 관계를 다루는 관계형 데이터베이스(RDB)의 예로 MySQL과 PostgreSQL이 있습니다. 문서나 키와 값처럼 여러 저장 방식을 가리키는 말로 NoSQL도 만납니다. 이름만 보고 입력값 검사를 생략하지 마세요. <a href="/lab/keys/">한 과목을 두 학기에 개설하는 예</a>처럼 어떤 조합을 허용할지부터 정합니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>사람 표에 등록되지 않은 번호를 쓴 주문은 몇 번인가요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -58,515 +116,28 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>p.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>o.person<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>p.id<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>;</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">32</code></pre><p>주문 32가 가리키는 회원 9는 사람 표에 없습니다. 이런 관계를 입력할 때 검사하는 규칙이 외래 키입니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　사람 표에 9를 넣어 보면 조회 결과가 비게 됩니다.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　사람 표에 9를 넣어 보면 조회 결과가 비게 됩니다.</p>
+  <p><a href="/yd/review.html#note16">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>지금까지는 <strong>이미 만들어진 DB</strong>(chinook·classicmodels)에서 <code>SELECT</code>·<code>JOIN</code>·윈도우 함수로 데이터를 <em>꺼내</em> 썼다. 오늘은 방향을 180도 돌린다 · <strong>DB를 직접 설계하고 만드는</strong> 첫 수업이다. &ldquo;DB가 대체 왜 필요한가&quot;부터 시작해서 → RDB vs NoSQL → <code>CREATE</code>로 테이블 만들기 → DDL/DML/DCL·자료형 → <strong>제약조건</strong>(NOT NULL·UNIQUE·DEFAULT·CHECK) → <strong>키</strong>(PK·FK·후보·대체·슈퍼키)와 무결성 → 데이터 모델링 → <strong>ERD</strong>까지 이어진다. 오늘 전체를 관통하는 한 문장은 강사님의 이 말이다 · <strong>&ldquo;제약조건은 잘못된 데이터 입력을 막는 <em>마지막 방어선</em>이다.&rdquo;</strong></p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오전엔 운영 공지와 지난 윈도우 함수 복습이 있었고, <strong>DB 본 수업은 오후</strong>에 집중됐다. 이 글은 라이브 진행 흐름을 따라 아래 순서로 간다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>01. DB는 왜 필요한가 (파일처리 시스템의 한계)
-</span></span><span style="display:flex;"><span>02. DB의 종류 — RDB vs NoSQL
-</span></span><span style="display:flex;"><span>03. 관계형 DB 만들기 — CREATE / INSERT / SELECT
-</span></span><span style="display:flex;"><span>04. SQL 3분류(DDL/DML/DCL) · 자료형 · ALTER / DROP
-</span></span><span style="display:flex;"><span>05. 제약조건 — &#34;마지막 방어선&#34; (NOT NULL/UNIQUE/DEFAULT/CHECK/CONSTRAINT)
-</span></span><span style="display:flex;"><span>06. 키와 무결성 — PK / FK / 후보·대체·슈퍼키 / 복합키
-</span></span><span style="display:flex;"><span>07. 데이터 모델링
-</span></span><span style="display:flex;"><span>08. ERD — Peter Chen / 까마귀발(IE) / ERD Editor
-</span></span></code></pre></div><blockquote>
-<p>⚠<strong>실습 DBMS는 SQLite다.</strong> 그런데 이론 슬라이드 일부는 <strong>MySQL/표준 SQL 기준</strong>(예: <code>ALTER ... MODIFY COLUMN</code>, <code>DROP CONSTRAINT</code>, <code>information_schema</code>)이라 <strong>SQLite에선 그대로 안 되는</strong> 항목이 있다. 이런 부분은 본문에서 <code>⚠ SQLite 주의</code>로 따로 표시한다. 실습 코드는 <a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">코드 노트</a>에서 직접 돌려본다.</p>
-</blockquote>
-<hr>
-<h3 id="01--db는-왜-필요한가--파일처리-시스템의-한계">01 · DB는 왜 필요한가 · 파일처리 시스템의 한계</h3>
-<p>먼저 용어 정리부터. <strong>데이터(data)</strong> 는 현실에서 수집한 <em>가공 전의</em> 단순한 사실·값이다(예: <code>85</code>, <code>홍길동</code>). <strong>정보(information)</strong> 는 그 데이터를 목적에 맞게 <em>의미 있게 가공한</em> 결과다(예: &ldquo;홍길동의 점수 85점은 상위 10%&rdquo;). 그리고 <strong>데이터베이스(DB)</strong> 는 한 조직 안에서 <strong>여러 사용자·프로그램이 공유</strong>하려고 통합·저장·운영하는 <strong>데이터의 집합</strong>이다.</p>
-<p>그럼 그냥 엑셀 파일이나 CSV에 저장하면 안 될까? 강사님은 &ldquo;개인 작업이라면 엑셀·CSV·SQLite로도 충분하다&quot;고 했다. 문제는 <strong>조직 단위로 갈 때</strong> 생긴다. 예전 방식(파일처리 시스템)은 세 가지 한계가 있다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>한계</th>
-					<th>무슨 뜻인가</th>
-					<th>쉬운 비유</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>데이터 종속성</strong></td>
-					<td>데이터 구조가 바뀌면 그 데이터를 쓰는 프로그램도 다 같이 고쳐야 함</td>
-					<td>책장 칸 배치를 바꿨더니, 그 책장을 쓰는 모든 사람이 위치를 새로 외워야 하는 격</td>
-			</tr>
-			<tr>
-					<td><strong>데이터 중복성</strong></td>
-					<td>프로그램마다 같은 데이터를 따로 복사해 보관 → 중복</td>
-					<td>같은 연락처를 카톡·전화부·메모장에 각각 저장</td>
-			</tr>
-			<tr>
-					<td><strong>무결성 훼손</strong></td>
-					<td>중복된 데이터가 서로 안 맞게 되어 어디가 맞는지 모름</td>
-					<td>카톡엔 010-1111, 전화부엔 010-2222</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>그래서 DB는 <strong>공유 · 동시 사용 · 권한 관리 · 무결성</strong>을 한 곳에서 책임진다. 이게 &ldquo;왜 DB인가&quot;의 답이다.</p>
-</blockquote>
-<blockquote>
-<p>⚠<strong>팀 프로젝트에서 SQLite 쓰지 말 것(강사 경고).</strong> SQLite는 <strong>파일 하나로 된 개인용 DB</strong>라 여러 명이 동시에 쓰는 팀 프로젝트엔 부적절하다 → 팀은 <strong>클라우드 DB</strong>를 권장한다. (단 오늘 실습은 <em>학습 목적</em>이라 가볍게 SQLite를 쓴다.)</p>
-</blockquote>
-<hr>
-<h3 id="02--db의-종류--rdb-vs-nosql">02 · DB의 종류 · RDB vs NoSQL</h3>
-<p>DB는 크게 두 갈래다. 데이터를 <strong>표(table)</strong> 로 다루는 <strong>관계형(RDB)</strong> 과, 표 틀에 얽매이지 않는 <strong>NoSQL</strong>.</p>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>RDB (관계형)</th>
-					<th>NoSQL (Not only SQL)</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>데이터 구조</td>
-					<td>2차원 표(행·열), 정해진 스키마</td>
-					<td>유연한 스키마(미리 정의 안 함)</td>
-			</tr>
-			<tr>
-					<td>강점</td>
-					<td>무결성·일관성·신뢰성, 정규화로 중복 최소화</td>
-					<td>비정형 데이터(이미지·자연어), 대용량·수평 확장</td>
-			</tr>
-			<tr>
-					<td>어울리는 상황</td>
-					<td>구조가 일관적이고 정확성이 중요할 때</td>
-					<td>구조가 자주 바뀌거나 대량을 빠르게 처리할 때</td>
-			</tr>
-			<tr>
-					<td>대표 제품</td>
-					<td>MySQL, PostgreSQL, MariaDB, Oracle</td>
-					<td>MongoDB, Redis, Cassandra</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>RDB</strong>는 데이터를 행과 열의 표로 표현하고, 표끼리 <strong>관계</strong>로 이어 무결성을 지킨다. 구조가 일관적이라 신뢰성·안정성이 높다. <strong>NoSQL</strong>은 미리 정한 스키마가 없어 자유롭게 저장할 수 있고, 비정형 데이터나 대용량 분산 저장에 강하다.</p>
-<blockquote>
-<p><strong>강사 선택 팁:</strong> &ldquo;분석에 어떤 DB를 쓸 것인가&quot;의 선택이 중요하다. NoSQL은 폭넓게 저장 가능하지만 학습 난이도가 있고, <strong>공간(지도) 데이터는 PostgreSQL을 추천</strong>한다. 현업 분석에선 <strong>클라우드 데이터 웨어하우스(BigQuery 등)</strong> 사용 빈도가 높다(쿠팡 등 사례). 클라우드는 비용이 드니 용도·예산을 함께 고려한다.</p>
-</blockquote>
-<hr>
-<h3 id="03--관계형-db-만들기--create--insert--select">03 · 관계형 DB 만들기 · CREATE / INSERT / SELECT</h3>
-<p>이제 표를 직접 만든다. 그 전에 RDB 용어부터 · 같은 것을 부르는 이름이 여러 개라 헷갈리기 쉽다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>표현 1</th>
-					<th>표현 2</th>
-					<th>표현 3</th>
-					<th>쉬운 설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>행(row)</td>
-					<td>튜플(tuple)</td>
-					<td>레코드</td>
-					<td>가로 한 줄 = 데이터 한 건</td>
-			</tr>
-			<tr>
-					<td>열(column)</td>
-					<td>속성(attribute)</td>
-					<td>·</td>
-					<td>세로 한 칸 = 항목(이름, 나이…)</td>
-			</tr>
-			<tr>
-					<td>기본키(PK)</td>
-					<td>·</td>
-					<td>·</td>
-					<td>행을 유일하게 식별하는 속성(예: id)</td>
-			</tr>
-			<tr>
-					<td>도메인(domain)</td>
-					<td>·</td>
-					<td>·</td>
-					<td>그 속성이 가질 수 있는 <strong>값의 범위</strong></td>
-			</tr>
-	</tbody>
-</table>
-<p>기본 구문 세 개다. (아래는 슬라이드의 일반형 틀 · <code>⚠ 일반형</code>)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 테이블 만들기
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span>(<span style="color:#f85149">속성</span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터타입</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">속성</span><span style="color:#a5d6ff">2</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터타입</span>,<span style="color:#6e7681"> </span>...);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 데이터 넣기 (속성 생략 시 빈 칸엔 NULL이 들어감)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INSERT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INTO</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span>(<span style="color:#f85149">속성</span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">속성</span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span>...)<span style="color:#6e7681"> </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#f85149">값</span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">값</span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span>...);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 데이터 꺼내기
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#f85149">속성</span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">속성</span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span>...<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p><strong>SQL 작성 규칙(가독성 약속):</strong></p>
-<ul>
-<li>키워드(<code>CREATE</code>, <code>SELECT</code>…)는 <strong>대문자</strong></li>
-<li>테이블·속성 이름은 <strong>소문자</strong>, 띄어쓰기는 언더바(<code>_</code>)로 (<code>dept_name</code>)</li>
-<li>이름은 의미가 분명하게, 명령 끝엔 <strong>세미콜론(<code>;</code>)</strong></li>
-</ul>
-</blockquote>
-<hr>
-<h3 id="04--sql-3분류--자료형--alter--drop">04 · SQL 3분류 · 자료형 · ALTER / DROP</h3>
-<p><strong>SQL</strong>(Structured Query Language)은 관계형 DB를 다루는 표준 언어다. 하는 일에 따라 세 종류로 나뉜다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>분류</th>
-					<th>풀이</th>
-					<th>하는 일</th>
-					<th>대표 명령</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>DDL</strong></td>
-					<td>데이터 정의어</td>
-					<td>테이블 등 <strong>구조</strong>를 정의</td>
-					<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td>
-			</tr>
-			<tr>
-					<td><strong>DML</strong></td>
-					<td>데이터 조작어</td>
-					<td><strong>데이터</strong>를 조회·입력·수정·삭제</td>
-					<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
-			</tr>
-			<tr>
-					<td><strong>DCL</strong></td>
-					<td>데이터 제어어</td>
-					<td><strong>권한</strong>을 부여·회수</td>
-					<td><code>GRANT</code>, <code>REVOKE</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>지금까지 우리가 쓰던 <code>SELECT</code>는 DML, 오늘 새로 배우는 <code>CREATE</code>는 DDL이다.</p>
-<h4 id="자료형--칸마다-담는-값의-종류">자료형 · 칸마다 담는 값의 종류</h4>
-<p>테이블을 만들 땐 각 칸에 무슨 종류의 값이 들어갈지(자료형)를 정해야 한다. <strong>DBMS마다 종류·이름이 조금씩 다르다.</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>자료형</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>VARCHAR(n)</code></td>
-					<td>최대 n바이트의 <strong>가변 길이</strong> 문자</td>
-			</tr>
-			<tr>
-					<td><code>INT</code></td>
-					<td>정수(4바이트)</td>
-			</tr>
-			<tr>
-					<td><code>FLOAT</code></td>
-					<td>실수, 4바이트 부동소수점</td>
-			</tr>
-			<tr>
-					<td><code>DATETIME</code></td>
-					<td>날짜+시간 (<code>YYYY-MM-DD HH:MM:SS</code>)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p><strong>강사 포인트:</strong> <code>VARCHAR</code> 길이 같은 건 <strong>확장성을 고려</strong>해 정한다(다국적 이름, 긴 입력 등). 화면 입력(문자열) → 앱 처리 → DB 저장(날짜 타입 등) 사이에 <strong>타입이 안 맞아 정보가 유실될 수 있다</strong>는 점도 주의. 그리고 어떤 칸을 필수로 할지(NOT NULL), 기본값을 줄지(DEFAULT)는 <strong>비즈니스 로직에 근거해</strong> 설계해야 한다 → 바로 다음 챕터 제약조건으로 이어진다.</p>
-</blockquote>
-<h4 id="테이블-수정삭제--alter--drop">테이블 수정·삭제 · ALTER / DROP</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 슬라이드 일반형(⚠ MySQL 기준)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ALTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ADD</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COLUMN</span><span style="color:#6e7681"> </span><span style="color:#f85149">컬럼명</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터타입</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 컬럼 추가
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ALTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MODIFY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COLUMN</span><span style="color:#6e7681"> </span><span style="color:#f85149">컬럼명</span><span style="color:#6e7681"> </span><span style="color:#f85149">데이터타입</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- 컬럼 수정
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ALTER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COLUMN</span><span style="color:#6e7681"> </span><span style="color:#f85149">컬럼명</span>;<span style="color:#6e7681">               </span><span style="color:#8b949e;font-style:italic">-- 컬럼 삭제
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#f85149">테이블명</span>;<span style="color:#6e7681">                                   </span><span style="color:#8b949e;font-style:italic">-- 테이블 통째 삭제
-</span></span></span></code></pre></div><blockquote>
-<p>⚠<strong>SQLite 주의:</strong> 위 <code>MODIFY COLUMN</code>·<code>CHANGE COLUMN</code>은 <strong>MySQL 문법</strong>이라 <strong>SQLite에선 안 된다.</strong> SQLite의 <code>ALTER</code>는 <code>ADD COLUMN</code> 정도만 되고, 제약·기본값을 바꾸려면 <strong>새 테이블을 만들어 데이터를 복사한 뒤 이름을 바꾸는</strong> 우회 패턴을 쓴다(코드 노트 참고).</p>
-</blockquote>
-<blockquote>
-<p><strong>DROP 순서(강사):</strong> 외래키(FK)로 연결된 테이블은 <strong>참조 역순(자식 → 부모)</strong> 으로 지워야 에러가 안 난다. 부모를 먼저 지우면 &ldquo;아직 자식이 참조 중인데?&rdquo; 하고 막힌다.</p>
-</blockquote>
-<hr>
-<h3 id="05--제약조건--잘못된-데이터를-막는-마지막-방어선">05 · 제약조건 · &ldquo;잘못된 데이터를 막는 마지막 방어선&rdquo;</h3>
-<p>오늘의 핵심. <strong>제약조건(constraint)</strong> 은 <em>정확한 데이터만 들어오도록 보장하는 규칙</em>이다. 비즈니스 규칙을 <strong>DB 레벨에서 강제</strong>해, 프론트엔드·백엔드가 실수로 이상한 값을 보내도 <strong>DB가 마지막에 막아준다.</strong> 그래서 강사님은 이를 <strong>&ldquo;마지막 방어선&rdquo;</strong> 이라 불렀다.</p>
-<blockquote>
-<p>왜 유용한가? ① <strong>DB 관리자</strong> 관점: 무결성 유지 ② <strong>비즈니스</strong> 관점: 규칙 강제(예: 19세 미만 가입 차단) ③ <strong>분석·개발</strong> 관점: 쓰레기 데이터가 줄어 정제 비용이 줄고 양질의 데이터가 쌓인다.</p>
-</blockquote>
-<table>
-	<thead>
-			<tr>
-					<th>제약조건</th>
-					<th>하는 일</th>
-					<th>한 줄 예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>NOT NULL</strong></td>
-					<td>빈 값(NULL) 금지 = &ldquo;필수 입력&rdquo;</td>
-					<td>이름은 반드시 있어야 함</td>
-			</tr>
-			<tr>
-					<td><strong>UNIQUE</strong></td>
-					<td>중복 값 금지 (단 NULL은 중복 허용)</td>
-					<td>이메일은 겹치면 안 됨</td>
-			</tr>
-			<tr>
-					<td><strong>DEFAULT</strong></td>
-					<td>값을 안 주면 자동으로 채울 기본값</td>
-					<td>주소 미입력 시 &lsquo;미정&rsquo;</td>
-			</tr>
-			<tr>
-					<td><strong>CHECK</strong></td>
-					<td>값의 범위·조건 제한</td>
-					<td>학점은 1–3, 점수는 0–100</td>
-			</tr>
-			<tr>
-					<td><strong>CONSTRAINT</strong></td>
-					<td>위 제약에 <strong>이름</strong>을 붙여 관리 쉽게</td>
-					<td><code>CONSTRAINT pk_x PRIMARY KEY(...)</code></td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 제약에 이름 붙이기(관리·조회 편하게)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CONSTRAINT</span><span style="color:#6e7681"> </span><span style="color:#f85149">제약조건이름</span><span style="color:#6e7681"> </span><span style="color:#f85149">제약조건</span>(<span style="color:#f85149">컬럼명</span>)<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>강사님이 짚은 디테일 두 가지가 중요하다.</p>
-<blockquote>
-<p><strong>UNIQUE는 이메일에 ⭕, 이름엔 ❌.</strong> 이메일은 사람마다 달라야 하니 UNIQUE가 맞다. 하지만 <strong>이름은 동명이인</strong>이 있어 UNIQUE를 걸면 멀쩡한 사람이 가입을 못 한다. 그리고 UNIQUE는 <strong>NULL은 중복으로 안 친다</strong> · 이메일을 비워둔 사람은 여러 명 있어도 된다.</p>
-</blockquote>
-<blockquote>
-<p><strong>DEFAULT vs NOT NULL은 택일.</strong> 둘 다 &ldquo;빈 값 처리&rdquo; 얘기지만 방향이 다르다. 쇼핑몰 배송지처럼 <em>꼭 있어야 하는</em> 값은 DEFAULT로 대충 채우기보다 <strong>NOT NULL로 강제</strong>하는 게 낫다. 정답은 <strong>비즈니스 로직</strong>이 정한다.</p>
-</blockquote>
-<blockquote>
-<p>⚠<strong>SQLite 주의:</strong> 슬라이드의 <code>SELECT * FROM information_schema...</code>(제약 조회)와 <code>ALTER TABLE ... ADD/DROP CONSTRAINT</code>(제약 추가·삭제)는 <strong>MySQL/표준 문법</strong>이라 SQLite엔 없다. SQLite에선 제약 조회를 <code>PRAGMA table_info(...)</code>·<code>PRAGMA foreign_key_list(...)</code>로, 제약 변경은 테이블 재생성으로 한다.</p>
-</blockquote>
-<hr>
-<h3 id="06--키와-무결성--pk--fk--후보대체슈퍼키--복합키">06 · 키와 무결성 · PK / FK / 후보·대체·슈퍼키 / 복합키</h3>
-<p>테이블에서 <strong>행을 구분하고, 테이블끼리 잇는</strong> 역할을 하는 게 <strong>키(key)</strong> 다.</p>
-<h4 id="기본키--외래키">기본키 / 외래키</h4>
-<ul>
-<li><strong>기본키(Primary Key, PK):</strong> 행을 <strong>유일하게 식별</strong>하는 기준 속성. <strong>중복 불가 + NULL 불가</strong>(= NOT NULL + UNIQUE를 합친 것). 테이블당 보통 1개. 설정은 <code>PRIMARY KEY</code>.</li>
-<li><strong>외래키(Foreign Key, FK):</strong> <strong>다른 테이블의 기본키를 참조</strong>하는 속성. 테이블 간 관계를 만든다. 참조하는 값은 <em>부모 테이블 PK에 실제로 있는 값</em>(또는 NULL)만 가능 → 이게 <strong>참조 무결성</strong>. 설정은 <code>FOREIGN KEY (컬럼) REFERENCES 부모테이블(부모컬럼)</code>.</li>
-</ul>
-<blockquote>
-<p>비유하면, <strong>PK는 주민등록번호</strong>(나를 유일하게 가리킴), <strong>FK는 가족관계증명서에 적힌 부모의 주민번호</strong>(존재하는 사람만 적을 수 있음)다.</p>
-</blockquote>
-<h4 id="후보키--대체키--슈퍼키">후보키 · 대체키 · 슈퍼키</h4>
-<table>
-	<thead>
-			<tr>
-					<th>키</th>
-					<th>정의</th>
-					<th>유일성</th>
-					<th>최소성</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>슈퍼키</strong></td>
-					<td>유일하게 식별은 되지만 불필요한 속성이 섞임</td>
-					<td>⭕</td>
-					<td>❌</td>
-			</tr>
-			<tr>
-					<td><strong>후보키</strong></td>
-					<td>기본키가 될 자격이 있는 키</td>
-					<td>⭕</td>
-					<td>⭕</td>
-			</tr>
-			<tr>
-					<td><strong>대체키</strong></td>
-					<td>후보키 중 기본키로 <strong>안 뽑힌</strong> 키</td>
-					<td>⭕</td>
-					<td>⭕</td>
-			</tr>
-	</tbody>
-</table>
-<ul>
-<li><strong>유일성</strong> = 그 값으로 행을 하나로 특정할 수 있음</li>
-<li><strong>최소성</strong> = 더 빼면 식별이 안 되는, 꼭 필요한 속성만 남은 상태</li>
-</ul>
-<h4 id="복합-기본키composite-key">복합 기본키(Composite Key)</h4>
-<p>칼럼 하나로 식별이 안 될 때 <strong>두 개 이상을 묶어</strong> PK로 삼는다. 오늘 실습의 <code>enrollment(student_id, course_id)</code>가 그 예 · &ldquo;어떤 학생이 어떤 강의를 듣는가&quot;는 <em>학생+강의 한 쌍</em>이 있어야 한 건으로 특정된다.</p>
-<h4 id="무결성-제약--데이터가-지켜야-할-규칙들">무결성 제약 · 데이터가 지켜야 할 규칙들</h4>
-<table>
-	<thead>
-			<tr>
-					<th>무결성</th>
-					<th>규칙</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>개체 무결성</td>
-					<td>기본키는 NULL·중복 불가</td>
-			</tr>
-			<tr>
-					<td>참조 무결성</td>
-					<td>외래키는 부모 PK에 있는 값이거나 NULL</td>
-			</tr>
-			<tr>
-					<td>도메인 무결성</td>
-					<td>값은 그 속성의 허용 범위(도메인) 안</td>
-			</tr>
-			<tr>
-					<td>NULL 무결성</td>
-					<td>특정 속성은 NULL 불가</td>
-			</tr>
-			<tr>
-					<td>고유 무결성</td>
-					<td>각 튜플의 값이 서로 다름</td>
-			</tr>
-			<tr>
-					<td>키 무결성</td>
-					<td>테이블엔 최소 한 개의 키가 존재</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="07--데이터-모델링--현실을-표로-옮기는-과정">07 · 데이터 모델링 · 현실을 표로 옮기는 과정</h3>
-<p><strong>데이터 모델링</strong>은 현실 세계의 데이터를 데이터베이스로 옮기는 설계 작업이다. 세 가지 재료로 구성된다.</p>
-<ul>
-<li><strong>개체(Entity):</strong> 관리 대상 (예: 학생, 강의)</li>
-<li><strong>속성(Attribute):</strong> 개체의 특성·정보 (예: 학생의 이름, 학번)</li>
-<li><strong>관계(Relationship):</strong> 개체 간 연관 (예: 학생이 강의를 <em>수강한다</em>)</li>
-</ul>
-<p>과정은 <strong>개념적 설계 → 논리적 설계 → 물리적 설계</strong> 3단계로 추상에서 구체로 내려간다.</p>
-<hr>
-<h3 id="08--erd--테이블-관계를-그림으로-그리는-설계도">08 · ERD · 테이블 관계를 그림으로 그리는 설계도</h3>
-<p><strong>ERD(Entity-Relationship Diagram)</strong> 는 테이블들이 서로 어떻게 연결되는지를 그림으로 보여주는 <strong>설계도</strong>다. 구성요소는 셋이다.</p>
-<ul>
-<li><strong>개체(Entity):</strong> 박스 하나 = 테이블 하나</li>
-<li><strong>속성(Attribute):</strong> 박스 안 항목 = 컬럼 (= PK)</li>
-<li><strong>관계(Relationship):</strong> 박스를 잇는 선, 선 끝 모양 = <strong>카디널리티</strong>(수량)</li>
-</ul>
-<h4 id="peter-chen-표기법">Peter Chen 표기법</h4>
-<table>
-	<thead>
-			<tr>
-					<th>기호</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>사각형</td>
-					<td>개체(Entity)</td>
-			</tr>
-			<tr>
-					<td>타원</td>
-					<td>속성(Attribute)</td>
-			</tr>
-			<tr>
-					<td>마름모</td>
-					<td>관계(Relationship)</td>
-			</tr>
-			<tr>
-					<td>밑줄</td>
-					<td>기본키</td>
-			</tr>
-			<tr>
-					<td>이중 타원</td>
-					<td>다중값 속성</td>
-			</tr>
-	</tbody>
-</table>
-<p>카디널리티는 <code>1</code>(1:1), <code>&lt;</code>(1:N), <code>&gt;&lt;</code>(N:M)로 표기한다. 도구로는 draw.io(<code>app.diagrams.net</code>)가 소개됐다.</p>
-<h4 id="ie까마귀발-표기법">IE(까마귀발) 표기법</h4>
-<p>실무에서 더 자주 보는 표기다. 선 끝의 <strong>새 발(crow&rsquo;s foot)</strong> 모양으로 수량을 나타낸다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>기호</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>─┼</code></td>
-					<td>하나(one), 1</td>
-			</tr>
-			<tr>
-					<td><code>─○</code></td>
-					<td>영(zero), 0</td>
-			</tr>
-			<tr>
-					<td><code>─&lt;</code></td>
-					<td>다수(many), N</td>
-			</tr>
-	</tbody>
-</table>
-<p>이걸 조합해 <code>0..1</code>(없거나 하나), <code>1..N</code>(하나 이상 필수), <code>0..N</code>(없거나 여럿)을 표현한다. 예를 들어 한쪽이 <code>┼</code>, 반대쪽이 <code>&lt;</code>면 <strong>일대다(1:N)</strong> 관계다.</p>
-<h4 id="관계-유형과-nm-분해-강사-강조">관계 유형과 N:M 분해 (강사 강조)</h4>
-<blockquote>
-<p><strong>기본은 일대다(1:N)로 생각하라.</strong> 일대일(1:1)은 보안·민감정보 분리처럼 매우 예외적인 경우다. 그리고 <strong>다대다(N:M)는 그대로 두지 않고, 최종적으로 <em>중간(연결) 테이블</em>로 분해해 1:N 둘로 만든다.</strong> 오늘 실습의 <code>enrollment</code>가 바로 그것 · 학생(N)과 강의(M)의 N:M을, 학생–enrollment(1:N)와 강의–enrollment(1:N)로 푼 것이다. (이 &ldquo;분해&quot;가 정규화의 일부이고, 정규화는 다음 시간 상세 예고.)</p>
-</blockquote>
-<blockquote>
-<p><strong>선택/필수 관계:</strong> ERD Editor에선 관계가 <code>0..N</code>(선택적)인지 <code>1..N</code>(필수 포함)인지도 정한다. 예) 고객–계좌에서 &ldquo;계좌가 꼭 있어야 하는가&quot;에 따라 갈린다.</p>
-</blockquote>
-<h4 id="erd-editor-실습-코드--erd-양방향">ERD Editor 실습 (코드 ↔ ERD 양방향)</h4>
-<p>VS Code 확장 <strong>ERD Editor</strong>를 쓰면 SQL과 그림을 서로 변환할 수 있다.</p>
-<ol>
-<li>VS Code에서 <strong>ERD Editor</strong> 확장 설치</li>
-<li>작업 폴더에 <code>.erd</code> 파일 생성 (예: <code>school_db.erd</code>)</li>
-<li>ERD 화면 우클릭 → <strong>Database → SQLite → Import → Schema SQL</strong> → 우리가 만든 SQL을 불러오면 <strong>관계도가 자동 생성</strong></li>
-<li>반대로 <strong>Export → .sql</strong> 하면 CREATE 문이 생성됨</li>
-</ol>
-<blockquote>
-<p><strong>강사 강조:</strong> 코드 → ERD, ERD → 코드 둘 다 되지만, <strong>내보낸 SQL은 반드시 최종 검토·수정 후 적용</strong>해야 한다. 자동 생성을 맹신하지 말 것.</p>
-</blockquote>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「데이터베이스 개요」 강의 자료 (슬라이드 29p) · 소개·종류(RDB/NoSQL)·관계형 DB 만들기·DDL/DML/DCL·자료형</li>
-<li>Elice, 「데이터베이스 구성하기」 강의 자료 (슬라이드 36p) · 제약조건·키·데이터 모델링·ERD(Peter Chen / IE 까마귀발)</li>
-<li>실습 정답본: <code>Day06_lecture.sql</code>(school_db 5테이블 + 제약조건 예제) · 강사 정답</li>
-<li>ERD 작성 실습: VS Code <strong>ERD Editor</strong> 확장 (Schema SQL Import → ERD 자동 생성)</li>
-<li>미니 프로젝트: <code>constraint_demo</code> (good.db vs bad.db, Streamlit) · 제약 설계 실패 사례</li>
-<li>MySQL 데이터 타입 문서: <code>dev.mysql.com/doc/refman/8.0/en/data-types.html</code></li>
-<li>draw.io: <code>app.diagrams.net</code> (Peter Chen ERD 작도)</li>
-</ul>
-<blockquote>
-<p><strong>파일명/회차 참고:</strong> 폴더는 <code>04_데이터베이스개요</code>(3주차 04번째)인데, 실습 파일명은 <code>Day06_lecture.sql</code>, 내부 주석은 <code>-- Day 05</code>로 표기가 엇갈린다. 이 글은 <strong>강의일 기준 2026-06-15 / 3주차-04</strong>로 통일했다(원문 주석 표기는 보존).</p>
-</blockquote>
-<blockquote>
-<p><strong>참고:</strong> 강사가 클라우드 크레딧(GCP 무료 크레딧 등)을 언급했으나 정확한 금액·기간 조건은 시기에 따라 달라지므로 실제 사용 전 공식 안내를 확인하자. 운영성 정보라 본문 비중은 낮췄다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>이름이 같은 학생 두 명을 넣어 보세요. 두 사람을 구분할 값, 반드시 채워야 할 값, 다른 표에 먼저 있어야 할 값을 각각 적으면 어떤 제약 조건이 필요한지 알 수 있습니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/15 데이터베이스 개요 &amp; 구성하기 코드 노트</a> · 오늘 배운 제약조건·키를 <code>school_db</code> 5테이블 CREATE로 직접 만들고, constraint_demo(good.db vs bad.db)로 &ldquo;제약 설계가 틀리면 가입이 안 된다&quot;를 체험하는 실습 노트</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">6/12 그룹 함수 &amp; 윈도우 함수</a> · 지난 시간(이미 만들어진 DB에서 데이터를 <em>꺼내는</em> 통계·분석 쿼리). 오늘부터는 그 DB를 <em>만드는</em> 쪽</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">6/11 JOIN &amp; 서브쿼리 심화</a> · JOIN으로 테이블을 잇던 그 &ldquo;관계&quot;가, 오늘 PK–FK 설계로 어떻게 생기는지의 출발점</li>
-</ul>
+<p><a href="https://www.sqlite.org/lang_createtable.html">SQLite 표와 제약 조건</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">테이블과 제약 조건 만들기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>그룹별 순위와 이동 합계 구하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-15-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B0%9C%EC%9A%94%EC%99%80-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>테이블과 제약 조건 만들기</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/buckets/">← 이전 글<strong>다섯 주문을 세 묶음으로 나누는 SQL</strong></a><a href="/lab/keys/">다음 글 →<strong>강좌 번호가 같은데 두 수업을 열어도 될까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--db는-왜-필요한가--파일처리-시스템의-한계">01 · DB는 왜 필요한가 · 파일처리 시스템의 한계</a></li>
-        <li><a href="#02--db의-종류--rdb-vs-nosql">02 · DB의 종류 · RDB vs NoSQL</a></li>
-        <li><a href="#03--관계형-db-만들기--create--insert--select">03 · 관계형 DB 만들기 · CREATE / INSERT / SELECT</a></li>
-        <li><a href="#04--sql-3분류--자료형--alter--drop">04 · SQL 3분류 · 자료형 · ALTER / DROP</a></li>
-        <li><a href="#05--제약조건--잘못된-데이터를-막는-마지막-방어선">05 · 제약조건 · &ldquo;잘못된 데이터를 막는 마지막 방어선&rdquo;</a></li>
-        <li><a href="#06--키와-무결성--pk--fk--후보대체슈퍼키--복합키">06 · 키와 무결성 · PK / FK / 후보·대체·슈퍼키 / 복합키</a></li>
-        <li><a href="#07--데이터-모델링--현실을-표로-옮기는-과정">07 · 데이터 모델링 · 현실을 표로 옮기는 과정</a></li>
-        <li><a href="#08--erd--테이블-관계를-그림으로-그리는-설계도">08 · ERD · 테이블 관계를 그림으로 그리는 설계도</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</a></li>
+    <li><a href="#입력을-거절하기-전에-이유를-읽어-보기">입력을 거절하기 전에 이유를 읽어 보기</a></li>
+    <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
+    <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
+    <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>요청을 받고 답을 돌려주는 서버 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/course/server/">
+<meta name="description" content="혼자 만든 코드를 함께 고칠 때부터 출발합니다. 게시판과 챗봇을 예로 들어 서버가 하는 일, 모델을 붙이는 위치, 배포할 때 달라지는 주소를 살펴봅니다.">
+<meta property="og:title" content="요청을 받고 답을 돌려주는 서버 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/course/server/">
+<meta property="og:description" content="혼자 만든 코드를 함께 고칠 때부터 출발합니다. 게시판과 챗봇을 예로 들어 서버가 하는 일, 모델을 붙이는 위치, 배포할 때 달라지는 주소를 살펴봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/route-server.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/route-server.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="요청을 받고 답을 돌려주는 서버 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/route-server.jpg"><meta name="twitter:image:alt" content="요청을 받고 답을 돌려주는 서버 · 이어드림 노트"><meta name="twitter:title" content="요청을 받고 답을 돌려주는 서버 · 이어드림 노트"><meta name="twitter:description" content="혼자 만든 코드를 함께 고칠 때부터 출발합니다. 게시판과 챗봇을 예로 들어 서버가 하는 일, 모델을 붙이는 위치, 배포할 때 달라지는 주소를 살펴봅니다.">
+
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="route-server">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>요청을 받고 답을 돌려주는 서버</h1><p class="entry">혼자 만든 코드를 함께 고칠 때부터 출발합니다. 게시판과 챗봇을 예로 들어 서버가 하는 일, 모델을 붙이는 위치, 배포할 때 달라지는 주소를 살펴봅니다.</p>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#5주차--협업과-게시판-서버">5주차 · 협업과 게시판 서버</a>
+      <ul>
+        <li><a href="#section-13-0">저장소와 브랜치의 차이</a></li>
+        <li><a href="#section-13-1">두 사람이 같은 줄을 고쳤을 때</a></li>
+        <li><a href="#section-13-2">브라우저와 Node에서 나눠 쓸 코드</a></li>
+        <li><a href="#section-13-3">요청을 받아 응답을 보내는 순서</a></li>
+        <li><a href="#section-13-4">게시글과 댓글을 저장하는 구조</a></li>
+      </ul>
+    </li>
+    <li><a href="#6주차--로그인과-모델-선택">6주차 · 로그인과 모델 선택</a>
+      <ul>
+        <li><a href="#section-14-0">로그인 뒤에도 확인할 권한</a></li>
+        <li><a href="#section-14-1">내 자료에 맞는 모델 찾기</a></li>
+        <li><a href="#section-14-2">글을 토큰으로 자르고 길이 맞추기</a></li>
+        <li><a href="#section-14-3">모델이 내놓은 점수 해석하기</a></li>
+        <li><a href="#section-14-4">훈련용 데이터와 평가용 데이터</a></li>
+      </ul>
+    </li>
+    <li><a href="#7주차--모델을-연결하고-응답-나누기">7주차 · 모델을 연결하고 응답 나누기</a>
+      <ul>
+        <li><a href="#section-15-0">모델을 가볍게 만들고 확인하기</a></li>
+        <li><a href="#section-15-1">누가 어떤 요청을 보냈나</a></li>
+        <li><a href="#section-15-2">서버가 기대하는 입력 정하기</a></li>
+        <li><a href="#section-15-3">AI 응답을 서비스 형식으로 바꾸기</a></li>
+        <li><a href="#section-15-4">조각으로 온 답변 다시 잇기</a></li>
+      </ul>
+    </li>
+    <li><a href="#8주차--서버-배포와-저장소">8주차 · 서버 배포와 저장소</a>
+      <ul>
+        <li><a href="#section-16-0">작은 질의응답 서버 조립하기</a></li>
+        <li><a href="#section-16-1">서버를 빌렸을 때 누가 무엇을 관리하나</a></li>
+        <li><a href="#section-16-2">서버 여러 대에 같은 버전 놓기</a></li>
+        <li><a href="#section-16-3">가상 서버의 권한과 수명</a></li>
+        <li><a href="#section-16-4">사용자가 보는 파일이 예전 것일 때</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-13-0">연습 문제만 보기</a></p>
+<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
+<h2 id="5주차--협업과-게시판-서버">5주차 · 협업과 게시판 서버</h2>
+<h3 id="section-13-0">저장소와 브랜치의 차이</h3>
+<ul>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">Git 커밋부터 GitHub에 올리기까지</a></li>
+<li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+</ul>
+<details><summary>커밋까지 마쳤는데 동료가 변경을 볼 수 없습니다. 어떤 단계를 확인할까요?</summary>로컬에만 남았는지 보고, 원격에 올린 브랜치가 동료가 보고 있는 브랜치와 같은지도 확인합니다.<p><a href="/yd/review.html#section-13-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-13-1">두 사람이 같은 줄을 고쳤을 때</h3>
+<ul>
+<li><a href="/lab/conflict/">두 사람이 고친 할인식에서 한쪽을 버리지 않으려면</a></li>
+<li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+</ul>
+<details><summary>한쪽은 할인율을, 다른 쪽은 반올림 방식을 바꿨습니다. 파일 하나를 통째로 고르면 어떻게 되나요?</summary>한 동료의 의도가 사라질 수 있습니다. 두 조건을 분리해 계산하고 할인 전후의 경계값으로 확인합니다.<p><a href="/yd/review.html#section-13-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-13-2">브라우저와 Node에서 나눠 쓸 코드</h3>
+<ul>
+<li><a href="/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li>
+<li><a href="/lab/nodefiles/">화면에서만 되던 빵값 계산을 터미널로 옮기기</a></li>
+<li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
+<li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
+</ul>
+<details><summary>가격을 더하는 함수에 document가 들어 있습니다. 터미널에서도 쓸 수 있을까요?</summary>일반 Node 실행 환경에는 브라우저 문서가 없습니다. 숫자를 받아 합계를 돌려주는 부분과 화면에 표시하는 부분을 분리합니다.<p><a href="/yd/review.html#section-13-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-13-3">요청을 받아 응답을 보내는 순서</h3>
+<ul>
+<li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+</ul>
+<details><summary>정상 요청은 200인데 잘못된 입력은 답이 오지 않습니다. 어느 분기를 살펴볼까요?</summary>잘못된 값을 발견한 분기에서 응답을 끝냈는지, 다음 처리 함수로 넘겼는지 확인합니다. 둘 다 빠지면 기다리게 됩니다.<p><a href="/yd/review.html#section-13-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-13-4">게시글과 댓글을 저장하는 구조</h3>
+<ul>
+<li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
+<li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
+</ul>
+<details><summary>게시글에 붙는 댓글이 수만 개까지 늘어난다면 한 문서에 전부 넣어도 될까요?</summary>한 번에 읽는 범위와 증가량을 봅니다. 독립적으로 계속 늘어나는 댓글은 게시글 번호로 연결하고 페이지 단위로 읽는 방법을 검토합니다.<p><a href="/yd/review.html#section-13-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="6주차--로그인과-모델-선택">6주차 · 로그인과 모델 선택</h2>
+<h3 id="section-14-0">로그인 뒤에도 확인할 권한</h3>
+<ul>
+<li><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></li>
+<li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
+</ul>
+<details><summary>다른 사람의 글도 읽을 수 있는 게시판입니다. 로그인했다면 모든 글을 수정할 수 있을까요?</summary>읽기와 수정은 다른 권한입니다. 서버가 매번 글의 소유자나 허용된 역할인지 확인합니다.<p><a href="/yd/review.html#section-14-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-14-1">내 자료에 맞는 모델 찾기</h3>
+<ul>
+<li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
+</ul>
+<details><summary>영어 상품평 점수가 높은 모델을 한국어 채팅에 바로 붙여도 될까요?</summary>지원 언어와 평가 분야, 사용 조건을 먼저 확인합니다. 한국어의 줄임말과 반어가 든 작은 확인 목록으로 다시 비교합니다.<p><a href="/yd/review.html#section-14-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-14-2">글을 토큰으로 자르고 길이 맞추기</h3>
+<ul>
+<li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
+<li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
+<li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+</ul>
+<details><summary>최대 길이를 넘겨 문장 끝의 ‘아니다’가 잘렸습니다. 결과를 믿어도 될까요?</summary>부정 표현이 사라지면 뜻이 뒤집힙니다. 실제로 모델에 들어간 토큰을 보고 자르는 방향이나 분할 방식을 바꿉니다.<p><a href="/yd/review.html#section-14-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-14-3">모델이 내놓은 점수 해석하기</h3>
+<ul>
+<li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
+<li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
+<li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+</ul>
+<details><summary>출력값에 2.7이 있습니다. 이 숫자를 270%라고 읽어도 될까요?</summary>로짓은 확률로 정규화하기 전의 점수입니다. 한 범주만 고르는 문제라면 전체 후보를 함께 보고 소프트맥스를 적용합니다.<p><a href="/yd/review.html#section-14-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-14-4">훈련용 데이터와 평가용 데이터</h3>
+<ul>
+<li><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li>
+<li><a href="/lab/finetune/">영업시간이 바뀔 때마다 다시 학습해야 할까?</a></li>
+<li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+</ul>
+<details><summary>같은 후기의 문장 부호만 고친 버전이 두 묶음에 나뉘어 들어갔습니다. 어떤 문제가 생기나요?</summary>본 문장을 기억한 결과가 새 문장에 대한 실력처럼 보일 수 있습니다. 같은 원본에서 나온 예시를 묶고 나눕니다.<p><a href="/yd/review.html#section-14-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="7주차--모델을-연결하고-응답-나누기">7주차 · 모델을 연결하고 응답 나누기</h2>
+<h3 id="section-15-0">모델을 가볍게 만들고 확인하기</h3>
+<ul>
+<li><a href="/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li>
+<li><a href="/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li>
+<li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+</ul>
+<details><summary>파일 크기가 줄었습니다. 응답도 빨라졌다고 말할 수 있을까요?</summary>같은 기기에서 같은 입력과 출력 길이로 시간을 재야 합니다. 큰 모델을 작게 바꾸는 과정에서 생기는 변환 비용도 있습니다.<p><a href="/yd/review.html#section-15-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-15-1">누가 어떤 요청을 보냈나</h3>
+<ul>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
+</ul>
+<details><summary>주소는 같지만 하나는 글 보기, 하나는 새 글 쓰기입니다. 무엇부터 구분할까요?</summary>메서드를 봅니다. 예를 들어 GET으로 목록을 읽고 POST로 글 추가를 요청할 수 있습니다. 주소와 메서드를 한 쌍으로 적습니다.<p><a href="/yd/review.html#section-15-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-15-2">서버가 기대하는 입력 정하기</h3>
+<ul>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+</ul>
+<details><summary>수량이 음수인데 정수이기는 합니다. 자료형을 맞추면 통과시켜도 될까요?</summary>자료형과 허용 범위는 다른 조건입니다. 수량은 1 이상이라는 규칙을 선언하고 0, 1, 빈 값으로 구분합니다.<p><a href="/yd/review.html#section-15-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-15-3">AI 응답을 서비스 형식으로 바꾸기</h3>
+<ul>
+<li><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+</ul>
+<details><summary>모델이 답하지 못했는데 빈 문자열을 성공으로 넘기면 화면에서는 무엇을 알 수 없나요?</summary>검색된 내용이 없는지, 시간이 초과됐는지 알 수 없습니다. 재시도할 오류와 정상적인 답변 보류를 구분합니다.<p><a href="/yd/review.html#section-15-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-15-4">조각으로 온 답변 다시 잇기</h3>
+<ul>
+<li><a href="/lab/utf8/">한글 한 글자가 두 번에 나뉘어 도착하면</a></li>
+<li><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li>
+</ul>
+<details><summary>처음 받은 조각이 줄바꿈 없이 끝났습니다. 지금 한 줄로 저장해도 될까요?</summary>다음 조각에 같은 줄의 뒷부분이 올 수 있습니다. 합의한 구분자를 만날 때까지 미완성 조각을 보관합니다.<p><a href="/yd/review.html#section-15-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="8주차--서버-배포와-저장소">8주차 · 서버 배포와 저장소</h2>
+<h3 id="section-16-0">작은 질의응답 서버 조립하기</h3>
+<ul>
+<li><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li>
+<li><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+</ul>
+<details><summary>외부 모델 없이 화면과 서버를 먼저 연결하려면 무엇만 대신 만들면 될까요?</summary>질문을 받으면 정해 둔 답을 반환하는 함수를 같은 자리에 끼웁니다. 성공과 실패, 중단을 모두 재현합니다.<p><a href="/yd/review.html#section-16-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-16-1">서버를 빌렸을 때 누가 무엇을 관리하나</h3>
+<ul>
+<li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
+</ul>
+<details><summary>가상 머신을 빌렸습니다. 내 프로그램이 중지돼도 공급자가 자동으로 고쳐 줄까요?</summary>계약한 서비스의 책임 범위를 봅니다. 보통 가상 머신 안의 앱과 그 설정은 사용하는 쪽에서 점검해야 합니다.<p><a href="/yd/review.html#section-16-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-16-2">서버 여러 대에 같은 버전 놓기</h3>
+<ul>
+<li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
+<li><a href="/lab/docker/">Docker에서 내 컴퓨터와 서버의 차이 찾기</a></li>
+</ul>
+<details><summary>서버가 한 대에서 세 대로 늘었습니다. 업로드 파일은 어디에 둘까요?</summary>다른 서버도 요청을 받을 수 있습니다. 각 서버의 임시 디스크에만 두면 찾지 못할 수 있어 공유 저장소를 검토합니다.<p><a href="/yd/review.html#section-16-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-16-3">가상 서버의 권한과 수명</h3>
+<ul>
+<li><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li>
+<li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
+</ul>
+<details><summary>읽기만 하는 서버에 전체 관리자 권한이 필요할까요?</summary>읽어야 할 저장소와 동작을 먼저 적고 필요한 권한만 연결합니다. 실습을 마치면 남아 있는 디스크와 유료 자원도 확인합니다.<p><a href="/yd/review.html#section-16-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-16-4">사용자가 보는 파일이 예전 것일 때</h3>
+<ul>
+<li><a href="/lab/cache/">메뉴 사진을 교체했는데 예전 가격이 보인다</a></li>
+<li><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li>
+</ul>
+<details><summary>원본 이미지는 바뀌었는데 일부 지역에서만 옛 그림이 보입니다. 어디를 확인할까요?</summary>주소와 캐시의 유효 기간을 확인합니다. 배포한 파일에 새 이름을 쓰거나 필요한 캐시만 갱신합니다.<p><a href="/yd/review.html#section-16-4">복습장에 내 답 적기</a></p></details>
+
+<hr>
+<p><a href="/course/">주차별 목차</a> · <a href="/course/evaluation/">검색과 모델을 고친 뒤 확인할 것</a></p>
+</div>
+
+
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#5주차--협업과-게시판-서버">5주차 · 협업과 게시판 서버</a>
+      <ul>
+        <li><a href="#section-13-0">저장소와 브랜치의 차이</a></li>
+        <li><a href="#section-13-1">두 사람이 같은 줄을 고쳤을 때</a></li>
+        <li><a href="#section-13-2">브라우저와 Node에서 나눠 쓸 코드</a></li>
+        <li><a href="#section-13-3">요청을 받아 응답을 보내는 순서</a></li>
+        <li><a href="#section-13-4">게시글과 댓글을 저장하는 구조</a></li>
+      </ul>
+    </li>
+    <li><a href="#6주차--로그인과-모델-선택">6주차 · 로그인과 모델 선택</a>
+      <ul>
+        <li><a href="#section-14-0">로그인 뒤에도 확인할 권한</a></li>
+        <li><a href="#section-14-1">내 자료에 맞는 모델 찾기</a></li>
+        <li><a href="#section-14-2">글을 토큰으로 자르고 길이 맞추기</a></li>
+        <li><a href="#section-14-3">모델이 내놓은 점수 해석하기</a></li>
+        <li><a href="#section-14-4">훈련용 데이터와 평가용 데이터</a></li>
+      </ul>
+    </li>
+    <li><a href="#7주차--모델을-연결하고-응답-나누기">7주차 · 모델을 연결하고 응답 나누기</a>
+      <ul>
+        <li><a href="#section-15-0">모델을 가볍게 만들고 확인하기</a></li>
+        <li><a href="#section-15-1">누가 어떤 요청을 보냈나</a></li>
+        <li><a href="#section-15-2">서버가 기대하는 입력 정하기</a></li>
+        <li><a href="#section-15-3">AI 응답을 서비스 형식으로 바꾸기</a></li>
+        <li><a href="#section-15-4">조각으로 온 답변 다시 잇기</a></li>
+      </ul>
+    </li>
+    <li><a href="#8주차--서버-배포와-저장소">8주차 · 서버 배포와 저장소</a>
+      <ul>
+        <li><a href="#section-16-0">작은 질의응답 서버 조립하기</a></li>
+        <li><a href="#section-16-1">서버를 빌렸을 때 누가 무엇을 관리하나</a></li>
+        <li><a href="#section-16-2">서버 여러 대에 같은 버전 놓기</a></li>
+        <li><a href="#section-16-3">가상 서버의 권한과 수명</a></li>
+        <li><a href="#section-16-4">사용자가 보는 파일이 예전 것일 때</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -10,15 +10,36 @@
 		
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/json/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>인터넷에 주소를 입력한 뒤 일어나는 일</title>
+				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/</link>
+				<pubDate>Tue, 26 May 2026 18:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/</guid>
+				<description>브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.</description>
+			</item>
 			<item>
 				<title>AI 답을 코드에 넘기기 전에 형식 검사하기</title>
 				<link>https://yw8837.github.io/use/schema/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/use/schema/</guid>
-				<description>&lt;h2 id=&#34;비어-있어도-되는-값-정하기&#34;&gt;비어 있어도 되는 값 정하기&lt;/h2&gt;&#xA;&lt;p&gt;일정 후보만 추출하는 작업에서 제목은 문자열, 날짜는 연월일 또는 null로 정합니다. 실제 일정 등록은 별도 단계로 남겨 둡니다. 형식을 맞춰 달라는 문장만으로는 잘못된 날짜를 막을 수 없습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;연습용-요청문&#34;&gt;연습용 요청문&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모에서 일정 후보 하나를 JSON 객체로 추출해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;키는 title과 date만 사용해. 날짜가 없거나 기준일이 없으면 date는 null이야.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모: 다음에 SQL 복습 모임을 열자.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;답에서-확인할-부분&#34;&gt;답에서 확인할 부분&lt;/h2&gt;&#xA;&lt;p&gt;기대하는 값은 {&amp;ldquo;title&amp;rdquo;:&amp;ldquo;SQL 복습 모임&amp;rdquo;,&amp;ldquo;date&amp;rdquo;:null}입니다. null과 &amp;ldquo;null&amp;quot;은 다릅니다. 아래 검사는 문자열로 받은 잘못된 날짜도 거릅니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;값이-없다는-말을-어떻게-적을까&#34;&gt;값이 없다는 말을 어떻게 적을까&lt;/h2&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;다음에 SQL 복습 모임을 열자.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;이 문장에는 제목이 있지만 날짜는 없습니다. 사람은 ‘미정’이라고 써도 뜻이 통합니다. 일정 프로그램은 어떤 값이 ‘아직 모름’을 뜻하는지 정해 줘야 합니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;메모에서 일정 후보 하나를 JSON 객체로 정리해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;title은 모임 이름, date는 연도-월-일 순서의 날짜 또는 null이야.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;이 둘 외에 다른 항목은 넣지 마.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;기준일 없이 ‘내일’이라고만 적혀 있거나 날짜가 없으면 null을 써 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;{&amp;quot;title&amp;quot;:&amp;quot;SQL 복습 모임&amp;quot;,&amp;quot;date&amp;quot;:null}&lt;/code&gt;이 예시입니다. &lt;strong&gt;JSON&lt;/strong&gt;은 이름과 값을 짝지어 주고받을 때 자주 쓰는 형식입니다. &lt;code&gt;null&lt;/code&gt;은 값이 없다는 표시입니다. &lt;code&gt;&amp;quot;null&amp;quot;&lt;/code&gt;에는 따옴표가 있어서 네 글자로 된 문자열입니다. 필드마다 받을 값과 형식을 정리한 규칙을 &lt;strong&gt;스키마&lt;/strong&gt;라고 부릅니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>자정에 쓴 메모가 어제 날짜로 보인다</title>
+				<link>https://yw8837.github.io/lab/clockjson/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/clockjson/</guid>
+				<description>&lt;h2 id=&#34;같은-순간에-이름이-두-개&#34;&gt;같은 순간에 이름이 두 개&lt;/h2&gt;&#xA;&lt;p&gt;서울의 시각은 UTC보다 아홉 시간 빠릅니다. UTC는 서로 다른 지역이 시각을 맞추는 기준입니다. 예시 날짜 끝의 &lt;code&gt;+09:00&lt;/code&gt;에 이 차이가 들어 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; local &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;new&lt;/span&gt; Date(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;2026-01-01T00:10:00+09:00&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; stored &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; local.toISOString();&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(stored);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(local.getTime() &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;new&lt;/span&gt; Date(stored).getTime());&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;첫 줄은 &lt;code&gt;2025-12-31T15:10:00.000Z&lt;/code&gt;입니다. 끝의 Z는 UTC라는 표시입니다. 둘째 줄은 &lt;code&gt;true&lt;/code&gt;입니다. 기준 시각부터 흐른 밀리초가 같습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;저장했다가-다시-읽을-때&#34;&gt;저장했다가 다시 읽을 때&lt;/h2&gt;&#xA;&lt;p&gt;JSON은 프로그램끼리 값을 주고받을 때 쓰는 문자 형식입니다. 날짜 객체를 문장으로 저장한 뒤 읽으면 자동으로 날짜 객체가 돌아올까요?&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</title>
+				<link>https://yw8837.github.io/lab/http/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/http/</guid>
+				<description>&lt;h2 id=&#34;서버가-알아보는-조합&#34;&gt;서버가 알아보는 조합&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;02-server&lt;/code&gt;에는 빵값을 계산하는 작은 프로그램이 있습니다. 프로그램을 실행하지 않아도 요청부터 종이에 적어 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;메서드&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;물어볼 내용&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;GET&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/menu&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;메뉴와 가격 알려 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;POST&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;/estimate&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;이 수량을 넣어서 금액을 계산해 주세요&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;메서드는 요청에서 하려는 일, 경로는 그 일을 부탁할 위치입니다. 서버가 특정 요청을 받는 접점을 흔히 &lt;strong&gt;엔드포인트&lt;/strong&gt;라고 부릅니다.&lt;/p&gt;&#xA;&lt;p&gt;브라우저 주소창에 &lt;code&gt;/estimate&lt;/code&gt;를 입력하면 보통 GET으로 갑니다. 이 연습 서버에는 같은 경로의 POST 처리만 만들었으므로 기본 처리로 넘어가 404가 나옵니다. 다른 서버에서는 지원하지 않는 메서드를 뜻하는 405를 줄 수도 있습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

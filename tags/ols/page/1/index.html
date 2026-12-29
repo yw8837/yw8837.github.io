@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OLS · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/tags/ols/">
-<meta name="description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요.">
-<meta property="og:title" content="OLS · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
-<meta property="og:type" content="website"><meta property="og:url" content="https://yw8837.github.io/tags/ols/">
-<meta property="og:description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/home.jpg">
-<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/home.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/home.jpg"><meta name="twitter:title" content="OLS · 이어드림 노트"><meta name="twitter:description" content="코딩을 처음 배우는 사람을 위한 파이썬, SQL, 데이터 분석과 AI 실습. 출처와 코드가 있는 프로젝트 기록을 읽고 브라우저에서 직접 실행해 보세요.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검정 방법을 고르고 결과 읽기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
+<meta name="description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.">
+<meta property="og:title" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
+<meta property="og:description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice20.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice20.jpg"><meta name="twitter:image:alt" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta name="twitter:title" content="검정 방법을 고르고 결과 읽기 · 이어드림 노트"><meta name="twitter:description" content="같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.">
+<meta property="article:published_time" content="2026-06-22T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
-<meta http-equiv="refresh" content="0;url=/tags/ols/"></head><body><a href="/tags/ols/">이어서 읽기</a></body></html>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+
+<meta http-equiv="refresh" content="0;url=/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/"><meta name="robots" content="noindex,follow"></head><body><main class="wrap" id="main"><p>글 주소가 바뀌었습니다. <a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">이어서 읽기</a></p></main></body></html>

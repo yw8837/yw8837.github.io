@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/mask/">
+<meta name="description" content="아주 작은 BERT 모델로 문장 두 개의 출력을 비교합니다. 가린 자리 하나를 실제로 지워도 점수가 같은지 확인합니다.">
+<meta property="og:title" content="두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/mask/">
+<meta property="og:description" content="아주 작은 BERT 모델로 문장 두 개의 출력을 비교합니다. 가린 자리 하나를 실제로 지워도 점수가 같은지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/mask.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/mask.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/mask.jpg"><meta name="twitter:image:alt" content="두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까 · 이어드림 노트"><meta name="twitter:title" content="두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까 · 이어드림 노트"><meta name="twitter:description" content="아주 작은 BERT 모델로 문장 두 개의 출력을 비교합니다. 가린 자리 하나를 실제로 지워도 점수가 같은지 확인합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="mask">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-models">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</h1><p class="entry">아주 작은 BERT 모델로 문장 두 개의 출력을 비교합니다. 가린 자리 하나를 실제로 지워도 점수가 같은지 확인합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#빈칸을-0으로만-채우면">빈칸을 0으로만 채우면</a></li>
+    <li><a href="#확인하고-싶은-출력은-네-줄입니다">확인하고 싶은 출력은 네 줄입니다</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>한 문장은 세 조각, 다른 문장은 네 조각입니다. 두 문장을 한꺼번에 처리할 직사각형 표에 담으면 첫 문장 끝에 빈칸이 하나 생깁니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>문장</th>
+					<th>토큰 번호</th>
+					<th>읽을 자리 표시</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>첫째</td>
+					<td>1, 5, 2, 0</td>
+					<td>1, 1, 1, 0</td>
+			</tr>
+			<tr>
+					<td>둘째</td>
+					<td>1, 8, 9, 2</td>
+					<td>1, 1, 1, 1</td>
+			</tr>
+	</tbody>
+</table>
+<p>이 예제는 0번을 빈자리로 예약했습니다. 짧은 입력에 채움 기호를 보태는 일이 <strong class="compact">패딩</strong>입니다. 오른쪽 표는 BERT가 다른 토큰을 참조할 때 어떤 위치를 무시할지 알려 주는 <strong class="compact">어텐션 마스크</strong>입니다.</p>
+<h2 id="빈칸을-0으로만-채우면">빈칸을 0으로만 채우면</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">0</span>], [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">2</span>]]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> row <span style="color:#ff7b72;font-weight:bold">in</span> rows:
+</span></span><span style="display:flex;"><span>    mask <span style="color:#ff7b72;font-weight:bold">=</span> [int(t <span style="color:#ff7b72;font-weight:bold">!=</span> <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> row]
+</span></span><span style="display:flex;"><span>    print(mask, <span style="color:#a5d6ff">&#34;읽을 칸&#34;</span>, sum(mask))
+</span></span></code></pre></div><p>이 계산은 읽을 칸이 어디인지만 정합니다. 실제 모델에서는 단어 번호마다 벡터를 찾아오고 위치 정보도 더하기 때문에 0이라는 번호를 넣은 것만으로는 무시하도록 정한 셈이 되지 않습니다.</p>
+<details><summary>두 번째 문장을 세 칸까지만 자르면 어떤 일이 생길까요?</summary>마지막 2가 사라집니다. 실제 토크나이저가 붙이는 끝 표시와 필요한 단어가 유지됐는지 살펴보세요. 긴 문장을 제한 길이에 맞춰 잘라 내는 일을 트렁케이션이라고 합니다.</details>
+
+<h2 id="확인하고-싶은-출력은-네-줄입니다">확인하고 싶은 출력은 네 줄입니다</h2>
+<p><a href="/yd/experiments.zip">실험 파일</a>의 <code>03-neural/mask.py</code>에는 PyTorch와 Transformers가 필요합니다. 모델 설정에서 단어 수를 32개로, 내부 벡터 길이를 16으로, 층을 한 개로 줄였습니다. 설정에 맞춰 가중치를 새로 만들기 때문에 외부 모델 파일을 받지 않습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>mask [[1, 1, 1, 0], [1, 1, 1, 1]]
+</span></span><span style="display:flex;"><span>shape [2, 3]
+</span></span><span style="display:flex;"><span>sum [1.0, 1.0]
+</span></span><span style="display:flex;"><span>ignore pad True
+</span></span></code></pre></div><p><code>[2, 3]</code>은 <strong>문장 두 개와 분류 후보 세 개</strong>입니다. 후보별 점수인 로짓에 <code>softmax(dim=-1)</code>를 적용하면 각 문장 안에서 값의 합이 1이 됩니다. 확률 형식을 갖추더라도 분류를 학습한 적이 없으니 예측을 믿을 근거가 없습니다.</p>
+<p>마지막으로 패딩을 가린 첫 문장의 출력과, 맨 끝 토큰을 떼어 내고 한 문장만 다시 넣은 출력을 비교합니다. 실행할 때마다 무작위로 값을 끄는 드롭아웃의 영향을 피하려고 <code>model.eval()</code>을 호출했습니다. <code>torch.allclose</code>는 작은 수치 오차를 허용합니다.</p>
+<p><strong class="compact">마지막 확인</strong>. 파일의 맨 끝은 모델에 들어 있는 조절 가능한 수가 몇 개인지 셉니다. 이 설정에서는 11,315개입니다. <code>num_labels=3</code>을 2로 고치면 두 번째 출력과 맨 끝 숫자가 어떻게 달라지는지 보세요.</p>
+<p><a href="https://huggingface.co/docs/transformers/model_doc/bert">Hugging Face의 BERT 입력 설명</a> · <a href="/lab/tokenizer/">토큰이 끊기는 곳</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/logits/">← 이전 글<strong>배송 문의에 1002점이 나왔다</strong></a><a href="/lab/trainer/">다음 글 →<strong>연습 때 본 문의가 시험에 또 나왔다</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#빈칸을-0으로만-채우면">빈칸을 0으로만 채우면</a></li>
+    <li><a href="#확인하고-싶은-출력은-네-줄입니다">확인하고 싶은 출력은 네 줄입니다</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

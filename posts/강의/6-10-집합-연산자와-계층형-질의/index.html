@@ -6,46 +6,97 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">
 <meta property="og:description" content="두 달의 주문을 세로로 합쳐 봅니다. 중복을 보존할지 먼저 결정하세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note13.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note13.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집합 연산과 계층형 질의 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note13.jpg"><meta name="twitter:title" content="집합 연산과 계층형 질의 · 이어드림 노트"><meta name="twitter:description" content="두 달의 주문을 세로로 합쳐 봅니다. 중복을 보존할지 먼저 결정하세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note13.jpg"><meta name="twitter:image:alt" content="집합 연산과 계층형 질의 · 이어드림 노트"><meta name="twitter:title" content="집합 연산과 계층형 질의 · 이어드림 노트"><meta name="twitter:description" content="두 달의 주문을 세로로 합쳐 봅니다. 중복을 보존할지 먼저 결정하세요.">
+<meta property="article:published_time" content="2026-06-10T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note13">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-10"><span class="sr-only">기록일 </span>2026. 6. 10.</time></div>
 <h1>집합 연산과 계층형 질의</h1><p class="entry">두 달의 주문을 세로로 합쳐 봅니다. 중복을 보존할지 먼저 결정하세요.</p>
-<div class="tools"><span>약 9분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--관계형-대수--sql-연산의-뿌리">01 · 관계형 대수 · SQL 연산의 뿌리</a></li>
-        <li><a href="#02--집합-연산자란--조인-없이-결과를-세로로-합치기">02 · 집합 연산자란 · 조인 없이 결과를 세로로 합치기</a></li>
-        <li><a href="#03--집계--집합-연산-응용--소계-행-붙이기">03 · 집계 + 집합 연산 응용 · &ldquo;소계 행&rdquo; 붙이기</a></li>
-        <li><a href="#04--계층형-질의--조직도처럼-상하-관계-파고들기">04 · 계층형 질의 · 조직도처럼 상하 관계 파고들기</a></li>
-        <li><a href="#05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문표를-위아래로-이어-붙이면">주문표를 위아래로 이어 붙이면</a></li>
+    <li><a href="#두-표-사이에서-무엇을-찾고-있나">두 표 사이에서 무엇을 찾고 있나</a></li>
+    <li><a href="#하위-폴더를-찾을-때도-union-all을-쓴다">하위 폴더를 찾을 때도 UNION ALL을 쓴다</a></li>
+    <li><a href="#결과-두-개를-비교하는-집합-연산자">결과 두 개를 비교하는 집합 연산자</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>완전히 같은 두 행을 모두 남기려면 무엇을 쓸까요?</summary>UNION ALL입니다. 각 쿼리의 열 순서와 자료형도 확인하세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="주문표를-위아래로-이어-붙이면">주문표를 위아래로 이어 붙이면</h2>
+<p>6월 마지막 주문을 정리하던 중 같은 102번이 7월 표에도 있었습니다. 두 표를 합쳐 이용 건수를 계산해야 합니다. 먼저 어느 줄이 어느 쪽에서 왔는지 확인합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>june(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">101</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">     </span>july(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">102</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">103</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>june<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>july<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>101, 102, 102, 103입니다. <code>ALL</code>을 빼면 완전히 같은 결과 행이 하나로 합쳐져 세 줄이 됩니다. 두 표를 위아래로 이을 때는 같은 개수의 열을 같은 의미의 순서로 꺼내야 합니다. 왼쪽에서는 첫째 열이 회원 번호인데 오른쪽에서는 상품 번호라면 숫자 형태가 맞아도 의미가 섞입니다.</p>
+<details><summary>완전히 같은 두 행을 모두 남기려면 무엇을 쓸까요?</summary>UNION ALL입니다. 각 쿼리의 열 순서와 자료형도 확인하세요.</details>
+
+<h2 id="두-표-사이에서-무엇을-찾고-있나">두 표 사이에서 무엇을 찾고 있나</h2>
+<p>같은 예의 <code>UNION ALL</code> 한 줄만 아래 연산자로 바꿔 확인합니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>연산자</th>
+					<th>찾을 것</th>
+					<th>기대하는 번호</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>UNION</td>
+					<td>한 번이라도 나온 번호</td>
+					<td>101, 102, 103</td>
+			</tr>
+			<tr>
+					<td>INTERSECT</td>
+					<td>양쪽에 모두 있는 번호</td>
+					<td>102</td>
+			</tr>
+			<tr>
+					<td>EXCEPT</td>
+					<td>6월에만 있는 번호</td>
+					<td>101</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>EXCEPT</code>는 순서에 따라 답이 바뀝니다. 7월을 먼저 두면 103입니다. 중복 기준은 결과에 고른 <strong class="compact">열 전체</strong>라는 점도 기억하세요. 102번 옆에 각각 ‘6월’과 ‘7월’을 덧붙이면 두 행은 서로 다릅니다.</p>
+<h2 id="하위-폴더를-찾을-때도-union-all을-쓴다">하위 폴더를 찾을 때도 UNION ALL을 쓴다</h2>
+<p>이번에는 이미 찾은 행에서 다음 행을 찾아 붙입니다. 처음은 번호 1인 자료함이고, 그 밑에 코드와 그림 폴더가 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>folder(id,<span style="color:#6e7681"> </span>parent,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;자료함&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;코드&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;그림&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">4</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;완성본&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>walk(id,<span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span>depth)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>folder<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>f.id,<span style="color:#6e7681"> </span>f.name,<span style="color:#6e7681"> </span>w.depth<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>folder<span style="color:#6e7681"> </span>f<span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>walk<span style="color:#6e7681"> </span>w<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>f.parent<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>w.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>w.depth<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">3</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span>depth<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>walk<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>depth,<span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>자료함의 깊이는 0, 코드와 그림은 1, 완성본은 2입니다. 위쪽 질의가 출발점을 만들고 아래쪽 질의가 부모 번호로 다음 항목을 찾습니다. 이런 임시 결과에 이름을 붙이는 식을 CTE라고 합니다. 자기 결과를 다시 읽으면 <strong class="compact">재귀 CTE</strong>입니다. 깊이 제한은 잘못된 연결에서 끝없이 도는 것을 막지만 더 깊은 정상 폴더도 잘릴 수 있습니다.</p>
+<h2 id="결과-두-개를-비교하는-집합-연산자">결과 두 개를 비교하는 집합 연산자</h2>
+<p>두 결과의 열을 같은 순서와 의미로 맞춥니다. 월요일에 온 사람과 화요일에 온 사람을 합쳐 중복을 빼려면 <code>UNION</code>, 두 날 모두 온 사람만 찾으려면 <code>INTERSECT</code>를 씁니다. 월요일에 왔지만 화요일에는 오지 않은 사람은 월요일 결과에서 화요일 결과를 <code>EXCEPT</code>로 뺍니다. 방문한 <strong class="compact">횟수</strong>를 셀 때는 두 번 온 사람의 두 줄이 모두 필요하니 <code>UNION ALL</code>로 붙입니다. <a href="/lab/forms/">예약에 없던 조합 찾기</a>에서 마지막 비교 부분을 바꿔 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>입구 A와 B에 같은 이름이 한 번씩 기록됐습니다. 이름 목록과 방문 기록의 수가 왜 다를까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -54,388 +105,27 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">names</span>),<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>visits);</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">1 | 2</code></pre><p>UNION은 선택한 열 전체가 같은 행을 한 번만 남깁니다. UNION ALL은 두 건을 모두 남깁니다. 이름만으로 실제 사람이 같은지는 알 수 없습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　두 SELECT에 서로 다른 입구 이름을 한 열씩 더하고 UNION 결과를 비교해 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　두 SELECT에 서로 다른 입구 이름을 한 열씩 더하고 UNION 결과를 비교해 보세요.</p>
+  <p><a href="/yd/review.html#note13">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>어제(6/9)까지는 <strong>집계·GROUP BY·JOIN·서브쿼리</strong>로 한 테이블 안을, 또는 조인으로 여러 테이블을 <em>가로로</em> 붙여 봤다. 오늘은 두 가지 새 무기를 얹는다 · <strong>집합 연산자</strong>(조인 없이 두 쿼리 결과를 <em>세로로</em> 합치거나 빼는 UNION·INTERSECT·EXCEPT)와 <strong>계층형 질의</strong>(조직도·카테고리처럼 같은 테이블 안 상하 관계를 파고드는 재귀 CTE). 한 가지 함정은, <strong>이론 슬라이드는 Oracle/MariaDB 기준인데 실습은 SQLite(Chinook)</strong> 라 문법 지원이 DB마다 다르다는 점이다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘의 흐름은 이렇다.</p>
-<ol>
-<li><strong>관계형 대수</strong> · SQL 집합/관계 연산의 이론적 뿌리 (개념만 가볍게)</li>
-<li><strong>집합 연산자</strong> · UNION / UNION ALL / INTERSECT / EXCEPT, 조인 없이 결과를 합치고 빼기</li>
-<li><strong>집계 + 집합 연산 응용</strong> · &ldquo;소계 행 붙이기&rdquo; 같은 실무 리포트 패턴</li>
-<li><strong>계층형 질의</strong> · 조직도(직원-관리자)처럼 같은 테이블의 상하 계층을 재귀로 펼치기</li>
-</ol>
-<blockquote>
-<p><strong>실습 정답 출처:</strong> 오늘 실습 SQL은 강사님 <strong>정답본(<code>Day03_lecture.sql</code>)</strong> 과 <strong>노션 발표용 답지(0610)</strong> 두 곳에 실제 정답이 모두 있어, 코드 노트의 쿼리는 거의 전부 <strong><code>실제 답지</code></strong> 다. 6/9처럼 빈칸을 추정으로 메운 <code>⚠ 재구성</code>은 이번엔 사실상 없다. 다만 정답본 한 곳의 단위 오타(<code>/10000</code>)와 괄호 누락 버그 1건은 표기/보정해 두었다(코드 노트 참고).</p>
-</blockquote>
-<hr>
-<h3 id="01--관계형-대수--sql-연산의-뿌리">01 · 관계형 대수 · SQL 연산의 뿌리</h3>
-<p>오늘 배울 집합 연산자가 어디서 왔는지부터 짚자. <strong>관계형 대수(Relational Algebra)</strong> 는 관계형 DB에서 원하는 정보를 <em>유도</em>하기 위한 기본 연산 묶음이다. 크게 두 갈래다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>갈래</th>
-					<th>연산</th>
-					<th>SQL에서는</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>일반 집합 연산</strong></td>
-					<td>합집합(∪)</td>
-					<td><code>UNION</code></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>교집합(∩)</td>
-					<td><code>INTERSECT</code></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>차집합(−)</td>
-					<td><code>EXCEPT</code> (Oracle은 <code>MINUS</code>)</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>카티션 곱(×)</td>
-					<td><code>CROSS JOIN</code></td>
-			</tr>
-			<tr>
-					<td><strong>순수 관계 연산</strong></td>
-					<td>셀렉션(σ) · 행 필터</td>
-					<td><code>WHERE</code></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>프로젝션(∏) · 열 선택</td>
-					<td><code>SELECT</code></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>조인(Join)</td>
-					<td>각종 <code>JOIN</code></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>디비전(÷)</td>
-					<td>(직접 키워드 없음)</td>
-			</tr>
-	</tbody>
-</table>
-<p><code>[원문 슬라이드 도식 참조: A∪B / A∩B / A−B 벤다이어그램]</code></p>
-<p>쉽게 말해, 우리가 매일 쓰는 <code>SELECT</code>(프로젝션)와 <code>WHERE</code>(셀렉션)도 사실은 이 관계형 대수 연산에 이름표가 붙은 것이다. 오늘 주인공인 <strong>집합 연산자 3종(UNION/INTERSECT/EXCEPT)</strong> 은 &ldquo;일반 집합 연산&quot;에 해당한다.</p>
-<blockquote>
-<p>팁: <strong>카티션 곱(CROSS JOIN)</strong> 은 집합 연산자가 아니라 JOIN 단원에서 따로 다룬다. 그리고 <strong>디비전</strong>은 강사님이 &ldquo;현업에서 거의 안 쓴다&quot;고 했으니, 이런 게 있다 정도만 알고 넘어가면 된다. 시험·면접에서 중요한 건 합·교·차다.</p>
-</blockquote>
-<hr>
-<h3 id="02--집합-연산자란--조인-없이-결과를-세로로-합치기">02 · 집합 연산자란 · 조인 없이 결과를 세로로 합치기</h3>
-<p><strong>집합 연산자(Set Operator)</strong> 는 두 개 이상의 SELECT 결과를 <strong>조인을 쓰지 않고</strong> 하나로 묶는 방법이다. JOIN이 테이블을 <em>가로로</em>(컬럼을 늘려) 붙인다면, 집합 연산자는 <em>세로로</em>(행을 쌓아) 합치거나 빼낸다고 생각하면 직관적이다.</p>
-<p>대신 지켜야 할 <strong>공통 규칙</strong>이 있다. 두 SELECT의 모양이 맞아야 한다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>규칙</th>
-					<th>내용</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>① 컬럼 수 일치</strong></td>
-					<td>두 SELECT의 컬럼 개수가 같아야 한다</td>
-			</tr>
-			<tr>
-					<td><strong>② 데이터 타입 호환</strong></td>
-					<td>같은 자리(1번↔1번)의 컬럼 타입이 호환돼야 한다</td>
-			</tr>
-			<tr>
-					<td><strong>③ 컬럼명</strong></td>
-					<td>최종 결과의 컬럼명은 <strong>첫 번째 SELECT</strong>의 것을 따른다</td>
-			</tr>
-			<tr>
-					<td><strong>④ ORDER BY</strong></td>
-					<td>정렬은 개별 SELECT가 아니라 <strong>최종 결합 결과에만</strong> 한 번 적용</td>
-			</tr>
-	</tbody>
-</table>
-<p>종류는 네 가지다. 차이는 &ldquo;중복을 제거하느냐&quot;와 &ldquo;정렬을 하느냐&quot;로 갈린다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>연산자</th>
-					<th>역할</th>
-					<th style="text-align: center">중복 제거</th>
-					<th style="text-align: center">정렬 발생</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>UNION</strong></td>
-					<td>합집합</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-			</tr>
-			<tr>
-					<td><strong>UNION ALL</strong></td>
-					<td>합집합(중복 포함)</td>
-					<td style="text-align: center"><strong>X</strong></td>
-					<td style="text-align: center"><strong>X</strong> (그래서 빠름)</td>
-			</tr>
-			<tr>
-					<td><strong>INTERSECT</strong></td>
-					<td>교집합</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-			</tr>
-			<tr>
-					<td><strong>EXCEPT</strong></td>
-					<td>차집합(앞 − 뒤)</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: 컬럼 수가 안 맞으면 &ldquo;SELECT의 결과 컬럼 수가 다르다&quot;는 오류가 난다. 집합 연산이 안 될 땐 <strong>두 SELECT의 컬럼 개수부터</strong> 세어 보자.</p>
-</blockquote>
-<h4 id="union-합집합">UNION (합집합)</h4>
-<p>두 결과를 합치되 <strong>중복 행은 제거</strong>한다. 중복을 가려내려면 내부적으로 정렬을 한 번 거치는데, 그렇다고 우리가 원하는 순서로 나오는 건 아니다. 보기 좋게 정렬하려면 <strong>맨 끝에 <code>ORDER BY</code></strong> 를 직접 붙여야 한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>ALPHA<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>BETA;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 두 테이블을 합치고 중복은 1번만 남김
-</span></span></span></code></pre></div><p>실무 예시는 &ldquo;직원 + 고객을 한 명단으로 합치기&quot;다. 이때 <code>'Employee'</code> / <code>'Customer'</code> 같은 <strong>상수 컬럼</strong>을 끼워 넣어 &ldquo;이 행이 어느 쪽에서 왔는지&quot;를 표시하는 게 흔한 기법이다(코드 노트 01 참고).</p>
-<h4 id="union-all-합집합-중복-포함">UNION ALL (합집합, 중복 포함)</h4>
-<p>UNION과 거의 같지만 <strong>중복 제거도, 정렬도 하지 않는다.</strong> &ldquo;중복을 제거하지 않는다&quot;가 가장 중요한 차이다. 그래서 더 <strong>빠르다</strong>.</p>
-<blockquote>
-<p>팁: 중복이 없다고 확신하거나, 중복까지 그대로 보고 싶을 땐 UNION ALL이 정답이다. 괜히 UNION을 쓰면 불필요한 정렬·중복 제거 비용만 든다. <strong>&ldquo;중복 제거가 꼭 필요한가?&ldquo;를 먼저 묻고</strong> 아니면 UNION ALL.</p>
-</blockquote>
-<h4 id="intersect-교집합">INTERSECT (교집합)</h4>
-<p>두 결과에서 <strong>겹치는 행만</strong> 남긴다(중복은 제거). &ldquo;양쪽에 다 있는 것&quot;이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>A,<span style="color:#6e7681"> </span>B<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>ALPHA<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INTERSECT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>A,<span style="color:#6e7681"> </span>B<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>BETA;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 양쪽 모두에 등장하는 행만
-</span></span></span></code></pre></div><p>예: &ldquo;2009년에도 사고 2010년에도 산 고객&rdquo; = 2009년 구매자 ∩ 2010년 구매자.</p>
-<h4 id="except-차집합--oracle의-minus">EXCEPT (차집합 = Oracle의 MINUS)</h4>
-<p><strong>앞 결과에서 뒤 결과에 있는 것을 빼낸다</strong>(중복 제거). 마케팅으로 치면 &ldquo;이탈 고객&rdquo; 같은 개념이다 · &ldquo;작년엔 샀는데 올해는 안 산 사람&rdquo; = 작년 구매자 − 올해 구매자.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>A,<span style="color:#6e7681"> </span>B<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>ALPHA<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">EXCEPT</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>A,<span style="color:#6e7681"> </span>B<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>BETA;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- ALPHA에는 있고 BETA엔 없는 행
-</span></span></span></code></pre></div><h4 id="여기서-dbms-차이가-결정적이다">여기서 DBMS 차이가 결정적이다</h4>
-<p>이론은 Oracle/MariaDB 기준인데, 같은 키워드라도 DB마다 지원이 다르다. 실무에서 &ldquo;왜 내 쿼리가 에러나지?&ldquo;의 단골 원인이라 표로 정리한다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>연산</th>
-					<th style="text-align: center">Oracle</th>
-					<th style="text-align: center">MariaDB</th>
-					<th style="text-align: center">MySQL</th>
-					<th style="text-align: center">SQLite (오늘 실습)</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>UNION / UNION ALL</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-			</tr>
-			<tr>
-					<td>INTERSECT</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center">O</td>
-					<td style="text-align: center"><strong>X (미지원)</strong></td>
-					<td style="text-align: center">O</td>
-			</tr>
-			<tr>
-					<td>EXCEPT</td>
-					<td style="text-align: center"><strong>MINUS</strong> 라는 이름</td>
-					<td style="text-align: center">O (10.3+)</td>
-					<td style="text-align: center"><strong>X (미지원)</strong></td>
-					<td style="text-align: center">O</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>실무 주의: <strong>MySQL은 INTERSECT·EXCEPT를 지원하지 않는다.</strong> MySQL 환경이라면 교집합/차집합을 <code>JOIN</code>이나 <code>IN</code>/<code>NOT IN</code>/<code>NOT EXISTS</code>로 우회해야 한다. 또 차집합은 <strong>Oracle에선 <code>EXCEPT</code>가 아니라 <code>MINUS</code></strong> 다. 이름만 다를 뿐 역할은 같다. &ldquo;이 DB가 이 연산자를 지원하나?&ldquo;를 먼저 확인하는 습관을 들이자.</p>
-</blockquote>
-<blockquote>
-<p>참고(데이터 특이사항): 오늘 실습 DB인 Chinook은 고객과 청구서가 거의 1:1로 매칭돼 있어, &ldquo;청구서 없는 고객&quot;을 EXCEPT로 뽑으면 결과가 <strong>거의 비어</strong> 보일 수 있다. 쿼리가 틀린 게 아니라 데이터 특성이니 당황하지 말자(강사님 언급).</p>
-</blockquote>
-<hr>
-<h3 id="03--집계--집합-연산-응용--소계-행-붙이기">03 · 집계 + 집합 연산 응용 · &ldquo;소계 행&rdquo; 붙이기</h3>
-<p>집합 연산자가 빛나는 실무 패턴 하나가 <strong>소계(subtotal) 리포트</strong>다. 엑셀에서 표 맨 아래에 &ldquo;합계&rdquo; 행을 붙이듯, <strong>그룹별 집계 결과 + 전체 합계 행</strong>을 한 표에 담는 것이다.</p>
-<p>방법은 간단하다. ① 그룹별 집계 쿼리와 ② 전체 합계 쿼리를 각각 만든 뒤, <strong><code>UNION ALL</code>로 세로로 이어 붙인다.</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 연도별 매출
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>strftime(<span style="color:#a5d6ff">&#39;%Y&#39;</span>,<span style="color:#6e7681"> </span>InvoiceDate)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span>,<span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">매출합계</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 맨 아래 &#39;전체합계&#39; 행
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;── 전체합계&#39;</span>,<span style="color:#6e7681"> </span>ROUND(<span style="color:#ff7b72">SUM</span>(Total),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">연도</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>여기서 합계 행은 <code>'── 전체합계'</code> 같은 <strong>문자열을 연도 자리에 박아</strong> 구분한다. 중복이 생길 일이 없으니 <strong>UNION ALL</strong>(중복 제거 불필요)을 쓰는 게 자연스럽다.</p>
-<blockquote>
-<p>팁: 강사님은 이 패턴을 만들 때 <strong>&ldquo;개별 쿼리(연도별 / 전체)를 각각 먼저 실행해 확인한 뒤 합친다&rdquo;</strong> 고 강조했다. 어제 배운 <strong>&ldquo;분할 → 각각 실행 → 합치기&rdquo;</strong> 가 집합 연산에서도 그대로 통한다. 한 번에 다 쓰지 말고 조각으로 검증하자.</p>
-</blockquote>
-<blockquote>
-<p>실무 응용: INTERSECT/EXCEPT 결과(예: &ldquo;2009·2010 둘 다 산 고객 ID&rdquo;)는 그 자체로는 ID 목록일 뿐이다. 이걸 <strong>FROM절 서브쿼리(인라인 뷰)처럼 감싸 customers와 JOIN</strong> 하면 이름까지 붙은 완성된 리포트가 된다(코드 노트 04·05 참고). 어제 배운 서브쿼리·조인과 자연스럽게 이어진다.</p>
-</blockquote>
-<hr>
-<h3 id="04--계층형-질의--조직도처럼-상하-관계-파고들기">04 · 계층형 질의 · 조직도처럼 상하 관계 파고들기</h3>
-<h4 id="계층형-데이터란">계층형 데이터란</h4>
-<p><strong>계층형 데이터(Hierarchical Data)</strong> 는 <strong>같은 테이블 안에서 행들끼리 상하(부모-자식) 관계</strong>를 갖는 구조다. 대표 예가 <strong>직원-관리자</strong>다. employees 테이블의 한 직원이 다른 직원(관리자)을 가리키고, 그 관리자도 또 위의 관리자를 가리킨다. 마치 회사 조직도, 또는 카테고리 &gt; 하위 카테고리 트리처럼.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>        (Root: 관리자 없음)
-</span></span><span style="display:flex;"><span>            CEO
-</span></span><span style="display:flex;"><span>           /   \
-</span></span><span style="display:flex;"><span>        팀장A   팀장B
-</span></span><span style="display:flex;"><span>        /  \
-</span></span><span style="display:flex;"><span>     사원1  사원2   ← Leaf(부하 없음)
-</span></span></code></pre></div><p><code>[원문 슬라이드 도식 참조: 계층 트리 p25]</code></p>
-<p>Chinook의 <code>employees</code> 테이블이 딱 이 구조다. <strong><code>EmployeeId</code></strong> 가 자기 번호, <strong><code>ReportsTo</code></strong> 가 &ldquo;내 관리자의 EmployeeId&quot;다. <code>ReportsTo</code>가 <strong>NULL이면 최상위(Root)</strong>, 즉 위에 보고할 사람이 없는 사람이다.</p>
-<h4 id="여기서도-dbms가-갈린다--connect-by-vs-with-recursive">여기서도 DBMS가 갈린다 · CONNECT BY vs WITH RECURSIVE</h4>
-<p>계층을 펼치는 문법은 DB 계열마다 완전히 다르다. 이게 오늘 가장 중요한 대비 포인트다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>방식</th>
-					<th>지원 DB</th>
-					<th>키워드</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>CONNECT BY</strong></td>
-					<td><strong>Oracle</strong></td>
-					<td><code>START WITH</code> + <code>CONNECT BY PRIOR</code></td>
-			</tr>
-			<tr>
-					<td><strong>재귀 CTE</strong></td>
-					<td>SQL Server(2005+), MariaDB(10.2+), <strong>SQLite</strong></td>
-					<td><code>WITH RECURSIVE</code></td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="1-oracle-방식--connect-by">(1) Oracle 방식 · CONNECT BY</h5>
-<p>Oracle은 계층 전용 문법을 제공한다. <code>START WITH</code>로 루트를 정하고, <code>CONNECT BY PRIOR</code>로 상위↔하위를 연결한다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LEVEL</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">사원번호</span>,<span style="color:#6e7681"> </span><span style="color:#f85149">관리자</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#f85149">직원</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">START</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#f85149">관리자</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">              </span><span style="color:#8b949e;font-style:italic">-- 루트: 관리자가 없는 사람부터
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CONNECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">PRIOR</span><span style="color:#6e7681"> </span><span style="color:#f85149">사원번호</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#f85149">관리자</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 상위(PRIOR 사원번호) = 하위의 관리자
-</span></span></span></code></pre></div><p>Oracle은 계층을 다루는 편의 키워드도 많다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>키워드</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>LEVEL</code></td>
-					<td>깊이(루트=1)</td>
-			</tr>
-			<tr>
-					<td><code>CONNECT_BY_ROOT</code></td>
-					<td>현재 행의 최상위(루트) 값</td>
-			</tr>
-			<tr>
-					<td><code>CONNECT_BY_ISLEAF</code></td>
-					<td>리프(최하위)면 1, 아니면 0</td>
-			</tr>
-			<tr>
-					<td><code>SYS_CONNECT_BY_PATH(컬럼, 구분자)</code></td>
-					<td>루트부터 현재까지의 경로</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: <code>LPAD(' ', 4*(LEVEL-1))</code> 처럼 LEVEL에 비례해 공백을 넣으면 결과가 조직도처럼 <strong>들여쓰기</strong>돼 보인다. 루트는 LEVEL=1이라 <code>4*(1-1)=0</code>, 즉 들여쓰기 없음.</p>
-</blockquote>
-<h5 id="2-표준sqlite-방식--재귀-cte-with-recursive">(2) 표준/SQLite 방식 · 재귀 CTE (WITH RECURSIVE)</h5>
-<p>SQLite는 <code>CONNECT BY</code>를 <strong>지원하지 않는다.</strong> 대신 표준 SQL의 <strong>재귀 CTE(WITH RECURSIVE)</strong> 를 쓴다. SQL Server·MariaDB·MySQL 8+도 이 방식이다. 구조는 세 부분이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">RECURSIVE</span><span style="color:#6e7681"> </span>CTE(member_id,<span style="color:#6e7681"> </span>manager_id,<span style="color:#6e7681"> </span>lvl)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- ① 앵커(Anchor): 출발점 = 루트
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>member_id,<span style="color:#6e7681"> </span>manager_id,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>MEMBER<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>manager_id<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">                          </span><span style="color:#8b949e;font-style:italic">-- ② 앵커와 재귀를 잇는 다리
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- ③ 재귀(Recursive): 바로 아래 부하를 찾아 lvl+1
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>a.member_id,<span style="color:#6e7681"> </span>a.manager_id,<span style="color:#6e7681"> </span>b.lvl<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>MEMBER<span style="color:#6e7681"> </span>a<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>CTE<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>b<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>a.manager_id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>b.member_id<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>member_id,<span style="color:#6e7681"> </span>manager_id,<span style="color:#6e7681"> </span>lvl<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>CTE<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>member_id,<span style="color:#6e7681"> </span>lvl;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p>동작 원리를 한 문장으로: <strong>루트에서 시작(앵커, lvl=0) → 매 순환마다 &ldquo;방금 찾은 사람의 직속 부하&quot;를 찾아 lvl을 1씩 늘리며 누적 → 더 찾을 부하가 없으면 멈춘다.</strong> 슬라이드는 이 순환을 1·2·3·4단계 테이블이 점점 쌓이는 그림으로 보여줬다. <code>[원문 슬라이드 도식 참조: p34~42 순환 단계별 테이블]</code></p>
-<blockquote>
-<p>팁: 재귀 CTE를 처음 보면 &ldquo;닭이 먼저냐 달걀이 먼저냐&rdquo; 같지만, <strong>앵커(루트)가 달걀</strong>이다. 앵커가 먼저 한 줄을 깔아주고, 재귀 부분이 그 위에 한 층씩 쌓는다. <code>UNION ALL</code>이 &ldquo;앵커 결과 + 재귀 결과&quot;를 계속 합쳐 주는 접착제 역할이다.</p>
-</blockquote>
-<blockquote>
-<p>실무 주의: 재귀 CTE는 <strong>종료 조건(더 매칭될 자식이 없음)</strong> 이 자연스럽게 보장되지만, 데이터에 <strong>순환 참조</strong>(A→B→A)가 있으면 무한 루프에 빠질 수 있다. 실무 계층 데이터에선 순환이 없도록 설계·검증하는 게 중요하다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 이렇게 펼친 계층 결과에 어제 배운 <strong>집계·조인</strong>을 얹으면 &ldquo;직원별 담당 고객 수·매출&rdquo;(계층 + GROUP BY + JOIN)이나 &ldquo;레벨별 인원수 + 합계&rdquo;(계층 + UNION ALL 소계) 같은 리포트로 확장된다(코드 노트 06 참고). 들여쓰기는 <code>SUBSTR('            ', 1, lvl*4)</code>로 흉내 내는데, 환경에 따라 의도대로 안 보일 수 있다고 강사님이 덧붙였다.</p>
-</blockquote>
-<hr>
-<h3 id="05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</h3>
-<ul>
-<li><strong>집합 연산자 = 조인 없이 결과를 세로로 합치기/빼기.</strong> 공통 규칙(컬럼 수·타입 호환·첫 쿼리 컬럼명·ORDER BY는 최종만)부터.</li>
-<li><strong>UNION vs UNION ALL의 핵심 차이는 &ldquo;중복 제거 여부&rdquo;.</strong> 중복 제거가 불필요하면 더 빠른 <strong>UNION ALL</strong>.</li>
-<li><strong>DBMS 차이 필수 암기:</strong> MySQL은 INTERSECT·EXCEPT <strong>미지원</strong>, 차집합은 Oracle에서 <strong>MINUS</strong>.</li>
-<li><strong>소계 리포트</strong> = 그룹 집계 + 전체 합계 쿼리를 <strong>UNION ALL</strong>로 결합(엑셀 합계 행).</li>
-<li><strong>집합 연산 결과를 서브쿼리로 감싸 JOIN</strong> 하면 ID만 있던 결과에 이름까지 붙는다.</li>
-<li><strong>계층형 질의는 같은 테이블의 상하 관계</strong>(직원-관리자). 루트 = 부모가 NULL인 행.</li>
-<li><strong>Oracle은 CONNECT BY, 표준/SQLite는 WITH RECURSIVE.</strong> SQLite엔 CONNECT BY 없음.</li>
-<li><strong>재귀 CTE 3요소:</strong> 앵커(루트) + UNION ALL + 재귀(자식 탐색, lvl+1).</li>
-<li>여전히 통하는 학습법: <strong>&ldquo;분할 → 각각 실행 → 합치기&rdquo;.</strong> 복잡한 쿼리일수록 조각으로 검증.</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「집합 연산자 &amp; 계층형 질의」 강의 자료 (슬라이드 45p)</li>
-<li>실습 정답본: <code>Day03_lecture.sql</code> (PART 1–5 전 문항 실행 가능한 정답 포함)</li>
-<li>강사 발표용 답지: 노션 0610 (UNION·INTERSECT·EXCEPT·계층형 재귀 CTE 정답, 한글 별칭)</li>
-<li>실습 DB: <code>chinook.db</code> (SQLite)</li>
-<li>SQLite 공식 튜토리얼 · UNION / INTERSECT / EXCEPT / 집계함수 / 서브쿼리 (sqlitetutorial.net)</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>두 결과를 합쳤는데 예상보다 줄었다면 완전히 같은 행이 있었는지 살펴보세요. 방문 횟수를 셀 때는 같은 사람이 두 번 다녀간 기록도 두 건으로 남겨야 합니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/10 집합 연산자 &amp; 계층형 질의 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트(거의 전부 강사 정답본·노션 답지 반영)</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">6/9 SQL 함수와 서브쿼리</a> · 집계·GROUP BY·JOIN·서브쿼리 (이전 강의, 오늘 응용의 토대)</li>
-</ul>
+<p><a href="https://sqlite.org/lang_with.html">SQLite의 WITH 문법</a> · <a href="/lab/recursive/">하위 폴더의 전체 경로를 구하는 실습</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>집계와 서브쿼리 연습</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집합과 계층형 질의 연습</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/anyall/">← 이전 글<strong>한 번이라도 늦은 팀과 매번 늦은 팀</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집합과 계층형 질의 연습</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--관계형-대수--sql-연산의-뿌리">01 · 관계형 대수 · SQL 연산의 뿌리</a></li>
-        <li><a href="#02--집합-연산자란--조인-없이-결과를-세로로-합치기">02 · 집합 연산자란 · 조인 없이 결과를 세로로 합치기</a></li>
-        <li><a href="#03--집계--집합-연산-응용--소계-행-붙이기">03 · 집계 + 집합 연산 응용 · &ldquo;소계 행&rdquo; 붙이기</a></li>
-        <li><a href="#04--계층형-질의--조직도처럼-상하-관계-파고들기">04 · 계층형 질의 · 조직도처럼 상하 관계 파고들기</a></li>
-        <li><a href="#05--강사님이-강조한-포인트-정리">05 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#주문표를-위아래로-이어-붙이면">주문표를 위아래로 이어 붙이면</a></li>
+    <li><a href="#두-표-사이에서-무엇을-찾고-있나">두 표 사이에서 무엇을 찾고 있나</a></li>
+    <li><a href="#하위-폴더를-찾을-때도-union-all을-쓴다">하위 폴더를 찾을 때도 UNION ALL을 쓴다</a></li>
+    <li><a href="#결과-두-개를-비교하는-집합-연산자">결과 두 개를 비교하는 집합 연산자</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

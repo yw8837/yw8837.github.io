@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Debounce on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/debounce/</link>
+		<description>Recent content in Debounce on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/debounce/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>검색 요청을 줄였더니 마지막 글자가 사라졌다</title>
+				<link>https://yw8837.github.io/lab/timing/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/timing/</guid>
+				<description>&lt;p&gt;검색창에 ‘서울역 빵집’을 적었는데 결과는 ‘서울역 빵’에서 멈췄습니다. 마지막 글자를 쓰고 곧바로 손을 뗐을 때 발생했습니다.&lt;/p&gt;&#xA;&lt;p&gt;짧은 시간에 검색어가 바뀐 순간을 다섯 개만 골랐습니다. 아래에서 기다리는 시간을 바꾸면서 각 줄의 마지막 낱말을 보세요. &lt;strong&gt;1,000ms가 1초&lt;/strong&gt;입니다. 이 예제는 기록만 계산하고 네트워크 요청은 보내지 않습니다.&lt;/p&gt;&#xA;&lt;section class=&#34;timing&#34; aria-label=&#34;검색 요청 시각 바꾸기&#34;&gt;&#xA;  &lt;div class=&#34;hist-top&#34; hidden&gt;&#xA;    &lt;strong&gt;기다리는 시간&lt;/strong&gt;&#xA;    &lt;div role=&#34;group&#34; aria-label=&#34;대기 시간&#34;&gt;&lt;button type=&#34;button&#34; data-wait=&#34;100&#34; aria-pressed=&#34;false&#34;&gt;100ms&lt;/button&gt;&lt;button type=&#34;button&#34; data-wait=&#34;250&#34; aria-pressed=&#34;true&#34;&gt;250ms&lt;/button&gt;&lt;button type=&#34;button&#34; data-wait=&#34;400&#34; aria-pressed=&#34;false&#34;&gt;400ms&lt;/button&gt;&lt;/div&gt;&#xA;  &lt;/div&gt;&#xA;  &lt;div class=&#34;timing-rows&#34; hidden&gt;&lt;/div&gt;&#xA;  &lt;output aria-live=&#34;polite&#34;&gt;250ms를 기다리면 디바운싱은 ‘서울역’과 ‘서울역 빵집’을 보냅니다. 첫 입력을 바로 보내는 스로틀링의 마지막 요청은 ‘서울역 빵’입니다.&lt;/output&gt;&#xA;&lt;/section&gt;&#xD;&#xA;&#xA;&lt;h2 id=&#34;두-번씩-보냈는데-결과가-다른-이유&#34;&gt;두 번씩 보냈는데 결과가 다른 이유&lt;/h2&gt;&#xA;&lt;p&gt;입력 시각은 시작부터 0, 75, 195, 530, 610ms입니다. 대기 시간은 250ms로 두겠습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

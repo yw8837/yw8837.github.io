@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코딩 문제를 다시 풀 때 확인할 것 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/course/extra/">
+<meta name="description" content="틀린 이유를 줄 단위로 찾는 연습입니다. 각 문제에 가장 작은 입력을 하나 더 붙여서 예상한 결과와 대조해 보세요.">
+<meta property="og:title" content="코딩 문제를 다시 풀 때 확인할 것 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/course/extra/">
+<meta property="og:description" content="틀린 이유를 줄 단위로 찾는 연습입니다. 각 문제에 가장 작은 입력을 하나 더 붙여서 예상한 결과와 대조해 보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/route-extra.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/route-extra.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="코딩 문제를 다시 풀 때 확인할 것 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/route-extra.jpg"><meta name="twitter:image:alt" content="코딩 문제를 다시 풀 때 확인할 것 · 이어드림 노트"><meta name="twitter:title" content="코딩 문제를 다시 풀 때 확인할 것 · 이어드림 노트"><meta name="twitter:description" content="틀린 이유를 줄 단위로 찾는 연습입니다. 각 문제에 가장 작은 입력을 하나 더 붙여서 예상한 결과와 대조해 보세요.">
+
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="route-extra">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
+<h1>코딩 문제를 다시 풀 때 확인할 것</h1><p class="entry">틀린 이유를 줄 단위로 찾는 연습입니다. 각 문제에 가장 작은 입력을 하나 더 붙여서 예상한 결과와 대조해 보세요.</p>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#파이썬으로-입력-다루기">파이썬으로 입력 다루기</a>
+      <ul>
+        <li><a href="#section-0-0">입력과 출력 예를 먼저 적기</a></li>
+        <li><a href="#section-0-1">같은 코드를 두 번 실행해 보기</a></li>
+        <li><a href="#section-0-2">묶음별로 횟수 세기</a></li>
+        <li><a href="#section-0-3">틀린 입력을 줄여 가며 원인 찾기</a></li>
+        <li><a href="#section-0-4">정렬과 동점 처리</a></li>
+      </ul>
+    </li>
+    <li><a href="#행렬과-데이터">행렬과 데이터</a>
+      <ul>
+        <li><a href="#section-0-5">내적의 단위 읽기</a></li>
+        <li><a href="#section-0-6">곱할 수 있는 행렬 고르기</a></li>
+        <li><a href="#section-0-7">줄인 데이터에서 잃은 차이</a></li>
+      </ul>
+    </li>
+    <li><a href="#분석-코드와-화면-확인">분석 코드와 화면 확인</a>
+      <ul>
+        <li><a href="#section-0-8">분석 코드에서 값과 위치 구분하기</a></li>
+        <li><a href="#section-0-9">오답 한 건을 기록하는 방법</a></li>
+        <li><a href="#section-0-10">버튼 한 개부터 시험하기</a></li>
+      </ul>
+    </li>
+    <li><a href="#웹과-서버-복습">웹과 서버 복습</a>
+      <ul>
+        <li><a href="#section-0-11">목록을 화면으로 바꾸기</a></li>
+        <li><a href="#section-0-12">상태 변화 종이에 쓰기</a></li>
+        <li><a href="#section-0-13">요청별 기대 결과 나누기</a></li>
+        <li><a href="#section-0-14">다음 사람이 다시 돌릴 예시 고르기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-0-0">연습 문제만 보기</a></p>
+<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
+<h2 id="파이썬으로-입력-다루기">파이썬으로 입력 다루기</h2>
+<h3 id="section-0-0">입력과 출력 예를 먼저 적기</h3>
+<ul>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 첫 계산과 조건문</a></li>
+<li><a href="/lab/queue/">첫 손님이 마지막에 불려 나온 이유</a></li>
+</ul>
+<details><summary>합계 계산에 숫자가 하나만 들어오면 어떻게 될까요?</summary>그 숫자 자체가 합계여야 합니다. 값 하나와 빈 목록을 나눠 처음의 가정을 확인합니다.<p><a href="/yd/review.html#section-0-0">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-1">같은 코드를 두 번 실행해 보기</h3>
+<ul>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">반복문과 함수로 목록 다루기</a></li>
+</ul>
+<details><summary>함수의 첫 실행은 맞지만 두 번째 값이 더 큽니다. 어디를 볼까요?</summary>이전 호출의 합계나 목록이 함수 바깥에 남아 있는지 확인합니다. 독립적인 계산이라면 호출할 때 새로 시작합니다.<p><a href="/yd/review.html#section-0-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-2">묶음별로 횟수 세기</h3>
+<ul>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
+</ul>
+<details><summary>사과, 귤, 사과를 처음 본 순서대로 한 번만 적으려면요?</summary>이미 본 이름인지 확인한 뒤 처음일 때만 목록에 넣습니다. 빈도도 필요하다면 사전에 횟수를 기록합니다.<p><a href="/yd/review.html#section-0-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-3">틀린 입력을 줄여 가며 원인 찾기</h3>
+<ul>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+<li><a href="/errors/">파이썬이 멈췄을 때 오류 메시지 읽는 법</a></li>
+</ul>
+<details><summary>길이 100인 목록에서 실패했습니다. 99개를 지워도 같은 오류가 난다면요?</summary>남은 한 항목으로 먼저 고칩니다. 고친 뒤 처음 100개를 다시 넣어 같은 문제가 사라졌는지 확인합니다.<p><a href="/yd/review.html#section-0-3">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-4">정렬과 동점 처리</h3>
+<ul>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
+<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
+</ul>
+<details><summary>점수가 같을 때 접수 순서를 지키려면 어떤 정보가 필요할까요?</summary>이미 접수 순이라면 같은 점수의 순서를 보존하는 정렬을 씁니다. 순서가 바뀌었다면 접수 번호를 함께 남겨야 합니다.<p><a href="/yd/review.html#section-0-4">복습장에 내 답 적기</a></p></details>
+
+<h2 id="행렬과-데이터">행렬과 데이터</h2>
+<h3 id="section-0-5">내적의 단위 읽기</h3>
+<ul>
+<li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
+<li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
+</ul>
+<details><summary>개당 가격에 수량을 곱해 더했습니다. 답의 단위가 무엇인가요?</summary>각 항의 단위가 원입니다. 항목이 몇 가지여도 합계의 단위 역시 원입니다.<p><a href="/yd/review.html#section-0-5">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-6">곱할 수 있는 행렬 고르기</h3>
+<ul>
+<li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
+<li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
+<li><a href="/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li>
+</ul>
+<details><summary>가게 3곳과 물건 2종의 수량표에 가격표를 곱합니다. 가격표는 몇 행이어야 할까요?</summary>수량표가 3행 2열이면 가격표는 2행이어야 합니다. 물건의 순서까지 같아야 의미가 맞습니다.<p><a href="/yd/review.html#section-0-6">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-7">줄인 데이터에서 잃은 차이</h3>
+<ul>
+<li><a href="/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li>
+<li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
+</ul>
+<details><summary>두 열이 항상 같다면 한 열을 보관해도 원래 표를 만들 수 있을까요?</summary>나머지 열도 같다는 규칙을 알면 복원할 수 있습니다. 거의 같을 뿐이라면 차이만큼 복원 오차가 남습니다.<p><a href="/yd/review.html#section-0-7">복습장에 내 답 적기</a></p></details>
+
+<h2 id="분석-코드와-화면-확인">분석 코드와 화면 확인</h2>
+<h3 id="section-0-8">분석 코드에서 값과 위치 구분하기</h3>
+<ul>
+<li><a href="/lab/clean/">결측값을 채우기 전에 표부터 나누기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">pandas로 표를 읽고 시각화하기</a></li>
+</ul>
+<details><summary>중간 행을 삭제한 뒤 행 번호 2가 반드시 세 번째 행인가요?</summary>인덱스에 빈 번호가 남을 수 있습니다. 이름으로 찾는 loc와 위치로 찾는 iloc를 구분합니다.<p><a href="/yd/review.html#section-0-8">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-9">오답 한 건을 기록하는 방법</h3>
+<ul>
+<li><a href="/lab/threshold/">분류 기준선을 움직여 정밀도와 재현율 보기</a></li>
+<li><a href="/lab/regression/">회귀에서 큰 실수 한 번의 비용</a></li>
+</ul>
+<details><summary>예측값이 80이고 실제가 100일 때 20만 남기면 무엇을 잃나요?</summary>절대오차는 크기만 남깁니다. 예측이 20만큼 작았는지 컸는지 확인하려면 예측값과 실제값을 나란히 기록합니다.<p><a href="/yd/review.html#section-0-9">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-10">버튼 한 개부터 시험하기</h3>
+<ul>
+<li><a href="/lab/web/">반응형 웹에서 가로 스크롤 없애기</a></li>
+<li><a href="/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li>
+</ul>
+<details><summary>스타일을 다 뺀 뒤에도 버튼이 동작하지 않습니다. 어디를 볼까요?</summary>요소가 존재할 때 이벤트를 연결했는지, 처리 함수가 값을 고치는지, 새 값을 다시 그리는지 확인합니다.<p><a href="/yd/review.html#section-0-10">복습장에 내 답 적기</a></p></details>
+
+<h2 id="웹과-서버-복습">웹과 서버 복습</h2>
+<h3 id="section-0-11">목록을 화면으로 바꾸기</h3>
+<ul>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+<li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
+</ul>
+<details><summary>목록 중간의 상품을 지웠더니 체크 표시가 다른 상품으로 옮겨 갔습니다. 무엇이 바뀌었나요?</summary>행의 위치가 바뀌었습니다. 위치 번호 대신 항목마다 변하지 않는 고유한 키를 사용합니다.<p><a href="/yd/review.html#section-0-11">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-12">상태 변화 종이에 쓰기</h3>
+<ul>
+<li><a href="/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li>
+<li><a href="/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li>
+</ul>
+<details><summary>수량이 0인 상태에서 두 번 추가하고 한 번 지웠습니다. 과정은 어떻게 되나요?</summary>0에서 1, 2, 1 순입니다. 중간 결과를 적으면 어떤 동작에서 예상과 달라졌는지 좁힐 수 있습니다.<p><a href="/yd/review.html#section-0-12">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-13">요청별 기대 결과 나누기</h3>
+<ul>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
+</ul>
+<details><summary>등록된 번호, 없는 번호, 형식이 잘못된 번호에 같은 답을 줘야 할까요?</summary>성공, 찾지 못함, 잘못된 입력 세 가지를 구분합니다. 사용할 상태 코드와 응답 형식을 미리 합의합니다.<p><a href="/yd/review.html#section-0-13">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-14">다음 사람이 다시 돌릴 예시 고르기</h3>
+<ul>
+<li><a href="/lab/comparellm/">둘 다 네 문제 중 세 개를 맞혔다</a></li>
+<li><a href="/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li>
+</ul>
+<details><summary>가장 잘된 결과 한 건만 남기면 고친 코드가 나빠졌는지 알 수 있나요?</summary>정상 입력 외에 빈칸, 경계값, 과거에 실패한 입력도 남깁니다. 수정 전후를 같은 입력으로 비교합니다.<p><a href="/yd/review.html#section-0-14">복습장에 내 답 적기</a></p></details>
+
+<hr>
+<p><a href="/course/">주차별 목차</a> · <a href="/posts/">전체 글</a></p>
+</div>
+
+
+
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#파이썬으로-입력-다루기">파이썬으로 입력 다루기</a>
+      <ul>
+        <li><a href="#section-0-0">입력과 출력 예를 먼저 적기</a></li>
+        <li><a href="#section-0-1">같은 코드를 두 번 실행해 보기</a></li>
+        <li><a href="#section-0-2">묶음별로 횟수 세기</a></li>
+        <li><a href="#section-0-3">틀린 입력을 줄여 가며 원인 찾기</a></li>
+        <li><a href="#section-0-4">정렬과 동점 처리</a></li>
+      </ul>
+    </li>
+    <li><a href="#행렬과-데이터">행렬과 데이터</a>
+      <ul>
+        <li><a href="#section-0-5">내적의 단위 읽기</a></li>
+        <li><a href="#section-0-6">곱할 수 있는 행렬 고르기</a></li>
+        <li><a href="#section-0-7">줄인 데이터에서 잃은 차이</a></li>
+      </ul>
+    </li>
+    <li><a href="#분석-코드와-화면-확인">분석 코드와 화면 확인</a>
+      <ul>
+        <li><a href="#section-0-8">분석 코드에서 값과 위치 구분하기</a></li>
+        <li><a href="#section-0-9">오답 한 건을 기록하는 방법</a></li>
+        <li><a href="#section-0-10">버튼 한 개부터 시험하기</a></li>
+      </ul>
+    </li>
+    <li><a href="#웹과-서버-복습">웹과 서버 복습</a>
+      <ul>
+        <li><a href="#section-0-11">목록을 화면으로 바꾸기</a></li>
+        <li><a href="#section-0-12">상태 변화 종이에 쓰기</a></li>
+        <li><a href="#section-0-13">요청별 기대 결과 나누기</a></li>
+        <li><a href="#section-0-14">다음 사람이 다시 돌릴 예시 고르기</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

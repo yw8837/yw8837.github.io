@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코딩 문제를 틀렸을 때 가장 짧은 반례 찾기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/loops/">
+<meta name="description" content="정수 목록에서 가장 큰 값을 고르는 코드가 양수 예시에서는 멀쩡했습니다. 목록을 한 칸으로 줄이자 문제가 보였습니다.">
+<meta property="og:title" content="코딩 문제를 틀렸을 때 가장 짧은 반례 찾기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/loops/">
+<meta property="og:description" content="정수 목록에서 가장 큰 값을 고르는 코드가 양수 예시에서는 멀쩡했습니다. 목록을 한 칸으로 줄이자 문제가 보였습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/loops.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/loops.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="코딩 문제를 틀렸을 때 가장 짧은 반례 찾기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/loops.jpg"><meta name="twitter:image:alt" content="코딩 문제를 틀렸을 때 가장 짧은 반례 찾기 · 이어드림 노트"><meta name="twitter:title" content="코딩 문제를 틀렸을 때 가장 짧은 반례 찾기 · 이어드림 노트"><meta name="twitter:description" content="정수 목록에서 가장 큰 값을 고르는 코드가 양수 예시에서는 멀쩡했습니다. 목록을 한 칸으로 줄이자 문제가 보였습니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="loops">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</h1><p class="entry">정수 목록에서 가장 큰 값을 고르는 코드가 양수 예시에서는 멀쩡했습니다. 목록을 한 칸으로 줄이자 문제가 보였습니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#처음에-0을-넣은-이유">처음에 0을 넣은 이유</a></li>
+    <li><a href="#빈-목록은-누가-결정하나">빈 목록은 누가 결정하나</a></li>
+    <li><a href="#가장-자주-나온-값을-찾는다면">가장 자주 나온 값을 찾는다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="처음에-0을-넣은-이유">처음에 0을 넣은 이유</h2>
+<p>지금까지 본 가장 큰 수를 <code>best</code>에 남겨 두기로 합니다. 아직 아무것도 보지 않은 자리에 일단 0을 넣었습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">largest</span>(numbers):
+</span></span><span style="display:flex;"><span>    best <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> numbers:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> n <span style="color:#ff7b72;font-weight:bold">&gt;</span> best:
+</span></span><span style="display:flex;"><span>            best <span style="color:#ff7b72;font-weight:bold">=</span> n
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> best
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(largest([<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>]))
+</span></span><span style="display:flex;"><span>print(largest([<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">4</span>]))
+</span></span></code></pre></div><p>첫 줄은 5입니다. 둘째 줄은 목록에 없던 0입니다. <code>-4 &gt; 0</code>이 거짓이라 처음 값을 한 번도 바꾸지 못했습니다. <code>[-7, -4, -12]</code>에서도 틀리지만 <code>[-4]</code> 한 칸이면 원인을 설명할 수 있습니다. 이처럼 예상이 틀렸다는 걸 보여 주는 예가 <strong class="compact">반례</strong>입니다.</p>
+<h2 id="빈-목록은-누가-결정하나">빈 목록은 누가 결정하나</h2>
+<p>문제에서 “정수가 적어도 하나 주어진다”고 했다면 첫 항목을 기준으로 잡아도 됩니다. 그런 약속이 없는 함수라면 값이 없다는 뜻으로 <code>None</code>을 돌려준다고 정할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">largest</span>(numbers):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> numbers:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">None</span>
+</span></span><span style="display:flex;"><span>    best <span style="color:#ff7b72;font-weight:bold">=</span> numbers[<span style="color:#a5d6ff">0</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> numbers[<span style="color:#a5d6ff">1</span>:]:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> n <span style="color:#ff7b72;font-weight:bold">&gt;</span> best:
+</span></span><span style="display:flex;"><span>            best <span style="color:#ff7b72;font-weight:bold">=</span> n
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> best
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> values <span style="color:#ff7b72;font-weight:bold">in</span> ([], [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">4</span>], [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">7</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">4</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">12</span>], [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>], [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>]):
+</span></span><span style="display:flex;"><span>    print(values, largest(values))
+</span></span></code></pre></div><p>출력의 오른쪽부터 읽으면 <code>None, -4, -4, 0, 5</code>입니다. 맨 끝에 원래 통과하던 예도 남겼습니다. 고치다 다른 입력을 망가뜨리지 않았는지 보는 용도입니다.</p>
+<h2 id="가장-자주-나온-값을-찾는다면">가장 자주 나온 값을 찾는다면</h2>
+<p>숫자의 크기와 등장 횟수는 다릅니다. 사전의 열쇠를 과일 이름, 저장하는 값을 횟수로 바꿔 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;배&#34;</span>, <span style="color:#a5d6ff">&#34;감&#34;</span>, <span style="color:#a5d6ff">&#34;배&#34;</span>, <span style="color:#a5d6ff">&#34;감&#34;</span>]:
+</span></span><span style="display:flex;"><span>    counts[name] <span style="color:#ff7b72;font-weight:bold">=</span> counts<span style="color:#ff7b72;font-weight:bold">.</span>get(name, <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(counts)
+</span></span><span style="display:flex;"><span>print(sorted(counts, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> name: <span style="color:#ff7b72;font-weight:bold">-</span>counts[name]))
+</span></span></code></pre></div><p>둘 다 두 번 나왔습니다. 딕셔너리가 삽입 순서를 보존하고 파이썬의 정렬은 키가 같을 때 그 순서를 유지하므로 배가 먼저 나옵니다.</p>
+<details><summary>동점에는 가나다순이라면?</summary>정렬 기준에 이름을 넣어 <code>key=lambda name: (-counts[name], name)</code>으로 바꿉니다. 횟수가 같을 때만 이름을 비교해 감이 먼저 나옵니다. 이 예에서는 두 이름이 각각 한글 한 글자입니다.</details>
+
+<p><a href="/errors/">오류 메시지 읽기</a>에서는 아예 실행이 멈춘 상황을 다룹니다. 여기처럼 결과만 틀리면 입력, 기대한 값, 나온 값을 한 줄씩 적는 편이 빠릅니다.</p>
+</div>
+
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/queue/">← 이전 글<strong>첫 손님이 마지막에 불려 나온 이유</strong></a><a href="/lab/helper/">다음 글 →<strong>AI가 만든 합계 함수에서 빠진 한 줄</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#처음에-0을-넣은-이유">처음에 0을 넣은 이유</a></li>
+    <li><a href="#빈-목록은-누가-결정하나">빈 목록은 누가 결정하나</a></li>
+    <li><a href="#가장-자주-나온-값을-찾는다면">가장 자주 나온 값을 찾는다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

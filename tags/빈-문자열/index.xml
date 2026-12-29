@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>빈 문자열 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B9%88-%EB%AC%B8%EC%9E%90%EC%97%B4/</link>
+		<description>Recent content in 빈 문자열 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 23:30:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B9%88-%EB%AC%B8%EC%9E%90%EC%97%B4/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>오류 질문에 코드 세 줄이면 충분할 때</title>
+				<link>https://yw8837.github.io/use/debug/</link>
+				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/debug/</guid>
+				<description>&lt;h2 id=&#34;다른-사람의-컴퓨터에서도-같은-문제가-날까&#34;&gt;다른 사람의 컴퓨터에서도 같은 문제가 날까&lt;/h2&gt;&#xA;&lt;p&gt;내 파일에서는 합계가 틀리는데 친구가 보낸 파일에서는 맞습니다. 파일 전체를 올리기 전에 읽은 값을 가짜 숫자로 바꿔 같은 증상이 남는지 확인해 봅니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;20&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;32&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; b)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;출력이 &lt;code&gt;2032&lt;/code&gt;라면 이제 이 세 줄만 공유해도 됩니다. 작은 예제로도 같은 문제가 생기는 상태를 두고 &lt;strong&gt;오류를 재현했다&lt;/strong&gt;고 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;질문에-기댓값과-실제-값을-함께-적기&#34;&gt;질문에 기댓값과 실제 값을 함께 적기&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;파이썬 3에서 합계 52를 기대했는데 2032가 나와.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;아래 세 줄에서 이런 결과가 나는 이유를 설명해 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;한 줄만 바꿔 고친 다음 그 수정이 실패할 수 있는 입력도 하나 보여 줘.&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;위 질문 밑에 같은 코드 세 줄을 붙입니다. 어떤 답은 &lt;code&gt;print(int(a + b))&lt;/code&gt;를 제안할 수 있습니다. 따옴표 안의 숫자는 글자입니다. 글자를 이미 붙인 뒤 정수로 바꾸면 여전히 2032입니다. 각각을 먼저 바꿔야 합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

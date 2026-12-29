@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/streamlit/">
+<meta name="description" content="먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.">
+<meta property="og:title" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/streamlit/">
+<meta property="og:description" content="먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/streamlit.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/streamlit.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/streamlit.jpg"><meta name="twitter:image:alt" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트"><meta name="twitter:title" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트"><meta name="twitter:description" content="먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="streamlit">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</h1><p class="entry">먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#계산만-먼저-실행하기">계산만 먼저 실행하기</a></li>
+    <li><a href="#내-컴퓨터에서-입력창-붙이기">내 컴퓨터에서 입력창 붙이기</a></li>
+    <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="계산만-먼저-실행하기">계산만 먼저 실행하기</h2>
+<p>빵 하나가 800원이고 네 개부터 한 개 값을 빼 줍니다. 여덟 개를 사면 두 개가 무료입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(count):
+</span></span><span style="display:flex;"><span>    free <span style="color:#ff7b72;font-weight:bold">=</span> count <span style="color:#ff7b72;font-weight:bold">//</span> <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> (count <span style="color:#ff7b72;font-weight:bold">-</span> free) <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">800</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">8</span>]:
+</span></span><span style="display:flex;"><span>    print(n, total(n))
+</span></span></code></pre></div><p>할인이 시작되는 4개에서 2,400원, 5개에서 3,200원, 8개에서 4,800원입니다. 네 개를 사도 세 개와 같은 가격인지 보는 것이 이번 시험입니다.</p>
+<h2 id="내-컴퓨터에서-입력창-붙이기">내 컴퓨터에서 입력창 붙이기</h2>
+<p>아래부터는 컴퓨터에 파이썬과 Streamlit을 설치해야 합니다. 터미널에서 작업할 빈 폴더를 열고 가상 환경을 켠 뒤 다음 명령을 실행합니다. 가상 환경은 실습용 패키지를 따로 모아 두는 장소입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m pip install streamlit
+</span></span></code></pre></div><p>아래 내용을 <code>bakery.py</code>로 저장하세요. 파일 이름이 <code>streamlit.py</code>이면 같은 이름의 패키지를 가릴 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">streamlit</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">st</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(count):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> (count <span style="color:#ff7b72;font-weight:bold">-</span> count <span style="color:#ff7b72;font-weight:bold">//</span> <span style="color:#a5d6ff">4</span>) <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">800</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>st<span style="color:#ff7b72;font-weight:bold">.</span>title(<span style="color:#a5d6ff">&#34;오늘의 빵 주문&#34;</span>)
+</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> st<span style="color:#ff7b72;font-weight:bold">.</span>number_input(<span style="color:#a5d6ff">&#34;수량&#34;</span>, min_value<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>, max_value<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">100</span>, value<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">3</span>, step<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;결제 금액 </span><span style="color:#a5d6ff">{</span>total(n)<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">원&#34;</span>)
+</span></span></code></pre></div><p>저장한 파일이 있는 곳에서 다음을 실행합니다. 터미널에 표시된 로컬 주소를 브라우저로 열면 됩니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m streamlit run bakery.py --server.address 127.0.0.1
+</span></span></code></pre></div><p>수량을 3에서 4로 바꾸면 표시 금액은 그대로입니다. 5에서는 달라져야 합니다. 끝내려면 실행한 터미널에서 Ctrl과 C를 함께 누릅니다.</p>
+<h2 id="입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</h2>
+<p>Streamlit은 보통 위젯 값이 바뀌면 스크립트를 다시 실행합니다. 화면을 그리는 코드 옆에 주문을 저장하는 줄이 있다면 수량을 고칠 때마다 새 주문이 생길 수 있습니다.</p>
+<details><summary>수량 조정과 실제 주문 사이에는 무엇이 더 필요할까요?</summary>수량을 바꾸는 동안에는 계산 결과만 보여 줍니다. 별도 제출 동작에서 주문을 받고, 서버에서도 같은 주문이 두 번 저장되지 않도록 확인합니다. 이 예제는 가격표라서 주문을 전송하지 않습니다.</details>
+
+<p><a href="https://docs.streamlit.io/develop/api-reference/widgets/st.number_input">숫자 입력 설정</a> · <a href="https://docs.streamlit.io/develop/concepts/architecture/widget-behavior">입력에 따라 다시 실행되는 순서</a> · <a href="/lab/workcheck/">같은 요청을 구분하는 법</a></p>
+<p><a href="/yd/bakery/">빵집 계산대에서 직접 고쳐 보기</a> · <a href="/lab/bakery/">실습 파일과 설명</a></p>
+</div>
+
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>파이썬 패키지 만들고 배포하기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>생성형 AI의 답을 검증하는 법</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#계산만-먼저-실행하기">계산만 먼저 실행하기</a></li>
+    <li><a href="#내-컴퓨터에서-입력창-붙이기">내 컴퓨터에서 입력창 붙이기</a></li>
+    <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -10,22 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Mon, 22 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EC%B9%B4%EC%9D%B4%EC%A0%9C%EA%B3%B1/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>표본에서 모집단을 추론하는 법</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</link>
-				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
-				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
-			</item>
-			<item>
-				<title>검정 방법을 고르고 결과 읽기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>같은 사람의 전후 기록인지, 서로 다른 두 집단의 기록인지부터 구분합니다.</description>
+				<title>참석자 42명을 두 신청 경로에 나눠 보면</title>
+				<link>https://yw8837.github.io/lab/counts/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/counts/</guid>
+				<description>&lt;h2 id=&#34;세어-둔-인원부터-확인합니다&#34;&gt;세어 둔 인원부터 확인합니다&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;신청 경로&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;참석&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;불참&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;합계&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;현장&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;24&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;온라인&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;12&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;30&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;합계&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;42&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;18&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;60&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;각 사람은 한 경로로 한 번만 신청했고 사람끼리 서로 영향을 주지 않았다고 합시다. 실제 참석률은 80%와 60%입니다. 신청 경로와 참석 여부가 독립이라면 어느 쪽이든 전체 참석률 70%를 기준으로 인원을 예상해 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;첫 칸의 &lt;strong&gt;기대도수&lt;/strong&gt;는 &lt;code&gt;30 × 42 ÷ 60 = 21&lt;/code&gt;입니다. 첫 칸이 21로 정해지면 행 합계 30을 맞추려면 옆 칸은 9입니다. 열 합계 42를 맞추려면 아래는 21이고 마지막은 9입니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

@@ -6,67 +6,65 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/docker/">
 <meta property="og:description" content="로컬에서만 되는 앱을 옮길 때 포트와 실행 환경부터 맞춥니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/docker.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/docker.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Docker에서 내 컴퓨터와 서버의 차이 찾기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/docker.jpg"><meta name="twitter:title" content="Docker에서 내 컴퓨터와 서버의 차이 찾기 · 이어드림 노트"><meta name="twitter:description" content="로컬에서만 되는 앱을 옮길 때 포트와 실행 환경부터 맞춥니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/docker.jpg"><meta name="twitter:image:alt" content="Docker에서 내 컴퓨터와 서버의 차이 찾기 · 이어드림 노트"><meta name="twitter:title" content="Docker에서 내 컴퓨터와 서버의 차이 찾기 · 이어드림 노트"><meta name="twitter:description" content="로컬에서만 되는 앱을 옮길 때 포트와 실행 환경부터 맞춥니다.">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=8"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="docker">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step6">AI 서비스 개발</a> / 심화</div>
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-cloud">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>Docker에서 내 컴퓨터와 서버의 차이 찾기</h1><p class="entry">로컬에서만 되는 앱을 옮길 때 포트와 실행 환경부터 맞춥니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일 ↗</a></div>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#이미지와-컨테이너-구별하기">이미지와 컨테이너 구별하기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#브라우저에-8080과-3000-중-어떤-번호를-쓸까">브라우저에 8080과 3000 중 어떤 번호를 쓸까?</a></li>
   </ul>
 </nav></details>
+
 <div class="prose"><h2 id="이미지와-컨테이너-구별하기">이미지와 컨테이너 구별하기</h2>
 <p>이미지에는 실행 프로그램과 의존성, 시작 명령을 담습니다. 컨테이너는 이 이미지를 실행한 단위입니다. 동일한 이미지라도 환경 변수와 저장 공간, 포트 연결이 다르면 결과가 달라집니다.</p>
 <p>예를 들어 호스트 8080을 컨테이너 3000에 연결하면 사용자는 8080으로 접속하고 앱은 컨테이너 안의 3000에서 기다립니다. 이때 프로세스의 수신 주소도 확인하세요.</p>
-<h2 id="직접-계산하기">직접 계산하기</h2>
-<p>Python 3 · 별도 패키지 없이 실행할 수 있습니다.</p>
+<h2 id="브라우저에-8080과-3000-중-어떤-번호를-쓸까">브라우저에 8080과 3000 중 어떤 번호를 쓸까?</h2>
+<p>아래 표의 열쇠는 내 컴퓨터에서 찾아갈 번호입니다. 오른쪽 값은 컨테이너 안의 앱이 기다리는 번호입니다. 내 컴퓨터의 3000번에도 뭔가 연결해 뒀는지 확인해 봅시다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ports <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">8080</span>: <span style="color:#a5d6ff">3000</span>}
 </span></span><span style="display:flex;"><span>print(ports<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">8080</span>), ports<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">3000</span>))
-</span></span></code></pre></div><p><strong>실행 결과</strong></p>
+</span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>3000 None
 </span></span></code></pre></div><p>오른쪽은 호스트 3000에 별도 연결이 없다는 뜻입니다. 코드의 딕셔너리는 연결 방향을 설명할 뿐 실제 포트를 열지 않습니다.</p>
-<h2 id="스스로-확인하기">스스로 확인하기</h2>
-<p>이미지를 새로 만들면 기존 데이터도 따라갈까요?</p>
-<details><summary>풀이 보기</summary>실행 중 컨테이너에 쓴 데이터는 자동으로 이미지에 들어가지 않습니다. 유지할 데이터는 볼륨이나 외부 저장소로 분리합니다.</details>
+<details><summary>이미지를 새로 만들면 기존 데이터도 따라갈까요?</summary>실행 중 컨테이너에 쓴 데이터는 자동으로 이미지에 들어가지 않습니다. 유지할 데이터는 볼륨이나 외부 저장소로 분리합니다.</details>
 
-<h2 id="참고자료">참고자료</h2>
-<p><a href="https://docs.docker.com/get-started/">Docker 기초</a></p>
-<h2 id="연관-노트">연관 노트</h2>
-<ul>
-<li><a href="/lab/rag/">RAG에서 검색 실패와 답변 실패 나누기</a></li>
-<li><a href="/#step6">AI 서비스 개발 학습 순서</a></li>
-</ul>
+<hr>
+<p><a href="https://docs.docker.com/get-started/">Docker 기초</a> · <a href="/lab/container/">FastAPI 서버를 Docker로 옮기는 순서</a></p>
 </div>
 
-<div class="next"><a href="/lab/api/">← 이전 글<strong>Express와 MongoDB 사이에서 응답 모양 정하기</strong></a><a href="/lab/rag/">다음 글 →<strong>RAG에서 검색 실패와 답변 실패 나누기</strong></a></div>
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/cache/">← 이전 글<strong>메뉴 사진을 교체했는데 예전 가격이 보인다</strong></a><a href="/lab/container/">다음 글 →<strong>FastAPI 서버를 Docker로 옮기는 순서</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#이미지와-컨테이너-구별하기">이미지와 컨테이너 구별하기</a></li>
-    <li><a href="#직접-계산하기">직접 계산하기</a></li>
-    <li><a href="#스스로-확인하기">스스로 확인하기</a></li>
-    <li><a href="#참고자료">참고자료</a></li>
-    <li><a href="#연관-노트">연관 노트</a></li>
+    <li><a href="#브라우저에-8080과-3000-중-어떤-번호를-쓸까">브라우저에 8080과 3000 중 어떤 번호를 쓸까?</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

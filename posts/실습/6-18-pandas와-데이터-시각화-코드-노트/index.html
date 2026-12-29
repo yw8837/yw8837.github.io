@@ -6,452 +6,121 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice18.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice18.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice18.jpg"><meta name="twitter:title" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트"><meta name="twitter:description" content="열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice18.jpg"><meta name="twitter:image:alt" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트"><meta name="twitter:title" content="pandas로 표를 읽고 시각화하기 · 이어드림 노트"><meta name="twitter:description" content="열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.">
+<meta property="article:published_time" content="2026-06-18T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice18">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step3">데이터 분석과 통계</a> / 실습</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 실습</span><time datetime="2026-06-18"><span class="sr-only">기록일 </span>2026. 6. 18.</time></div>
 <h1>pandas로 표를 읽고 시각화하기</h1><p class="entry">열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.</p>
-<div class="tools"><span>약 13분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--실습-환경설정--디버깅-포인트-먼저-읽기">00 · 실습 환경설정 · 디버깅 포인트 먼저 읽기</a></li>
-        <li><a href="#01--데이터-로드--구조-점검">01 · 데이터 로드 &amp; 구조 점검</a></li>
-        <li><a href="#02--행열-선택-loc----iloc">02 · 행·열 선택 (loc · [] · iloc)</a></li>
-        <li><a href="#03--조건-필터링-boolean-----isin--컬럼-간-비교">03 · 조건 필터링 (Boolean · &amp; | · isin · 컬럼 간 비교)</a></li>
-        <li><a href="#04--정렬-sort_values">04 · 정렬 (sort_values)</a></li>
-        <li><a href="#05--groupby-집계-groupby--agg--unstack">05 · GroupBy 집계 (groupby · agg · unstack)</a></li>
-        <li><a href="#06--자료-제공-결측--문자열--시계열--merge">06 · (자료 제공) 결측 · 문자열 · 시계열 · merge</a></li>
-        <li><a href="#07--벡터화--루프-vs-배열-연산">07 · 벡터화 · 루프 vs 배열 연산</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#열-이름을-감싸는-대괄호-한-쌍">열 이름을 감싸는 대괄호 한 쌍</a></li>
+    <li><a href="#행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</a></li>
+    <li><a href="#csv로-읽으면-왜-010이-10으로-바뀔까">CSV로 읽으면 왜 010이 10으로 바뀔까</a></li>
+    <li><a href="#파이썬을-설치하지-않고-확인하기">파이썬을 설치하지 않고 확인하기</a></li>
+    <li><a href="#다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>df[&#39;가격&#39;]과 df[[&#39;가격&#39;]]은 어떻게 다를까요?</summary>열 이름이 고유하면 전자는 1차원 Series, 후자는 열이 하나인 2차원 DataFrame입니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="열-이름을-감싸는-대괄호-한-쌍">열 이름을 감싸는 대괄호 한 쌍</h2>
+<p>한 열만 고른 표를 다음 함수에 건네려는데 “2차원 자료가 필요하다”는 오류가 떴습니다. 눈으로 보면 어느 쪽이나 값이 세 개입니다. 어느 지점에서 모양이 달라졌는지 <code>shape</code>를 확인해 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>df <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;가격&#34;</span>: [<span style="color:#a5d6ff">800</span>, <span style="color:#a5d6ff">900</span>, <span style="color:#a5d6ff">500</span>],
+</span></span><span style="display:flex;"><span>                   <span style="color:#a5d6ff">&#34;상품&#34;</span>: [<span style="color:#a5d6ff">&#34;빵&#34;</span>, <span style="color:#a5d6ff">&#34;우유&#34;</span>, <span style="color:#a5d6ff">&#34;물&#34;</span>]},
+</span></span><span style="display:flex;"><span>                  index<span style="color:#ff7b72;font-weight:bold">=</span>[<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">20</span>])
+</span></span><span style="display:flex;"><span>print(df[<span style="color:#a5d6ff">&#34;가격&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>shape)
+</span></span><span style="display:flex;"><span>print(df[[<span style="color:#a5d6ff">&#34;가격&#34;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>shape)
+</span></span><span style="display:flex;"><span>print(df<span style="color:#ff7b72;font-weight:bold">.</span>loc[<span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">&#34;상품&#34;</span>])
+</span></span><span style="display:flex;"><span>print(df<span style="color:#ff7b72;font-weight:bold">.</span>iloc[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>])
+</span></span></code></pre></div><p>이 코드는 pandas가 설치된 환경에서 실행합니다. 첫 결과 <code>(3,)</code>은 값이 세 개인 1차원 <strong class="compact">시리즈</strong>입니다. 둘째는 <code>(3, 1)</code>입니다. 열 이름을 리스트로 주면 한 열짜리 표가 됩니다.</p>
+<p><code>loc[20, &quot;상품&quot;]</code>은 행 이름 20을 찾으므로 ‘물’입니다. <code>iloc[1, 1]</code>은 위에서 둘째 행, 왼쪽에서 둘째 열이라 ‘우유’입니다. 행 이름이 0, 1, 2인 표로만 연습하면 두 방식이 같아 보일 수 있습니다.</p>
+<details><summary>df[&#39;가격&#39;]과 df[[&#39;가격&#39;]]은 어떻게 다를까요?</summary>열 이름이 고유하면 전자는 1차원 Series, 후자는 열이 하나인 2차원 DataFrame입니다.</details>
+
+<h2 id="행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>orders <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;상품&#34;</span>: [<span style="color:#a5d6ff">&#34;빵&#34;</span>, <span style="color:#a5d6ff">&#34;우유&#34;</span>, <span style="color:#a5d6ff">&#34;물&#34;</span>],
+</span></span><span style="display:flex;"><span>                       <span style="color:#a5d6ff">&#34;가격&#34;</span>: [<span style="color:#a5d6ff">800</span>, <span style="color:#a5d6ff">900</span>, <span style="color:#a5d6ff">500</span>],
+</span></span><span style="display:flex;"><span>                       <span style="color:#a5d6ff">&#34;수량&#34;</span>: [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>]})
+</span></span><span style="display:flex;"><span>paid <span style="color:#ff7b72;font-weight:bold">=</span> orders<span style="color:#ff7b72;font-weight:bold">.</span>assign(금액<span style="color:#ff7b72;font-weight:bold">=</span>orders[<span style="color:#a5d6ff">&#34;가격&#34;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> orders[<span style="color:#a5d6ff">&#34;수량&#34;</span>])
+</span></span><span style="display:flex;"><span>selected <span style="color:#ff7b72;font-weight:bold">=</span> paid<span style="color:#ff7b72;font-weight:bold">.</span>loc[paid[<span style="color:#a5d6ff">&#34;금액&#34;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">1500</span>, [<span style="color:#a5d6ff">&#34;상품&#34;</span>, <span style="color:#a5d6ff">&#34;금액&#34;</span>]]
+</span></span><span style="display:flex;"><span>print(selected<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(<span style="color:#a5d6ff">&#34;금액&#34;</span>, ascending<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>to_dict(<span style="color:#a5d6ff">&#34;records&#34;</span>))
+</span></span></code></pre></div><p>빵은 1,600원, 물은 1,500원입니다. 한 개 가격은 우유가 가장 비싸지만 주문 금액으로 고르면 우유가 빠집니다. <code>assign</code>은 새 열을 더한 표를 돌려줍니다. <code>orders.columns</code>와 <code>paid.columns</code>를 비교해도 확인할 수 있습니다.</p>
+<h2 id="csv로-읽으면-왜-010이-10으로-바뀔까">CSV로 읽으면 왜 010이 10으로 바뀔까</h2>
+<p>주문 번호에는 앞자리 0도 필요합니다. <code>read_csv</code>에 열 종류를 알려 주지 않으면 숫자처럼 생긴 번호가 정수로 읽히기도 합니다. 아래에서는 파일을 직접 만들지 않고 <code>StringIO</code>로 CSV 세 줄을 읽습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">io</span> <span style="color:#ff7b72">import</span> StringIO
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>example <span style="color:#ff7b72;font-weight:bold">=</span> StringIO(<span style="color:#a5d6ff">&#34;id,price,qty</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">010,800,2</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">011,900,1</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">012,500,3</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>)
+</span></span><span style="display:flex;"><span>orders <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(example, dtype<span style="color:#ff7b72;font-weight:bold">=</span>{<span style="color:#a5d6ff">&#34;id&#34;</span>: <span style="color:#a5d6ff">&#34;string&#34;</span>})
+</span></span><span style="display:flex;"><span>orders[<span style="color:#a5d6ff">&#34;total&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> orders[<span style="color:#a5d6ff">&#34;price&#34;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> orders[<span style="color:#a5d6ff">&#34;qty&#34;</span>]
+</span></span><span style="display:flex;"><span>print(orders[<span style="color:#a5d6ff">&#34;id&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>tolist(), orders[<span style="color:#a5d6ff">&#34;total&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum())
+</span></span><span style="display:flex;"><span>print(orders[[<span style="color:#a5d6ff">&#34;price&#34;</span>, <span style="color:#a5d6ff">&#34;total&#34;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>idxmax()<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p>첫 줄에는 <code>['010', '011', '012']</code>와 합계 4000이 나옵니다. 둘째 줄의 <code>[1, 0]</code>은 두 열에서 각각 가장 큰 값이 있는 행의 이름입니다. 여기서는 표의 첫 행 이름이 0입니다. 낱개 가격은 두 번째 상품, 주문 금액은 첫 번째 상품이 가장 큽니다.</p>
+<p><a href="/yd/first-steps.zip">처음 배우는 코드 묶음</a>의 <code>03-table/price_chart.py</code>는 두 열을 같은 눈금의 막대그래프로 나란히 그립니다. 우유의 수량을 1에서 2로 바꿔 보세요. 어느 쪽 막대가 길어질까요?</p>
+<details><summary>앞자리 0을 살린 번호로 다른 표와 합치려면 무엇을 확인할까요?</summary>다른 표도 번호를 문자로 읽었는지, 010과 10이 서로 다른 번호인지 먼저 확인합니다. 공백과 자리 수가 다르면 같은 손님도 연결되지 않을 수 있습니다.</details>
+
+<h2 id="파이썬을-설치하지-않고-확인하기">파이썬을 설치하지 않고 확인하기</h2>
+<p>목록을 써서 같은 주문을 다시 계산하면 비교할 답이 생깁니다. 아래 코드는 이 페이지에서 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;빵&#34;</span>, <span style="color:#a5d6ff">800</span>, <span style="color:#a5d6ff">2</span>), (<span style="color:#a5d6ff">&#34;우유&#34;</span>, <span style="color:#a5d6ff">900</span>, <span style="color:#a5d6ff">1</span>), (<span style="color:#a5d6ff">&#34;물&#34;</span>, <span style="color:#a5d6ff">500</span>, <span style="color:#a5d6ff">3</span>)]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name, price, qty <span style="color:#ff7b72;font-weight:bold">in</span> rows:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> price <span style="color:#ff7b72;font-weight:bold">*</span> qty <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">1500</span>:
+</span></span><span style="display:flex;"><span>        print(name, price <span style="color:#ff7b72;font-weight:bold">*</span> qty)
+</span></span></code></pre></div><p>두 방법의 결과가 다르면 어떤 열을 기준으로 걸렀는지와 행 순서를 확인합니다. 다른 표를 붙이는 경우에는 같은 상품 이름이 두 번 나오지 않는지도 먼저 봅니다.</p>
+<h2 id="다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</h2>
+<p>Colab에서 <code>drive.mount</code>를 사용했다면 그 경로는 실행 환경에 연결한 내 드라이브를 가리킵니다. 노트북을 공유해도 상대에게 파일이 저절로 생기지 않습니다. 연습용이라면 짧은 표를 코드 안에 넣고, 공유할 수 있는 CSV라면 파일 이름과 첫 행의 뜻, 저장할 폴더를 알려 주세요. <a href="/lab/pivot/">다섯 줄로 만든 날짜별 표</a>는 계정마다 달라지는 경로를 쓰지 않습니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가격 열만 꺼냈는데 어떤 결과에는 열 수가 표시되고 어떤 결과에는 보이지 않습니다. 괄호가 하나 더 들어간 자리를 찾으세요.</p>
       <p>이 예제는 pandas가 설치된 파이썬에서 실행합니다. 지금은 출력될 값을 먼저 적어 보세요.</p>
-    <div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+    <div data-readonly><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
 </span></span><span style="display:flex;"><span>df <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;가격&#34;</span>: [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">8</span>], <span style="color:#a5d6ff">&#34;수량&#34;</span>: [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>]})
 </span></span><span style="display:flex;"><span>print(df[<span style="color:#a5d6ff">&#34;가격&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>shape)
 </span></span><span style="display:flex;"><span>print(df[[<span style="color:#a5d6ff">&#34;가격&#34;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>shape)</span></span></code></pre></div></div>
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">(2,)
 (2, 1)</code></pre><p>한 열의 이름을 바로 주면 1차원 Series가 나옵니다. 열 이름을 목록으로 주면 행 두 개와 열 한 개를 가진 2차원 DataFrame이 나옵니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　목록에 수량 열도 넣어 두 번째 결과를 (2, 2)로 만들어 보세요.</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　목록에 수량 열도 넣어 두 번째 결과를 (2, 2)로 만들어 보세요.</p>
+  <p><a href="/yd/review.html#practice18">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p><strong>코드 출처 안내.</strong> 아래 코드는 강사 배포 노트북 <strong><code>pandas_예제.ipynb</code>(예제 70선)</strong> 과 <strong><code>vectorization.ipynb</code></strong> 에서 <strong>그대로</strong> 가져왔고, 출력도 실제 실행 결과다. 원본 코드는 변경하지 않았으며, 보완이 필요한 곳은 주석/메모로 명시했다. 문제 번호는 노트북의 실습 문항 번호다.</p>
-<p>데이터 경로(<code>dataset/정형/...</code>)와 출력에 보이는 가상환경 경로(<code>C:\2026\...</code>)는 원본 출력이라 그대로 둔다. 데이터는 <strong>서버·군수품·복지 각 11,000행</strong> CSV 3종 + 엑셀 1종.</p>
-</blockquote>
-<h2 id="실습-노트">실습 노트</h2>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>00. 실습 환경설정 — 한글폰트 · 경로/파일명 디버깅 ★먼저 읽기
-</span></span><span style="display:flex;"><span>01. 데이터 로드 &amp; 구조 점검 (shape · info · describe)
-</span></span><span style="display:flex;"><span>02. 행·열 선택 (loc · [] · iloc)
-</span></span><span style="display:flex;"><span>03. 조건 필터링 (Boolean · &amp; | · isin · 컬럼 간 비교)
-</span></span><span style="display:flex;"><span>   └ ⚠ 문제27 정정 — 60~80은 빈 결과
-</span></span><span style="display:flex;"><span>04. 정렬 (sort_values)
-</span></span><span style="display:flex;"><span>05. 🔑 GroupBy 집계 (groupby · agg · unstack)
-</span></span><span style="display:flex;"><span>06. (자료 제공) 결측 · 문자열 · 시계열 · merge
-</span></span><span style="display:flex;"><span>   └ ⚠ 문제61 정정 — inner merge가 0행
-</span></span><span style="display:flex;"><span>07. ★ 벡터화 — 루프 17.3ms vs 벡터 0.4ms (39.4배)
-</span></span></code></pre></div><blockquote>
-<p><strong>실행 순서.</strong> <strong>§00 → §01을 먼저 실행</strong>해 폰트를 적용하고 <code>df_srv</code>·<code>df_sup</code>·<code>df_wel</code>을 메모리에 올려야, §02 이후 셀들이 그 변수를 재사용해 동작한다. §07 벡터화는 별도 노트북(<code>vectorization.ipynb</code>)이라 독립 실행된다.</p>
-</blockquote>
-<hr>
-<h3 id="00--실습-환경설정--디버깅-포인트-먼저-읽기">00 · 실습 환경설정 · 디버깅 포인트 먼저 읽기</h3>
-<p>라이브에서 가장 많은 시간을 잡아먹은 건 분석 코드가 아니라 <strong>환경설정</strong>이었다. 코랩(리눅스)은 기본으로 한글 폰트가 없고, 데이터 경로/파일명에서 에러가 잦다. 여기를 먼저 통과해야 나머지가 돌아간다.</p>
-<h4 id="한글-폰트-설치-코랩리눅스">한글 폰트 설치 (코랩·리눅스)</h4>
-<p>① 코랩에서 한글이 깨지면 나눔폰트를 설치한다. <strong>설치 후 반드시 [런타임 &gt; 세션 다시 시작]</strong> 해야 적용된다. <em>(로컬 Windows/Mac은 이미 폰트가 있어 생략 가능 · 그래서 주석 처리되어 있다.)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># ── 환경 설정(선택) ──────────────────────────────────────────</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Colab·리눅스 등에서 폰트 설치 셀 — 로컬 Windows는 생략 가능</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># !sudo apt-get install -y -qq fonts-nanum</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># !fc-cache -fv</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># !rm ~/.cache/matplotlib -rf</span>
-</span></span></code></pre></div><p>④ <code>apt-get</code>으로 나눔폰트 설치 → <code>fc-cache</code>로 폰트 캐시 갱신 → matplotlib 폰트 캐시 삭제. 세 줄이 한 세트다.
-⑤ <strong>설치만 하고 세션을 재시작하지 않으면 여전히 깨진다.</strong> 강사가 반복 강조한 포인트. 폰트 설치 셀과 <code>drive.mount()</code> 셀은 <strong>항상 맨 먼저 실행</strong>하는 습관을 들이자.</p>
-<p>② matplotlib에 한글 폰트를 적용한다. 플랫폼별로 try-except로 안전하게 잡는다. <em>(원본 출처: <code>pandas_예제.ipynb</code> cell 2)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">platform</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">matplotlib</span> <span style="color:#ff7b72">import</span> font_manager
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">setup_matplotlib_korean_font</span>() <span style="color:#ff7b72;font-weight:bold">-&gt;</span> str <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#79c0ff">None</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;Windows / Mac / 기타 순으로 한글 폰트를 try-except로 적용.&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    plt<span style="color:#ff7b72;font-weight:bold">.</span>rcParams[<span style="color:#a5d6ff">&#34;axes.unicode_minus&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">False</span>   <span style="color:#8b949e;font-style:italic"># 마이너스 기호 깨짐 방지</span>
-</span></span><span style="display:flex;"><span>    system <span style="color:#ff7b72;font-weight:bold">=</span> platform<span style="color:#ff7b72;font-weight:bold">.</span>system()
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> system <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;Windows&#34;</span>:
-</span></span><span style="display:flex;"><span>        candidates <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;Malgun Gothic&#34;</span>, <span style="color:#a5d6ff">&#34;맑은 고딕&#34;</span>]
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">elif</span> system <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;Darwin&#34;</span>:
-</span></span><span style="display:flex;"><span>        candidates <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;Apple SD Gothic Neo&#34;</span>, <span style="color:#a5d6ff">&#34;AppleGothic&#34;</span>]
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
-</span></span><span style="display:flex;"><span>        candidates <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;NanumGothic&#34;</span>, <span style="color:#a5d6ff">&#34;Noto Sans CJK KR&#34;</span>, <span style="color:#a5d6ff">&#34;Malgun Gothic&#34;</span>]
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> family <span style="color:#ff7b72;font-weight:bold">in</span> candidates:
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">try</span>:
-</span></span><span style="display:flex;"><span>            prop <span style="color:#ff7b72;font-weight:bold">=</span> font_manager<span style="color:#ff7b72;font-weight:bold">.</span>FontProperties(family<span style="color:#ff7b72;font-weight:bold">=</span>family)
-</span></span><span style="display:flex;"><span>            path <span style="color:#ff7b72;font-weight:bold">=</span> font_manager<span style="color:#ff7b72;font-weight:bold">.</span>findfont(prop, fallback_to_default<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> path <span style="color:#ff7b72;font-weight:bold">and</span> <span style="color:#a5d6ff">&#34;dejavu&#34;</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#ff7b72;font-weight:bold">in</span> path<span style="color:#ff7b72;font-weight:bold">.</span>lower():
-</span></span><span style="display:flex;"><span>                plt<span style="color:#ff7b72;font-weight:bold">.</span>rcParams[<span style="color:#a5d6ff">&#34;font.family&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> family
-</span></span><span style="display:flex;"><span>                print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;[한글 폰트] 적용: </span><span style="color:#a5d6ff">{</span>family<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>)
-</span></span><span style="display:flex;"><span>                <span style="color:#ff7b72">return</span> family
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">except</span> <span style="color:#f0883e;font-weight:bold">Exception</span>:
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">continue</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">None</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>setup_matplotlib_korean_font()
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[한글 폰트] 적용: Malgun Gothic
-</span></span><span style="display:flex;"><span>&#39;Malgun Gothic&#39;
-</span></span></code></pre></div><p>④ <code>platform.system()</code>으로 OS를 감지해 후보 폰트를 정하고, <code>findfont</code>로 실제 설치 여부를 확인한 뒤 첫 성공 폰트를 적용한다. Windows 환경이라 <code>Malgun Gothic</code>이 잡혔다.
-⑤ <code>axes.unicode_minus = False</code>도 잊지 말 것 · 안 하면 음수 축 라벨의 마이너스 기호가 네모로 깨진다.</p>
-<h4 id="데이터-경로파일명-디버깅">데이터 경로·파일명 디버깅</h4>
-<p>⑤ <strong>강사가 반복 강조한 실수 4가지</strong> · 코드 노트에 박아둔다.</p>
-<blockquote>
-<ol>
-<li><strong>경로는 직접 타이핑 금지</strong> → 코랩 파일 메뉴의 <strong>&ldquo;경로 복사&rdquo;</strong> 로 붙여넣기.</li>
-<li><strong>경로 끝 슬래시(<code>/</code>) 누락</strong> 이 잦다 · <code>pd.read_csv(data_path + 파일명)</code>처럼 문자열을 연결할 때 <code>data_path</code> 끝에 <code>/</code>가 없으면 경로가 깨진다.</li>
-<li><strong>파일명 대소문자/오타</strong> → <code>FileNotFoundError</code>. 에러 메시지에 찍힌 경로를 실제 파일과 한 글자씩 대조하라.</li>
-<li><strong>압축 해제 시 한글 파일명 깨짐</strong>(윈도우) → 파일명을 통일. <strong>공유 폴더는 읽기 전용</strong>이라 더블클릭 편집 말고 다운로드 후 사용.</li>
-</ol>
-</blockquote>
-<h4 id="견고한-버전-헤더-시그니처로-csv-자동-구분">(견고한 버전) 헤더 시그니처로 CSV 자동 구분</h4>
-<p>① 라이브에선 파일명을 직접 문자열로 이어 붙였지만, 예제 노트북은 <strong>파일명 대신 헤더(컬럼)로 어떤 표인지 판별</strong>하는 견고한 로더를 쓴다 · 파일명이 깨지거나 달라도 동작한다. <em>(출처: <code>pandas_예제.ipynb</code> cell 5)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">pathlib</span> <span style="color:#ff7b72">import</span> Path
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">resolve_jeonghyeong_dir</span>() <span style="color:#ff7b72;font-weight:bold">-&gt;</span> Path:
-</span></span><span style="display:flex;"><span>    cwd <span style="color:#ff7b72;font-weight:bold">=</span> Path<span style="color:#ff7b72;font-weight:bold">.</span>cwd()
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> c <span style="color:#ff7b72;font-weight:bold">in</span> (cwd <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;소집교육&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;dataset&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;정형&#34;</span>,
-</span></span><span style="display:flex;"><span>              cwd <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;dataset&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;정형&#34;</span>,
-</span></span><span style="display:flex;"><span>              cwd<span style="color:#ff7b72;font-weight:bold">.</span>parent <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;dataset&#34;</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">&#34;정형&#34;</span>):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> c<span style="color:#ff7b72;font-weight:bold">.</span>is_dir():
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> c<span style="color:#ff7b72;font-weight:bold">.</span>resolve()
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">FileNotFoundError</span>(<span style="color:#a5d6ff">&#34;dataset/정형 폴더를 찾을 수 없습니다.&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">load_three_tables</span>(data_dir: Path):
-</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;&#34;&#34;헤더로 세 종류 CSV를 구분 (파일명 정규화 차이 무시).&#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    srv <span style="color:#ff7b72;font-weight:bold">=</span> sup <span style="color:#ff7b72;font-weight:bold">=</span> wel <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">None</span>
-</span></span><span style="display:flex;"><span>    path_srv <span style="color:#ff7b72;font-weight:bold">=</span> path_sup <span style="color:#ff7b72;font-weight:bold">=</span> path_wel <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">None</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> sorted(data_dir<span style="color:#ff7b72;font-weight:bold">.</span>glob(<span style="color:#a5d6ff">&#34;*.csv&#34;</span>)):
-</span></span><span style="display:flex;"><span>        cols <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(p, nrows<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8&#34;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>columns<span style="color:#ff7b72;font-weight:bold">.</span>tolist()
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> <span style="color:#a5d6ff">&#34;log_id&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> cols <span style="color:#ff7b72;font-weight:bold">and</span> <span style="color:#a5d6ff">&#34;server_id&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> cols:
-</span></span><span style="display:flex;"><span>            srv, path_srv <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(p, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8&#34;</span>), p
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">elif</span> <span style="color:#a5d6ff">&#34;supply_id&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> cols:
-</span></span><span style="display:flex;"><span>            sup, path_sup <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(p, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8&#34;</span>), p
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">elif</span> <span style="color:#a5d6ff">&#34;soldier_id&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> cols:
-</span></span><span style="display:flex;"><span>            wel, path_wel <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>read_csv(p, encoding<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8&#34;</span>), p
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> srv, sup, wel, path_srv, path_sup, path_wel
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>DATA <span style="color:#ff7b72;font-weight:bold">=</span> resolve_jeonghyeong_dir()
-</span></span><span style="display:flex;"><span>df_srv, df_sup, df_wel, path_server, path_supply, path_welfare <span style="color:#ff7b72;font-weight:bold">=</span> load_three_tables(DATA)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;서버:&#34;</span>, df_srv<span style="color:#ff7b72;font-weight:bold">.</span>shape, path_server<span style="color:#ff7b72;font-weight:bold">.</span>name)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;군수품:&#34;</span>, df_sup<span style="color:#ff7b72;font-weight:bold">.</span>shape, path_supply<span style="color:#ff7b72;font-weight:bold">.</span>name)
-</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;복지:&#34;</span>, df_wel<span style="color:#ff7b72;font-weight:bold">.</span>shape, path_welfare<span style="color:#ff7b72;font-weight:bold">.</span>name)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>서버: (11000, 15) 서버유지보수_보정데이터(0512).csv
-</span></span><span style="display:flex;"><span>군수품: (11000, 15) 군수품자동청구_보정데이터(0512).csv
-</span></span><span style="display:flex;"><span>복지: (11000, 19) 장병복지시설이용_보완데이터(0512).csv
-</span></span></code></pre></div><p>④ <code>pd.read_csv(p, nrows=0)</code>로 <strong>헤더만 먼저 읽어</strong> 컬럼 이름을 보고, <code>log_id</code>/<code>supply_id</code>/<code>soldier_id</code>라는 <strong>시그니처 컬럼</strong>으로 어떤 표인지 판별해 각각 <code>df_srv</code>·<code>df_sup</code>·<code>df_wel</code>에 담는다.
-⑤ <strong>파일명에 의존하지 않는 게 핵심.</strong> 한글 파일명이 OS마다 깨질 수 있으니, <strong>내용(헤더)으로 판별</strong>하면 환경이 바뀌어도 견고하다. 같은 맥락의 NFC/NFD 대응은 §07 끝에서 다룬다.</p>
-<hr>
-<h3 id="01--데이터-로드--구조-점검">01 · 데이터 로드 &amp; 구조 점검</h3>
-<p>① 데이터를 올렸으면 <strong>규모·스키마·분포</strong>부터 본다. <em>(출처: 문제1–10)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>print(df_srv<span style="color:#ff7b72;font-weight:bold">.</span>shape)            <span style="color:#8b949e;font-style:italic"># (11000, 15)</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>info()                  <span style="color:#8b949e;font-style:italic"># 스키마 + 메모리</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>describe()              <span style="color:#8b949e;font-style:italic"># 수치형 요약</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>columns<span style="color:#ff7b72;font-weight:bold">.</span>tolist()        <span style="color:#8b949e;font-style:italic"># 컬럼명 리스트</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>dtypes                  <span style="color:#8b949e;font-style:italic"># 열별 dtype</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>memory_usage(deep<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)<span style="color:#ff7b72;font-weight:bold">.</span>sum()   <span style="color:#8b949e;font-style:italic"># 1729533 (바이트)</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>sample(<span style="color:#a5d6ff">5</span>, random_state<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">42</span>)      <span style="color:#8b949e;font-style:italic"># 재현 가능한 무작위 5행</span>
-</span></span><span style="display:flex;"><span>print(len(df_srv), len(df_sup), len(df_wel))   <span style="color:#8b949e;font-style:italic"># 11000 11000 11000</span>
-</span></span></code></pre></div><p>③ 핵심 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>(11000, 15)
-</span></span><span style="display:flex;"><span>1729533
-</span></span><span style="display:flex;"><span>11000 11000 11000
-</span></span></code></pre></div><p>④ <code>shape</code>는 (행, 열) 튜플 · 세 표 모두 11,000행이다. <code>info()</code>는 열별 타입·비결측·메모리를, <code>describe()</code>는 수치형 요약을 준다. <code>memory_usage(deep=True).sum()</code>은 문자열까지 포함한 실제 메모리(바이트).
-⑤ <strong><code>sample</code>의 <code>random_state=42</code></strong> 로 매번 같은 5행이 나온다(재현성). 어제 NumPy <code>default_rng(42)</code>와 같은 시드 고정 개념이다. 분석 전에 <code>describe()</code>로 <strong>각 열의 분포(min·max·사분위)</strong> 를 보는 습관이 뒤에서 문제27 같은 함정을 미리 잡아준다.</p>
-<hr>
-<h3 id="02--행열-선택-loc----iloc">02 · 행·열 선택 (loc · [] · iloc)</h3>
-<p>① <code>loc</code>(라벨)와 <code>iloc</code>(위치)로 행·열을 고른다. 형태는 <code>df.loc[행, 열]</code>. <em>(출처: 문제11–18)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[:, [<span style="color:#a5d6ff">&#39;server_id&#39;</span>,<span style="color:#a5d6ff">&#39;location&#39;</span>,<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>head()   <span style="color:#8b949e;font-style:italic"># 모든 행 + 특정 열 (loc)</span>
-</span></span><span style="display:flex;"><span>df_sup[[<span style="color:#a5d6ff">&#39;item_name&#39;</span>,<span style="color:#a5d6ff">&#39;category&#39;</span>,<span style="color:#a5d6ff">&#39;stock_level&#39;</span>]]<span style="color:#ff7b72;font-weight:bold">.</span>head()        <span style="color:#8b949e;font-style:italic"># [] 로 열 선택</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>iloc[<span style="color:#a5d6ff">0</span>, :]                  <span style="color:#8b949e;font-style:italic"># 첫 행 → Series</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>iloc[:<span style="color:#a5d6ff">5</span>, :<span style="color:#a5d6ff">3</span>]                <span style="color:#8b949e;font-style:italic"># 앞 5행 · 앞 3열 (끝 미포함)</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv<span style="color:#ff7b72;font-weight:bold">.</span>index[:<span style="color:#a5d6ff">10</span>], [<span style="color:#a5d6ff">&#39;log_id&#39;</span>,<span style="color:#a5d6ff">&#39;check_type&#39;</span>]]       <span style="color:#8b949e;font-style:italic"># 인덱스 일부 + 열</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>iloc[<span style="color:#a5d6ff">100</span>:<span style="color:#a5d6ff">105</span>]               <span style="color:#8b949e;font-style:italic"># 중간 구간 100~104</span>
-</span></span></code></pre></div><p>④ <code>loc[:, [...]]</code>는 &ldquo;모든 행 + 지정한 열&rdquo;. <code>iloc[0, :]</code>는 <strong>첫 행을 Series로</strong> 꺼낸다(단일 행=1차원=Series). <code>iloc[:5, :3]</code>은 위치 기반 슬라이싱이라 <strong>끝 미포함</strong>(0–4행, 0–2열).
-⑤ 단일 컬럼 <code>df['col']</code>은 <strong>Series</strong>, 컬럼 리스트 <code>df[['col']]</code>은 <strong>DataFrame</strong> · 대괄호 개수가 결과 타입을 가른다. iloc 슬라이싱의 &ldquo;끝 미포함&quot;은 어제 NumPy 슬라이싱과 동일 규칙이다.</p>
-<hr>
-<h3 id="03--조건-필터링-boolean-----isin--컬럼-간-비교">03 · 조건 필터링 (Boolean · &amp; | · isin · 컬럼 간 비교)</h3>
-<p>비교 연산이 만든 <strong>True/False Series</strong>를 <code>loc</code>에 넣어 행을 필터링한다. 어제 NumPy 불리언 마스킹과 원리가 같다.</p>
-<h4 id="단일-조건--value_counts-기반">단일 조건 · value_counts 기반</h4>
-<p>① ② <em>(출처: 문제19–21, 25)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv[<span style="color:#a5d6ff">&#39;issue_category&#39;</span>] <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#39;디스크&#39;</span>, :]<span style="color:#ff7b72;font-weight:bold">.</span>head()    <span style="color:#8b949e;font-style:italic"># 이슈=&#39;디스크&#39;</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv[<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">40</span>, :]<span style="color:#ff7b72;font-weight:bold">.</span>head()                <span style="color:#8b949e;font-style:italic"># CPU 40 초과</span>
-</span></span><span style="display:flex;"><span>top_r <span style="color:#ff7b72;font-weight:bold">=</span> df_wel[<span style="color:#a5d6ff">&#39;region&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()<span style="color:#ff7b72;font-weight:bold">.</span>index[<span style="color:#a5d6ff">0</span>]              <span style="color:#8b949e;font-style:italic"># 최빈 지역</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_wel[<span style="color:#a5d6ff">&#39;region&#39;</span>] <span style="color:#ff7b72;font-weight:bold">==</span> top_r, :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>④ <code>df_srv['cpu_usage'] &gt; 40</code>은 11,000개짜리 True/False Series를 만들고, <code>loc</code>이 True인 행만 남긴다. <code>value_counts().index[0]</code>은 <strong>가장 빈도 높은 값</strong>(최빈값)을 꺼내 그걸로 필터링한 것.
-⑤ &ldquo;가장 많은 지역만 보기&quot;처럼 <strong>데이터에서 동적으로 기준값을 뽑아</strong> 필터에 쓰는 패턴이 실무에서 잦다.</p>
-<h4 id="복합-조건--isin">복합 조건 · isin</h4>
-<p>① <em>(출처: 문제22–24)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># AND — 두 조건 모두 (각 조건 괄호 + &amp; )</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[(df_srv[<span style="color:#a5d6ff">&#39;fix_required&#39;</span>]<span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (df_srv[<span style="color:#a5d6ff">&#39;issue_detected&#39;</span>]<span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">1</span>), :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># isin — 여러 값 중 하나</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv[<span style="color:#a5d6ff">&#39;check_type&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>isin([<span style="color:#a5d6ff">&#39;일간&#39;</span>,<span style="color:#a5d6ff">&#39;주간&#39;</span>]), :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv[<span style="color:#a5d6ff">&#39;issue_category&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>isin([<span style="color:#a5d6ff">&#39;CPU과부하&#39;</span>,<span style="color:#a5d6ff">&#39;디스크&#39;</span>]), :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>④ 복합 조건은 <code>and</code>/<code>or</code>가 아니라 <strong><code>&amp;</code>/<code>|</code></strong>, 그리고 <strong>각 조건을 괄호로</strong> 감싼다. <code>isin([...])</code>은 긴 <code>(==A)|(==B)</code>를 한 줄로 줄인다.
-⑤ 괄호를 빼면 연산자 우선순위 때문에 에러나 오작동한다 · 어제 NumPy <code>(a&gt;2)&amp;(a&lt;11)</code>에서 강조한 것과 동일. 부정(NOT)은 앞에 <code>~</code>.</p>
-<h4 id="컬럼-간-비교">컬럼 간 비교</h4>
-<p>① 상수가 아니라 <strong>다른 열과 비교</strong>한다. <em>(출처: 문제26)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 재고가 재발주 기준보다 낮은 행</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_sup[<span style="color:#a5d6ff">&#39;stock_level&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&lt;</span> df_sup[<span style="color:#a5d6ff">&#39;reorder_threshold&#39;</span>], :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>④ <code>df_sup['stock_level'] &lt; df_sup['reorder_threshold']</code>는 <strong>행마다 두 열 값을 비교</strong>해 True/False Series를 만든다. &ldquo;재고 부족&rdquo; 같은 실무 조건이 이 형태.
-⑤ 강사는 iris로 <code>Sepal.Width &gt; Petal.Length</code>를 시연했다 · 중간 계산 없이 <strong>두 열 비교가 한 줄로 축약</strong>되는 게 포인트.</p>
-<h4 id="문제27-정정--6080은-빈-결과">문제27 정정 · 60–80은 빈 결과</h4>
-<p>① 원본 문제27을 그대로 실행한다. <em>(출처: <code>pandas_예제.ipynb</code> cell 68)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>loc[(df_wel[<span style="color:#a5d6ff">&#39;mental_wellbeing_score&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">60</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (df_wel[<span style="color:#a5d6ff">&#39;mental_wellbeing_score&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">80</span>), :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>③ 출력 (원본 실행 결과 그대로):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Empty DataFrame
-</span></span><span style="display:flex;"><span>Columns: [soldier_id, unit_code, region, lat, lon, rank, facility_type, facility_usage,
-</span></span><span style="display:flex;"><span>          usage_frequency_per_week, satisfaction_score, distance_to_facility, has_private_space,
-</span></span><span style="display:flex;"><span>          mental_wellbeing_score, date, facility_access_score, expected_mental_score,
-</span></span><span style="display:flex;"><span>          mental_gap_score, expected_mental_score_adj, expected_mental_score_v4]
-</span></span><span style="display:flex;"><span>Index: []
-</span></span></code></pre></div><p>④ 결과가 <strong>Empty DataFrame</strong> · 에러가 아니라 <strong>조건에 맞는 행이 0개</strong>다. <code>mental_wellbeing_score</code>의 실제 분포가 <strong>한 자리 수(1–10 수준)</strong> 라 <code>60~80</code> 구간엔 해당 행이 없다.
-⑤ 수업 중에는 60점에서 80점까지라는 조건의 단위를 다시 확인하자는 의견이 있었습니다. 아래 코드는 점수 단위가 다르다고 가정하고 6점에서 8점 사이를 조회합니다. 원래 문제의 의도가 확인된 것은 아닙니다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 정정 버전 — 데이터 분포(1~10)에 맞는 6~8 구간</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>loc[(df_wel[<span style="color:#a5d6ff">&#39;mental_wellbeing_score&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">6</span>) <span style="color:#ff7b72;font-weight:bold">&amp;</span> (df_wel[<span style="color:#a5d6ff">&#39;mental_wellbeing_score&#39;</span>] <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">8</span>), :]<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>⑤ 분포가 한 자리 수라는 증거는 §05 문제39(<code>rank</code>별 median이 1–2)에서 직접 확인된다. <strong>필터가 비면 &ldquo;내 조건이 데이터 분포 안에 있나&quot;를 <code>describe()</code>·<code>value_counts()</code>로 먼저 확인</strong>하라 · 빈 결과는 버그가 아니라 데이터에 대한 오해의 신호다.</p>
-<h4 id="필터-후-인덱스-정리">필터 후 인덱스 정리</h4>
-<p>① <em>(출처: 문제28)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>loc[df_srv[<span style="color:#a5d6ff">&#39;temp_abnormal_flag&#39;</span>]<span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">1</span>, :]<span style="color:#ff7b72;font-weight:bold">.</span>reset_index(drop<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head()
-</span></span></code></pre></div><p>④ 필터링하면 인덱스가 듬성듬성 남는데, <code>reset_index(drop=True)</code>로 0부터 다시 매긴다(<code>drop=True</code>라 옛 인덱스는 버림).
-⑤ 결과를 이어서 쓸 거면 <code>.copy()</code>로 따로 저장해 원본 오염을 막자.</p>
-<hr>
-<h3 id="04--정렬-sort_values">04 · 정렬 (sort_values)</h3>
-<p>① 값 기준으로 정렬한다. 기본 오름차순, <code>ascending=False</code>로 내림차순, 다중 키는 리스트. <em>(출처: 문제29–32)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>, ascending<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">8</span>)         <span style="color:#8b949e;font-style:italic"># CPU 높은 순 (최대 100.0)</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(<span style="color:#a5d6ff">&#39;requested_quantity&#39;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">8</span>)                 <span style="color:#8b949e;font-style:italic"># 요청량 적은 순</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(<span style="color:#a5d6ff">&#39;distance_to_facility&#39;</span>, ascending<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">8</span>)
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>sort_values([<span style="color:#a5d6ff">&#39;location&#39;</span>,<span style="color:#a5d6ff">&#39;check_date&#39;</span>])<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">8</span>)            <span style="color:#8b949e;font-style:italic"># 다중 키 (지역→날짜)</span>
-</span></span></code></pre></div><p>④ <code>sort_values('col', ascending=False)</code>로 내림차순, <code>head(8)</code>로 상위 8개. 다중 키 <code>['location','check_date']</code>는 지역으로 먼저 묶고 같은 지역 안에서 날짜로 정렬한다.
-⑤ 다중 키에 방향을 따로 줄 수도 있다 · <code>ascending=[True, False]</code>(지역 오름, 날짜 내림). SQL의 <code>ORDER BY a, b DESC</code>와 같다.</p>
-<hr>
-<h3 id="05--groupby-집계-groupby--agg--unstack">05 · GroupBy 집계 (groupby · agg · unstack)</h3>
-<p>오늘 pandas의 핵심. <strong>Split(쪼개기) → Apply(집계) → Combine(합치기)</strong>. 문법은 <code>df.groupby(그룹컬럼)[수치컬럼].집계()</code>.</p>
-<h4 id="기본-집계">기본 집계</h4>
-<p>① <em>(출처: 문제33–34, 38–39)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;location&#39;</span>)[<span style="color:#a5d6ff">&#39;log_id&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>count()<span style="color:#ff7b72;font-weight:bold">.</span>sort_values(ascending<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">10</span>)  <span style="color:#8b949e;font-style:italic"># 지역별 건수</span>
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;issue_category&#39;</span>)[<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean()                  <span style="color:#8b949e;font-style:italic"># 이슈별 평균 CPU</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;rank&#39;</span>)[<span style="color:#a5d6ff">&#39;mental_wellbeing_score&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>median()             <span style="color:#8b949e;font-style:italic"># 계급별 중앙값</span>
-</span></span></code></pre></div><p>③ <code>df_wel.groupby('rank')['mental_wellbeing_score'].median()</code> 출력 <em>(cell 96)</em>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>rank
-</span></span><span style="display:flex;"><span>병장    2.0
-</span></span><span style="display:flex;"><span>상병    2.0
-</span></span><span style="display:flex;"><span>이병    2.0
-</span></span><span style="display:flex;"><span>일병    1.0
-</span></span><span style="display:flex;"><span>Name: mental_wellbeing_score, dtype: float64
-</span></span></code></pre></div><p>④ <code>groupby('rank')</code>로 계급별로 쪼개고, <code>['mental_wellbeing_score'].median()</code>로 그룹마다 중앙값을 낸다.
-⑤ <strong>이 출력이 §03 문제27 정정의 결정적 증거다</strong> · 정신건강 점수의 중앙값이 1–2다. 점수가 한 자리 수이니 <code>60~80</code> 필터가 빈 결과였던 것. 그룹 컬럼은 아무거나가 아니라 <strong>범주형(rank·region)이나 값 종류가 제한된 수치</strong>가 적합하다.</p>
-<h4 id="agg--복수-집계">agg · 복수 집계</h4>
-<p>① 한 번에 여러 통계를 낸다. <em>(출처: 문제35–36)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;check_type&#39;</span>)[<span style="color:#a5d6ff">&#39;fix_duration_hours&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>agg([<span style="color:#a5d6ff">&#39;mean&#39;</span>,<span style="color:#a5d6ff">&#39;max&#39;</span>])
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;category&#39;</span>)[<span style="color:#a5d6ff">&#39;requested_quantity&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>agg([<span style="color:#a5d6ff">&#39;sum&#39;</span>,<span style="color:#a5d6ff">&#39;mean&#39;</span>])
-</span></span></code></pre></div><p>③ 첫 줄 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                mean    max
-</span></span><span style="display:flex;"><span>check_type
-</span></span><span style="display:flex;"><span>월간          2.983514  11.56
-</span></span><span style="display:flex;"><span>일간          3.016626  11.79
-</span></span><span style="display:flex;"><span>주간          2.998414  11.47
-</span></span></code></pre></div><p>④ <code>agg(['mean','max'])</code>로 점검 유형별 평균·최대 수리시간을 동시에 낸다.
-⑤ <strong>집계가 하나면 결과는 Series, 여럿이면(<code>['mean','max']</code>) 복수 컬럼 → DataFrame</strong>이 된다. 가능한 집계: <code>count, sum, min, max, mean, median, std, var, quantile, first, last</code>.</p>
-<h4 id="다중-그룹--unstack">다중 그룹 + unstack</h4>
-<p>① 두 컬럼으로 묶으면 인덱스가 다중(MultiIndex)이 된다. <em>(출처: 문제40–41)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>groupby([<span style="color:#a5d6ff">&#39;region&#39;</span>,<span style="color:#a5d6ff">&#39;facility_type&#39;</span>])[<span style="color:#a5d6ff">&#39;satisfaction_score&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean()<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">15</span>)   <span style="color:#8b949e;font-style:italic"># 다중 그룹</span>
-</span></span><span style="display:flex;"><span>df_wel<span style="color:#ff7b72;font-weight:bold">.</span>groupby([<span style="color:#a5d6ff">&#39;region&#39;</span>,<span style="color:#a5d6ff">&#39;facility_type&#39;</span>])[<span style="color:#a5d6ff">&#39;satisfaction_score&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean()<span style="color:#ff7b72;font-weight:bold">.</span>unstack()  <span style="color:#8b949e;font-style:italic"># 표로 펼치기</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;auto_reorder_flag&#39;</span>)<span style="color:#ff7b72;font-weight:bold">.</span>size()                                         <span style="color:#8b949e;font-style:italic"># 그룹별 행 수</span>
-</span></span></code></pre></div><p>④ 다중 그룹 결과는 세로로 길게 쌓인 MultiIndex Series라 보기 불편하다. <code>unstack()</code>이 <strong>둘째 키(facility_type)를 열로 펼쳐</strong> region×facility_type 교차표를 만든다. <code>size()</code>는 그룹별 행 개수.
-⑤ <strong>unstack = MultiIndex를 피벗 테이블로.</strong> 펼친 뒤 <code>df.loc['A지역', '체육시설']</code>처럼 특정 조합 값을 바로 조회할 수 있다. <code>groupby('x')</code>만 하면 아직 <code>DataFrameGroupBy</code> 객체일 뿐 · 뒤에 집계 함수를 붙여야 결과가 나온다.</p>
-<hr>
-<h3 id="06--자료-제공-결측--문자열--시계열--merge">06 · (자료 제공) 결측 · 문자열 · 시계열 · merge</h3>
-<blockquote>
-<p>여기부터는 라이브 당일이 아닌 <strong>자료 제공/후속 진행분</strong>(예제 노트북 후반). 같이 정리해 둔다.</p>
-</blockquote>
-<h4 id="결측--중복">결측 · 중복</h4>
-<p>① <em>(출처: 문제43–46)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>isna()<span style="color:#ff7b72;font-weight:bold">.</span>sum()                              <span style="color:#8b949e;font-style:italic"># 열별 결측(이 데이터는 모두 0)</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>duplicated()<span style="color:#ff7b72;font-weight:bold">.</span>sum()                        <span style="color:#8b949e;font-style:italic"># 중복 행 수(0)</span>
-</span></span><span style="display:flex;"><span>df_sup<span style="color:#ff7b72;font-weight:bold">.</span>drop_duplicates(subset<span style="color:#ff7b72;font-weight:bold">=</span>[<span style="color:#a5d6ff">&#39;supply_id&#39;</span>])<span style="color:#ff7b72;font-weight:bold">.</span>shape[<span style="color:#a5d6ff">0</span>]   <span style="color:#8b949e;font-style:italic"># 키 기준 중복 제거(11000)</span>
-</span></span></code></pre></div><p>④ <code>isna().sum()</code>은 열별 결측 개수(전체는 <code>.sum().sum()</code>). 수치열 결측은 중앙값(<code>fillna(median())</code>), 범주형은 <code>fillna('Unknown')</code>로 채운다. 중복은 <code>duplicated().sum()</code>, 키 기준 제거는 <code>drop_duplicates(subset=[...])</code>.
-⑤ 어제 §05의 &ldquo;결측치 처리엔 정답이 없다, 비교 실험으로 고른다&quot;가 여기 코드로 이어진다.</p>
-<h4 id="문자열--시계열">문자열 · 시계열</h4>
-<p>① <em>(출처: 문제49–50, 54, 57)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>df_sup[<span style="color:#a5d6ff">&#39;item_name&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>str<span style="color:#ff7b72;font-weight:bold">.</span>upper()<span style="color:#ff7b72;font-weight:bold">.</span>head()                            <span style="color:#8b949e;font-style:italic"># 대문자화</span>
-</span></span><span style="display:flex;"><span>df_srv[<span style="color:#a5d6ff">&#39;location&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>str<span style="color:#ff7b72;font-weight:bold">.</span>contains(<span style="color:#a5d6ff">&#39;사단&#39;</span>, na<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)<span style="color:#ff7b72;font-weight:bold">.</span>sum()   <span style="color:#8b949e;font-style:italic"># &#39;사단&#39; 포함 수(9617)</span>
-</span></span><span style="display:flex;"><span>pd<span style="color:#ff7b72;font-weight:bold">.</span>to_datetime(df_srv[<span style="color:#a5d6ff">&#39;check_date&#39;</span>])<span style="color:#ff7b72;font-weight:bold">.</span>dt<span style="color:#ff7b72;font-weight:bold">.</span>year<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()       <span style="color:#8b949e;font-style:italic"># 연도별(2024:11000)</span>
-</span></span><span style="display:flex;"><span>pd<span style="color:#ff7b72;font-weight:bold">.</span>to_datetime(df_wel[<span style="color:#a5d6ff">&#39;date&#39;</span>])<span style="color:#ff7b72;font-weight:bold">.</span>dt<span style="color:#ff7b72;font-weight:bold">.</span>dayofweek<span style="color:#ff7b72;font-weight:bold">.</span>value_counts()        <span style="color:#8b949e;font-style:italic"># 요일별(월=0…일=6)</span>
-</span></span></code></pre></div><p>④ <code>str</code> 접근자로 문자열 연산(<code>upper</code>, <code>contains</code>)을 벡터화한다. <code>str.contains('사단', na=False)</code>의 <code>na=False</code>는 결측을 만나도 에러 대신 False로 처리. 날짜는 <code>to_datetime</code>으로 변환해야 <code>.dt.year</code>·<code>.dt.dayofweek</code> 추출이 된다.
-⑤ CSV의 날짜는 보통 문자열(object)로 읽히니 <strong>분석 전 <code>to_datetime</code> 변환</strong>이 필수다. <code>errors='coerce'</code>를 주면 깨진 값은 <code>NaT</code>로 처리된다.</p>
-<h4 id="문제61-정정--inner-merge가-0행">문제61 정정 · inner merge가 0행</h4>
-<p>① 두 테이블을 <code>unit_code</code>로 inner merge한다. <em>(출처: <code>pandas_예제.ipynb</code> cell 149)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>m <span style="color:#ff7b72;font-weight:bold">=</span> df_sup<span style="color:#ff7b72;font-weight:bold">.</span>merge(df_wel, on<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;unit_code&#39;</span>, how<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;inner&#39;</span>, suffixes<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">&#39;_sup&#39;</span>, <span style="color:#a5d6ff">&#39;_wel&#39;</span>))
-</span></span><span style="display:flex;"><span>m<span style="color:#ff7b72;font-weight:bold">.</span>shape
-</span></span></code></pre></div><p>③ 출력 (원본 실행 결과 그대로):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>(0, 33)
-</span></span></code></pre></div><p>④ 열은 33개로 합쳐졌는데 <strong>행이 0개</strong>다 · 또 에러는 아니다. inner는 <strong>양쪽 키가 일치하는 행만</strong> 남기는데, <code>unit_code</code> 값의 도메인이 서로 다르다: 군수품은 <code>31A</code>·<code>18A</code> 같은 <strong>코드형</strong>, 복지는 <code>17사단</code>·<code>14사단</code> 같은 <strong>명칭형</strong>이라 <strong>겹치는 값이 하나도 없다</strong>.
-⑤ <strong>버그가 아니라 &ldquo;merge 키 정합성&quot;의 산 교훈이다.</strong> merge 전에 양쪽 키를 찍어 형식이 같은지 확인하라:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>print(df_sup[<span style="color:#a5d6ff">&#39;unit_code&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>unique()[:<span style="color:#a5d6ff">5</span>])   <span style="color:#8b949e;font-style:italic"># 예: [&#39;31A&#39; &#39;18A&#39; ...]  코드형</span>
-</span></span><span style="display:flex;"><span>print(df_wel[<span style="color:#a5d6ff">&#39;unit_code&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>unique()[:<span style="color:#a5d6ff">5</span>])   <span style="color:#8b949e;font-style:italic"># 예: [&#39;17사단&#39; &#39;14사단&#39; ...]  명칭형</span>
-</span></span></code></pre></div><p>도메인이 다르면 매핑 테이블로 한쪽을 변환하거나 키 자체를 재검토해야 한다. 참고로 <strong>정상 merge</strong>는 그룹 평균을 원본에 되붙이는 형태다 <em>(문제63)</em>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>loc_cpu <span style="color:#ff7b72;font-weight:bold">=</span> df_srv<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#39;location&#39;</span>, as_index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)[<span style="color:#a5d6ff">&#39;cpu_usage&#39;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean()
-</span></span><span style="display:flex;"><span>df_srv<span style="color:#ff7b72;font-weight:bold">.</span>merge(loc_cpu, on<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;location&#39;</span>, how<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;left&#39;</span>, suffixes<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">&#39;&#39;</span>, <span style="color:#a5d6ff">&#39;_locmean&#39;</span>))<span style="color:#ff7b72;font-weight:bold">.</span>head()  <span style="color:#8b949e;font-style:italic"># 정상 동작</span>
-</span></span></code></pre></div><table>
-	<thead>
-			<tr>
-					<th>merge how</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>inner</code></td>
-					<td>교집합 (양쪽 키 일치 행만)</td>
-			</tr>
-			<tr>
-					<td><code>outer</code></td>
-					<td>합집합 (없는 쪽은 NaN)</td>
-			</tr>
-			<tr>
-					<td><code>left</code>/<code>right</code></td>
-					<td>왼쪽/오른쪽 기준</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="07--벡터화--루프-vs-배열-연산">07 · 벡터화 · 루프 vs 배열 연산</h3>
-<blockquote>
-<p>별도 노트북 <code>vectorization.ipynb</code>. 어제 NumPy &ldquo;가장 중요&quot;라 한 벡터화를 실측한다.</p>
-</blockquote>
-<h4 id="루프-vs-벡터화--속도-측정">루프 vs 벡터화 · 속도 측정</h4>
-<p>① 같은 계산을 루프와 벡터화로 각각 돌려 시간을 잰다. <em>(출처: <code>vectorization.ipynb</code> cell 12)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rng <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>random<span style="color:#ff7b72;font-weight:bold">.</span>default_rng(<span style="color:#a5d6ff">0</span>)
-</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">50_000</span>
-</span></span><span style="display:flex;"><span>a <span style="color:#ff7b72;font-weight:bold">=</span> rng<span style="color:#ff7b72;font-weight:bold">.</span>random(n)<span style="color:#ff7b72;font-weight:bold">.</span>astype(np<span style="color:#ff7b72;font-weight:bold">.</span>float64)
-</span></span><span style="display:flex;"><span>b <span style="color:#ff7b72;font-weight:bold">=</span> rng<span style="color:#ff7b72;font-weight:bold">.</span>random(n)<span style="color:#ff7b72;font-weight:bold">.</span>astype(np<span style="color:#ff7b72;font-weight:bold">.</span>float64)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 루프 — 파이썬이 5만 번 반복</span>
-</span></span><span style="display:flex;"><span>t0 <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>perf_counter()
-</span></span><span style="display:flex;"><span>out_loop <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>empty(n)
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> range(n):
-</span></span><span style="display:flex;"><span>    out_loop[i] <span style="color:#ff7b72;font-weight:bold">=</span> a[i] <span style="color:#ff7b72;font-weight:bold">*</span> b[i] <span style="color:#ff7b72;font-weight:bold">+</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sqrt(a[i])
-</span></span><span style="display:flex;"><span>t_loop <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>perf_counter() <span style="color:#ff7b72;font-weight:bold">-</span> t0
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 벡터화 — 배열 전체를 한 번에 (내부 C 루프)</span>
-</span></span><span style="display:flex;"><span>t0 <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>perf_counter()
-</span></span><span style="display:flex;"><span>out_vec <span style="color:#ff7b72;font-weight:bold">=</span> a <span style="color:#ff7b72;font-weight:bold">*</span> b <span style="color:#ff7b72;font-weight:bold">+</span> np<span style="color:#ff7b72;font-weight:bold">.</span>sqrt(a)
-</span></span><span style="display:flex;"><span>t_vec <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>perf_counter() <span style="color:#ff7b72;font-weight:bold">-</span> t0
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>np<span style="color:#ff7b72;font-weight:bold">.</span>testing<span style="color:#ff7b72;font-weight:bold">.</span>assert_allclose(out_loop, out_vec, rtol<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1e-12</span>)   <span style="color:#8b949e;font-style:italic"># 결과 동일 검증</span>
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;loop:   </span><span style="color:#a5d6ff">{</span>t_loop<span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#a5d6ff">1000</span><span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> ms&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;vector: </span><span style="color:#a5d6ff">{</span>t_vec<span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#a5d6ff">1000</span><span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> ms&#34;</span>)
-</span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;speedup: </span><span style="color:#a5d6ff">{</span>t_loop <span style="color:#ff7b72;font-weight:bold">/</span> t_vec<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.1f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">x&#34;</span>)
-</span></span></code></pre></div><p>③ 출력:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>loop:    17.3 ms
-</span></span><span style="display:flex;"><span>vector: 0.4 ms
-</span></span><span style="display:flex;"><span>speedup: 39.4x
-</span></span></code></pre></div><p>④ 두 방식의 결과는 <code>assert_allclose</code>로 동일함을 검증했고, <strong>벡터화가 약 39배 빠르다</strong>. 루프는 파이썬 인터프리터가 5만 번 도는 반면, <code>a*b + np.sqrt(a)</code>는 내부 C 루프로 한 번에 처리한다.
-⑤ <strong>절대 수치는 환경·난수에 따라 달라진다</strong> · 17.3ms나 0.4ms 자체가 아니라 <strong>&ldquo;수십 배 차이&quot;라는 자릿수</strong>가 핵심이다. 실데이터 파생변수 생성이 전부 이 패턴이다.</p>
-<h4 id="실데이터-파생변수--벡터화-패턴">실데이터 파생변수 · 벡터화 패턴</h4>
-<p>① 0으로 나누기 방지(<code>clip</code>·<code>eps</code>)와 함께 군수품 파생변수를 만든다. <em>(출처: <code>vectorization.ipynb</code> cell 4, 발췌)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>eps <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1e-6</span>
-</span></span><span style="display:flex;"><span>usage <span style="color:#ff7b72;font-weight:bold">=</span> mil[<span style="color:#a5d6ff">&#34;avg_daily_usage&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>clip(lower<span style="color:#ff7b72;font-weight:bold">=</span>eps)   <span style="color:#8b949e;font-style:italic"># 0 나눗셈 방지</span>
-</span></span><span style="display:flex;"><span>mil[<span style="color:#a5d6ff">&#34;stock_runway_days&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> (mil[<span style="color:#a5d6ff">&#34;stock_level&#34;</span>] <span style="color:#ff7b72;font-weight:bold">/</span> usage)<span style="color:#ff7b72;font-weight:bold">.</span>replace([np<span style="color:#ff7b72;font-weight:bold">.</span>inf, <span style="color:#ff7b72;font-weight:bold">-</span>np<span style="color:#ff7b72;font-weight:bold">.</span>inf], np<span style="color:#ff7b72;font-weight:bold">.</span>nan)
-</span></span><span style="display:flex;"><span>mil[<span style="color:#a5d6ff">&#34;expected_demand_in_lead_time&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> mil[<span style="color:#a5d6ff">&#34;avg_daily_usage&#34;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> mil[<span style="color:#a5d6ff">&#34;delivery_lead_time&#34;</span>]
-</span></span><span style="display:flex;"><span>mil[<span style="color:#a5d6ff">&#34;weekend_adjusted_daily&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> mil[<span style="color:#a5d6ff">&#34;avg_daily_usage&#34;</span>] <span style="color:#ff7b72;font-weight:bold">*</span> (<span style="color:#a5d6ff">1.0</span> <span style="color:#ff7b72;font-weight:bold">+</span> mil[<span style="color:#a5d6ff">&#34;weekend_usage_ratio&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>fillna(<span style="color:#a5d6ff">0</span>))
-</span></span><span style="display:flex;"><span>mil[<span style="color:#a5d6ff">&#34;reorder_gap&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> mil[<span style="color:#a5d6ff">&#34;reorder_threshold&#34;</span>] <span style="color:#ff7b72;font-weight:bold">-</span> mil[<span style="color:#a5d6ff">&#34;stock_level&#34;</span>]
-</span></span></code></pre></div><p>④ 열 전체에 사칙연산을 한 번에 적용해 파생변수(재고 버티는 일수·예상 수요·재발주 갭 등)를 만든다. <strong>루프 없이</strong> 11,000행이 한 줄에 계산된다.
-⑤ <strong>0으로 나누기 방지가 실무 단골.</strong> 분모가 될 수 있는 값엔 <code>clip(lower=eps)</code>나 <code>np.where(denom&lt;1e-9, 1.0, denom)</code>를 건다. 서버는 <code>mean(axis=1)</code> 자원부하·<code>np.log1p</code>, 복지는 min-max 정규화, 엑셀은 <code>np.nanmean/nanstd</code> z-score로 같은 벡터화 패턴이 반복된다.</p>
-<h4 id="nfcnfd--한글-파일명-자모분리-대응">NFC/NFD · 한글 파일명 자모분리 대응</h4>
-<p>① macOS(NFD)와 Windows/Linux(NFC)는 한글을 다르게 저장해, 파일명 매칭이 깨질 수 있다. <em>(출처: <code>vectorization.ipynb</code> cell 2)</em></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">unicodedata</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">pick_csv</span>(keyword: str) <span style="color:#ff7b72;font-weight:bold">-&gt;</span> Path:
-</span></span><span style="display:flex;"><span>    kw <span style="color:#ff7b72;font-weight:bold">=</span> unicodedata<span style="color:#ff7b72;font-weight:bold">.</span>normalize(<span style="color:#a5d6ff">&#34;NFC&#34;</span>, keyword)           <span style="color:#8b949e;font-style:italic"># 키워드를 NFC로</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> sorted(정형_dir<span style="color:#ff7b72;font-weight:bold">.</span>glob(<span style="color:#a5d6ff">&#34;*.csv&#34;</span>)):
-</span></span><span style="display:flex;"><span>        name <span style="color:#ff7b72;font-weight:bold">=</span> unicodedata<span style="color:#ff7b72;font-weight:bold">.</span>normalize(<span style="color:#a5d6ff">&#34;NFC&#34;</span>, p<span style="color:#ff7b72;font-weight:bold">.</span>name)      <span style="color:#8b949e;font-style:italic"># 파일명도 NFC로</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> kw <span style="color:#ff7b72;font-weight:bold">in</span> name:
-</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> p
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">FileNotFoundError</span>(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;키워드 </span><span style="color:#a5d6ff">{</span>keyword<span style="color:#a5d6ff">!r}</span><span style="color:#a5d6ff">에 해당하는 CSV가 없습니다.&#34;</span>)
-</span></span></code></pre></div><p>④ macOS는 &lsquo;가&rsquo;를 자모(ㄱ+ㅏ)로 분리 저장(NFD), Windows/Linux는 합쳐서(NFC) 저장한다. 그냥 문자열 비교하면 같은 &lsquo;군수품&rsquo;도 안 맞을 수 있어, <strong>양쪽을 <code>normalize(&quot;NFC&quot;)</code>로 통일</strong>해 비교한다.
-⑤ §00의 &ldquo;헤더로 CSV 구분&quot;과 함께, <strong>OS 차이에 강한 데이터 로딩</strong>의 양대 기법이다. 한글 파일명을 코드에서 다룰 때 깨짐이 의심되면 이 정규화를 먼저 의심하라.</p>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>실습 노트북: <code>pandas_예제.ipynb</code>(예제 70선) · <code>vectorization.ipynb</code> · 본 노트는 핵심 셀을 기반 편집 수록. 데이터는 <code>dataset/정형/</code>의 서버·군수품·복지 CSV(각 11,000행) + soldier 엑셀.</li>
-<li><a href="https://pandas.pydata.org/docs/user_guide/indexing.html">pandas · Indexing and selecting data</a> · §02–03 loc/iloc·Boolean indexing</li>
-<li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html">pandas · Group by (split-apply-combine)</a> · §05 groupby/agg/unstack</li>
-<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas · Merge, join, concatenate</a> · §06 문제61 merge how·키 정합성</li>
-<li><a href="https://pandas.pydata.org/docs/user_guide/text.html">pandas · Working with text data (<code>str</code>)</a> · <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / <code>to_datetime</code></a> · §06 문자열·시계열</li>
-<li><a href="https://docs.python.org/3/library/unicodedata.html">Python <code>unicodedata.normalize</code></a> · §07 NFC/NFD 자모분리 대응</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>빈 표가 나오는 필터를 만났다면 먼저 열의 가장 작은 값과 큰 값을 출력하세요. 조건에 맞는 값이 없는 경우와 자료형 때문에 비교가 잘못된 경우를 구분할 수 있습니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">6/18 pandas &amp; 데이터 시각화</a> · 오늘 코드의 개념 정리(DataFrame/Series·loc/iloc·Boolean indexing·Split-Apply-Combine·벡터화, 그리고 2부 데이터 시각화 이론)</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/17 데이터 리터러시 &amp; NumPy 기초 코드 노트</a> · 어제 실습(NumPy 70선·<code>to_numpy</code>로 정형 데이터 가공). 오늘은 그 표를 pandas로 직접 필터·집계하는 단계로 이어진다</li>
-</ul>
+<p><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html">pandas에서 행과 열 고르기</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">통계량과 분포 그리기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">← 이전 글<strong>pandas로 표 고치고 그래프 그리기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">다음 글 →<strong>평균과 중앙값을 고르는 기준</strong></a></div>
+<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94/">← 이전 글<strong>pandas로 표 고치고 그래프 그리기</strong></a><a href="/lab/pivot/">다음 글 →<strong>첫날 B 매장은 한 개도 못 팔았을까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#00--실습-환경설정--디버깅-포인트-먼저-읽기">00 · 실습 환경설정 · 디버깅 포인트 먼저 읽기</a></li>
-        <li><a href="#01--데이터-로드--구조-점검">01 · 데이터 로드 &amp; 구조 점검</a></li>
-        <li><a href="#02--행열-선택-loc----iloc">02 · 행·열 선택 (loc · [] · iloc)</a></li>
-        <li><a href="#03--조건-필터링-boolean-----isin--컬럼-간-비교">03 · 조건 필터링 (Boolean · &amp; | · isin · 컬럼 간 비교)</a></li>
-        <li><a href="#04--정렬-sort_values">04 · 정렬 (sort_values)</a></li>
-        <li><a href="#05--groupby-집계-groupby--agg--unstack">05 · GroupBy 집계 (groupby · agg · unstack)</a></li>
-        <li><a href="#06--자료-제공-결측--문자열--시계열--merge">06 · (자료 제공) 결측 · 문자열 · 시계열 · merge</a></li>
-        <li><a href="#07--벡터화--루프-vs-배열-연산">07 · 벡터화 · 루프 vs 배열 연산</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#열-이름을-감싸는-대괄호-한-쌍">열 이름을 감싸는 대괄호 한 쌍</a></li>
+    <li><a href="#행을-거르고-금액-열-만들기">행을 거르고 금액 열 만들기</a></li>
+    <li><a href="#csv로-읽으면-왜-010이-10으로-바뀔까">CSV로 읽으면 왜 010이 10으로 바뀔까</a></li>
+    <li><a href="#파이썬을-설치하지-않고-확인하기">파이썬을 설치하지 않고 확인하기</a></li>
+    <li><a href="#다른-컴퓨터에-코드를-건넬-때-빠지는-것">다른 컴퓨터에 코드를 건넬 때 빠지는 것</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

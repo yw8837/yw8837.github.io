@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/component/">
+<meta name="description" content="화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.">
+<meta property="og:title" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/component/">
+<meta property="og:description" content="화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/component.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/component.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/component.jpg"><meta name="twitter:image:alt" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트"><meta name="twitter:title" content="리액트 화면에서 숫자 3의 출처 찾기 · 이어드림 노트"><meta name="twitter:description" content="화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="component">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>리액트 화면에서 숫자 3의 출처 찾기</h1><p class="entry">화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.</p>
+<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
+    <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</h2>
+<p><a href="/yd/bakery-kit.zip">빵집 실습 파일</a>의 <code>03-react/src.jsx</code>를 엽니다. 파일을 실행하지 않고도 읽을 수 있습니다. 메뉴 이름을 만드는 부분, 누르면 수량이 바뀌는 부분, 최종 금액을 보여 주는 부분을 구분해 보세요.</p>
+<p>리액트에서 화면 한 부분을 만드는 단위를 <strong class="compact">컴포넌트</strong>라고 합니다. 빵집에서는 상위 컴포넌트 <code>Counter</code>가 수량을 관리하고, <code>Summary</code>는 받은 수량을 보여 줍니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> Summary({count}) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> &lt;<span style="color:#7ee787">output</span>&gt;{count}개&lt;/<span style="color:#7ee787">output</span>&gt;;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>이 코드는 금액을 생략한 짧은 버전입니다. <code>&lt;output&gt;</code>처럼 HTML을 닮은 부분이 <strong class="compact">JSX</strong>입니다. 중괄호 안에 계산식을 적으면 결과가 화면에 들어갑니다.</p>
+<h2 id="값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</h2>
+<p>상위 화면에서 <code>&lt;Summary count={3} /&gt;</code>라고 적으면 <code>Summary</code>가 받는 값 가운데 <code>count</code>는 3입니다. 이렇게 바깥에서 건네는 입력을 <strong class="compact">props</strong>라고 부릅니다.</p>
+<p>상위 화면은 버튼을 누를 때마다 달라지는 수량을 기억합니다. 이 기억이 <strong class="compact">state</strong>, 즉 상태입니다. 현재 수량으로부터 언제든 다시 구할 수 있는 금액은 따로 기억하지 않아도 됩니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> summary(count) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> pay <span style="color:#ff7b72;font-weight:bold">=</span> count <span style="color:#ff7b72;font-weight:bold">-</span> Math.floor(count <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">4</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> count <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34;개, &#34;</span> <span style="color:#ff7b72;font-weight:bold">+</span> (pay <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">800</span>) <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34;원&#34;</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>console.log(summary(<span style="color:#a5d6ff">3</span>));
+</span></span><span style="display:flex;"><span>console.log(summary(<span style="color:#a5d6ff">4</span>));
+</span></span></code></pre></div><p>두 번 모두 2,400원이지만 개수가 바뀝니다. 위 코드는 JSX를 읽기 전 출력할 내용을 함수 하나로 확인한 것입니다.</p>
+<details><summary>화면 두 곳에 수량을 따로 저장하면?</summary>한쪽만 갱신해서 위에는 4개, 영수증에는 3개가 보일 수 있습니다. 두 화면이 함께 쓰는 수량을 상위 컴포넌트에 두고 아래로 건네면 한 번만 바꿔도 됩니다.</details>
+
+<p><a href="/lab/setupweb/">화면을 실제로 실행하는 순서</a> · <a href="https://react.dev/learn/passing-props-to-a-component">자식에게 props 전달하기</a></p>
+</div>
+
+<div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/async/">← 이전 글<strong>비동기 요청에서 늦게 도착한 응답 다루기</strong></a><a href="/lab/react/">다음 글 →<strong>React 상태를 교체할 때 원본이 변하지 않게 하기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
+    <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

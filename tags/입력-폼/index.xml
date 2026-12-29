@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>입력 폼 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%9E%85%EB%A0%A5-%ED%8F%BC/</link>
+		<description>Recent content in 입력 폼 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%9E%85%EB%A0%A5-%ED%8F%BC/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>빵집 계산대의 두 가지 오류를 찾아보세요</title>
+				<link>https://yw8837.github.io/lab/bakery/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/bakery/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery/&#34;&gt;빵집 계산대 열기&lt;/a&gt; · &lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;실습 파일 받기&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;화면엔 두 봉지의 수량이 적혀 있습니다. 한 개는 800원이고 네 개를 담을 때마다 그중 한 개 값을 빼 줍니다. 직접 값을 고쳐도 주문이 전송되지 않는 연습용 계산대입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;첫-번째-영수증은-23개&#34;&gt;첫 번째 영수증은 23개&lt;/h2&gt;&#xA;&lt;p&gt;첫 봉지는 2개, 둘째는 3개입니다. ‘글자 그대로 붙이기’와 ‘숫자로 바꿔 더하기’를 번갈아 고르세요. 입력창에서 읽은 값의 자료형이 무엇인지가 드러납니다. 식에서 &lt;code&gt;Number&lt;/code&gt;를 지우고 한쪽에만 붙여 보세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;2&amp;#34;&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;3&amp;#34;&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(a &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; b);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(a) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; b);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(Number(a) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; Number(b));&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;출력은 23, 23, 5입니다. 두 번째 줄도 한쪽이 문자열이어서 붙이기가 일어납니다. &lt;a href=&#34;https://yw8837.github.io/lab/strings/&#34;&gt;파이썬의 따옴표 예제&lt;/a&gt;와 비교해 보세요. 파이썬에서 정수와 문자열을 그대로 더하면 오류가 납니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

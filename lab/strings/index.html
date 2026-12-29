@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/strings/">
+<meta name="description" content="두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다.">
+<meta property="og:title" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/strings/">
+<meta property="og:description" content="두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/strings.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/strings.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/strings.jpg"><meta name="twitter:image:alt" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트"><meta name="twitter:title" content="2와 3을 더했는데 왜 ‘23’이 나올까? · 이어드림 노트"><meta name="twitter:description" content="두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="strings">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-first">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>2와 3을 더했는데 왜 ‘23’이 나올까?</h1><p class="entry">두 손님이 빵을 각각 2개, 3개 주문했습니다. 계산대에는 23개라고 뜹니다. 숫자 옆에 붙은 따옴표를 살펴봅시다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#계산대에-찍힌-23">계산대에 찍힌 23</a></li>
+    <li><a href="#손님이-몇-개를-샀는지-구하려면">손님이 몇 개를 샀는지 구하려면</a></li>
+    <li><a href="#빈-주문서가-들어왔다">빈 주문서가 들어왔다</a></li>
+    <li><a href="#영수증-번호도-정수로-바꿀까요">영수증 번호도 정수로 바꿀까요?</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="계산대에-찍힌-23">계산대에 찍힌 23</h2>
+<p>아래 코드는 두 손님이 주문서에 적은 값을 그대로 읽었다고 가정합니다. <code>print</code>는 괄호 안에 든 값을 화면에 보여 줍니다. <strong class="compact">직접 실습</strong>을 열고 <strong class="compact">실행</strong>을 눌러 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>first <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;2&#34;</span>
+</span></span><span style="display:flex;"><span>second <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;3&#34;</span>
+</span></span><span style="display:flex;"><span>print(first <span style="color:#ff7b72;font-weight:bold">+</span> second)
+</span></span></code></pre></div><p>컴퓨터는 따옴표 안의 <code>&quot;2&quot;</code>를 글자 하나로 읽습니다. 두 글자를 <code>+</code>로 이으면 <code>&quot;2&quot;</code> 뒤에 <code>&quot;3&quot;</code>이 붙습니다. 그래서 출력은 <code>23</code>입니다. 같은 자리에 <code>&quot;식빵&quot;</code>과 <code>&quot;세 개&quot;</code>를 넣으면 어떻게 될까요?</p>
+<details><summary>글자를 바꿔 본 결과</summary><code>식빵세 개</code>입니다. 두 값 사이에 띄어쓰기를 넣고 싶으면 <code>first + &quot; &quot; + second</code>처럼 공백도 함께 더합니다.</details>
+
+<h2 id="손님이-몇-개를-샀는지-구하려면">손님이 몇 개를 샀는지 구하려면</h2>
+<p><code>int</code>는 <code>&quot;2&quot;</code>처럼 정수를 적은 문자열을 정수로 바꿉니다. 두 주문을 <strong class="compact">각각</strong> 바꾼 다음 더합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>first <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;2&#34;</span>
+</span></span><span style="display:flex;"><span>second <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;3&#34;</span>
+</span></span><span style="display:flex;"><span>print(int(first) <span style="color:#ff7b72;font-weight:bold">+</span> int(second))
+</span></span><span style="display:flex;"><span>print(int(first <span style="color:#ff7b72;font-weight:bold">+</span> second))
+</span></span></code></pre></div><p>첫 줄의 출력은 <code>5</code>, 둘째 줄은 <code>23</code>입니다. 괄호 안쪽을 먼저 읽으면 차이가 보입니다. 둘째 계산에서 <code>int</code>에 도착했을 때는 두 글자가 이미 붙어 있습니다.</p>
+<h2 id="빈-주문서가-들어왔다">빈 주문서가 들어왔다</h2>
+<p>세 번째 손님이 수량을 적지 않았습니다. 빈칸에 0을 붙이면 그 손님은 빵을 주문하지 않은 사람으로 기록됩니다. 여기서는 직원이 수량을 다시 묻기로 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>order <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34; &#34;</span>
+</span></span><span style="display:flex;"><span>quantity <span style="color:#ff7b72;font-weight:bold">=</span> order<span style="color:#ff7b72;font-weight:bold">.</span>strip()
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> quantity<span style="color:#ff7b72;font-weight:bold">.</span>isdecimal() <span style="color:#ff7b72;font-weight:bold">and</span> int(quantity) <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>:
+</span></span><span style="display:flex;"><span>    print(int(quantity), <span style="color:#a5d6ff">&#34;개&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">else</span>:
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;수량을 확인해 주세요&#34;</span>)
+</span></span></code></pre></div><p><code>strip()</code>은 양 끝의 공백을 지웁니다. <code>isdecimal()</code>은 한 글자 이상 있고 전부 십진 숫자인지 확인합니다. 앞의 조건이 거짓이면 <code>and</code> 뒤의 변환을 건너뜁니다. 빈 값을 곧바로 <code>int</code>에 넣으면 <code>ValueError</code>가 납니다.</p>
+<ul>
+<li><code>order</code>를 <code>&quot; 03 &quot;</code>으로 바꿔 보세요. <code>3 개</code>가 나옵니다.</li>
+<li><code>&quot;3개&quot;</code>와 <code>&quot;-1&quot;</code>은 모두 확인을 요청합니다. 이 가게의 규칙은 숫자로 쓴 양의 정수만 받는 것입니다.</li>
+</ul>
+<h2 id="영수증-번호도-정수로-바꿀까요">영수증 번호도 정수로 바꿀까요?</h2>
+<p>영수증 번호가 <code>&quot;0023&quot;</code>이라면 앞의 두 자리가 사라져도 괜찮을지 생각해 보세요.</p>
+<details><summary>수량과 번호를 구분하는 기준</summary>수량은 다른 수량과 더해야 합니다. 영수증 번호는 인쇄된 글자가 그대로 맞아야 합니다. <code>int(&quot;0023&quot;)</code>은 <code>23</code>이라 원래 자릿수를 잃습니다. 번호는 문자열로 남깁니다.</details>
+
+<p>웹에서 값을 입력받는 프로그램을 만들 때도 같은 문제가 생깁니다. <a href="/lab/dom/">클릭 한 번에 값이 두 번 바뀌는 경우</a>도 확인해 보세요. 파이썬이 낯설다면 <a href="/begin/">처음 코드를 적는 창</a>에서 시작해도 됩니다.</p>
+<p><a href="/yd/bakery/">빵집 계산대에서 직접 고쳐 보기</a> · <a href="/lab/bakery/">실습 파일과 설명</a></p>
+</div>
+
+<div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/5-28-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B0%9C%EB%A1%A0/">← 이전 글<strong>네트워크에서 주소와 응답 구분하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">다음 글 →<strong>파이썬 실행 환경 준비하기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#계산대에-찍힌-23">계산대에 찍힌 23</a></li>
+    <li><a href="#손님이-몇-개를-샀는지-구하려면">손님이 몇 개를 샀는지 구하려면</a></li>
+    <li><a href="#빈-주문서가-들어왔다">빈 주문서가 들어왔다</a></li>
+    <li><a href="#영수증-번호도-정수로-바꿀까요">영수증 번호도 정수로 바꿀까요?</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

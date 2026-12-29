@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>로그 오즈 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%A1%9C%EA%B7%B8-%EC%98%A4%EC%A6%88/</link>
+		<description>Recent content in 로그 오즈 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%A1%9C%EA%B7%B8-%EC%98%A4%EC%A6%88/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>신청 확률은 두 배인데 오즈는 왜 3.5배일까</title>
+				<link>https://yw8837.github.io/lab/odds/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/odds/</guid>
+				<description>&lt;h2 id=&#34;계산에-들어갈-두-줄&#34;&gt;계산에 들어갈 두 줄&lt;/h2&gt;&#xA;&lt;p&gt;스터디 두 반에 열 명씩 있습니다. 가 반에서 세 명, 나 반에서 여섯 명이 발표를 신청했습니다. 아래의 숫자는 설명을 위해 만든 예입니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;반&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;신청&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;미신청&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;신청 비율&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;신청 오즈&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;가&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;7&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3/10&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;3/7&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;나&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6/10&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;6/4&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;확률을 &lt;code&gt;p&lt;/code&gt;라고 하면 &lt;strong&gt;오즈&lt;/strong&gt;는 &lt;code&gt;p / (1 - p)&lt;/code&gt;입니다. ‘신청자가 전체에서 차지하는 비율’과 ‘신청자 수를 미신청자 수에 견준 값’은 분자가 같고 분모가 다릅니다. 오즈는 1을 넘을 수 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

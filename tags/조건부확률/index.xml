@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Mon, 22 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EC%A1%B0%EA%B1%B4%EB%B6%80%ED%99%95%EB%A5%A0/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>표본에서 모집단을 추론하는 법</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</link>
-				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
-				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
+				<title>뽑은 공을 돌려넣으면 확률이 얼마나 달라질까</title>
+				<link>https://yw8837.github.io/lab/urn/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/urn/</guid>
+				<description>&lt;p&gt;주머니에 파란 공 두 개와 흰 공 세 개가 있습니다. 크기와 촉감이 같고, 매번 잘 섞어서 하나씩 뽑습니다. 첫 공이 파란색일 확률은 5분의 2입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;두-번째에도-분모가-5일까&#34;&gt;두 번째에도 분모가 5일까&lt;/h2&gt;&#xA;&lt;p&gt;첫 공을 &lt;strong&gt;다시 넣으면&lt;/strong&gt; 같은 다섯 공 중에서 뽑습니다. 두 번 다 파랄 확률은 &lt;code&gt;2/5 × 2/5 = 4/25&lt;/code&gt;입니다.&lt;/p&gt;&#xA;&lt;p&gt;첫 공을 &lt;strong&gt;꺼내 두면&lt;/strong&gt; 남은 공은 네 개입니다. 첫 공이 파란색이었다면 남은 파란 공은 한 개입니다. 두 번 다 파랄 확률은 &lt;code&gt;2/5 × 1/4 = 1/10&lt;/code&gt;으로 줄어듭니다. ‘첫 공이 파랬을 때’처럼 아는 조건을 붙여 다시 구하는 확률이 &lt;strong&gt;조건부확률&lt;/strong&gt;입니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

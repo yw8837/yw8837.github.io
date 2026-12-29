@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>수화 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%88%98%ED%99%94/</link>
+		<description>Recent content in 수화 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%88%98%ED%99%94/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>보이는 버튼이 정말 눌리는지 확인하는 법</title>
+				<link>https://yw8837.github.io/lab/render/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/render/</guid>
+				<description>&lt;h2 id=&#34;계산이-맞는지-먼저-확인하기&#34;&gt;계산이 맞는지 먼저 확인하기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/bakery-kit.zip&#34;&gt;실습 꾸러미&lt;/a&gt;의 &lt;code&gt;03-react&lt;/code&gt;로 이동합니다. &lt;a href=&#34;https://yw8837.github.io/lab/setupweb/&#34;&gt;설치 순서&lt;/a&gt;를 마쳤다면 &lt;code&gt;npm test&lt;/code&gt;를 실행하세요. 이 검사는 &lt;code&gt;cart.mjs&lt;/code&gt;의 수량과 금액 함수를 호출합니다. 화면을 열지는 않습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래에서 할인 규칙의 숫자 4를 5로 고쳐 보세요. 첫 번째로 실패하는 수량을 찾습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; total &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; n =&amp;gt; (n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;-&lt;/span&gt; Math.floor(n &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;)) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;800&lt;/span&gt;;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; [n, want] &lt;span style=&#34;color:#ff7b72&#34;&gt;of&lt;/span&gt; [[&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;], [&lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2400&lt;/span&gt;], [&lt;span style=&#34;color:#a5d6ff&#34;&gt;4&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;2400&lt;/span&gt;], [&lt;span style=&#34;color:#a5d6ff&#34;&gt;8&lt;/span&gt;,&lt;span style=&#34;color:#a5d6ff&#34;&gt;4800&lt;/span&gt;]]) {&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(n, total(n) &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;===&lt;/span&gt; want &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;?&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;통과&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;실패&amp;#34;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;화면이-계산과-이어져-있는지-확인하기&#34;&gt;화면이 계산과 이어져 있는지 확인하기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;npm run dev&lt;/code&gt;로 앱을 열고 다음 표의 마지막 열을 채워 보세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

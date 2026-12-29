@@ -6,606 +6,121 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/5-26-it-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C/">
 <meta property="og:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note1.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta name="twitter:title" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note1.jpg"><meta name="twitter:image:alt" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:title" content="인터넷에 주소를 입력한 뒤 일어나는 일 · 이어드림 노트"><meta name="twitter:description" content="브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.">
+<meta property="article:published_time" content="2026-05-26T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note1">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step0">컴퓨터 기초</a> / 강의</div>
+<div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step0">컴퓨터 기초</a> / 강의</span><time datetime="2026-05-26"><span class="sr-only">기록일 </span>2026. 5. 26.</time></div>
 <h1>인터넷에 주소를 입력한 뒤 일어나는 일</h1><p class="entry">브라우저가 서버에 메뉴판을 요청합니다. 응답이 HTML인지 JSON인지 먼저 살펴보세요.</p>
-<div class="tools"><span>약 10분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--컴퓨터의-이해">01 · 컴퓨터의 이해</a></li>
-        <li><a href="#02--앱웹-서비스를-위한-모든-것">02 · 앱/웹 서비스를 위한 모든 것</a></li>
-        <li><a href="#03--데이터베이스와-rest-api">03 · 데이터베이스와 REST API</a></li>
-        <li><a href="#04--라이브러리와-프레임워크">04 · 라이브러리와 프레임워크</a></li>
-        <li><a href="#05--검색엔진-최적화-seo">05 · 검색엔진 최적화 SEO</a></li>
-        <li><a href="#06--현업에서의-용어-노하우">06 · 현업에서의 용어 노하우</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#인터넷은-어떻게-작동하나">인터넷은 어떻게 작동하나?</a></li>
-        <li><a href="#ai--머신러닝--딥러닝-이해하기">AI / 머신러닝 / 딥러닝 이해하기</a></li>
-        <li><a href="#데이터와-개인정보-보호">데이터와 개인정보 보호</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#메뉴판을-눌렀는데-세-곳이-바뀌었다">메뉴판을 눌렀는데 세 곳이 바뀌었다</a></li>
+    <li><a href="#html과-json을-눈으로-구별하기">HTML과 JSON을 눈으로 구별하기</a></li>
+    <li><a href="#어느-주소로-무엇을-보낼지-정한다">어느 주소로 무엇을 보낼지 정한다</a></li>
+    <li><a href="#검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</a></li>
+    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
+    <li><a href="#화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>브라우저가 식당 목록을 받아 화면에 그렸다면, 목록을 돌려준 쪽은 어디일까요?</summary>서버입니다. 브라우저가 보낸 요청과 서버가 준 응답을 한 쌍으로 그려 보세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
-<section class="quick-review" aria-label="혼자 풀어 보기">
-  <p>브라우저가 식당 목록을 요청했습니다. 서버는 두 곳의 이름을 보냈는데 화면에는 첫 식당만 보입니다. 어느 쪽을 먼저 볼까요?</p>
-  <details><summary>결과와 풀이</summary><p>응답에 두 곳이 모두 있으니 화면에 그릴 때 목록을 한 곳으로 줄였는지 먼저 확인합니다. 응답은 서버가 돌려준 값이고 화면은 그 값을 표시한 결과입니다.</p>
-  </details>
-  <p><strong>조건을 바꿔 보면</strong>　응답에도 한 곳만 들어 있었다면 요청에 붙은 지역 조건과 서버가 읽은 데이터를 확인해 보세요.</p>
-</section>
-
-
-<p>브라우저가 식당 목록을 보여 주려면 컴퓨터가 자료를 저장하고, 인터넷으로 값을 받아서 화면에 그려야 합니다. 아래에서는 이 과정에 등장한 단어를 차례로 짚어 봅니다.</p>
-<hr>
-<h2 id="수업-내용">수업 내용</h2>
-<h3 id="01--컴퓨터의-이해">01 · 컴퓨터의 이해</h3>
-<h4 id="컴퓨터와-소통하는-방법--0과-1">컴퓨터와 소통하는 방법 · 0과 1</h4>
-<p>컴퓨터는 오직 <strong>0과 1</strong>, 두 가지 신호만 이해한다. 이를 <strong>기계어(Machine Language)</strong> 라고 한다.<br>
-TV를 켜고 끄는 것도, 에어컨을 조작하는 것도 결국 1(On)과 0(Off)의 조합이다.</p>
-<p>우리가 일상에서 사용하는 모든 전자기기는 이 기계어로 동작하며, 엔지니어는 이 복잡한 기계어를 사람이 쉽게 다룰 수 있도록 인터페이스를 만들어 준다.</p>
-<h4 id="프로그래밍-언어--개발자와-컴퓨터-사이의-번역기">프로그래밍 언어 · 개발자와 컴퓨터 사이의 번역기</h4>
-<p>기계어를 직접 다루는 건 너무 어렵기 때문에, <strong>프로그래밍 언어</strong>가 등장했다.<br>
-JavaScript, Python, Java, C, Go, Swift, Kotlin, Rust 등 수십 가지 언어가 존재하며, 각 언어는 특정 목적에 최적화되어 있다.</p>
-<p>개발자가 코드를 작성하면 <strong>인터프리터 또는 컴파일러</strong>가 이를 기계어로 번역하고, 컴퓨터가 인식해 실행한다.</p>
-<pre tabindex="0"><code>Code 작성 → 인터프리터 / 컴파일러 → 기계어 번역 → 컴퓨터 인식
-</code></pre><p>프로그래밍 언어는 기계와 얼마나 가까운지에 따라 두 종류로 나뉜다.</p>
-<ul>
-<li><strong>Low-level Language</strong>: 기계와 직접적으로 더 가까운 언어 (ex. C, Assembly). 속도는 빠르지만 작성이 어렵다.</li>
-<li><strong>High-level Language</strong>: 사람이 읽기 편한 언어 (ex. Python, JavaScript). 상대적으로 작성이 쉽고 실수하기 적다.</li>
-</ul>
-<h4 id="클라이언트와-서버--front-end와-back-end">클라이언트와 서버 · Front-end와 Back-end</h4>
-<p>프로그래밍의 세계는 크게 <strong>클라이언트(Client)</strong> 와 <strong>서버(Server)</strong> 로 나뉜다.</p>
+<div class="prose"><h2 id="메뉴판을-눌렀는데-세-곳이-바뀌었다">메뉴판을 눌렀는데 세 곳이 바뀌었다</h2>
+<p>휴대폰으로 식당을 찾아봅니다. 주소를 넣자 검색창이 뜨고, ‘빵’을 입력하니 가게 두 곳이 보입니다. 첫 가게를 누르니 메뉴와 가격이 나옵니다. 한 화면을 보면서도 우리는 여러 번 다른 정보를 요청했습니다.</p>
+<p>무엇이 오가는지 종이 한 장에 <strong>브라우저 → 서버 → 저장소</strong> 순서로 적어 보세요. 되돌아오는 길은 아래쪽에 화살표를 반대로 그립니다.</p>
 <table>
 	<thead>
 			<tr>
-					<th>구분</th>
-					<th>역할</th>
-					<th>대응 개념</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>클라이언트</td>
-					<td>사용자가 보는 화면</td>
-					<td>Front-end</td>
-			</tr>
-			<tr>
-					<td>서버</td>
-					<td>데이터 처리·저장</td>
-					<td>Back-end</td>
-			</tr>
-	</tbody>
-</table>
-<p>배달앱을 예로 들면, 앱 화면이 클라이언트(프론트엔드)이고, 주문 처리 및 음식점 연결이 서버(백엔드)다.</p>
-<h4 id="운영체제--컨트롤이-다른-이유">운영체제 · 컨트롤이 다른 이유</h4>
-<p><strong>운영체제(OS, Operating System)</strong> 는 컴퓨팅 기계를 쉽게 다루기 위한 시스템 소프트웨어다.<br>
-같은 앱이라도 iOS와 Android에서 느낌이 다른 이유가 바로 운영체제가 다르기 때문이다.</p>
-<ul>
-<li><strong>데스크탑</strong>: Windows, macOS, Linux</li>
-<li><strong>모바일</strong>: iOS (아이폰), Android (안드로이드)</li>
-</ul>
-<p>운영체제는 하드웨어에 접근할 수 있는 코드를 개발자에게 제공한다. 예를 들어 카메라 앱을 만들 때, iOS와 Android는 카메라에 접근하는 코드가 서로 달라 운영체제별로 따로 개발해야 한다.</p>
-<hr>
-<h3 id="02--앱웹-서비스를-위한-모든-것">02 · 앱/웹 서비스를 위한 모든 것</h3>
-<h4 id="웹앱-서비스의-구조">웹/앱 서비스의 구조</h4>
-<p>디지털 명함 앱을 예로 들면, 서비스의 흐름은 다음과 같다.</p>
-<pre tabindex="0"><code>명함 촬영 → 명함 사진 정보 전송 → DB 직접 입력 → 디지털 명함 생성
-</code></pre><p>이처럼 모든 서비스는 <strong>사용자 행동 → 데이터 전송 → 서버 처리 → 결과 반환</strong> 의 흐름으로 동작한다.</p>
-<h4 id="http--웹-주소의-시작">HTTP · 웹 주소의 시작</h4>
-<p>우리가 사용하는 웹 주소 앞에 붙는 <code>http://</code> 또는 <code>https://</code>는 <strong>통신 규약(Protocol)</strong> 이다.</p>
-<p><strong>HTTP = HyperText Transfer Protocol</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>글자</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>H</td>
-					<td>Hyper</td>
-			</tr>
-			<tr>
-					<td>T</td>
-					<td>Text</td>
-			</tr>
-			<tr>
-					<td>T</td>
-					<td>Transfer</td>
-			</tr>
-			<tr>
-					<td>P</td>
-					<td>Protocol</td>
-			</tr>
-	</tbody>
-</table>
-<p>HTTP가 특별한 이유는 기기, 운영체제, 웹 브라우저에 상관없이 누구나 같은 방식으로 통신할 수 있다는 것이다. 통신의 기본 원칙은 <strong>1요청, 1응답</strong>이다.</p>
-<p>HTTP로 주고받는 데이터 형식:</p>
-<ul>
-<li><strong>JSON</strong>: <code>{&quot;id&quot;: 1, &quot;name&quot;: &quot;홍길동&quot;}</code> · 현재 가장 널리 쓰이는 형식</li>
-<li><strong>XML</strong>: <code>&lt;NAME&gt;홍길동&lt;/NAME&gt;</code> · 예전부터 사용된 형식</li>
-</ul>
-<h4 id="front-end의-주요-특징">Front-end의 주요 특징</h4>
-<p>프론트엔드는 사용자가 서비스에서 <strong>처음 만나는 화면</strong>이다.</p>
-<ol>
-<li><strong>UI/UX</strong> · 화면과 사용자 경험 구성</li>
-<li><strong>독립적인 기능들</strong> · 서버 없이도 동작하는 기능 (카메라 촬영 등)</li>
-<li><strong>서버에 요청하기 위한 통신 기능</strong></li>
-<li><strong>Analytics</strong> · 사용자 패턴 분석</li>
-</ol>
-<p>프론트엔드는 기능 구현과는 <strong>별개로 &ldquo;보여지는 품질(사용성·디자인)&ldquo;이 중요</strong>하다. 그래서 색상 조합처럼 사람이 화면을 어떻게 인지하는지(인지과학)에 대한 감각이 있으면 유리하다.</p>
-<p>이때 자주 놓치는 것이 <strong>접근성(Accessibility)</strong> 이다. 예를 들어 <strong>색각 이상(색맹 등)</strong> 을 가진 사람은 전 세계 인구의 약 10%에 달한다. 이용자가 수백만 명인 서비스라면 결코 작은 비중이 아니다. 빨강/초록만으로 정보를 구분하게 만들면 일부 사용자는 그 차이를 못 본다. 이런 부분을 챙기는 것은 단순한 친절을 넘어 <strong>브랜드 이미지와 사용자 배려</strong>로 이어진다.</p>
-<p>그리고 4번 <strong>Analytics</strong>는 &ldquo;사용자가 우리 서비스를 실제로 어떻게 쓰는지&quot;를 데이터로 들여다보는 일이다. 대표 도구가 <strong>Google Analytics(구글 애널리틱스)</strong> 로, 방문자 수·트래픽·이동 경로 등을 확인할 수 있다(네이버, Adobe 등 다른 분석 도구도 있다). UI/UX 개선은 직감이 아니라 이런 데이터로 판단하는 게 좋은데, 대표적인 방법이 <strong>AB 테스트</strong> · A안과 B안을 동시에 노출하고 클릭률 같은 지표를 비교해 더 나은 쪽을 고르는 방식이다.</p>
-<p>프론트엔드에서 서버와 통신할 때 쓰는 HTTP 함수들:</p>
-<table>
-	<thead>
-			<tr>
-					<th>함수</th>
-					<th>기능</th>
-					<th>예시</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>GET</td>
-					<td>정보를 읽어온다</td>
-					<td>상품 목록 불러오기</td>
-			</tr>
-			<tr>
-					<td>POST</td>
-					<td>새 정보를 서버에 전달</td>
-					<td>회원가입, 주문하기</td>
-			</tr>
-			<tr>
-					<td>PUT / PATCH</td>
-					<td>기존 정보를 수정</td>
-					<td>비밀번호 변경</td>
-			</tr>
-			<tr>
-					<td>DELETE</td>
-					<td>정보를 삭제</td>
-					<td>계정 탈퇴</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="동기synchronous와-비동기asynchronous">동기(Synchronous)와 비동기(Asynchronous)</h4>
-<ul>
-<li><strong>동기</strong>: 요청한 작업이 완료될 때까지 기다린 후 다음 작업을 수행</li>
-<li><strong>비동기</strong>: 요청을 보내놓고 기다리지 않고 다음 작업을 수행, 응답이 오면 그때 처리</li>
-</ul>
-<p>웹에서 페이지를 새로고침하지 않고 데이터가 바뀌는 것(예: 카카오톡 새 메시지)이 비동기 처리 덕분이다.</p>
-<h4 id="back-end와-api">Back-end와 API</h4>
-<p>백엔드는 <strong>서버 측의 동작 코드, 비즈니스 로직(Business Logic)을 처리</strong>하는 영역이다. 사용자가 직접 보지 못하지만, 서비스의 핵심 기능(로그인 처리, 결제, 데이터 저장 등)이 모두 여기서 일어난다.</p>
-<p>백엔드에서 정말 중요한 건 &ldquo;기능이 되느냐&quot;를 넘어 <strong>속도·지연·과부하를 어떻게 견디느냐</strong>다. 같은 결과를 내는 코드라도 사용자가 몰릴 때 빠르게 응답하느냐가 서비스의 질을 가른다. 특히 DB는 <strong>쿼리 성능</strong>이 관건인데, 단순히 쿼리를 작성하는 걸 넘어 <strong>인덱싱(Indexing)</strong> 으로 검색 속도를 끌어올린다. 인덱싱 내부에는 <strong>B-Tree, Hash</strong> 같은 알고리즘이 쓰이며, 그래서 쿼리는 &ldquo;그냥 잘 쓰는 것&quot;이 아니라 <strong>성능을 염두에 둔 설계</strong>가 핵심이다.</p>
-<p>그래서 프로젝트를 완성한 뒤에는 <strong>성능 테스트</strong>를 해보는 게 좋다. 특히 <strong>동시 접속자 수</strong>를 기준으로 &ldquo;몇 명까지 동시에 들어와도 안정적으로 버티는지&quot;를 측정해 두면, 나중에 채용이나 평가 자리에서 자기 프로젝트를 구체적인 숫자로 설명할 수 있다.</p>
-<hr>
-<h3 id="03--데이터베이스와-rest-api">03 · 데이터베이스와 REST API</h3>
-<h4 id="데이터베이스란">데이터베이스란?</h4>
-<p><strong>데이터베이스(Database, DB)</strong> 는 데이터를 체계적으로 저장하고 관리하는 시스템이다.</p>
-<p>우리 일상 곳곳에 데이터베이스가 쓰인다.</p>
-<ul>
-<li>은행 통장의 입출금 기록</li>
-<li>도서관에서 도서를 검색할 때</li>
-<li>쇼핑몰의 상품 목록과 재고 관리</li>
-</ul>
-<h4 id="데이터베이스의-구조--테이블">데이터베이스의 구조 · 테이블</h4>
-<p>데이터베이스는 <strong>테이블(Table)</strong> 형태로 데이터를 저장한다. 엑셀의 표처럼 행(Row)과 열(Column)로 구성된다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>상품번호</th>
-					<th>상품종류</th>
-					<th>가격</th>
-					<th>매진</th>
+					<th>순서</th>
+					<th>하는 일</th>
+					<th>여기서 막히면 보일 수 있는 일</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>상의</td>
-					<td>50,000</td>
-					<td>False</td>
+					<td>브라우저가 이름에 맞는 서버 주소를 찾고 연결합니다.</td>
+					<td>사이트를 찾지 못했다는 안내가 뜹니다.</td>
 			</tr>
 			<tr>
 					<td>2</td>
-					<td>청바지</td>
-					<td>80,000</td>
-					<td>False</td>
+					<td>브라우저가 첫 문서를 요청합니다.</td>
+					<td>주소에 해당하는 페이지가 없다고 나옵니다.</td>
 			</tr>
 			<tr>
 					<td>3</td>
-					<td>신발</td>
-					<td>70,000</td>
-					<td>True</td>
+					<td>문서에서 가리킨 그림, 글꼴, 코드를 가져옵니다.</td>
+					<td>글은 보이는데 사진이 비어 있습니다.</td>
 			</tr>
 			<tr>
 					<td>4</td>
-					<td>벨트</td>
-					<td>10,000</td>
-					<td>False</td>
+					<td>‘빵’이 들어간 가게를 서버에 묻습니다.</td>
+					<td>검색창은 열리지만 결과를 불러오지 못합니다.</td>
 			</tr>
 	</tbody>
 </table>
-<h4 id="데이터베이스의-기본-기능--crud">데이터베이스의 기본 기능 · CRUD</h4>
-<p>모든 데이터베이스의 핵심 기능은 4가지다. 앞 글자를 따서 <strong>CRUD</strong> 라고 부른다.</p>
-<ul>
-<li><strong>C</strong>reate (저장) · 새 데이터 추가</li>
-<li><strong>R</strong>ead (검색) · 원하는 데이터 조회</li>
-<li><strong>U</strong>pdate (수정) · 기존 데이터 변경</li>
-<li><strong>D</strong>elete (삭제) · 데이터 제거</li>
-</ul>
-<h4 id="서버-오류의-주요-원인">서버 오류의 주요 원인</h4>
-<ol>
-<li><strong>트래픽 과부하</strong> · 너무 많은 요청이 한꺼번에 몰릴 때 (수강신청, 티켓팅)</li>
-<li><strong>백엔드 코드의 버그</strong> · 잘못된 코드로 인한 오작동</li>
-<li><strong>데이터베이스 접속 오류</strong> · DB 연결 실패</li>
-</ol>
-<h4 id="api--application-programming-interface">API · Application Programming Interface</h4>
-<p><strong>API</strong>는 프로그램과 프로그램이 서로 소통하는 <strong>인터페이스</strong>다.</p>
-<p>레스토랑으로 비유하면, 손님(앱)이 웨이터(API)에게 주문하면, 웨이터가 주방(서버/DB)에 전달하고 결과를 가져오는 구조다.</p>
-<pre tabindex="0"><code>쇼핑몰 로그인 API 예시
-Endpoint: shoppingmall.com/login
-방식: 아이디/비밀번호를 POST 방식으로 전송
-처리: 서버가 DB에서 확인 후 로그인 성공/실패 응답
-</code></pre><h4 id="데이터베이스의-종류">데이터베이스의 종류</h4>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>예시</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>관계형 DB (RDB)</td>
-					<td>Oracle, MySQL, PostgreSQL</td>
-					<td>표 형태, 정형 데이터에 강함</td>
-			</tr>
-			<tr>
-					<td>비관계형 DB (NoSQL)</td>
-					<td>MongoDB, Redis, Elasticsearch</td>
-					<td>유연한 구조, 대용량·비정형 데이터에 강함</td>
-			</tr>
-			<tr>
-					<td>벡터 DB (Vector DB)</td>
-					<td>ChromaDB 등</td>
-					<td>텍스트·이미지를 숫자 벡터로 저장, LLM/RAG에 활용</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>벡터 DB</strong>는 최근 AI 붐과 함께 떠오른 종류다. 글이나 이미지를 의미를 담은 숫자(벡터)로 바꿔 저장해서, &ldquo;비슷한 의미&quot;를 빠르게 찾아낼 수 있다. 그래서 LLM이 외부 지식을 참고해 답하는 <strong>RAG(검색 증강 생성)</strong> 같은 곳에 쓰인다. 아직 표준화가 진행 중인 성장 단계의 분야다.</p>
-<blockquote>
-<p><a href="https://survey.stackoverflow.co/2025/technology#1-databases">2025년 Stack Overflow 개발자 설문</a>에서 응답자들이 지난 1년간 어떤 데이터베이스를 썼는지 볼 수 있다. 여러 제품을 선택할 수 있으므로 응답 비율을 더하면 100%를 넘을 수 있다.</p>
-</blockquote>
-<hr>
-<h3 id="04--라이브러리와-프레임워크">04 · 라이브러리와 프레임워크</h3>
-<h4 id="웹의-역사">웹의 역사</h4>
-<p>초기 웹은 단순했다. 웹 브라우저와 웹 서버가 <strong>HTML 파일</strong>을 주고받는 정적인 구조였다. 1998년과 2008년의 네이버만 비교해도 웹이 얼마나 빠르게 발전했는지 알 수 있다.</p>
-<p>웹은 크게 3가지 언어로 구성된다.</p>
-<ul>
-<li><strong>HTML</strong>: 화면의 구조와 내용 (뼈대)</li>
-<li><strong>CSS</strong>: 색상, 폰트, 레이아웃 등 디자인 (피부)</li>
-<li><strong>JavaScript</strong>: 버튼 클릭, 애니메이션 등 동작 (근육)</li>
-</ul>
-<h4 id="라이브러리library">라이브러리(Library)</h4>
-<p>코드를 반복해서 작성하다 보면 자주 쓰는 기능 패턴이 생긴다. 이걸 함수로 묶어 재사용할 수 있게 만든 것이 <strong>라이브러리</strong>다.</p>
-<p>마트에서 파는 밀키트처럼, 직접 재료를 다 준비하지 않아도 필요한 것만 꺼내서 쓰면 된다.</p>
-<p><strong>예시: passport.js</strong> · 로그인, 회원가입 관리를 쉽게 도와주는 라이브러리. 카카오·네이버 소셜 로그인도 간단하게 구현 가능하다.</p>
-<p>라이브러리를 활용하면 <strong>프로젝트의 생산성 향상과 효율성 증진</strong>이 가능하다. 처음부터 모든 코드를 짤 필요가 없다.</p>
-<h4 id="프레임워크framework">프레임워크(Framework)</h4>
-<p><strong>프레임워크</strong>는 빵틀처럼 <strong>코드를 작성하기 위한 구조(틀)를 제시</strong>한다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>비유</th>
-					<th>특징</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>라이브러리</td>
-					<td>공구 세트</td>
-					<td>내가 필요할 때 가져다 씀</td>
-			</tr>
-			<tr>
-					<td>프레임워크</td>
-					<td>건물 골조</td>
-					<td>구조가 이미 정해져 있고, 그 안에서 개발</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>대표 프레임워크 예시</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>분야</th>
-					<th>프레임워크</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Front-end</td>
-					<td>React, Vue, Angular</td>
-			</tr>
-			<tr>
-					<td>Back-end (Python)</td>
-					<td>Django, FastAPI, Flask</td>
-			</tr>
-			<tr>
-					<td>Back-end (Node.js)</td>
-					<td>Express, NestJS</td>
-			</tr>
-			<tr>
-					<td>모바일</td>
-					<td>Flutter, React Native</td>
-			</tr>
-	</tbody>
-</table>
-<hr>
-<h3 id="05--검색엔진-최적화-seo">05 · 검색엔진 최적화 SEO</h3>
-<h4 id="seo란">SEO란?</h4>
-<p><strong>SEO(Search Engine Optimization)</strong> 는 검색엔진에서 내 사이트가 상위에 노출되도록 최적화하는 작업이다. 유료 광고 없이도 검색을 통해 방문자를 늘릴 수 있다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>용어</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>색인(Indexing)</strong></td>
-					<td>모든 페이지를 색인해 내용과 위치(URL)를 분석</td>
-			</tr>
-			<tr>
-					<td><strong>크롤링(Crawling)</strong></td>
-					<td>새 링크를 따라가거나 사이트맵을 통해 새 페이지를 찾는 과정</td>
-			</tr>
-			<tr>
-					<td><strong>크롤러</strong></td>
-					<td>자동으로 크롤링하는 소프트웨어 (구글의 경우 Googlebot)</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="크롤링과-파싱">크롤링과 파싱</h4>
-<p><strong>크롤링</strong>은 웹의 정보를 자동으로 수집하는 기술이다.<br>
-<strong>파싱(Parsing)</strong> 은 수집한 HTML 데이터에서 필요한 정보만 추출하는 과정이다.</p>
-<p><strong>크롤링의 활용</strong>:</p>
-<ul>
-<li>시장가격 조사를 위한 데이터 수집</li>
-<li><strong>AI 훈련을 위한 데이터 확보</strong> ← AI 과정에서 매우 중요!</li>
-<li>가격 비교 사이트 구축</li>
-</ul>
-<p><strong>크롤링의 이슈</strong>: 데이터의 가치가 크기 때문에 무분별한 크롤링은 법적 문제가 될 수 있다. 사이트의 이용약관을 반드시 확인해야 한다.</p>
-<hr>
-<h3 id="06--현업에서의-용어-노하우">06 · 현업에서의 용어 노하우</h3>
-<h4 id="version-control--git">Version Control · Git</h4>
-<p><strong>버전 컨트롤(Version Control)</strong> 은 개발, 출시, 버그 수정 등 프로젝트의 모든 코드 변경 이력을 관리하는 방법이다. 현재 버전 컨트롤의 표준은 <strong>Git</strong>이며, 리눅스의 리누스 토발즈가 제작했다.</p>
-<p>설탕 레시피로 비유하면 언제든 원하는 버전(1스푼, 2스푼, 3스푼)으로 되돌아갈 수 있다.</p>
-<p><strong>Git 기반 서비스</strong>: GitHub와 Bitbucket이 대표적.</p>
-<h4 id="기획과-플로우-차트">기획과 플로우 차트</h4>
-<p>서비스를 만들기 전에 <strong>플로우 차트(Flow Chart)</strong> 로 핵심 흐름을 시각화한다.</p>
-<pre tabindex="0"><code>처음: 상품 페이지 접속 → 상품 구매 → 상품 배송
-문제: 배송지 정보가 없다!
-개선: 로그인 → 상품 페이지 → 구매 → 배송
-</code></pre><h4 id="오픈소스open-source">오픈소스(Open Source)</h4>
-<p><strong>오픈소스</strong>는 프로젝트 전체 코드가 공개되어 누구나 활용할 수 있는 소스코드다. 무료로 사용 가능하지만 <strong>라이선스로 엄격하게 관리</strong>된다. 안드로이드 스마트폰도 오픈소스 운영체제 기반이다.</p>
-<h4 id="클라우드cloud">클라우드(Cloud)</h4>
-<p><strong>클라우드</strong>는 실물 서버 없이, 인터넷을 통해 서버와 소프트웨어를 활용하는 방식이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>기존 서버</th>
-					<th>클라우드</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>트래픽 증가 → 서버 직접 구매</td>
-					<td>트래픽 증가 → 클릭 몇 번으로 증설</td>
-			</tr>
-			<tr>
-					<td>트래픽 감소 → 유지비 계속 발생</td>
-					<td>트래픽 감소 → 즉시 축소, 비용 절감</td>
-			</tr>
-			<tr>
-					<td>초기 투자비용 큼</td>
-					<td>사용한 만큼만 비용 지불</td>
-			</tr>
-	</tbody>
-</table>
-<p>대표 클라우드 서비스: <strong>AWS(Amazon)</strong>, <strong>GCP(Google)</strong>, <strong>Azure(Microsoft)</strong></p>
-<h4 id="saas--software-as-a-service">SaaS · Software as a Service</h4>
-<p><strong>SaaS</strong>는 소프트웨어를 설치하지 않고 인터넷을 통해 바로 사용하는 클라우드 기반 서비스다. Google Docs, Notion, Figma, Slack, Zoom이 대표적이다. Adobe가 Figma를 <strong>28조 원</strong>에 인수하며 SaaS의 위력이 증명됐다.</p>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<blockquote>
-<p>수업 내용과 함께 알아두면 좋을 IT 기초 지식을 추가로 정리했습니다.</p>
-</blockquote>
-<hr>
-<h3 id="인터넷은-어떻게-작동하나">인터넷은 어떻게 작동하나?</h3>
-<h4 id="ip-주소--인터넷-세상의-집-주소">IP 주소 · 인터넷 세상의 집 주소</h4>
-<p>인터넷에 연결된 모든 기기(스마트폰, 노트북, 서버)에는 고유한 번호가 있다. 이걸 <strong>IP 주소(Internet Protocol Address)</strong> 라고 한다. 택배를 보낼 때 주소가 있어야 하듯, 인터넷에서 데이터를 주고받으려면 IP 주소가 있어야 한다.</p>
-<pre tabindex="0"><code>예시 IP 주소: 192.168.0.1  또는  172.217.175.46 (구글 서버)
-</code></pre><h4 id="dns--인터넷-전화번호부">DNS · 인터넷 전화번호부</h4>
-<p>구글에 접속할 때 우리는 <code>172.217.175.46</code>을 입력하지 않고 <code>www.google.com</code>을 입력한다. 어떻게 가능할까?</p>
-<p>바로 <strong>DNS(Domain Name System)</strong> 덕분이다. DNS는 사람이 읽을 수 있는 <strong>도메인 이름</strong>을 컴퓨터가 이해하는 <strong>IP 주소</strong>로 변환해 주는 거대한 인터넷 전화번호부다.</p>
-<pre tabindex="0"><code>www.google.com 입력
-      ↓
-DNS 서버가 IP 주소로 변환 (172.217.175.46)
-      ↓
-해당 서버에 접속 → 구글 화면 표시
-</code></pre><p>이 모든 과정이 눈 깜짝할 사이(약 0.1초 이내)에 일어난다.</p>
-<hr>
-<h3 id="ai--머신러닝--딥러닝-이해하기">AI / 머신러닝 / 딥러닝 이해하기</h3>
-<h4 id="세-개념의-관계">세 개념의 관계</h4>
-<pre tabindex="0"><code>AI (인공지능)
- └── 머신러닝 (Machine Learning)
-      └── 딥러닝 (Deep Learning)
-</code></pre><p>가장 큰 개념이 AI이고, 그 안에 머신러닝, 그 안에 딥러닝이 포함된다.</p>
-<h4 id="ai--인공지능">AI · 인공지능</h4>
-<p><strong>AI(Artificial Intelligence)</strong> 는 사람처럼 생각하고 행동하는 컴퓨터 시스템을 만드는 기술 전반을 의미한다. 스팸 메일 필터, 넷플릭스 추천 알고리즘, 스마트폰 얼굴 인식, 네이버 지도 길찾기가 모두 AI다.</p>
-<h4 id="머신러닝--데이터로-학습하는-ai">머신러닝 · 데이터로 학습하는 AI</h4>
-<p><strong>머신러닝(Machine Learning)</strong> 은 AI가 사람처럼 학습하는 방법 중 하나다. <strong>데이터를 많이 보여줄수록 더 똑똑해진다.</strong></p>
-<p>강아지 훈련으로 비유하면, 수백 번 반복하면 결국 배우듯, 머신러닝도 수많은 예시 데이터를 보고 패턴을 스스로 학습한다.</p>
-<h4 id="딥러닝--뇌를-흉내-낸-ai">딥러닝 · 뇌를 흉내 낸 AI</h4>
-<p><strong>딥러닝(Deep Learning)</strong> 은 인간의 뇌 신경망 구조를 모방한 <strong>인공신경망(Neural Network)</strong> 을 사용하는 머신러닝이다. 층층이 쌓인 신경망을 통해 더 복잡한 패턴을 학습할 수 있다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>머신러닝</th>
-					<th>딥러닝</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>데이터 양</td>
-					<td>비교적 적어도 됨</td>
-					<td>대용량 데이터 필요</td>
-			</tr>
-			<tr>
-					<td>대표 활용</td>
-					<td>가격 예측, 스팸 필터</td>
-					<td>이미지 인식, 음성 인식, LLM</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="생성형-ai와-llm">생성형 AI와 LLM</h4>
-<p><strong>생성형 AI(Generative AI)</strong> 는 기존 AI가 분류·예측에 집중했다면, <strong>새로운 콘텐츠(글, 이미지, 코드)를 스스로 만들어낸다.</strong></p>
-<ul>
-<li><strong>ChatGPT, Claude</strong> · 텍스트 생성</li>
-<li><strong>Midjourney, DALL-E</strong> · 이미지 생성</li>
-<li><strong>GitHub Copilot</strong> · 코드 자동 완성</li>
-</ul>
-<p><strong>LLM(Large Language Model)</strong> 은 엄청난 양의 텍스트 데이터로 학습한 초대형 딥러닝 모델이다. 인터넷에 존재하는 수백억 개의 문장을 읽고 학습했기 때문에, 질문에 자연스럽게 답하고 글을 쓰고 번역도 할 수 있다.</p>
-<hr>
-<h3 id="데이터와-개인정보-보호">데이터와 개인정보 보호</h3>
-<h4 id="쿠키cookie란">쿠키(Cookie)란?</h4>
-<p>웹사이트를 방문하면 &ldquo;쿠키 허용&rdquo; 팝업이 뜬다. <strong>쿠키</strong>는 웹사이트가 사용자의 브라우저에 저장하는 <strong>작은 텍스트 파일</strong>이다.</p>
-<p>쿠키가 하는 일:</p>
-<ul>
-<li>로그인 상태 유지 (매번 다시 로그인 안 해도 되는 이유)</li>
-<li>장바구니 정보 기억</li>
-<li>내가 본 상품 기억 → 광고에 다시 표시</li>
-</ul>
-<table>
-	<thead>
-			<tr>
-					<th>종류</th>
-					<th>설명</th>
-					<th>위험도</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>퍼스트파티 쿠키</td>
-					<td>내가 방문한 사이트가 직접 저장</td>
-					<td>낮음</td>
-			</tr>
-			<tr>
-					<td>서드파티 쿠키</td>
-					<td>광고·분석 회사가 저장, 여러 사이트 이동 추적</td>
-					<td>높음</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="개인정보-보호-체크리스트">개인정보 보호 체크리스트</h4>
-<ul>
-<li>앱 설치 시 <strong>불필요한 권한은 거부</strong></li>
-<li>중요 계정은 <strong>2단계 인증</strong> 설정</li>
-<li>공용 Wi-Fi에서 <strong>중요 정보 입력 금지</strong></li>
-<li>비밀번호는 <strong>사이트마다 다르게</strong> 설정</li>
-<li>주소창의 자물쇠(HTTPS) 확인 · 없으면 개인정보 입력 금지</li>
-</ul>
-<h4 id="https-vs-http">HTTPS vs HTTP</h4>
-<table>
-	<thead>
-			<tr>
-					<th>구분</th>
-					<th>설명</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>https://</code></td>
-					<td>데이터가 암호화되어 전송됨 (안전)</td>
-			</tr>
-			<tr>
-					<td><code>http://</code></td>
-					<td>데이터가 평문으로 전송됨 (위험)</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="개인정보와-ai">개인정보와 AI</h4>
-<ul>
-<li>ChatGPT 등 AI에 <strong>민감한 개인정보(주민번호, 비밀번호 등)를 입력하지 말 것</strong></li>
-<li>AI가 생성한 내용이 <strong>사실과 다를 수 있음</strong> (할루시네이션 현상)</li>
-<li>딥페이크 등 생성형 AI의 <strong>악용 사례</strong> 인지 필요</li>
-</ul>
-<hr>
-<h3 id="마무리">마무리</h3>
-<p>서버가 보낸 식당 두 곳 중 한 곳만 화면에 보입니다. 요청 주소와 응답을 확인한 다음, 화면을 그리는 코드가 어떤 항목을 빼는지 살펴보세요.</p>
-<p><em>작성: AI_6스터디 | 수업 출처: 이어드림스쿨 IT 리터러시 수업 자료 (Elice)</em></p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">운영체제와 리눅스 기초</a> · 운영체제 개념 심화</li>
-</ul>
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">웹의 동작을 설명한 MDN 문서</a>도 비슷한 순서로 읽을 수 있습니다.</p>
+<h2 id="html과-json을-눈으로-구별하기">HTML과 JSON을 눈으로 구별하기</h2>
+<p>아래 두 줄은 표시할 내용이 같습니다. 첫 줄은 소제목과 문단이라는 역할이 들어 있는 HTML입니다. 둘째 줄의 JSON에는 이름과 가격이 짝지어 있습니다. 숫자를 어디에 어떻게 보여 줄지는 별도로 정합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#7ee787">h2</span>&gt;식빵&lt;/<span style="color:#7ee787">h2</span>&gt;&lt;<span style="color:#7ee787">p</span>&gt;800원&lt;/<span style="color:#7ee787">p</span>&gt;
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#7ee787">&#34;name&#34;</span>:<span style="color:#a5d6ff">&#34;식빵&#34;</span>,<span style="color:#7ee787">&#34;price&#34;</span>:<span style="color:#a5d6ff">800</span>}
+</span></span></code></pre></div><p>웹 화면을 만드는 <strong class="compact">프런트엔드</strong>에서는 HTML로 제목과 입력란 등을 만들고 CSS로 배치와 크기를 정합니다. 자바스크립트로 수량이 바뀔 때 금액을 갱신합니다. <a href="/yd/bakery/">빵집 계산대</a>의 두 입력칸에 2와 3을 넣고 덧셈 규칙을 바꿔 보세요. 이 연습은 계산까지 브라우저 안에서 끝납니다.</p>
+<p>다른 손님도 주문하는 실제 가게에서는 판매 중인 상품인지, 서버의 단가가 얼마인지 다시 확인합니다. 이런 처리는 보통 <strong class="compact">백엔드</strong>가 맡습니다. 여러 주문을 나중에 다시 찾을 수 있도록 데이터베이스에 저장합니다. 한꺼번에 주문이 몰려 오래 걸린다면 연결을 기다리는지, 장부를 읽는 데 오래 걸리는지를 구분해야 합니다.</p>
+<details><summary>브라우저가 식당 목록을 받아 화면에 그렸다면, 목록을 돌려준 쪽은 어디일까요?</summary>서버입니다. 브라우저가 보낸 요청과 서버가 준 응답을 한 쌍으로 그려 보세요.</details>
+
+<h2 id="어느-주소로-무엇을-보낼지-정한다">어느 주소로 무엇을 보낼지 정한다</h2>
+<p>프로그램끼리 주고받을 약속이 API입니다. <code>GET /menu</code>는 메뉴를 읽고 <code>POST /estimate</code>는 수량을 보내 금액을 받도록 정할 수 있습니다. 주소와 요청 방법을 짝지어 <a href="/lab/http/">실제 연습 서버</a>에 적어 뒀습니다. 다른 작업을 하는 동안 응답을 기다리면 화면을 계속 쓸 수 있지만, 늦게 도착한 예전 결과가 새 결과를 덮을 수도 있습니다. <a href="/lab/async/">그 순서를 실험한 글</a>이 있습니다.</p>
+<p>화면과 서버를 만들 때 자주 쓰는 도구를 모아 둔 것이 라이브러리입니다. 전체 프로그램이 따라갈 흐름을 제공하고 필요한 곳에 내 코드를 연결하게 해 주는 도구는 흔히 프레임워크라고 부릅니다.</p>
+<h2 id="검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</h2>
+<p>검색 로봇은 링크를 따라 문서를 찾습니다. 페이지마다 내용을 잘 설명하는 제목을 붙이고, 그림 안에만 메뉴를 넣지 말고 이름과 가격을 글자로도 적어 보세요. 화면을 소리로 읽거나 단어를 찾는 독자에게도 도움이 됩니다. <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko">검색엔진 최적화(SEO) 기본 안내</a></p>
+<h2 id="가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</h2>
+<h2 id="화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</h2>
+<p>‘이 파일은 로컬에만 있습니다.’ 내 컴퓨터의 폴더에 저장했으니 다른 사람이 같은 이름의 폴더를 열어도 볼 수 없다는 뜻입니다. ‘링크가 있는 모든 사용자에게 공개됩니다.’ 주소가 다른 사람에게 전달돼도 볼 수 있다는 뜻입니다.</p>
+<p>이런 문구를 보고 <strong>어디에 저장되고 누가 볼 수 있는지</strong> 판단하는 일도 IT 리터러시입니다. 연습할 때는 실제 이름이 들어간 문서 대신 내용이 비어 있는 파일을 쓰세요.</p>
+<section class="quick-review" aria-label="혼자 풀어 보기">
+  <p>브라우저가 식당 목록을 요청했습니다. 서버는 두 곳의 이름을 보냈는데 화면에는 첫 식당만 보입니다. 어느 쪽을 먼저 볼까요?</p>
+  <details><summary>결과와 풀이</summary><p>응답에 두 곳이 모두 있으니 화면에 그릴 때 목록을 한 곳으로 줄였는지 먼저 확인합니다. 응답은 서버가 돌려준 값이고 화면은 그 값을 표시한 결과입니다.</p>
+  </details>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　응답에도 한 곳만 들어 있었다면 요청에 붙은 지역 조건과 서버가 읽은 데이터를 확인해 보세요.</p>
+  <p><a href="/yd/review.html#note1">복습장에 내 답 적기</a></p>
+</section>
+
+
+<p><a href="/lab/http/">웹 주소와 응답 구분하기</a> · <a href="/begin/">컴퓨터에 저장된 파일부터 찾기</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">다음 글 →<strong>운영체제와 리눅스가 맡는 일</strong></a></div>
+<div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/5-27-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%99%80-%EB%A6%AC%EB%88%85%EC%8A%A4/">다음 글 →<strong>운영체제와 리눅스가 맡는 일</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--컴퓨터의-이해">01 · 컴퓨터의 이해</a></li>
-        <li><a href="#02--앱웹-서비스를-위한-모든-것">02 · 앱/웹 서비스를 위한 모든 것</a></li>
-        <li><a href="#03--데이터베이스와-rest-api">03 · 데이터베이스와 REST API</a></li>
-        <li><a href="#04--라이브러리와-프레임워크">04 · 라이브러리와 프레임워크</a></li>
-        <li><a href="#05--검색엔진-최적화-seo">05 · 검색엔진 최적화 SEO</a></li>
-        <li><a href="#06--현업에서의-용어-노하우">06 · 현업에서의 용어 노하우</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#인터넷은-어떻게-작동하나">인터넷은 어떻게 작동하나?</a></li>
-        <li><a href="#ai--머신러닝--딥러닝-이해하기">AI / 머신러닝 / 딥러닝 이해하기</a></li>
-        <li><a href="#데이터와-개인정보-보호">데이터와 개인정보 보호</a></li>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#메뉴판을-눌렀는데-세-곳이-바뀌었다">메뉴판을 눌렀는데 세 곳이 바뀌었다</a></li>
+    <li><a href="#html과-json을-눈으로-구별하기">HTML과 JSON을 눈으로 구별하기</a></li>
+    <li><a href="#어느-주소로-무엇을-보낼지-정한다">어느 주소로 무엇을 보낼지 정한다</a></li>
+    <li><a href="#검색-결과에-보이는-제목은-어디서-올까">검색 결과에 보이는 제목은 어디서 올까</a></li>
+    <li><a href="#가게-하나가-사라진-곳-찾기">가게 하나가 사라진 곳 찾기</a></li>
+    <li><a href="#화면의-말을-내-말로-바꿔-보기">화면의 말을 내 말로 바꿔 보기</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

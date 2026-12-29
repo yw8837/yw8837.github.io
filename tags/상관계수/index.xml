@@ -10,22 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Fri, 19 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:30:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%EC%83%81%EA%B4%80%EA%B3%84%EC%88%98/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>평균과 중앙값을 고르는 기준</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/</link>
-				<pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/</guid>
-				<description>유난히 큰 매출 한 건이 평균을 얼마나 바꾸는지 비교합니다.</description>
-			</item>
-			<item>
-				<title>통계량과 분포 그리기</title>
-				<link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link>
-				<pubDate>Fri, 19 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid>
-				<description>히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.</description>
+				<title>두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</title>
+				<link>https://yw8837.github.io/lab/points/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/points/</guid>
+				<description>&lt;p&gt;같은 빵을 파는 가게 두 곳에서 가격과 하루 판매량을 사흘씩 기록했다고 합시다. 점 하나가 가게 한 곳의 하루입니다. 아래 그래프에서 가격이 비싼 쪽으로 갈수록 몇 개나 팔렸는지 보세요.&lt;/p&gt;&#xA;&lt;figure class=&#34;points-lab&#34; data-mode=&#34;together&#34; aria-labelledby=&#34;chart-question&#34;&gt;&#xA;  &lt;figcaption id=&#34;chart-question&#34;&gt;가격과 판매량을 어떻게 비교할까요?&lt;/figcaption&gt;&#xA;  &lt;div class=&#34;point-mode&#34; role=&#34;group&#34; aria-label=&#34;산점도 보기 방식&#34; hidden&gt;&#xA;    &lt;button type=&#34;button&#34; data-mode=&#34;together&#34; aria-pressed=&#34;true&#34;&gt;두 곳 합쳐서&lt;/button&gt;&#xA;    &lt;button type=&#34;button&#34; data-mode=&#34;apart&#34; aria-pressed=&#34;false&#34;&gt;가게별로&lt;/button&gt;&#xA;  &lt;/div&gt;&#xA;  &lt;svg viewBox=&#34;0 0 360 272&#34; role=&#34;img&#34; aria-label=&#34;가격과 판매량 산점도. 아래 설명과 표에서 같은 값을 읽을 수 있습니다.&#34;&gt;&#xA;    &lt;g font-size=&#34;14&#34; fill=&#34;#38506a&#34;&gt;&#xA;      &lt;text x=&#34;12&#34; y=&#34;17&#34;&gt;판매량(개)&lt;/text&gt;&#xA;      &lt;g text-anchor=&#34;end&#34;&gt;&lt;text x=&#34;28&#34; y=&#34;59&#34;&gt;60&lt;/text&gt;&lt;text x=&#34;28&#34; y=&#34;111&#34;&gt;40&lt;/text&gt;&lt;text x=&#34;28&#34; y=&#34;163&#34;&gt;20&lt;/text&gt;&lt;text x=&#34;28&#34; y=&#34;215&#34;&gt;0&lt;/text&gt;&lt;/g&gt;&#xA;      &lt;g text-anchor=&#34;middle&#34;&gt;&#xA;        &lt;text x=&#34;48&#34; y=&#34;233&#34;&gt;1,000&lt;/text&gt;&lt;text x=&#34;183&#34; y=&#34;233&#34;&gt;1,500&lt;/text&gt;&lt;text x=&#34;318&#34; y=&#34;233&#34;&gt;2,000&lt;/text&gt;&#xA;        &lt;text x=&#34;183&#34; y=&#34;262&#34;&gt;가격(원)&lt;/text&gt;&#xA;      &lt;/g&gt;&#xA;    &lt;/g&gt;&#xA;    &lt;path d=&#34;M36 54H338 M36 106H338 M36 158H338 M36 210H338&#34; fill=&#34;none&#34; stroke=&#34;#d5dfed&#34; /&gt;&#xA;    &lt;path d=&#34;M36 32V210H338&#34; fill=&#34;none&#34; stroke=&#34;#688098&#34;/&gt;&#xA;    &lt;path class=&#34;pooled&#34; d=&#34;M48 148.12L318 58.68&#34; stroke=&#34;#65758c&#34; stroke-width=&#34;2.5&#34; stroke-dasharray=&#34;5 4&#34; /&gt;&#xA;    &lt;g class=&#34;separate&#34; fill=&#34;none&#34; stroke-width=&#34;2.5&#34;&gt;&#xA;      &lt;path d=&#34;M42 129.7L108 155.1&#34; stroke=&#34;#2257b4&#34;/&gt;&#xA;      &lt;path d=&#34;M258 51.7L324 77.1&#34; stroke=&#34;#b8491d&#34;/&gt;&#xA;      &lt;g font-size=&#34;15&#34; font-weight=&#34;640&#34;&gt;&#xA;        &lt;text x=&#34;57&#34; y=&#34;117&#34; fill=&#34;#17488a&#34;&gt;가게 가&lt;/text&gt;&lt;text x=&#34;238&#34; y=&#34;35&#34; fill=&#34;#9c3815&#34;&gt;가게 나&lt;/text&gt;&#xA;      &lt;/g&gt;&#xA;    &lt;/g&gt;&#xA;    &lt;g fill=&#34;#2257b4&#34; stroke=&#34;white&#34; stroke-width=&#34;1.7&#34;&gt;&#xA;      &lt;circle cx=&#34;48&#34; cy=&#34;132&#34; r=&#34;6.5&#34;/&gt;&lt;circle cx=&#34;75&#34; cy=&#34;142.4&#34; r=&#34;6.5&#34;/&gt;&lt;circle cx=&#34;102&#34; cy=&#34;152.8&#34; r=&#34;6.5&#34;/&gt;&#xA;    &lt;/g&gt;&#xA;    &lt;g class=&#34;right-set&#34; stroke=&#34;white&#34; stroke-width=&#34;1.7&#34;&gt;&#xA;      &lt;rect x=&#34;258&#34; y=&#34;48&#34; width=&#34;12&#34; height=&#34;12&#34; rx=&#34;1&#34;/&gt;&lt;rect x=&#34;285&#34; y=&#34;58.4&#34; width=&#34;12&#34; height=&#34;12&#34; rx=&#34;1&#34;/&gt;&lt;rect x=&#34;312&#34; y=&#34;68.8&#34; width=&#34;12&#34; height=&#34;12&#34; rx=&#34;1&#34;/&gt;&#xA;    &lt;/g&gt;&#xA;  &lt;/svg&gt;&#xA;  &lt;output aria-live=&#34;polite&#34;&gt;여섯 점을 모아 그린 점선은 오른쪽 위로 향합니다. 전체의 상관계수는 약 0.915입니다.&lt;/output&gt;&#xA;  &lt;noscript&gt;가게 ‘가’의 동그라미 세 개와 가게 ‘나’의 네모 세 개를 따로 이어 보면 두 선 모두 오른쪽 아래로 향합니다.&lt;/noscript&gt;&#xA;&lt;/figure&gt;&#xD;&#xA;&#xA;&lt;p&gt;‘가게별로’를 누르면 같은 여섯 점 사이에 두 줄이 생깁니다. 점의 위치는 한 번도 바뀌지 않았습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

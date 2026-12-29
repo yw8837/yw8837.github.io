@@ -6,46 +6,68 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">
 <meta property="og:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice11.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="집계와 서브쿼리 연습 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta name="twitter:title" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice11.jpg"><meta name="twitter:image:alt" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:title" content="집계와 서브쿼리 연습 · 이어드림 노트"><meta name="twitter:description" content="주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?">
+<meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="practice11">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 실습</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-06-09"><span class="sr-only">기록일 </span>2026. 6. 9.</time></div>
 <h1>집계와 서브쿼리 연습</h1><p class="entry">주문이 없는 회원도 보고 싶다면 어느 표를 왼쪽에 놓아야 할까요?</p>
-<div class="tools"><span>약 10분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--집계-함수--limit-슬라이드-예시">01 · 집계 함수 + LIMIT (슬라이드 예시)</a></li>
-        <li><a href="#02--group-by--having-실습-chinook">02 · GROUP BY / HAVING 실습 (chinook)</a></li>
-        <li><a href="#03--inner-join-실습-chinook">03 · INNER JOIN 실습 (chinook)</a></li>
-        <li><a href="#04--left--right-join--null-필터링-chinook">04 · LEFT / RIGHT JOIN + NULL 필터링 (chinook)</a></li>
-        <li><a href="#05--서브쿼리-실습-chinook">05 · 서브쿼리 실습 (chinook)</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#한-번도-주문하지-않은-손님까지-표에-남기기">한 번도 주문하지 않은 손님까지 표에 남기기</a></li>
+    <li><a href="#목록이-필요한가-존재-여부만-필요한가">목록이 필요한가, 존재 여부만 필요한가</a></li>
   </ul>
 </nav></details>
-<div class="prose"><details><summary>주문 건수가 0인 회원을 남기려면요?</summary>회원에서 주문으로 LEFT JOIN하고 주문 ID를 세어 보세요. COUNT(*)는 매칭되지 않은 회원 행도 셉니다.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<div class="prose"><h2 id="한-번도-주문하지-않은-손님까지-표에-남기기">한 번도 주문하지 않은 손님까지 표에 남기기</h2>
+<p>회원은 세 명입니다. 첫 사람은 두 번 주문했고 둘째는 한 번, 마지막 사람은 아직 한 번도 주문하지 않았습니다. 회원별 주문 횟수를 구한 뒤 합계가 3인지 확인합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>members(id,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;희수&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;보람&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;나래&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>orders(order_id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">owner</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>m.name,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>joined_rows,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(o.order_id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>order_count<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>members<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>m<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>o.<span style="color:#ff7b72">owner</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>m.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>m.id,<span style="color:#6e7681"> </span>m.name<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>m.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>먼저 <code>LEFT JOIN</code>을 왼쪽 명단을 지키는 약속으로 읽어 보세요. 왼쪽에는 회원 전체가 있습니다. 주문과 맞닿는 줄이 없어도 나래 한 줄은 만들어지고 주문 번호가 비어 있습니다.</p>
+<p>마지막 줄은 <code>나래 | 1 | 0</code>입니다. <code>COUNT(*)</code>는 그 줄을 셌습니다. <code>COUNT(o.order_id)</code>는 빈 주문 번호를 세지 않았습니다. 이름이 같은 회원을 합치지 않도록 회원 번호도 묶음 기준에 넣었습니다.</p>
+<details><summary>주문 건수가 0인 회원을 남기려면요?</summary>회원에서 주문으로 LEFT JOIN하고 주문 ID를 세어 보세요. COUNT(*)는 매칭되지 않은 회원 행도 셉니다.</details>
+
+<h2 id="목록이-필요한가-존재-여부만-필요한가">목록이 필요한가, 존재 여부만 필요한가</h2>
+<p>이번에는 첫 주문을 아직 하지 않은 회원의 번호만 구합니다. 각 회원마다 주문표에 맞는 행이 있는지 묻습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>members(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>orders(order_id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">owner</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>m.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>members<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>m<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">EXISTS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>o<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>o.<span style="color:#ff7b72">owner</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>m.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>m.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>결과는 회원 3번입니다. 안쪽 질의가 바깥의 <code>m.id</code>를 가져다 쓰므로 <strong class="compact">상관 서브쿼리</strong>입니다. <code>SELECT 1</code>의 1은 주문 번호가 아닙니다. 여기서는 몇 번 주문했는지가 아니라 조건에 맞는 행이 있는지만 확인합니다.</p>
+<p><code>NOT</code>을 지우면 어떻게 될까요? 1번과 2번이 한 번씩 나옵니다. 두 번 주문했던 1번도 한 줄입니다. 첫 번째 쿼리에서 주문 수가 1 이상인 사람과 같은지 대조해 보세요.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>주문이 없는 회원의 주문 수는 어떻게 0으로 남길까요? 같은 행에서 두 종류의 COUNT를 비교해 보세요.</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -57,316 +79,25 @@
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">1 | 2 | 2
 2 | 1 | 0</code></pre><p>회원 2도 왼쪽 표에 있으므로 연결된 행은 하나 있습니다. 그 행의 주문 번호는 NULL이어서 COUNT(o.id)는 0입니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　회원 2에게 주문 한 건을 추가하면 마지막 줄의 두 숫자가 어떻게 바뀌나요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　회원 2에게 주문 한 건을 추가하면 마지막 줄의 두 숫자가 어떻게 바뀌나요?</p>
+  <p><a href="/yd/review.html#practice11">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p><strong>정답 출처 안내 · 두 종류가 섞여 있다.</strong> 6/9 실습 파일(<code>Day02_*_student.sql</code>)은 문제 주석만 있고 정답 쿼리가 비어 있었으나, <strong>강사님 노션 답지(260609)에 핵심 문항의 실제 정답이 올라와 있어 그대로 반영</strong>했다.</p>
-<ul>
-<li><strong>실제 답지(노션):</strong> HAVING 문제 6–10, INNER JOIN 14–16, RIGHT/LEFT 19–20, 서브쿼리 1·4·5·6·10 · <strong>당시 강의 해설을 따른 풀이</strong>다.</li>
-<li><strong><code>-- ⚠ 재구성</code>:</strong> 위 외 문항(GROUP BY 1–5, JOIN 11–13·17–18, 서브쿼리 그 외)은 당시 확인한 수업 해설에 없어, 슬라이드 문법 + 수업 내용 + chinook 스키마로 <strong>학습용 재구성</strong>했다. 결과가 같더라도 표현(별칭·조인 순서)은 강사 의도와 다를 수 있다.</li>
-</ul>
-</blockquote>
-<h2 id="실습-노트">실습 노트</h2>
-<p>실습 DB는 <strong>chinook</strong>다. 주요 관계(키)는 다음과 같다(조인·서브쿼리에서 계속 쓰인다).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>artists.ArtistId      ↔ albums.ArtistId
-</span></span><span style="display:flex;"><span>albums.AlbumId        ↔ tracks.AlbumId
-</span></span><span style="display:flex;"><span>genres.GenreId        ↔ tracks.GenreId
-</span></span><span style="display:flex;"><span>invoices.InvoiceId    ↔ invoice_items.InvoiceId
-</span></span><span style="display:flex;"><span>customers.CustomerId  ↔ invoices.CustomerId
-</span></span><span style="display:flex;"><span>employees.EmployeeId  ↔ customers.SupportRepId
-</span></span><span style="display:flex;"><span>invoice_items.TrackId ↔ tracks.TrackId
-</span></span></code></pre></div><p>순서:</p>
-<ol>
-<li>집계 함수 (COUNT · SUM · AVG · MAX · MIN) + LIMIT</li>
-<li>GROUP BY / HAVING 실습</li>
-<li>INNER JOIN 실습</li>
-<li>LEFT / RIGHT JOIN + NULL 필터링 실습</li>
-<li>서브쿼리 실습 (단일행 · 다중행 · 스칼라 · FROM · EXISTS)</li>
-</ol>
-<hr>
-<h3 id="01--집계-함수--limit-슬라이드-예시">01 · 집계 함수 + LIMIT (슬라이드 예시)</h3>
-<p><strong>① 한 줄 설명</strong> · 여러 행을 하나의 요약값으로 만드는 함수들. (슬라이드 예시 쿼리 · 가상 테이블 <code>book</code>/<code>grade</code> 기준)</p>
-<p><strong>② 코드</strong> (출처: 슬라이드 「SQL과 함수」 예시)</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- COUNT: 개수 (NULL 제외)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- id 값의 개수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 전체 행 개수
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- SUM / AVG
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(math)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(korean),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(english),<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(math)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- MAX / MIN
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(korean)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MIN</span>(english)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>grade;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- LIMIT (인덱스 시작 0)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 앞 5개
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- 2번째부터 5개
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 각각 개수·합계·평균·최대·최소 값이 한 줄로, LIMIT는 지정 개수만큼 행이 나온다.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>COUNT(id)</code> vs <code>COUNT(*)</code> : 전자는 id가 NULL인 행을 빼고, 후자는 전체 행을 센다.</li>
-<li><code>AVG(korean), AVG(english), AVG(math)</code> : 평균을 여러 개 동시에.</li>
-<li><code>LIMIT 1, 5</code> : 시작 인덱스 1(= 두 번째)부터 5개.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 위 쿼리는 슬라이드의 <strong>가상 테이블</strong>(grade 등) 기준이라 chinook에선 그대로 안 돈다. chinook 적용은 다음 절(GROUP BY)에서 한다. <code>LIMIT 시작, 개수</code> 문법은 DBMS마다 달라(Oracle 상이) 주의.</p>
-<hr>
-<h3 id="02--group-by--having-실습-chinook">02 · GROUP BY / HAVING 실습 (chinook)</h3>
-<p><strong>① 한 줄 설명</strong> · 기준 컬럼으로 묶어 집계(GROUP BY)하고, 그 그룹에 조건을 건다(HAVING).</p>
-<p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>GROUP BY 워밍업 1–5는 수업 해설에 없어 <strong>재구성</strong>, HAVING 6–10은 <strong>수업 해설 기준</strong>다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 1~5: 노션 답지 없음, 슬라이드 문법 기반)
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 1. 아티스트별 앨범 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ArtistId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>ArtistId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 2. 앨범별 트랙 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>AlbumId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 3. 국가별 매출 합계
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>BillingCountry,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 4. 장르별 평균 재생시간
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>GenreId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(Milliseconds)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>GenreId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 5. 국가별 고객 수 (많은 순)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Country,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ✅ 실제 답지 (노션 260609, 문제 6~10) — HAVING으로 그룹에 조건
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 6. 앨범이 5개 이상인 아티스트만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ArtistId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>album_cnt<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 7. 트랙이 15개를 초과하는 앨범만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">as</span><span style="color:#6e7681"> </span>track_cnt<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">15</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 8. 매출 합계가 100을 초과하는 국가만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>BillingCountry,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">as</span><span style="color:#6e7681"> </span>total_sales<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>BillingCountry<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">100</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 9. 인보이스가 7건 이상인 고객만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>CustomerId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">as</span><span style="color:#6e7681"> </span>invoice_cnt<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>CustomerId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 10. 트랙이 100개 이상인 장르만, 많은 순
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>GenreId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">as</span><span style="color:#6e7681"> </span>track_cnt<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">HAVING</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">100</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p><strong>답지 디테일:</strong> 문제 6은 문제 지문이 &ldquo;5개 이상&quot;이지만 강사 답지 SQL은 <code>HAVING COUNT(*) &gt; 5</code>(=6개 이상)로 되어 있다. 지문과 1 차이가 나니 그대로 옮기되 참고만. 문제 10의 <code>ORDER BY 2</code>는 &ldquo;SELECT의 2번째 컬럼(<code>track_cnt</code>)으로 정렬&quot;이라는 뜻 · 컬럼명 대신 순번으로 정렬하는 문법이다.</p>
-</blockquote>
-<p><strong>③ 출력 결과</strong> · 각 그룹의 기준 컬럼 + 집계값(개수·합계·평균)이 출력된다. HAVING이 붙은 6–10은 조건을 통과한 그룹만 남는다.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>GROUP BY ArtistId</code> : ArtistId가 같은 행끼리 묶는다.</li>
-<li><code>SELECT ArtistId, COUNT(*)</code> : 기준 컬럼(ArtistId)을 SELECT에 함께 넣는 게 정석.</li>
-<li><code>HAVING COUNT(*) &gt;= 5</code> : 묶은 결과(그룹)에 조건. WHERE가 아니라 HAVING.</li>
-<li><code>ORDER BY COUNT(*) DESC</code> : 집계값 기준 정렬.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · <code>WHERE</code>는 그룹화 <strong>전</strong> 행 필터, <code>HAVING</code>은 그룹화 <strong>후</strong> 그룹 필터. &ldquo;개수가 N 이상&rdquo; 같은 <strong>집계 조건</strong>은 무조건 HAVING이다.</p>
-<hr>
-<h3 id="03--inner-join-실습-chinook">03 · INNER JOIN 실습 (chinook)</h3>
-<p><strong>① 한 줄 설명</strong> · 두(또는 그 이상) 테이블을 키로 연결해 교집합을 가져온다.</p>
-<p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>11–13은 재구성, <strong>14–16은 수업 해설 기준</strong>다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 11~13: 노션 답지 없음)
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 11. 앨범 제목 + 아티스트명
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>albums.Title,<span style="color:#6e7681"> </span>artists.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>artists.ArtistId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 12. 트랙명 + 장르명 (컬럼명 Name 중복 → 별칭으로 구분)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>tracks.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>TrackName,<span style="color:#6e7681"> </span>genres.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>GenreName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>tracks.GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>genres.GenreId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 13. 인보이스 + 고객명
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>invoices.InvoiceId,<span style="color:#6e7681"> </span>invoices.Total,<span style="color:#6e7681"> </span>customers.FirstName,<span style="color:#6e7681"> </span>customers.LastName<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>invoices.CustomerId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>customers.CustomerId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ✅ 실제 답지 (노션 260609, 문제 14~16)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 14. 인보이스 상세 + 트랙 (항목ID·트랙명·단가·수량)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>invoice_items.InvoiceLineId,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>tracks.Name,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>invoice_items.UnitPrice,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>invoice_items.Quantity<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>invoice_items.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>tracks.TrackId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 15. 고객 + 담당 직원 (customers.SupportRepId = employees.EmployeeId)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>customers.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>customer_name,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>employees.FirstName<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>support_rep<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>employees<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>customers.SupportRepId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>employees.EmployeeId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 16. 트랙-앨범-아티스트 3개 조인 (앨범 경유, 앞 20건)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>tracks.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>track_name,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>albums.Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>album_title,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>artists.Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>artist_name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>tracks.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.AlbumId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INNER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>문제 15가 바로 강의에서 강조한 <strong>데이터 정의서(Data Dictionary)</strong> 사례다 · <code>customers.SupportRepId</code>는 이름만 봐선 모르지만, 정의서를 보면 &ldquo;담당 직원 <code>employees.EmployeeId</code>&ldquo;임을 알 수 있어 이 조인이 가능하다.</p>
-</blockquote>
-<p><strong>③ 출력 결과</strong> · 두 테이블의 컬럼이 한 행에 합쳐져 나온다. 매칭 안 되는 행은 빠진다(교집합).</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>INNER JOIN artists ON albums.ArtistId = artists.ArtistId</code> : 두 테이블을 잇는 <strong>키</strong>를 ON으로.</li>
-<li><code>tracks.Name AS TrackName, genres.Name AS GenreName</code> : 두 테이블에 같은 <code>Name</code> 컬럼이 있어 <strong>별칭</strong>으로 구분(안 하면 ambiguous 오류).</li>
-<li>문제 16 : 트랙↔아티스트는 직접 연결이 없어 <strong>앨범을 경유</strong>(2단 조인).</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 조인이 잘 됐는지 <code>SELECT *</code>로 먼저 확인 후 컬럼을 좁히는 게 요령. 단 실무에선 <code>SELECT *</code> 지양. 컬럼명이 겹치면 항상 <code>table.column</code> 또는 별칭으로 명시하자.</p>
-<hr>
-<h3 id="04--left--right-join--null-필터링-chinook">04 · LEFT / RIGHT JOIN + NULL 필터링 (chinook)</h3>
-<p><strong>① 한 줄 설명</strong> · 한쪽 테이블을 전부 보존하는 조인. NULL을 거르면 &ldquo;관계 없는 행&quot;을 찾을 수 있다.</p>
-<p><strong>② 코드</strong> (문제 출처: <code>Day02_groupby_Join_student.sql</code>)</p>
-<p>17–18(NULL 필터링)은 재구성, <strong>19–20은 수업 해설 기준</strong>다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 (문제 17~18: 노션 답지 없음 — NULL 필터링 핵심 패턴)
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 17. 모든 아티스트 기준 앨범 LEFT JOIN (앨범 없는 아티스트도 포함)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name,<span style="color:#6e7681"> </span>albums.Title<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 18. 앨범이 하나도 없는 아티스트만 (오른쪽이 NULL)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>albums.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ✅ 실제 답지 (노션 260609, 문제 19~20)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 19. 모든 앨범 기준으로 아티스트 연결 (RIGHT JOIN, SQLite 3.39.0+)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name,<span style="color:#6e7681"> </span>albums.Title<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">RIGHT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 20. 19와 &#39;같은 결과&#39;를 RIGHT 없이 LEFT로 (구버전 호환: 테이블 순서 뒤집기)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>artists.Name,<span style="color:#6e7681"> </span>albums.Title<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>artists.ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>albums.ArtistId;<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 17은 앨범 없는 아티스트가 Title이 NULL로, 18은 그 NULL 행만, 19·20은 모든 앨범 기준 결과가 같게 나온다.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li><code>LEFT JOIN</code> : 왼쪽(artists) 전부 + 매칭 실패 시 오른쪽은 NULL.</li>
-<li><code>WHERE albums.AlbumId IS NULL</code> : 매칭 실패(= 앨범 없음)한 행만. <strong>NULL은 반드시 <code>IS NULL</code>로 거른다</strong>(<code>= NULL</code> 안 됨).</li>
-<li>문제 20 : <code>albums LEFT JOIN artists</code>로 테이블 순서를 바꿔 RIGHT JOIN 효과를 LEFT로 재현.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · <strong>RIGHT JOIN보다 LEFT JOIN을 권장</strong>(테이블 순서로 대체 가능). RIGHT JOIN은 <strong>SQLite 3.39.0 이상</strong>에서만 동작하니, 버전이 낮으면 문제 19가 에러 날 수 있다.</p>
-<hr>
-<h3 id="05--서브쿼리-실습-chinook">05 · 서브쿼리 실습 (chinook)</h3>
-<p><strong>① 한 줄 설명</strong> · 쿼리 안에 또 다른 쿼리를 넣어 &ldquo;모르는 기준&quot;으로 검색한다. 단일행·다중행·스칼라·FROM·EXISTS 형태를 모두 다룬다.</p>
-<p><strong>② 코드</strong> (문제 출처: <code>Day02_subquery_student.sql</code>)</p>
-<p>노션에 답지가 있는 1·4·5·6·10은 <strong>실제 답지 그대로</strong>, 나머지는 강의에서 다룬 개념(ANY/ALL→MIN/MAX·스칼라·FROM·EXISTS)을 익히는 <strong>재구성 추가연습</strong>이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ✅ 실제 답지 (노션 260609)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 1. [단일행 &gt;] &#39;Balls to the Wall&#39;(342562ms)보다 긴 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name,<span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Balls to the Wall&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 4. [단일행 =] 앨범 &#39;Let There Be Rock&#39; 수록 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Let There Be Rock&#39;</span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 5. [단일행 &lt;] 전체 평균 Total보다 작은 인보이스
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>InvoiceId,<span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(Total)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 6. [다중행 IN, 중첩] &#39;AC/DC&#39;가 발매한 앨범의 모든 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>AlbumID<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>ArtistId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;AC/DC&#39;</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 문제 10. [다중행 IN] &#39;Rock&#39; 장르 트랙이 하나라도 포함된 앨범 제목
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Rock&#39;</span>)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- ⚠ 재구성 추가연습 (노션 답지 없음 — 강의에서 다룬 개념 연습용)
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- [SQLite 보강 ALL→MAX] &#39;Rock&#39; 모든 트랙보다 긴 트랙 (ANY/ALL 미지원 → MAX 대체)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(Milliseconds)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Rock&#39;</span>));<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- [SQLite 보강 ANY→MIN] &#39;Jazz&#39; 트랙 중 하나라도보다 긴 트랙 (ANY → MIN 대체)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Milliseconds<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MIN</span>(Milliseconds)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>GenreId<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>genres<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Jazz&#39;</span>));<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- [스칼라(SELECT절)·상관 서브쿼리] 앨범별 트랙 수
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>a.Title,<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>t.AlbumId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>a.AlbumId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>track_count<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span>a;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- [FROM절 파생 테이블, 별칭 필수] 앨범별 트랙 수의 전체 평균
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(cnt)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>AlbumId,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>cnt<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>AlbumId)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>sub;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- [NOT EXISTS, NULL 안전] 한 번도 구매 안 된 트랙
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span>t<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">EXISTS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoice_items<span style="color:#6e7681"> </span>ii<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>ii.TrackId<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.TrackId);<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><strong>③ 출력 결과</strong> · 각 조건을 만족하는 트랙/앨범/인보이스가 출력된다. 스칼라 서브쿼리는 앨범마다 트랙 수가 옆 컬럼에, FROM 파생은 평균값 한 줄, NOT EXISTS는 한 번도 안 팔린 트랙 목록이 나온다.</p>
-<p><strong>④ 한 줄씩 뜯어보기</strong></p>
-<ul>
-<li>문제 1·5 : 서브쿼리가 값 1개(특정 트랙 길이 / 전체 평균)를 돌려주는 <strong>단일행 서브쿼리</strong> → <code>&gt;</code>·<code>&lt;</code> 비교.</li>
-<li>문제 4 : 앨범 1개의 AlbumId는 단일 값 → <code>=</code> 사용.</li>
-<li>문제 6 : 서브쿼리를 <strong>3단 중첩</strong>(artists→albums→tracks). 노션 답지에도 &ldquo;분할 → 각각 실행 → 합치기&rdquo; 단계가 그대로 적혀 있는 대표 문항.</li>
-<li>문제 10 : &lsquo;Rock&rsquo; 장르의 GenreId → 그 장르 트랙의 AlbumId(다중) → 그 앨범 제목. 다중행이라 <code>IN</code>.</li>
-<li>(재구성) ANY/ALL → SQLite엔 없어 <strong>MAX/MIN으로 대체</strong>(ALL→MAX, ANY→MIN). 스칼라는 <strong>JOIN과 같은 결과</strong>, FROM 파생은 별칭(<code>AS sub</code>) <strong>필수</strong>, <code>NOT EXISTS</code>는 NULL에 안전.</li>
-</ul>
-<p><strong>⑤ 팁</strong> · 서브쿼리는 &ldquo;분할 → 각각 실행 → 합치기&quot;로 접근하자. 안쪽 서브쿼리만 따로 돌려 값이 맞는지 확인한 뒤 바깥 쿼리와 합치면 디버깅이 훨씬 쉽다. 특히 문제 6처럼 중첩이 깊을수록 안쪽부터 하나씩.</p>
-<blockquote>
-<p>참고: <code>NOT IN</code>은 서브쿼리 결과에 NULL이 있으면 아무것도 반환 안 할 수 있어, &ldquo;구매 안 된 트랙&rdquo;(문제 9/19) 같은 건 <code>NOT EXISTS</code>가 안전하다(파일 주석에도 명시). 조인과 서브쿼리는 같은/유사 결과가 나오는 경우가 있어 &ldquo;정답은 하나가 아니다&rdquo;.</p>
-</blockquote>
-<hr>
-<h2 id="보충-자료">보충 자료</h2>
-<ul>
-<li>실습 문제 출처: <code>Day02_groupby_Join_student.sql</code>, <code>Day02_subquery_student.sql</code> (문제 주석만 수록 · 정답 칸은 비어 있음)</li>
-<li><strong>강사 실제 답지: 노션 260609</strong> · HAVING 6–10, JOIN 14–16·19–20, 서브쿼리 1·4·5·6·10은 이 답지 그대로 반영</li>
-<li>슬라이드: 「SQL과 함수」, 「다수의 테이블 제어하기」, 「서브쿼리」 · 문법 근거</li>
-<li>실습 DB: <code>chinook.db</code></li>
-<li>SQLite 공식 문서 · <a href="https://www.sqlite.org/lang.html">https://www.sqlite.org/lang.html</a></li>
-</ul>
-<blockquote>
-<p><strong>정리:</strong> <code>실제 답지</code> 표시 쿼리는 당시 강의 해설을 따른 풀이다. <code>⚠ 재구성</code> 표시 쿼리(노션에 답지가 없는 문항)만 슬라이드 문법·chinook 스키마로 채운 것이니, 결과가 같아도 표현은 강사 의도와 다를 수 있다.</p>
-</blockquote>
-<h3 id="마무리">마무리</h3>
-<p>고객 수와 주문 수를 각각 계산한 뒤 주문이 없는 고객 한 명을 추가하세요. 어느 숫자는 그대로여야 하고 어느 숫자만 늘어나야 하는지 맞춰 보세요.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">6/9 SQL 함수와 서브쿼리 강의 정리</a> · 오늘 쿼리의 개념 정리</li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/8 SQL 시작하기 코드 노트</a> · 전날 SELECT·DML 실습</li>
-</ul>
+<p><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">JOIN으로 두 표 연결하기</a> · <a href="/lab/joins/">조건과 집계 순서가 어긋나는 경우</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">← 이전 글<strong>집계 함수와 서브쿼리</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">다음 글 →<strong>집합 연산과 계층형 질의</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">← 이전 글<strong>집계 함수와 서브쿼리</strong></a><a href="/lab/anyall/">다음 글 →<strong>한 번이라도 늦은 팀과 매번 늦은 팀</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#실습-노트">실습 노트</a>
-      <ul>
-        <li><a href="#01--집계-함수--limit-슬라이드-예시">01 · 집계 함수 + LIMIT (슬라이드 예시)</a></li>
-        <li><a href="#02--group-by--having-실습-chinook">02 · GROUP BY / HAVING 실습 (chinook)</a></li>
-        <li><a href="#03--inner-join-실습-chinook">03 · INNER JOIN 실습 (chinook)</a></li>
-        <li><a href="#04--left--right-join--null-필터링-chinook">04 · LEFT / RIGHT JOIN + NULL 필터링 (chinook)</a></li>
-        <li><a href="#05--서브쿼리-실습-chinook">05 · 서브쿼리 실습 (chinook)</a></li>
-      </ul>
-    </li>
-    <li><a href="#보충-자료">보충 자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#한-번도-주문하지-않은-손님까지-표에-남기기">한 번도 주문하지 않은 손님까지 표에 남기기</a></li>
+    <li><a href="#목록이-필요한가-존재-여부만-필요한가">목록이 필요한가, 존재 여부만 필요한가</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

@@ -10,15 +10,15 @@
 		
 		
 		
-			<lastBuildDate>Mon, 22 Jun 2026 09:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/%ED%8F%AC%EC%95%84%EC%86%A1%EB%B6%84%ED%8F%AC/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>표본에서 모집단을 추론하는 법</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</link>
-				<pubDate>Mon, 22 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/</guid>
-				<description>표본을 여러 번 뽑으면 결과가 달라질 수 있다는 점부터 생각해 보세요.</description>
+				<title>평균 두 통이면 한 통도 안 오는 날은 드물까</title>
+				<link>https://yw8837.github.io/lab/arrivals/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/arrivals/</guid>
+				<description>&lt;h2 id=&#34;평균-두-통에-들어-있지-않은-말&#34;&gt;‘평균 두 통’에 들어 있지 않은 말&lt;/h2&gt;&#xA;&lt;p&gt;어떤 10분은 네 통, 다음 10분은 한 통, 그다음은 한 통입니다. 평균은 두 통이지만 정확히 두 통인 구간은 하나도 없습니다. 평균만 알고 있으면 0통인 구간의 비율을 정할 수 없습니다. 전화가 오는 방식에 대해 가정을 더해 보겠습니다.&lt;/p&gt;&#xA;&lt;p&gt;한 통이 와도 다음 전화가 걸려 올 가능성이 달라지지 않고, 시간을 바꿔도 평균 발생률이 같다고 둡니다. 아주 짧은 시간 안에 여러 건이 한꺼번에 몰리는 일도 무시할 수 있다고 하겠습니다. 이런 모형에서 일정 시간 동안의 횟수를 &lt;strong&gt;포아송분포&lt;/strong&gt;로 계산할 수 있습니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

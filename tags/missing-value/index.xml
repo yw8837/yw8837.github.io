@@ -1,24 +1,2 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>Missing Value on 이어드림 노트</title>
-		<link>https://yw8837.github.io/tags/missing-value/</link>
-		<description>Recent content in Missing Value on 이어드림 노트</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-		
-			<lastBuildDate>Wed, 17 Jun 2026 09:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://yw8837.github.io/tags/missing-value/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>NumPy 배열의 모양과 축</title>
-				<link>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/</link>
-				<pubDate>Wed, 17 Jun 2026 09:00:00 +0900</pubDate>
-				<guid>https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/</guid>
-				<description>표의 행과 열이 무엇인지 정한 다음 합계 방향을 고릅니다.</description>
-			</item>
-	</channel>
-</rss>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0"><channel><title>missing value · 이어드림 노트</title><link>https://yw8837.github.io/tags/missing-value/</link><description>이전 분류에서 읽던 글을 모았습니다.</description><language>ko</language><ns0:link rel="self" type="application/rss+xml" href="https://yw8837.github.io/tags/missing-value/index.xml" /><item><title>결측값을 채우기 전에 표부터 나누기</title><link>https://yw8837.github.io/lab/clean/</link><guid>https://yw8837.github.io/lab/clean/</guid><description>나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다.</description></item><item><title>pandas로 표를 읽고 시각화하기</title><link>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</link><guid>https://yw8837.github.io/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/</guid><description>열 이름 하나를 고른 결과와 열 목록을 고른 결과의 차원을 비교합니다.</description></item><item><title>아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</title><link>https://yw8837.github.io/lab/percentile/</link><guid>https://yw8837.github.io/lab/percentile/</guid><description>여섯 사람의 대기 시간을 줄 세우고 7분과 19분 사이에 13분이 들어온 과정을 손으로 짚어 봅니다.</description></item></channel></rss>

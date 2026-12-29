@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>아무도 13분을 기다리지 않았는데 90백분위수가 13분이다 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/percentile/">
+<meta name="description" content="여섯 사람의 대기 시간을 줄 세우고 7분과 19분 사이에 13분이 들어온 과정을 손으로 짚어 봅니다.">
+<meta property="og:title" content="아무도 13분을 기다리지 않았는데 90백분위수가 13분이다 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/percentile/">
+<meta property="og:description" content="여섯 사람의 대기 시간을 줄 세우고 7분과 19분 사이에 13분이 들어온 과정을 손으로 짚어 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/percentile.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/percentile.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="아무도 13분을 기다리지 않았는데 90백분위수가 13분이다 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/percentile.jpg"><meta name="twitter:image:alt" content="아무도 13분을 기다리지 않았는데 90백분위수가 13분이다 · 이어드림 노트"><meta name="twitter:title" content="아무도 13분을 기다리지 않았는데 90백분위수가 13분이다 · 이어드림 노트"><meta name="twitter:description" content="여섯 사람의 대기 시간을 줄 세우고 7분과 19분 사이에 13분이 들어온 과정을 손으로 짚어 봅니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="percentile">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</h1><p class="entry">여섯 사람의 대기 시간을 줄 세우고 7분과 19분 사이에 13분이 들어온 과정을 손으로 짚어 봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#사람은-여섯-명-사람-사이는-다섯-칸">사람은 여섯 명, 사람 사이는 다섯 칸</a></li>
+    <li><a href="#두-가게의-들쭉날쭉한-정도를-비교할-때">두 가게의 들쭉날쭉한 정도를 비교할 때</a></li>
+    <li><a href="#같은-계산을-numpy로-확인하기">같은 계산을 NumPy로 확인하기</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>빵을 주문한 여섯 사람이 기다린 시간은 2분, 3분, 4분, 5분, 7분, 19분이었습니다. 가게에서 ‘주문 10건 중 9건은 몇 분 안에 나갈까?’를 궁금해합니다. 아직 주문이 여섯 건뿐이니, 앞으로도 그럴 거라고 약속하긴 이릅니다. 우선 오늘 기록에서 위치를 찾아봅시다.</p>
+<h2 id="사람은-여섯-명-사람-사이는-다섯-칸">사람은 여섯 명, 사람 사이는 다섯 칸</h2>
+<p>작은 값부터 늘어놓은 자료에서 아래쪽부터 몇 퍼센트 지점인지 정해 구한 값을 <strong class="compact">백분위수</strong>라고 합니다. 계산법이 몇 가지 있습니다. 여기서는 첫 값을 0%, 마지막 값을 100%에 놓고 이웃한 값 사이를 직선으로 잇습니다. 중간을 이렇게 메우는 방법을 선형 보간이라고 합니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>위치</th>
+					<th>0%</th>
+					<th>20%</th>
+					<th>40%</th>
+					<th>60%</th>
+					<th>80%</th>
+					<th>100%</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>대기 시간(분)</td>
+					<td>2</td>
+					<td>3</td>
+					<td>4</td>
+					<td>5</td>
+					<td>7</td>
+					<td>19</td>
+			</tr>
+	</tbody>
+</table>
+<p>90%는 끝에서 한 칸의 절반만큼 떨어져 있습니다. 7과 19의 중간인 13이 나옵니다. 실제로 13분 안에 주문을 받은 사람은 다섯 명입니다. <strong class="compact">자료에서 구한 위치</strong>와 <strong>그 시간 안에 받은 사람의 비율</strong>은 구별해서 기록합니다.</p>
+<p>아래 식에서 위치 번호는 0부터 시작합니다. 90% 지점은 5칸에 0.9를 곱한 4.5번입니다. 소수점 앞의 4를 읽고 그다음 5까지 절반만 갑니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>minutes <span style="color:#ff7b72;font-weight:bold">=</span> sorted([<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">19</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">at</span>(percent):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#a5d6ff">0</span> <span style="color:#ff7b72;font-weight:bold">&lt;=</span> percent <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">100</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">raise</span> <span style="color:#f0883e;font-weight:bold">ValueError</span>(<span style="color:#a5d6ff">&#34;0부터 100까지 입력하세요&#34;</span>)
+</span></span><span style="display:flex;"><span>    position <span style="color:#ff7b72;font-weight:bold">=</span> (len(minutes) <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">*</span> percent <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>    left <span style="color:#ff7b72;font-weight:bold">=</span> int(position)
+</span></span><span style="display:flex;"><span>    right <span style="color:#ff7b72;font-weight:bold">=</span> min(left <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>, len(minutes) <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>    gap <span style="color:#ff7b72;font-weight:bold">=</span> minutes[right] <span style="color:#ff7b72;font-weight:bold">-</span> minutes[left]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> minutes[left] <span style="color:#ff7b72;font-weight:bold">+</span> gap <span style="color:#ff7b72;font-weight:bold">*</span> (position <span style="color:#ff7b72;font-weight:bold">-</span> left)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cut <span style="color:#ff7b72;font-weight:bold">=</span> at(<span style="color:#a5d6ff">90</span>)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;90백분위수&#34;</span>, cut, <span style="color:#a5d6ff">&#34;분&#34;</span>)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;실제 비율&#34;</span>, sum(t <span style="color:#ff7b72;font-weight:bold">&lt;=</span> cut <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> minutes), <span style="color:#a5d6ff">&#34;/&#34;</span>, len(minutes))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;사분위수&#34;</span>, [at(p) <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">75</span>]])
+</span></span></code></pre></div><p>50백분위수는 가운데 두 값 4와 5의 평균인 4.5분입니다. 25% 지점은 3분에서 4분으로 가는 길의 4분의 1이므로 3.25분입니다. 같은 식으로 75% 지점은 6.5분입니다. 셋이 표를 네 구간으로 나누는 <strong class="compact">사분위수</strong>입니다.</p>
+<details><summary>19분을 31분으로 고치면 중앙값과 90백분위수는 각각 얼마일까요?</summary>중앙값은 4.5분 그대로입니다. 90백분위수는 7분과 31분의 중간인 19분으로 올라갑니다. 가장 늦게 받은 한 사람의 기록이 끝쪽 통계에 미치는 영향을 볼 수 있습니다.</details>
+
+<h2 id="두-가게의-들쭉날쭉한-정도를-비교할-때">두 가게의 들쭉날쭉한 정도를 비교할 때</h2>
+<p>하루 판매량이 한 가게에선 10개 안팎, 다른 가게에선 100개 안팎입니다. 하루 판매량의 표준편차가 모두 2개라면 첫 가게에서 2개의 차이가 더 크게 느껴집니다. 평균이 정확히 10개와 100개일 때, 표준편차를 평균으로 나눈 <strong class="compact">변동계수</strong>는 각각 20%와 2%입니다. 기준이 되는 평균이 0이면 계산할 수 없습니다. 평균이 0에 가까울 때도 비율만 보고 결론을 내리기 어렵습니다.</p>
+<h2 id="같은-계산을-numpy로-확인하기">같은 계산을 NumPy로 확인하기</h2>
+<p>이 칸은 컴퓨터나 주피터에서 NumPy 1.22 이상을 설치한 뒤 실행합니다. 위에서 구한 값과 비교해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>minutes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">19</span>]
+</span></span><span style="display:flex;"><span>cut <span style="color:#ff7b72;font-weight:bold">=</span> float(np<span style="color:#ff7b72;font-weight:bold">.</span>percentile(minutes, <span style="color:#a5d6ff">90</span>, method<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;linear&#34;</span>))
+</span></span><span style="display:flex;"><span>count <span style="color:#ff7b72;font-weight:bold">=</span> sum(t <span style="color:#ff7b72;font-weight:bold">&lt;=</span> cut <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> minutes)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;90백분위수&#34;</span>, cut, <span style="color:#a5d6ff">&#34;분&#34;</span>)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;실제 비율&#34;</span>, count, <span style="color:#a5d6ff">&#34;/&#34;</span>, len(minutes))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;사분위수&#34;</span>, np<span style="color:#ff7b72;font-weight:bold">.</span>percentile(minutes, [<span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">75</span>])<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">평균과 중앙값을 고르는 기준</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.percentile.html">NumPy의 백분위수 계산 방법</a></p>
+</div>
+
+<div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">← 이전 글<strong>평균과 중앙값을 고르는 기준</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>통계량과 분포 그리기</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#사람은-여섯-명-사람-사이는-다섯-칸">사람은 여섯 명, 사람 사이는 다섯 칸</a></li>
+    <li><a href="#두-가게의-들쭉날쭉한-정도를-비교할-때">두 가게의 들쭉날쭉한 정도를 비교할 때</a></li>
+    <li><a href="#같은-계산을-numpy로-확인하기">같은 계산을 NumPy로 확인하기</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

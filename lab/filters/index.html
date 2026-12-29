@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조건 세 개로 오늘 구울 빵 고르기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/filters/">
+<meta name="description" content="예약과 접수는 남기고 취소는 뺍니다. 수량 범위와 이름 조건을 더한 뒤 괄호 하나가 바꾼 결과를 봅니다.">
+<meta property="og:title" content="조건 세 개로 오늘 구울 빵 고르기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/filters/">
+<meta property="og:description" content="예약과 접수는 남기고 취소는 뺍니다. 수량 범위와 이름 조건을 더한 뒤 괄호 하나가 바꾼 결과를 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/filters.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/filters.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="조건 세 개로 오늘 구울 빵 고르기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/filters.jpg"><meta name="twitter:image:alt" content="조건 세 개로 오늘 구울 빵 고르기 · 이어드림 노트"><meta name="twitter:title" content="조건 세 개로 오늘 구울 빵 고르기 · 이어드림 노트"><meta name="twitter:description" content="예약과 접수는 남기고 취소는 뺍니다. 수량 범위와 이름 조건을 더한 뒤 괄호 하나가 바꾼 결과를 봅니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="filters">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>조건 세 개로 오늘 구울 빵 고르기</h1><p class="entry">예약과 접수는 남기고 취소는 뺍니다. 수량 범위와 이름 조건을 더한 뒤 괄호 하나가 바꾼 결과를 봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#접수-주문만-유독-많다면">접수 주문만 유독 많다면</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>주방에서 이런 요청을 받았습니다. “오늘은 예약과 접수 중 두 개에서 네 개 사이로 들어온 빵 주문만 주세요.” 여기에 차 주문은 넣지 않습니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>번호</th>
+					<th>품목</th>
+					<th>수량</th>
+					<th>상태</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>밤빵</td>
+					<td>2</td>
+					<td>접수</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>차</td>
+					<td>3</td>
+					<td>예약</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>식빵</td>
+					<td>4</td>
+					<td>예약</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>단팥빵</td>
+					<td>3</td>
+					<td>취소</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>식빵</td>
+					<td>6</td>
+					<td>접수</td>
+			</tr>
+	</tbody>
+</table>
+<p>눈으로 고르면 1번과 3번입니다. SQL에 같은 조건을 적어 볼게요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">&#39;밤빵&#39;</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">&#39;접수&#39;</span>),(<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">&#39;차&#39;</span>,<span style="color:#a5d6ff">3</span>,<span style="color:#a5d6ff">&#39;예약&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#a5d6ff">4</span>,<span style="color:#a5d6ff">&#39;예약&#39;</span>),(<span style="color:#a5d6ff">4</span>,<span style="color:#a5d6ff">&#39;단팥빵&#39;</span>,<span style="color:#a5d6ff">3</span>,<span style="color:#a5d6ff">&#39;취소&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">5</span>,<span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#a5d6ff">6</span>,<span style="color:#a5d6ff">&#39;접수&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;접수&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;예약&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>qty<span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>item<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIKE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;%빵&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>qty<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>수량이 많은 3번이 위에 나옵니다. 조건 하나씩 지워 보세요.</p>
+<ul>
+<li><code>IN</code>은 괄호 안의 값 중 하나와 맞으면 통과합니다. <code>NOT IN</code>으로 바꾸면 이 표에서는 취소가 남습니다.</li>
+<li><code>BETWEEN 2 AND 4</code>는 양 끝 2와 4도 포함합니다. 둘을 빼면 주방에 보낼 주문이 없습니다.</li>
+<li><code>LIKE '%빵'</code>의 <code>%</code>는 앞에 글자가 몇 개 있어도 된다는 뜻입니다. <code>'_빵'</code>은 빵 앞에 글자가 <strong class="compact">딱 하나</strong>여야 합니다. 단팥빵은 이 조건에 맞지 않습니다.</li>
+</ul>
+<h2 id="접수-주문만-유독-많다면">접수 주문만 유독 많다면</h2>
+<p>같은 상황을 더 작게 줄여 수량만 확인해 봅니다. 5번 주문은 여섯 개라서 빠져야 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">&#39;접수&#39;</span>),(<span style="color:#a5d6ff">3</span>,<span style="color:#a5d6ff">4</span>,<span style="color:#a5d6ff">&#39;예약&#39;</span>),(<span style="color:#a5d6ff">5</span>,<span style="color:#a5d6ff">6</span>,<span style="color:#a5d6ff">&#39;접수&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>qty<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;예약&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>qty<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>5번도 나옵니다. SQL은 <code>AND</code>를 <code>OR</code>보다 먼저 묶으니 접수에는 수량 제한이 걸리지 않습니다. 아래 한 줄로 바꾸고 다시 실행하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WHERE (state = &#39;접수&#39; OR state = &#39;예약&#39;) AND qty &lt;= 4
+</span></span></code></pre></div><details><summary>한 건만 구우려면 LIMIT 1을 붙이면 될까요?</summary>어느 주문을 먼저 받을지 정해야 합니다. 수량이 많을수록 먼저라면 ORDER BY qty DESC, id 다음에 LIMIT 1을 씁니다. 수량이 같을 때는 작은 번호가 먼저 옵니다.</details>
+
+<p>실제 표에 어떤 열이 있는지 모를 때도 있습니다. 이 글의 <code>WITH</code>에서는 첫 줄 괄호에 열 이름을 적었습니다. 이미 저장된 표라면 SQLite에서는 <a href="https://www.sqlite.org/pragma.html#pragma_table_info">PRAGMA table_info</a>로 확인할 수 있습니다. <a href="https://www.sqlite.org/lang_expr.html">SQLite 비교 연산자</a></p>
+</div>
+
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">← 이전 글<strong>SQL로 표에서 필요한 행 꺼내기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>SELECT와 데이터 변경 연습</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#접수-주문만-유독-많다면">접수 주문만 유독 많다면</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

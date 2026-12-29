@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>표준점수 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%ED%91%9C%EC%A4%80%EC%A0%90%EC%88%98/</link>
+		<description>Recent content in 표준점수 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%ED%91%9C%EC%A4%80%EC%A0%90%EC%88%98/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>24분을 기다렸다는 기록을 지워도 될까</title>
+				<link>https://yw8837.github.io/lab/outliers/</link>
+				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/outliers/</guid>
+				<description>&lt;h2 id=&#34;한-명에게서만-나온-숫자&#34;&gt;한 명에게서만 나온 숫자&lt;/h2&gt;&#xA;&lt;p&gt;대기 시간이 짧은 순으로 적힌 기록이 아홉 개 있습니다. 2, 3, 4, 4, 5, 5, 6, 7, 24분입니다. 가운데 절반이 어느 구간에 몰렸는지 먼저 봅니다. &lt;a href=&#34;https://yw8837.github.io/lab/percentile/&#34;&gt;선형 보간 방식&lt;/a&gt;에서는 아래에서 25%인 지점이 세 번째 값 4, 75%인 지점이 일곱 번째 값 6입니다.&lt;/p&gt;&#xA;&lt;p&gt;두 값의 차이 &lt;code&gt;6 - 4 = 2&lt;/code&gt;를 &lt;strong&gt;사분위 범위&lt;/strong&gt;(IQR)라고 합니다. 여기서는 가운데 절반이 차지한 폭의 1.5배만큼 양쪽으로 더 나가면 검토 대상으로 표시하겠습니다. 아래쪽 경계는 1, 위쪽은 9입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

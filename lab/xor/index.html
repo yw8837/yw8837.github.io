@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/xor/">
+<meta name="description" content="양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다.">
+<meta property="og:title" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/xor/">
+<meta property="og:description" content="양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/xor.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/xor.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/xor.jpg"><meta name="twitter:image:alt" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트"><meta name="twitter:title" content="스위치 하나만 켜졌을 때 불이 들어오게 하기 · 이어드림 노트"><meta name="twitter:description" content="양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다.">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
+</head><body data-key="xor">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-network">딥러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
+<h1>스위치 하나만 켜졌을 때 불이 들어오게 하기</h1><p class="entry">양쪽 모두 켜면 불이 꺼져야 합니다. 먼저 스위치 두 개로 가능한 네 가지 상태를 적고, 판정을 작은 질문 둘로 나눕니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</a></li>
+    <li><a href="#직선-하나로는-왜-안-될까">직선 하나로는 왜 안 될까</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</h2>
+<p>입력은 꺼짐 0과 켜짐 1뿐입니다. 스위치가 두 개이므로 합은 0, 1, 2 중 하나입니다. 둘 중 하나만 켠 경우에 출력 1을 내는 규칙을 XOR이라고 합니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">왼쪽</th>
+					<th style="text-align: right">오른쪽</th>
+					<th style="text-align: right">켜진 개수</th>
+					<th style="text-align: right">불</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">0</td>
+			</tr>
+	</tbody>
+</table>
+<p>합이 <strong class="compact">1 이상</strong>이면 켜면 어떨까요? 마지막 줄에서 틀립니다. <strong class="compact">2 미만</strong>이면 켜면 첫 줄에서 틀립니다. 그런데 두 조건을 각각 계산해 모두 만족해야 한다고 하면 네 줄이 다 맞습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">step</span>(x):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> int(x <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">0</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> left, right <span style="color:#ff7b72;font-weight:bold">in</span> [(<span style="color:#a5d6ff">0</span>,<span style="color:#a5d6ff">0</span>), (<span style="color:#a5d6ff">0</span>,<span style="color:#a5d6ff">1</span>), (<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">0</span>), (<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">1</span>)]:
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> left <span style="color:#ff7b72;font-weight:bold">+</span> right
+</span></span><span style="display:flex;"><span>    one_or_more <span style="color:#ff7b72;font-weight:bold">=</span> step(total <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>    not_both <span style="color:#ff7b72;font-weight:bold">=</span> step(<span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">-</span> total)
+</span></span><span style="display:flex;"><span>    bulb <span style="color:#ff7b72;font-weight:bold">=</span> step(one_or_more <span style="color:#ff7b72;font-weight:bold">+</span> not_both <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">2</span>)
+</span></span><span style="display:flex;"><span>    print(left, right, one_or_more, not_both, bulb)
+</span></span></code></pre></div><p>중간의 두 열은 각각 OR과 NAND에 해당합니다. 마지막 열은 두 답을 모두 만족할 때 1을 내는 AND입니다. 두 가지 판정을 한 층에서 만들고 그 결과를 다음 층에 넘겼습니다.</p>
+<h2 id="직선-하나로는-왜-안-될까">직선 하나로는 왜 안 될까</h2>
+<p>표의 첫 두 열을 종이 위 좌표로 쓰면 네 점이 정사각형 모서리에 놓입니다. 서로 마주 보는 두 꼭짓점만 불이 켜집니다. 직선 하나를 그어 두 쌍을 완전히 가를 수 없습니다.</p>
+<details><summary>둘 다 켜졌을 때도 불이 들어오게 하려면?</summary>마지막 출력으로 <code>one_or_more</code>만 쓰면 됩니다. 이때는 입력의 합이 1 이상인지만 보면 되므로 한 번의 판정으로 충분합니다.</details>
+
+<p>위 코드의 가중치와 경계는 손으로 정했습니다. 실제 신경망 학습에서는 <a href="/lab/relu/">비선형 함수</a>를 넣고 <a href="/lab/backward/">오차에 따라 가중치를 고칩니다</a>.</p>
+</div>
+
+<div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/perceptron/">← 이전 글<strong>퍼셉트론으로 두 조건을 함께 판정하기</strong></a><a href="/lab/relu/">다음 글 →<strong>신경망에 비선형 함수가 필요한 이유</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</a></li>
+    <li><a href="#직선-하나로는-왜-안-될까">직선 하나로는 왜 안 될까</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>재표본추출 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%9E%AC%ED%91%9C%EB%B3%B8%EC%B6%94%EC%B6%9C/</link>
+		<description>Recent content in 재표본추출 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 20:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%9E%AC%ED%91%9C%EB%B3%B8%EC%B6%94%EC%B6%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>드문 사례를 복사하기 전에 표부터 나누기</title>
+				<link>https://yw8837.github.io/lab/resample/</link>
+				<pubDate>Tue, 29 Dec 2026 20:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/resample/</guid>
+				<description>&lt;p&gt;분류기 연습용 점 아홉 개가 일렬로 놓여 있습니다. 동그라미가 여섯 개, 네모가 세 개입니다. 네모를 전부 놓쳐도 아홉 개 중 여섯 개를 맞힐 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;위치   0   1   2   3   4   6   7   10   14&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;종류   ○   ○   ○   ○   ○   ○   ■    ■    ■&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;동그라미를 좀 줄이거나 네모를 더 만들어 보고 싶습니다. 그러기 &lt;strong&gt;전에&lt;/strong&gt; 검증 자료를 따로 둡니다. 이 아홉 점은 학습용으로만 쓰겠습니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;두-점이-서로를-가장-가깝다고-하면&#34;&gt;두 점이 서로를 가장 가깝다고 하면&lt;/h2&gt;&#xA;&lt;p&gt;6에서 가장 가까운 점은 7입니다. 7에서도 가장 가까운 점은 6입니다. 종류가 다르면서 서로 가장 가까운 이런 쌍을 &lt;strong&gt;토멕 링크&lt;/strong&gt;라고 합니다. 경계의 혼란을 줄이려고 다수 쪽 점을 덜어 내는 방법이 있습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -6,50 +6,98 @@
 <meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">
 <meta property="og:description" content="열을 고르는 SELECT와 행을 거르는 WHERE부터 시작합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/note11.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/note11.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SQL로 표에서 필요한 행 꺼내기 · 이어드림 노트">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note11.jpg"><meta name="twitter:title" content="SQL로 표에서 필요한 행 꺼내기 · 이어드림 노트"><meta name="twitter:description" content="열을 고르는 SELECT와 행을 거르는 WHERE부터 시작합니다.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/note11.jpg"><meta name="twitter:image:alt" content="SQL로 표에서 필요한 행 꺼내기 · 이어드림 노트"><meta name="twitter:title" content="SQL로 표에서 필요한 행 꺼내기 · 이어드림 노트"><meta name="twitter:description" content="열을 고르는 SELECT와 행을 거르는 WHERE부터 시작합니다.">
+<meta property="article:published_time" content="2026-06-08T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
-<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin><link rel="stylesheet" href="/yd/study.css?v=8"><script defer src="/yd/study.js?v=9"></script><script type="module" src="/yd/find.mjs?v=1"></script>
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
+<script defer src="/yd/study.js?v=21"></script><script type="module" src="/yd/find.mjs?v=10"></script>
 </head><body data-key="note11">
 <a href="#main" class="skip">본문 바로가기</a>
-<header><div class="wrap top"><a class="brand" href="/"><img width="34" height="34" src="/yd/book.svg" alt="">이어드림 노트</a>
-<nav aria-label="주 메뉴"><a href="/#map">학습 지도</a><a href="/posts/">전체 글</a><a href="/projects/">프로젝트</a><a href="/ai/">AI 활용</a><a href="/terms/">용어집</a></nav>
-<button class="search" aria-label="노트 검색" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>검색</span><kbd>/</kbd></button></div></header>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
 <form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
 <input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
-<button type="button" data-move="-1" aria-label="이전 일치 항목">↑</button><button type="button" data-move="1" aria-label="다음 일치 항목">↓</button><button type="button" id="close-find">닫기</button></form>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
 <main class="wrap" id="main">
 
-<div class="reading"><article><div class="crumb"><a href="/#map">학습 지도</a> / <a href="/#step2">SQL과 데이터베이스</a> / 강의</div>
+<div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-08"><span class="sr-only">기록일 </span>2026. 6. 8.</time></div>
 <h1>SQL로 표에서 필요한 행 꺼내기</h1><p class="entry">열을 고르는 SELECT와 행을 거르는 WHERE부터 시작합니다.</p>
-<div class="tools"><span>약 10분</span><button id="within-button" aria-label="이 글에서 찾기" title="이 글에서 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
-<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기 ↗</a></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--데이터베이스란--그리고-왜-sqlite로-배우나">01 · 데이터베이스란? · 그리고 왜 SQLite로 배우나</a></li>
-        <li><a href="#02--sql과-crud--데이터를-다루는-4가지-동작">02 · SQL과 CRUD · 데이터를 다루는 4가지 동작</a></li>
-        <li><a href="#03--관계형-데이터베이스--테이블--컬럼--레코드">03 · 관계형 데이터베이스 · 테이블 = 컬럼 + 레코드</a></li>
-        <li><a href="#04--실습-환경-세팅--1차-관문-통과하기">04 · 실습 환경 세팅 · &ldquo;1차 관문&rdquo; 통과하기</a></li>
-        <li><a href="#05--chinook-구조-읽기--erd와-crows-foot-표기법">05 · chinook 구조 읽기 · ERD와 Crow&rsquo;s Foot 표기법</a></li>
-        <li><a href="#06--select-기초--데이터를-골라-보기-chinook-db">06 · SELECT 기초 · 데이터를 골라 보기 (chinook DB)</a></li>
-        <li><a href="#07--dml--데이터를-추가수정삭제하기-book-테이블">07 · DML · 데이터를 추가·수정·삭제하기 (book 테이블)</a></li>
-        <li><a href="#08--강사님이-강조한-포인트-정리">08 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</a></li>
+    <li><a href="#첫-줄의-with는-일단-접어-둬도-됩니다">첫 줄의 WITH는 일단 접어 둬도 됩니다</a></li>
+    <li><a href="#값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</a></li>
+    <li><a href="#자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</a></li>
   </ul>
 </nav></details>
-<div class="prose"><p><a href="/lab/station/">설치 없이 SQL을 실행해 보기</a> · 역 이름과 승하차 기록을 연결해 봅니다.</p>
+
+<div class="prose"><h2 id="첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</h2>
+<p>빵집에 주문이 세 건 들어왔습니다. 가로 한 줄인 <strong class="compact">행</strong>은 주문 한 건입니다. 세로로 내려가는 <strong class="compact">열</strong> 하나에는 같은 종류의 값이 있습니다. 예를 들어 <code>qty</code>에는 모두 수량이 들어갑니다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>id</th>
+					<th>item</th>
+					<th style="text-align: right">qty</th>
+					<th>state</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>10</td>
+					<td>식빵</td>
+					<td style="text-align: right">2</td>
+					<td>접수</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>모닝빵</td>
+					<td style="text-align: right">3</td>
+					<td>취소</td>
+			</tr>
+			<tr>
+					<td>12</td>
+					<td>식빵</td>
+					<td style="text-align: right">1</td>
+					<td>접수</td>
+			</tr>
+	</tbody>
+</table>
+<p>이제 접수한 상품 이름과 수량만 주방에 보내겠습니다. 위 표에서 둘째 줄을 가리고, 남은 줄에서 가운데 두 칸만 읽어 보세요. 그게 아래 질의의 결과입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;모닝빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;취소&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>qty<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><strong class="compact">직접 실습</strong>을 열어 실행합니다. 첫 줄은 열 이름입니다. <code>식빵 | 2</code>와 <code>식빵 | 1</code>이 차례로 나온다면 제대로 읽었습니다. 세로줄은 열을 보기 좋게 나눈 표시입니다.</p>
+<h2 id="첫-줄의-with는-일단-접어-둬도-됩니다">첫 줄의 WITH는 일단 접어 둬도 됩니다</h2>
+<p>여기서는 설치 없이 연습하도록 <code>WITH</code>부터 닫는 괄호까지에 작은 표를 직접 넣었습니다. 이 표의 이름은 <code>orders</code>이고 질의 한 번에만 씁니다. 이미 표가 있는 데이터베이스에서는 <code>SELECT</code>부터 읽을 수 있습니다.</p>
+<ol>
+<li><code>FROM orders</code>에서 어느 표를 볼지 정합니다.</li>
+<li><code>WHERE</code>에서 접수된 행만 남깁니다. SQL의 글자는 작은따옴표로 묶습니다.</li>
+<li><code>SELECT</code>에 보고 싶은 열을 씁니다. <code>SELECT *</code>로 바꾸면 어떤 주문 번호가 남았는지도 보입니다.</li>
+<li><code>ORDER BY qty DESC, id</code>로 수량이 많은 것부터 정렬합니다. 수량이 같으면 주문 번호가 작은 것이 먼저입니다.</li>
+</ol>
 <details><summary>결과를 항상 같은 순서로 보려면 무엇이 필요할까요?</summary>ORDER BY에 정렬 기준을 적고 동점까지 가르는 고유 열을 덧붙이세요.</details>
 
-<h2 id="혼자-풀어-보기">혼자 풀어 보기</h2>
+<h2 id="값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</h2>
+<p><code>WHERE</code> 줄을 <code>WHERE state = '접수' AND qty &gt;= 2</code>로 바꿉니다. 두 조건이 모두 맞는 10번 한 줄만 나옵니다. <code>AND</code>를 <code>OR</code>로 바꾸면 취소됐어도 수량이 3인 주문이 포함됩니다. 이 가게에서 실제로 만들 빵을 세려는 조건으로는 맞지 않습니다.</p>
+<p>같은 이름이 두 줄이라도 주문은 두 건입니다. 상품 종류만 보려면 <code>SELECT DISTINCT item FROM orders WHERE state = '접수'</code>를 씁니다. 빵이 몇 개 필요한지는 <a href="/lab/joins/">수량 합계</a>를 별도로 봐야 합니다.</p>
+<h2 id="자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</h2>
+<p><code>INSERT</code>는 새 행을 넣고 <code>UPDATE</code>는 조건에 맞는 값을 바꾸고 <code>DELETE</code>는 행을 지웁니다. 처음엔 읽기만 하는 <code>SELECT</code>로 대상부터 찾습니다. 이 블로그의 SQL 실행 창은 조회용입니다. 수정은 <a href="/lab/sqlsafe/">작업이 끝나면 사라지는 연습용 표</a>에서 해 봅니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>승차 수가 같은 두 역 중 이름이 앞선 역부터 보고 싶습니다. 정렬 기준 두 개의 순서를 읽어 보세요.</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -59,471 +107,27 @@
   <details><summary>결과와 풀이</summary><pre><code data-lang="text">A | 7
 B | 7</code></pre><p>먼저 건수가 큰 순서로 놓고, 같은 건수 안에서 이름을 오름차순으로 정렬합니다. 여기서는 A와 B의 건수가 같습니다.</p>
   </details>
-  <p><strong>조건을 바꿔 보면</strong>　두 번째 기준에 DESC를 붙이면 어느 역이 먼저 나올까요?</p>
+  <p><strong class="compact">조건을 바꿔 보면</strong>　두 번째 기준에 DESC를 붙이면 어느 역이 먼저 나올까요?</p>
+  <p><a href="/yd/review.html#note11">복습장에 내 답 적기</a></p>
 </section>
 
 
-<blockquote>
-<p>오늘부터 <strong>SQL</strong>이다. &ldquo;데이터베이스가 도대체 뭔데?&ldquo;부터 시작해, 데이터를 조회(SELECT)하고 추가·수정·삭제(DML)하는 기본기를 닦았다. 코드를 외우기보다 <strong>CRUD라는 큰 틀</strong>과 <strong>실습 환경 세팅</strong>에 집중한 날. 강사님 표현으로는 환경 세팅이 &ldquo;1차 관문&quot;이었다.</p>
-</blockquote>
-<h2 id="수업-내용">수업 내용</h2>
-<p>오늘의 큰 그림은 이렇다.</p>
-<ol>
-<li><strong>DB/SQL 기초 이론</strong> · 데이터베이스란? SQL이란? 그리고 핵심 키워드 <strong>CRUD</strong></li>
-<li><strong>실습 환경 세팅(1차 관문)</strong> · VS Code + SQLTools + SQLite 연결</li>
-<li><strong>chinook 구조 읽기</strong> · ERD와 Crow&rsquo;s Foot 표기법으로 테이블 관계 파악</li>
-<li><strong>SELECT 기초</strong> · chinook DB로 조회 연습 (WHERE·DISTINCT·LIKE·ORDER BY)</li>
-<li><strong>DML</strong> · 직접 만든 book 테이블에 INSERT·UPDATE·DELETE</li>
-</ol>
-<p>이론을 빠르게 훑고, 손으로 직접 쳐보는 실습에 가장 많은 시간을 썼다.</p>
-<hr>
-<h3 id="01--데이터베이스란--그리고-왜-sqlite로-배우나">01 · 데이터베이스란? · 그리고 왜 SQLite로 배우나</h3>
-<p>데이터베이스(DB)를 한 마디로 하면 &ldquo;여러 사람이 공유해 사용할 목적으로 통합해서 관리하는 데이터의 모음&quot;이다. 우리가 쓰는 거의 모든 서비스(쇼핑몰, SNS, 은행) 뒤에는 DB가 있다.</p>
-<p>DB는 종류가 정말 많다. MariaDB, Oracle, Amazon Redshift… 하지만 강사님이 분명히 못 박았다 · <strong>세상의 모든 DB를 다 알 필요는 없다.</strong> 종류에 따라 사용법이 조금씩 다를 뿐, <strong>검색·분석에 쓰는 기본 사용법은 DB 종류와 상관없이 거의 같기</strong> 때문이다. 그 공통분모가 바로 우리가 배울 내용이다.</p>
-<p>그럼 왜 하필 <strong>SQLite</strong>로 배울까?</p>
-<table>
-	<thead>
-			<tr>
-					<th>DB 엔진</th>
-					<th>특징</th>
-					<th>학습 적합성</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Oracle, MySQL 등</td>
-					<td>강력하지만 설치가 무겁고 환경 충돌 위험</td>
-					<td>비대면·다양한 PC 환경엔 부담</td>
-			</tr>
-			<tr>
-					<td><strong>SQLite</strong></td>
-					<td><strong>가볍고 설치 부담이 낮음</strong> (파일 하나가 곧 DB)</td>
-					<td><strong>기초 SQL 학습에 최적</strong></td>
-			</tr>
-	</tbody>
-</table>
-<p>SQL 문법은 DB마다 미세하게 다르지만, <strong>기본 CRUD 개념은 공통</strong>이라 어떤 DB로 시작해도 옮겨가기 쉽다.</p>
-<blockquote>
-<p>팁: 실습 플랫폼(엘리스)의 DB 엔진은 SQLite가 아닐 수 있다(MariaDB 등). 세미콜론 처리 등 일부 문법이 미세하게 다를 수 있으니, &ldquo;문법은 환경마다 조금씩 다르다&quot;는 걸 염두에 두자.</p>
-</blockquote>
-<hr>
-<h3 id="02--sql과-crud--데이터를-다루는-4가지-동작">02 · SQL과 CRUD · 데이터를 다루는 4가지 동작</h3>
-<p><strong>SQL</strong>은 <strong>S</strong>tructured <strong>Q</strong>uery <strong>L</strong>anguage(구조화 질의 언어)의 약자로, &ldquo;데이터베이스에 접근하고 조작하기 위한 표준 언어&quot;다. 쉽게 말해 <strong>DB에게 일을 시키는 명령어</strong>다.</p>
-<p>SQL로 할 수 있는 일은 많지만, 핵심은 딱 4가지 <strong>CRUD</strong>로 요약된다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>약자</th>
-					<th>영어</th>
-					<th>하는 일</th>
-					<th>대표 SQL</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>C</strong></td>
-					<td>Create</td>
-					<td>데이터를 <strong>만든다(삽입)</strong></td>
-					<td><code>INSERT</code></td>
-			</tr>
-			<tr>
-					<td><strong>R</strong></td>
-					<td>Read</td>
-					<td>데이터를 <strong>읽는다(조회)</strong></td>
-					<td><code>SELECT</code></td>
-			</tr>
-			<tr>
-					<td><strong>U</strong></td>
-					<td>Update</td>
-					<td>데이터를 <strong>수정한다</strong></td>
-					<td><code>UPDATE</code></td>
-			</tr>
-			<tr>
-					<td><strong>D</strong></td>
-					<td>Delete</td>
-					<td>데이터를 <strong>삭제한다</strong></td>
-					<td><code>DELETE</code></td>
-			</tr>
-	</tbody>
-</table>
-<p>강사님이 강조한 포인트: <strong>어려운 건 CRUD 자체가 아니다.</strong> CRUD 명령어는 단순하다. 진짜 어려움은 <strong>여러 테이블을 조합하거나, 조회 조건을 어떻게 설계하느냐</strong>에서 나온다(이건 6/9에 본격적으로 다룬다).</p>
-<p>쿼리(명령문)의 기본 구조는 &ldquo;명령 + 대상&quot;이다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681"> </span>Employees;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 명령(DESC) + 대상(Employees). 테이블 구조 확인용
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 여기 나온 <code>DESC</code>(테이블 구조 보기)는 나중에 배울 <code>ORDER BY ... DESC</code>(내림차순 정렬)와 <strong>이름만 같고 기능이 완전히 다르다.</strong> 헷갈리지 말 것.</p>
-</blockquote>
-<hr>
-<h3 id="03--관계형-데이터베이스--테이블--컬럼--레코드">03 · 관계형 데이터베이스 · 테이블 = 컬럼 + 레코드</h3>
-<p>DB 종류 중 가장 많이 쓰는 게 관계형 데이터베이스(RDB)다. <strong>&ldquo;하나 이상의 테이블로 이루어지며, 서로 연결된 데이터를 가진&rdquo;</strong> DB이고, SQL로 제어한다.</p>
-<p>테이블은 <strong>컬럼(Column)과 레코드(Record)로 이루어진 표</strong>다. 엑셀 시트를 떠올리면 쉽다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>사번</th>
-					<th>이름</th>
-					<th>성별</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>001</td>
-					<td>홍길동</td>
-					<td>남성</td>
-			</tr>
-			<tr>
-					<td>002</td>
-					<td>김철수</td>
-					<td>남성</td>
-			</tr>
-			<tr>
-					<td>003</td>
-					<td>김영희</td>
-					<td>여성</td>
-			</tr>
-	</tbody>
-</table>
-<ul>
-<li><strong>컬럼(세로)</strong>: 사번, 이름, 성별 같은 <strong>항목(속성)</strong></li>
-<li><strong>레코드(가로)</strong>: 한 줄 한 줄, 즉 <strong>개별 데이터 한 건</strong></li>
-</ul>
-<p>모든 테이블은 고유한 이름으로 구분된다.</p>
-<blockquote>
-<p>팁: 실무에서는 &ldquo;컬럼&quot;을 &ldquo;필드(field)&ldquo;라고도 부른다. 강의자료는 &ldquo;컬럼&quot;을 쓰지만 둘은 같은 말이니 혼동하지 말자.</p>
-</blockquote>
-<hr>
-<h3 id="04--실습-환경-세팅--1차-관문-통과하기">04 · 실습 환경 세팅 · &ldquo;1차 관문&rdquo; 통과하기</h3>
-<p>오늘 오전의 진짜 미션은 <strong>실습 환경을 직접 세팅하는 것</strong>이었다. 강사님은 이걸 &ldquo;1차 관문&quot;이라 불렀다. 통과 기준은 명확하다 · <strong>SQLite 연결 테스트에서 &ldquo;Successfully connected&rdquo; 메시지를 보는 것.</strong></p>
-<p><strong>① VS Code 확장 3종 설치</strong> (<code>Ctrl+Shift+X</code>로 Extensions 열기)</p>
-<table>
-	<thead>
-			<tr>
-					<th>확장</th>
-					<th>역할</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>SQLTools</strong></td>
-					<td>SQL을 VS Code에서 실행하는 핵심 도구</td>
-			</tr>
-			<tr>
-					<td><strong>SQLTools SQLite</strong></td>
-					<td>SQLTools가 SQLite와 연결되게 해주는 드라이버</td>
-			</tr>
-			<tr>
-					<td><strong>SQLite Viewer</strong></td>
-					<td>DB 파일 내용을 눈으로 확인</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>② (Windows) Node.js 설치 권장</strong> · 일부 PC에서 SQLTools/SQLite 연동 시 런타임 요구 메시지가 뜰 수 있어 사전 방지용. 설치 시 <strong>Add to PATH 체크</strong>, 설치 후 재부팅 권장.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>node -v   <span style="color:#8b949e;font-style:italic"># 설치 확인 (버전이 나오면 성공)</span>
-</span></span><span style="display:flex;"><span>npm -v
-</span></span></code></pre></div><p><strong>③ 커넥션 생성</strong> · SQLTools 패널 → Add New Connection → 타입 <strong>SQLite</strong> → 이름 임의 → Database File에 DB 파일 경로 입력 → <strong>Test Connection</strong> → &ldquo;Successfully connected&rdquo; 확인 → Save → Connect.</p>
-<ul>
-<li>경로 주의: <strong>Windows는 역슬래시 <code>\</code>, Mac은 슬래시 <code>/</code></strong></li>
-</ul>
-<p><strong>④ 편의 설정 2가지</strong></p>
-<ul>
-<li><strong>단축키 변경</strong>: 선택한 쿼리 실행을 <code>Ctrl+Enter</code>로 바꾸면 편하다.</li>
-<li><strong>레이아웃</strong>: View → Editor Layout → <strong>Two Rows</strong>로 결과창을 아래에 배치.</li>
-</ul>
-<blockquote>
-<p>팁: 쿼리가 바로 실행 안 되면 <strong>실행할 부분을 드래그(선택)한 뒤 실행</strong>하자. 전체 실행과 부분 실행이 헷갈려서 생기는 문제가 많다. &ldquo;table이 없다&quot;는 메시지는 데이터를 아직 안 넣은 상태일 수 있으니, 스크립트를 <strong>위에서부터 순서대로</strong> 실행하자.</p>
-</blockquote>
-<hr>
-<h3 id="05--chinook-구조-읽기--erd와-crows-foot-표기법">05 · chinook 구조 읽기 · ERD와 Crow&rsquo;s Foot 표기법</h3>
-<p>쿼리를 치기 전에, <strong>테이블들이 서로 어떻게 연결돼 있는지</strong>를 그림으로 읽는 법을 짚었다. 이게 ERD(개체-관계 다이어그램, Entity-Relationship Diagram)다. 내일 배울 JOIN의 토대이기도 하다.</p>
-<p>ERD는 세 가지로 이루어진다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>구성요소</th>
-					<th>ERD에서 모습</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>개체(Entity)</strong></td>
-					<td>박스 하나</td>
-					<td><strong>테이블</strong> (예: <code>tracks</code>, <code>albums</code>)</td>
-			</tr>
-			<tr>
-					<td><strong>속성(Attribute)</strong></td>
-					<td>박스 안 항목</td>
-					<td><strong>컬럼</strong> + 자료형(INTEGER, NVARCHAR 등)</td>
-			</tr>
-			<tr>
-					<td><strong>관계(Relationship)</strong></td>
-					<td>박스를 잇는 <strong>선</strong></td>
-					<td>테이블 간 연결, 선 끝 기호가 <strong>수 관계(카디널리티)</strong></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="crows-foot까마귀발-표기법--선-끝-기호-읽기">Crow&rsquo;s Foot(까마귀발) 표기법 · 선 끝 기호 읽기</h4>
-<p>관계선의 양 끝에 붙는 기호로 &ldquo;몇 대 몇&rdquo; 관계인지 읽는다. 기호는 바깥쪽(최대 수)과 <strong>안쪽(최소 수)</strong> 두 자리로 본다.</p>
-<ul>
-<li>바깥쪽(테이블 쪽) = <strong>최대</strong>: <code>|</code>(막대)=정확히 하나 / <code>&lt;</code>(까마귀발)=다수(many)</li>
-<li>안쪽(선 쪽) = <strong>최소</strong>: <code>|</code>(막대)=최소 하나(필수) / <code>O</code>(동그라미)=0 가능(선택)</li>
-</ul>
-<p>조합하면 이렇게 읽힌다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>기호</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>`</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>`O</td>
-					<td>`</td>
-			</tr>
-			<tr>
-					<td>`</td>
-					<td>&lt;`</td>
-			</tr>
-			<tr>
-					<td><code>O&lt;</code></td>
-					<td>0 또는 다수 (선택 다중) · <strong>1:N 관계에서 가장 흔함</strong></td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: <code>O&lt;</code>(0 또는 다수)가 실무에서 제일 자주 보인다. &ldquo;한 앨범에 트랙이 0개일 수도, 여러 개일 수도&quot;처럼 대부분의 1:N이 이 모양이다.</p>
-</blockquote>
-<h4 id="chinook-db는-3개-영역으로">chinook DB는 3개 영역으로</h4>
-<p>오늘 실습할 chinook(음악 판매 샘플 DB)의 구조를 ERD로 보면 크게 세 덩어리다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>영역</th>
-					<th>테이블</th>
-					<th>관계</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>음악 카탈로그</strong></td>
-					<td>artists → albums → tracks</td>
-					<td><strong>1:N</strong> (아티스트 1명이 앨범 다수, 앨범 1개에 트랙 다수)</td>
-			</tr>
-			<tr>
-					<td><strong>플레이리스트</strong></td>
-					<td>playlists ↔ <strong>playlist_track</strong> ↔ tracks</td>
-					<td><strong>N:M</strong> · 중간 <strong>정션 테이블</strong>(playlist_track)로 연결</td>
-			</tr>
-			<tr>
-					<td><strong>판매</strong></td>
-					<td>customers → invoices → invoice_items</td>
-					<td>계층 구조(고객 1명이 인보이스 다수, 인보이스 1건에 항목 다수)</td>
-			</tr>
-	</tbody>
-</table>
-<blockquote>
-<p>팁: <strong>N:M(다대다)은 직접 못 잇는다.</strong> 한 플레이리스트에 여러 트랙이 들고, 한 트랙도 여러 플레이리스트에 들어가니, 그 사이에 <strong>playlist_track</strong> 같은 <strong>정션(중간) 테이블</strong>을 둔다. JOIN 실습에서 &ldquo;왜 중간 테이블을 거치지?&ldquo;가 바로 이거다.</p>
-</blockquote>
-<blockquote>
-<p>참고: ERD·Crow&rsquo;s Foot·chinook 영역 구분은 강사님 라이브 정리(노션)에 정리된 내용으로 보강했다. SQLite 입문 자료는 <a href="https://www.sqlitetutorial.net/sqlite-sample-database/">SQLite Tutorial 샘플 DB</a> 페이지에 chinook ERD가 그림으로 있으니 함께 보면 좋다.</p>
-</blockquote>
-<hr>
-<h3 id="06--select-기초--데이터를-골라-보기-chinook-db">06 · SELECT 기초 · 데이터를 골라 보기 (chinook DB)</h3>
-<p>이제 본격적으로 조회다. 실습 DB는 <strong>chinook</strong>(음악 판매 샘플 DB · albums, artists, tracks, customers, invoices 등의 테이블).</p>
-<p>기본형은 <strong><code>SELECT 컬럼 FROM 테이블;</code></strong> = &ldquo;어떤 컬럼을(SELECT) 어느 테이블에서(FROM) 가져와라&rdquo;.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums;<span style="color:#6e7681">        </span><span style="color:#8b949e;font-style:italic">-- albums에서 Title 컬럼만
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>artists;<span style="color:#6e7681">           </span><span style="color:#8b949e;font-style:italic">-- * = 모든 컬럼
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- LIMIT 10 = 앞 10건만
-</span></span></span></code></pre></div><p><code>*</code>는 &ldquo;전체 컬럼&rdquo;, <code>LIMIT n</code>은 &ldquo;데이터가 많을 때 앞 n개만 보기&quot;다.</p>
-<h4 id="distinct--중복-제거">DISTINCT · 중복 제거</h4>
-<p><code>DISTINCT</code>(&ldquo;뚜렷한&quot;이라는 뜻)는 뒤에 오는 컬럼의 <strong>중복을 없애고</strong> 보여준다.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers;<span style="color:#6e7681">       </span><span style="color:#8b949e;font-style:italic">-- 나라 종류만 (중복 제거)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span>City,<span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers;<span style="color:#6e7681"> </span><span style="color:#8b949e;font-style:italic">-- City+Country 조합 기준 중복 제거
-</span></span></span></code></pre></div><blockquote>
-<p>팁: <code>DISTINCT</code> 뒤에 컬럼을 2개 이상 쓰면 <strong>조합 기준</strong>으로 중복을 판단한다. 한쪽이 같아도 다른 쪽이 다르면 다른 행으로 취급한다.</p>
-</blockquote>
-<h4 id="where--조건-걸기">WHERE · 조건 걸기</h4>
-<p><code>WHERE</code>는 &ldquo;검색할 데이터의 조건을 설정&quot;한다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>연산자</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>&gt;</code> <code>&lt;</code></td>
-					<td>초과 / 미만</td>
-			</tr>
-			<tr>
-					<td><code>&gt;=</code> <code>&lt;=</code></td>
-					<td>이상 / 이하</td>
-			</tr>
-			<tr>
-					<td><code>=</code></td>
-					<td>같다</td>
-			</tr>
-			<tr>
-					<td><code>!=</code></td>
-					<td>같지 않다</td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;USA&#39;</span>;<span style="color:#6e7681">      </span><span style="color:#8b949e;font-style:italic">-- 문자열은 따옴표!
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>.<span style="color:#a5d6ff">99</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 문자열을 비교할 땐 <code>'USA'</code>처럼 <strong>작은따옴표</strong>로 감싸야 한다. 숫자는 따옴표 없이 쓴다.</p>
-</blockquote>
-<h4 id="복합-조건--and--or--not">복합 조건 · AND / OR / NOT</h4>
-<p>조건을 여러 개 묶을 때 쓴다. <code>AND</code>(둘 다), <code>OR</code>(또는), <code>NOT</code>(아닌 것).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;USA&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">State</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;CA&#39;</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;USA&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Canada&#39;</span>;<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;USA&#39;</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- = WHERE Country != &#39;USA&#39;
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 강사님은 여러 나라를 OR로 길게 나열하기보다 다음에 배울 <strong><code>IN(...)</code>을 쓰는 게 더 깔끔</strong>하다고 안내했다.</p>
-</blockquote>
-<h4 id="기타-연산자--between--in--not-in">기타 연산자 · BETWEEN / IN / NOT IN</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">            </span><span style="color:#8b949e;font-style:italic">-- 5~10 (경계 포함)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;USA&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Canada&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Brazil&#39;</span>);<span style="color:#6e7681">     </span><span style="color:#8b949e;font-style:italic">-- 목록 포함
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>customers<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Country<span style="color:#6e7681"> </span><span style="color:#ff7b72">NOT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;USA&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Canada&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Brazil&#39;</span>);<span style="color:#6e7681"> </span><span style="color:#8b949e;font-style:italic">-- 목록 제외
-</span></span></span></code></pre></div><p><code>BETWEEN A AND B</code>는 <strong>A와 B를 포함</strong>한다는 점에 주의.</p>
-<h4 id="like--패턴으로-찾기">LIKE · 패턴으로 찾기</h4>
-<p>특정 문자가 <strong>포함된</strong> 문자열을 찾을 때 쓴다. 와일드카드 <code>%</code>의 위치가 핵심이다.</p>
-<table>
-	<thead>
-			<tr>
-					<th>패턴</th>
-					<th>의미</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>'K%'</code></td>
-					<td>K로 <strong>시작</strong></td>
-			</tr>
-			<tr>
-					<td><code>'%K'</code></td>
-					<td>K로 <strong>끝남</strong></td>
-			</tr>
-			<tr>
-					<td><code>'%K%'</code></td>
-					<td>K <strong>포함</strong></td>
-			</tr>
-	</tbody>
-</table>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIKE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Rock%&#39;</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- &#39;Rock&#39;으로 시작
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIKE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;%Live&#39;</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- &#39;Live&#39;로 끝남
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>Name<span style="color:#6e7681"> </span><span style="color:#ff7b72">LIKE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;%Love%&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- &#39;Love&#39; 포함
-</span></span></span></code></pre></div><h4 id="order-by--정렬">ORDER BY · 정렬</h4>
-<p><code>ORDER BY</code>는 결과를 정렬한다. <code>ASC</code>=오름차순(작은 값부터), <code>DESC</code>=내림차순(큰 값부터).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Name,<span style="color:#6e7681"> </span>UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>tracks<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>UnitPrice<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">  </span><span style="color:#8b949e;font-style:italic">-- 비싼 순 10개
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>invoices<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Total<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>;<span style="color:#6e7681">                   </span><span style="color:#8b949e;font-style:italic">-- 결제액 큰 순 5건
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>albums<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>Title<span style="color:#6e7681"> </span><span style="color:#ff7b72">ASC</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>;<span style="color:#6e7681">                 </span><span style="color:#8b949e;font-style:italic">-- 제목 알파벳 순
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 앞서 말한 대로 여기 <code>DESC</code>는 <strong>내림차순 정렬</strong>이고, 1장에서 본 <code>DESC 테이블명</code>(구조 보기)과는 완전히 다른 기능이다.</p>
-</blockquote>
-<hr>
-<h3 id="07--dml--데이터를-추가수정삭제하기-book-테이블">07 · DML · 데이터를 추가·수정·삭제하기 (book 테이블)</h3>
-<p>조회(Read)를 익혔으니 이제 <strong>C·U·D</strong>다. 이걸 데이터를 다룬다는 뜻에서 DML(데이터 조작어)라 부른다.</p>
-<p>중요한 원칙: <strong>실습용 chinook DB를 직접 건드리지 않는다.</strong> 대신 <strong><code>book</code>이라는 테이블을 새로 만들어</strong> 거기서 INSERT·UPDATE·DELETE를 연습했다(실수로 원본 데이터를 망치지 않기 위함).</p>
-<p>먼저 테이블을 만들고 데이터를 채운다(코드 전문은 실습 노트 참고).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">DROP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">IF</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">EXISTS</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 이미 있으면 지우고 새로 → 몇 번 실행해도 에러 없음
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CREATE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">TABLE</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>id<span style="color:#6e7681">       </span>INTEGER<span style="color:#6e7681"> </span><span style="color:#ff7b72">PRIMARY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">KEY</span>,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>title<span style="color:#6e7681">    </span>TEXT,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>category<span style="color:#6e7681"> </span>TEXT,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>price<span style="color:#6e7681">    </span>REAL,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>rating<span style="color:#6e7681">   </span>INTEGER,<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span>stock<span style="color:#6e7681">    </span>INTEGER<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><p><code>DROP TABLE IF EXISTS</code>는 <strong>재실행 가능한 스크립트</strong>를 만드는 패턴이다. 이미 테이블이 있어도 에러 없이 새로 만든다.</p>
-<h4 id="insert--행-추가">INSERT · 행 추가</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 컬럼명 명시
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INSERT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INTO</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span>(id,<span style="color:#6e7681"> </span>title,<span style="color:#6e7681"> </span>category,<span style="color:#6e7681"> </span>price,<span style="color:#6e7681"> </span>rating,<span style="color:#6e7681"> </span>stock)<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">13</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;It&#39;&#39;s Only the Himalayas&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Travel&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">45</span>.<span style="color:#a5d6ff">17</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">19</span>);<span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">-- 컬럼명 생략 (테이블 정의 순서대로 값 입력)
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">INSERT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">INTO</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">14</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Set Me Free&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Young Adult&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">17</span>.<span style="color:#a5d6ff">46</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">19</span>);<span style="color:#6e7681">
-</span></span></span></code></pre></div><blockquote>
-<p>팁: 컬럼명을 생략하면 <strong>테이블을 만들 때 정한 순서대로</strong> 값이 들어간다. 그리고 문자열 안에 작은따옴표가 있으면(<code>It's</code>) 두 번 연속(<code>''</code>)으로 써서 이스케이프한다. 컬럼 수와 값 개수가 안 맞으면 에러가 난다.</p>
-</blockquote>
-<h4 id="update--값-수정">UPDATE · 값 수정</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">UPDATE</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">SET</span><span style="color:#6e7681"> </span>price<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">39</span>.<span style="color:#a5d6ff">99</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>title<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Soumission&#39;</span>;<span style="color:#6e7681">      </span><span style="color:#8b949e;font-style:italic">-- 특정 책 가격 변경
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UPDATE</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">SET</span><span style="color:#6e7681"> </span>stock<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>stock<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">+</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>category<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;Poetry&#39;</span>;<span style="color:#6e7681">   </span><span style="color:#8b949e;font-style:italic">-- 기존 값 기반 연산
-</span></span></span></code></pre></div><p><code>SET 컬럼 = 값</code>으로 수정하고, <code>WHERE</code>로 <strong>어떤 행을</strong> 바꿀지 지정한다. <code>stock = stock + 5</code>처럼 <strong>기존 값을 활용한 연산</strong>도 가능하다.</p>
-<h4 id="delete--행-삭제">DELETE · 행 삭제</h4>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">DELETE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>rating<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>;<span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- 평점 1점인 책 삭제
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">DELETE</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>book<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>stock<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">16</span>;<span style="color:#6e7681">    </span><span style="color:#8b949e;font-style:italic">-- 재고 16권 미만 삭제
-</span></span></span></code></pre></div><blockquote>
-<p>⚠<strong>가장 중요한 주의:</strong> <code>UPDATE</code>와 <code>DELETE</code>에서 <strong><code>WHERE</code>를 빼먹으면 테이블 전체가 수정·삭제된다.</strong> 예를 들어 <code>DELETE FROM book;</code>은 book의 <strong>모든 행을 삭제</strong>한다. 실무에서 가장 무서운 실수다.</p>
-</blockquote>
-<blockquote>
-<p>참고: 판서 기록의 과제 표현(&ldquo;재고=15 삭제&rdquo;)과 정답 SQL의 <code>stock &lt; 16</code>(재고 16 미만) 사이에 표현 차이가 있다. 결과적으로는 거의 같으나, 본 정리는 정답 파일 기준 <code>stock &lt; 16</code>으로 서술했다 <code>[원문 확인 필요]</code>.</p>
-</blockquote>
-<hr>
-<h3 id="08--강사님이-강조한-포인트-정리">08 · 강사님이 강조한 포인트 (정리)</h3>
-<p>오늘 반복해서 강조된 내용을 모았다.</p>
-<ul>
-<li><strong>CRUD가 DB 기초의 핵심.</strong> 어려움은 CRUD가 아니라 <strong>테이블 조합·조건 설계</strong>에서 온다.</li>
-<li><strong>ERD(테이블 관계도) 보는 훈련을 반복하라.</strong> &ldquo;강사 화면 따라 치기&rdquo; 금지 · ERD를 보고 컬럼·테이블을 확인한 뒤 직접 작성.</li>
-<li><strong>DML은 별도 DB(book)에서.</strong> 원본(chinook) 손상 방지. 동시에 여러 DB를 연결하면 헷갈리니 <strong>하나만 연결 유지</strong>(나머지 Disconnect).</li>
-<li><strong><code>WHERE</code> 누락 = 전체 수정/삭제 위험</strong>(UPDATE·DELETE 공통).</li>
-<li><strong>직무별 활용도(강사 의견):</strong> 데이터 분석 직무는 임의 삭제·수정이 위험해 실무에선 제한적, 개발 직무는 CRUD가 필수.</li>
-<li><strong>운영 공지:</strong> 화–금 6교시 시험 예고, 답지는 매일 공유, 다음날부터 시험은 <strong>classicmodels DB</strong> 사용 예고.</li>
-</ul>
-<hr>
-<h2 id="참고자료">참고자료</h2>
-<ul>
-<li>Elice, 「01 SQL 시작하기」 강의 자료 (슬라이드 39p)</li>
-<li>Elice, 「02 데이터를 제어하는 DML(데이터 조작어)」 강의 자료 (슬라이드 35p)</li>
-<li>SQLite Tutorial · 샘플 DB(chinook ERD 그림 수록): <a href="https://www.sqlitetutorial.net/sqlite-sample-database/">https://www.sqlitetutorial.net/sqlite-sample-database/</a></li>
-<li>타 DBMS 튜토리얼(강사 추천): <a href="https://www.oracletutorial.com/">Oracle</a> · <a href="https://www.mysqltutorial.org/">MySQL</a> · <a href="https://www.pgtutorial.com/">PostgreSQL</a></li>
-<li>실습 SQL: <code>Day01_lecture.sql</code>(SELECT 정답), <code>Day01_dml_lecture.sql</code>(DML 정답)</li>
-<li>실습 DB: <code>chinook.db</code>(SQLite Tutorial 샘플), <code>book.db</code>(DML 연습용 · 수업 중 생성)</li>
-<li>라이브 수업 진행 기록 (1-3교시 / 4-6교시) · 강사: 황지영</li>
-</ul>
-<h3 id="마무리">마무리</h3>
-<p>표를 고치기 전에 같은 조건으로 조회부터 해 보세요. 바꾸려던 행의 번호와 개수가 예상대로인지 확인하는 습관은 나중에 큰 표를 다룰 때도 도움이 됩니다.</p>
-<h3 id="연관-노트">연관 노트</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">6/8 SQL 시작하기 코드 노트</a> · 오늘 쿼리를 직접 실행해보는 실습 노트</li>
-<li><a href="/posts/%EA%B0%95%EC%9D%98/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC/">6/9 SQL 함수와 서브쿼리</a> · 집계함수·GROUP BY·JOIN·서브쿼리 (다음 강의)</li>
-</ul>
+<p><a href="https://sqlite.org/lang_select.html">SQLite SELECT 설명</a> · <a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">SELECT와 데이터 변경 연습</a></p>
 </div>
 
-<div class="next"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>SELECT와 데이터 변경 연습</strong></a></div>
+<div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a><a href="/lab/filters/">다음 글 →<strong>조건 세 개로 오늘 구울 빵 고르기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#혼자-풀어-보기">혼자 풀어 보기</a></li>
-    <li><a href="#수업-내용">수업 내용</a>
-      <ul>
-        <li><a href="#01--데이터베이스란--그리고-왜-sqlite로-배우나">01 · 데이터베이스란? · 그리고 왜 SQLite로 배우나</a></li>
-        <li><a href="#02--sql과-crud--데이터를-다루는-4가지-동작">02 · SQL과 CRUD · 데이터를 다루는 4가지 동작</a></li>
-        <li><a href="#03--관계형-데이터베이스--테이블--컬럼--레코드">03 · 관계형 데이터베이스 · 테이블 = 컬럼 + 레코드</a></li>
-        <li><a href="#04--실습-환경-세팅--1차-관문-통과하기">04 · 실습 환경 세팅 · &ldquo;1차 관문&rdquo; 통과하기</a></li>
-        <li><a href="#05--chinook-구조-읽기--erd와-crows-foot-표기법">05 · chinook 구조 읽기 · ERD와 Crow&rsquo;s Foot 표기법</a></li>
-        <li><a href="#06--select-기초--데이터를-골라-보기-chinook-db">06 · SELECT 기초 · 데이터를 골라 보기 (chinook DB)</a></li>
-        <li><a href="#07--dml--데이터를-추가수정삭제하기-book-테이블">07 · DML · 데이터를 추가·수정·삭제하기 (book 테이블)</a></li>
-        <li><a href="#08--강사님이-강조한-포인트-정리">08 · 강사님이 강조한 포인트 (정리)</a></li>
-      </ul>
-    </li>
-    <li><a href="#참고자료">참고자료</a>
-      <ul>
-        <li><a href="#마무리">마무리</a></li>
-        <li><a href="#연관-노트">연관 노트</a></li>
-      </ul>
-    </li>
+    <li><a href="#첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</a></li>
+    <li><a href="#첫-줄의-with는-일단-접어-둬도-됩니다">첫 줄의 WITH는 일단 접어 둬도 됩니다</a></li>
+    <li><a href="#값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</a></li>
+    <li><a href="#자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 지도로</a></aside></div>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
-<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기 최용우의 개인 학습 기록입니다.</p></div><a href="/begin/">처음 오셨다면</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">
 <form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
 <div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>

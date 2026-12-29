@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빵집 계산대 · 이어드림 노트</title>
+<meta name="description" content="입력값을 글자와 숫자로 처리할 때의 차이를 비교하고, 네 개에 한 개 무료인 주문의 할인 조건을 고쳐 봅니다.">
+<meta property="og:title" content="빵집 계산대 · 이어드림 노트">
+<meta property="og:description" content="‘2’와 ‘3’이 23이 되는 상황을 직접 고쳐 보세요.">
+<meta property="og:image" content="https://yw8837.github.io/yd/cover/strings.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yw8837.github.io/yd/bakery/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="빵집 계산대"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/strings.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://yw8837.github.io/yd/bakery/">
+<link rel="stylesheet" href="counter.css"><script src="counter.js" defer></script>
+</head>
+<body>
+<header><a href="https://yw8837.github.io/">이어드림 노트</a><a href="https://yw8837.github.io/lab/bakery/">실습 해설</a></header>
+<main>
+<h1>빵집 계산대</h1>
+<p>빵 한 개에 800원. 네 개를 고를 때마다 한 개 값을 빼 줍니다.</p>
+<p class="mission">두 봉지의 빵을 합쳤을 때 5개, 3,200원이 나오도록 계산식을 고쳐 보세요.</p>
+<a href="#bill" class="sticky-sum"><span>영수증 보기</span><span id="mini"></span></a>
+<div class="desk">
+<form id="form">
+  <fieldset><legend>봉지에 몇 개씩 있나요?</legend>
+    <div class="pairs">
+      <label>첫 봉지<input type="text" name="a" value="2" maxlength="2" inputmode="numeric" aria-describedby="help" autocomplete="off"></label>
+      <label>둘째 봉지<input type="text" name="b" value="3" maxlength="2" inputmode="numeric" aria-describedby="help" autocomplete="off"></label>
+    </div>
+    <p id="help">각 봉지에 0부터 12까지의 정수를 적으세요.</p>
+  </fieldset>
+  <fieldset><legend>수량을 어떻게 합칠까요?</legend>
+    <label><input name="sum" type="radio" value="text" checked>글자 그대로 붙이기</label>
+    <label><input name="sum" type="radio" value="number">숫자로 바꿔 더하기</label>
+    <code id="formula">a + b</code>
+  </fieldset>
+  <fieldset><legend>무료로 주는 개수는?</legend>
+    <label><input name="rule" type="radio" value="off" checked>아직 할인하지 않기</label>
+    <label><input name="rule" type="radio" value="single">네 개 이상이면 딱 한 개</label>
+    <label><input name="rule" type="radio" value="multiple">네 개마다 한 개씩</label>
+  </fieldset>
+  <button type="reset">처음 값으로</button>
+</form>
+<div>
+<section class="receipt" id="bill" aria-label="계산 결과" aria-live="polite" aria-atomic="true">
+<h2>연습용 영수증</h2>
+<dl>
+<div><dt>담은 빵</dt><dd id="qty">—</dd></div>
+<div><dt>빵값</dt><dd id="price">—</dd></div>
+<div><dt>할인</dt><dd id="free">—</dd></div>
+<div><dt>합계</dt><dd id="amount">—</dd></div>
+</dl>
+<p id="outcome"></p>
+</section>
+<section class="check">
+<h2>다른 주문도 맞을까요?</h2>
+<p>선택한 계산식으로 아래 주문을 다시 계산합니다.</p>
+<button id="test" type="button">네 가지 주문 검사</button>
+<ul id="tests" aria-live="polite"></ul>
+</section>
+</div>
+</div>
+<noscript>영수증을 계산하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<footer>가상의 주문입니다. 입력한 값은 이 화면에서만 쓰며 결제되거나 전송되지 않습니다.</footer>
+</body></html>
