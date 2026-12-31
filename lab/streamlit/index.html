@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="streamlit">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</h1><p class="entry">먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#계산만-먼저-실행하기">계산만 먼저 실행하기</a></li>
     <li><a href="#내-컴퓨터에서-입력창-붙이기">내 컴퓨터에서 입력창 붙이기</a></li>
+    <li><a href="#ai가-알려-준-함수가-없다고-나옵니다">AI가 알려 준 함수가 없다고 나옵니다</a></li>
     <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
+    <li><a href="#선택을-바꾸면-표가-늘어날까">선택을 바꾸면 표가 늘어날까</a></li>
   </ul>
 </nav></details>
 
@@ -63,22 +76,57 @@
 </span></span></code></pre></div><p>저장한 파일이 있는 곳에서 다음을 실행합니다. 터미널에 표시된 로컬 주소를 브라우저로 열면 됩니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m streamlit run bakery.py --server.address 127.0.0.1
 </span></span></code></pre></div><p>수량을 3에서 4로 바꾸면 표시 금액은 그대로입니다. 5에서는 달라져야 합니다. 끝내려면 실행한 터미널에서 Ctrl과 C를 함께 누릅니다.</p>
+<h2 id="ai가-알려-준-함수가-없다고-나옵니다">AI가 알려 준 함수가 없다고 나옵니다</h2>
+<p>‘할인 계산을 접었다 펴는 스위치를 넣어 줘’라고 부탁해 <code>st.toggle_button</code>이라는 답을 받았다고 합시다. 그럴듯한 이름인데 실행하면 <code>AttributeError</code>가 납니다. 우선 내가 켠 앱과 같은 가상 환경에서 터미널을 하나 더 엽니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>python -c <span style="color:#a5d6ff">&#34;import streamlit as st; print(st.__version__); print(st.__file__)&#34;</span>
+</span></span><span style="display:flex;"><span>python -c <span style="color:#a5d6ff">&#34;import streamlit as st; print(hasattr(st, &#39;toggle_button&#39;), hasattr(st, &#39;toggle&#39;))&#34;</span>
+</span></span></code></pre></div><p>실습에 사용한 Streamlit 1.69.0에서는 둘째 줄의 결과가 <code>False True</code>입니다. <a href="https://docs.streamlit.io/develop/api-reference/widgets/st.toggle">공식 문서의 st.toggle</a>을 열어 스위치가 돌려주는 값도 확인합니다. 켜면 참, 끄면 거짓입니다.</p>
+<p>아래를 <code>bakery.py</code> 옆에 <code>discount.py</code>로 저장하고 <code>python -m streamlit run discount.py --server.address 127.0.0.1</code>로 엽니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">streamlit</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">st</span>
+</span></span><span style="display:flex;"><span>show <span style="color:#ff7b72;font-weight:bold">=</span> st<span style="color:#ff7b72;font-weight:bold">.</span>toggle(<span style="color:#a5d6ff">&#34;할인 계산 과정 보기&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> show:
+</span></span><span style="display:flex;"><span>    st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#a5d6ff">&#34;8개 중 2개 무료&#34;</span>)
+</span></span><span style="display:flex;"><span>st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#a5d6ff">&#34;결제 금액 4,800원&#34;</span>)
+</span></span></code></pre></div><p>스위치를 켜고 끄고 다시 켭니다. 금액은 항상 남아야 합니다. 금액까지 사라진다면 마지막 줄도 <code>if</code> 안에 들여쓴 건 아닌지 보세요. 이제 앞에서 만든 <code>bakery.py</code>로 돌아가 8 대신 수량인 <code>n</code>을, 2 대신 <code>n // 4</code>를 표시해 보세요.</p>
+<details><summary>내 화면에서는 두 이름이 모두 없다고 나옵니다. 무엇부터 보내면 될까요?</summary>설치한 버전과 실행한 명령, 가장 마지막 오류 한 줄을 적습니다. 불러온 파일이 내 작업 폴더의 <code>streamlit.py</code>라면 설치한 패키지보다 그 파일을 먼저 읽었을 수 있습니다. 전체 파일 경로를 공유할 때는 사용자 이름을 지우세요.</details>
+
 <h2 id="입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</h2>
 <p>Streamlit은 보통 위젯 값이 바뀌면 스크립트를 다시 실행합니다. 화면을 그리는 코드 옆에 주문을 저장하는 줄이 있다면 수량을 고칠 때마다 새 주문이 생길 수 있습니다.</p>
 <details><summary>수량 조정과 실제 주문 사이에는 무엇이 더 필요할까요?</summary>수량을 바꾸는 동안에는 계산 결과만 보여 줍니다. 별도 제출 동작에서 주문을 받고, 서버에서도 같은 주문이 두 번 저장되지 않도록 확인합니다. 이 예제는 가격표라서 주문을 전송하지 않습니다.</details>
 
+<h2 id="선택을-바꾸면-표가-늘어날까">선택을 바꾸면 표가 늘어날까</h2>
+<p><a href="/yd/experiments.zip">실습 파일 묶음</a>을 풀고 안내문을 따라 <code>06-screen/window.py</code>를 엽니다. ‘연습할 화면’에서 ‘메뉴 투표’를 고르세요. 식빵에 동그라미를 쳐도 ‘확정한 메뉴’에는 아직 ‘선택 전’이라고 뜹니다. ‘이 메뉴로 한 표’를 눌러야 식빵으로 바뀝니다.</p>
+<p>입력칸을 <code>st.form</code>으로 묶으면 제출할 때 선택한 값이 한꺼번에 넘어옵니다. <code>st.session_state</code>는 같은 창에서 코드가 다시 돌아갈 때도 확정한 메뉴를 기억합니다. 아래는 그 두 부분만 떼어 낸 예입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">streamlit</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">st</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">with</span> st<span style="color:#ff7b72;font-weight:bold">.</span>form(<span style="color:#a5d6ff">&#34;menu&#34;</span>):
+</span></span><span style="display:flex;"><span>    bread <span style="color:#ff7b72;font-weight:bold">=</span> st<span style="color:#ff7b72;font-weight:bold">.</span>radio(<span style="color:#a5d6ff">&#34;빵&#34;</span>, [<span style="color:#a5d6ff">&#34;호밀빵&#34;</span>, <span style="color:#a5d6ff">&#34;식빵&#34;</span>, <span style="color:#a5d6ff">&#34;단팥빵&#34;</span>])
+</span></span><span style="display:flex;"><span>    send <span style="color:#ff7b72;font-weight:bold">=</span> st<span style="color:#ff7b72;font-weight:bold">.</span>form_submit_button(<span style="color:#a5d6ff">&#34;이 메뉴로 한 표&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> send:
+</span></span><span style="display:flex;"><span>    st<span style="color:#ff7b72;font-weight:bold">.</span>session_state[<span style="color:#a5d6ff">&#34;vote&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> bread
+</span></span><span style="display:flex;"><span>    st<span style="color:#ff7b72;font-weight:bold">.</span>toast(<span style="color:#a5d6ff">&#34;표를 기록했습니다.&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#a5d6ff">&#34;확정한 메뉴&#34;</span>, st<span style="color:#ff7b72;font-weight:bold">.</span>session_state<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">&#34;vote&#34;</span>, <span style="color:#a5d6ff">&#34;선택 전&#34;</span>))
+</span></span></code></pre></div><p>작은 알림창은 곧 사라집니다. 표가 남았는지는 그 아래의 ‘확정한 메뉴’로 확인하세요. 식빵을 두 번 제출하고 단팥빵으로 바꾸면 같은 칸에 마지막 선택만 남습니다. 예제의 한 표는 이 창에만 있습니다. 새로 고침해서 연결이 바뀌면 사라질 수 있습니다.</p>
+<details><summary>이 창에서 한 표만 기록된다면 실제 투표에도 쓸 수 있을까요?</summary>브라우저 창을 하나 더 열면 또 고를 수 있습니다. 여러 사람의 표를 모을 저장소도 없습니다. 실제 투표에는 누가 투표할 수 있는지, 선택을 바꿔도 되는지, 한 사람이 여러 창에서 누르면 어떻게 셀지를 먼저 정해야 합니다.</details>
+
+<p><a href="https://docs.streamlit.io/develop/api-reference/execution-flow/st.form">묶어서 제출하기</a> · <a href="https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state">창에 값 남기기</a> · <a href="https://docs.streamlit.io/develop/api-reference/status/st.toast">잠깐 뜨는 알림</a></p>
 <p><a href="https://docs.streamlit.io/develop/api-reference/widgets/st.number_input">숫자 입력 설정</a> · <a href="https://docs.streamlit.io/develop/concepts/architecture/widget-behavior">입력에 따라 다시 실행되는 순서</a> · <a href="/lab/workcheck/">같은 요청을 구분하는 법</a></p>
 <p><a href="/yd/bakery/">빵집 계산대에서 직접 고쳐 보기</a> · <a href="/lab/bakery/">실습 파일과 설명</a></p>
 </div>
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%8B%A4%EC%8A%B5-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>파이썬 패키지 만들고 배포하기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>생성형 AI의 답을 검증하는 법</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#계산만-먼저-실행하기">계산만 먼저 실행하기</a></li>
     <li><a href="#내-컴퓨터에서-입력창-붙이기">내 컴퓨터에서 입력창 붙이기</a></li>
+    <li><a href="#ai가-알려-준-함수가-없다고-나옵니다">AI가 알려 준 함수가 없다고 나옵니다</a></li>
     <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
+    <li><a href="#선택을-바꾸면-표가-늘어날까">선택을 바꾸면 표가 늘어날까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

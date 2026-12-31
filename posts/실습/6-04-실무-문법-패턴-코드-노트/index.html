@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-04T12:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice7">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,14 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-objects">파이썬</a> / 실습</span><time datetime="2026-06-04"><span class="sr-only">기록일 </span>2026. 6. 4.</time></div>
 <h1>정렬과 컴프리헨션 연습</h1><p class="entry">상품 가격이 같을 때는 이름순으로 정렬하도록 기준을 하나 더 둡니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
     <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
     <li><a href="#이름과-가격을-한-쌍으로-묶어-둔-이유">이름과 가격을 한 쌍으로 묶어 둔 이유</a></li>
+    <li><a href="#동점인데-이름-순서가-바뀌었다">동점인데 이름 순서가 바뀌었다</a></li>
+    <li><a href="#함수를-짧게-고친-뒤에도-빵값이-같을까">함수를 짧게 고친 뒤에도 빵값이 같을까</a></li>
   </ul>
 </nav></details>
 
@@ -62,6 +75,31 @@
 <p><code>(&quot;식빵&quot;, 800)</code>처럼 순서를 정해 여러 값을 한 묶음으로 둔 것이 튜플(tuple)입니다. <code>name, price = menu[0]</code>으로 풀면 <code>name</code>에는 ‘식빵’, <code>price</code>에는 800이 들어갑니다. 자리를 바꾸면 다른 뜻이 됩니다.</p>
 <details><summary>가격이 900원으로 올랐다면</summary>튜플 안의 두 번째 칸에 바로 대입할 수는 없습니다. 맨 위의 원래 목록에서 <code>menu[0] = (&quot;식빵&quot;, 900)</code>으로 쌍을 통째로 교체할 수 있습니다. 메뉴판은 수정할 수 있는 리스트이기 때문입니다.</details>
 
+<h2 id="동점인데-이름-순서가-바뀌었다">동점인데 이름 순서가 바뀌었다</h2>
+<p>예선 접수 순서는 윤, 가, 진입니다. 점수로 정렬하되 동점자는 먼저 신청한 순서대로 남겨야 합니다. 이름도 정렬 기준에 넣으면 어떤 일이 생길까요?</p>
+<p>아래에서 정렬에 쓰는 값은 몇 번째 칸인지 찾으세요. 파이썬은 첫 칸에 0번을 붙입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;윤&#34;</span>, <span style="color:#a5d6ff">8</span>), (<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">8</span>), (<span style="color:#a5d6ff">&#34;진&#34;</span>, <span style="color:#a5d6ff">9</span>)]
+</span></span><span style="display:flex;"><span>print(sorted(rows, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> r: <span style="color:#ff7b72;font-weight:bold">-</span>r[<span style="color:#a5d6ff">1</span>]))
+</span></span><span style="display:flex;"><span>print(sorted(rows, key<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">lambda</span> r: (<span style="color:#ff7b72;font-weight:bold">-</span>r[<span style="color:#a5d6ff">1</span>], r[<span style="color:#a5d6ff">0</span>])))
+</span></span></code></pre></div><p>첫 결과는 진, 윤, 가입니다. 점수가 같은 두 사람은 입력 순서를 유지합니다. 다음 줄은 같은 점수 안에서 이름을 한 번 더 비교해 진, 가, 윤이 됩니다. 원래 명단이 이미 섞였다면 접수 번호를 함께 보관해야 순서를 되찾을 수 있습니다.</p>
+<h2 id="함수를-짧게-고친-뒤에도-빵값이-같을까">함수를 짧게 고친 뒤에도 빵값이 같을까</h2>
+<p>개당 700원인 빵을 3개 샀습니다. 영수증에 703원이 찍혔습니다. 700에 3을 더한 값이네요. 단가는 ‘원/개’이고 수량은 ‘개’이므로 둘을 곱해야 금액이 됩니다.</p>
+<p>함수의 모양을 바꾸다 계산까지 달라진 경우를 찾아봅시다. 수량이 0개면 0원, 1개면 700원, 3개면 2,100원입니다. 이 세 숫자는 종이에 먼저 적어 두세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">bill</span>(price, count):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> price <span style="color:#ff7b72;font-weight:bold">*</span> count
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>]
+</span></span><span style="display:flex;"><span>expected <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">700</span>, <span style="color:#a5d6ff">2100</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>long_form <span style="color:#ff7b72;font-weight:bold">=</span> [bill(<span style="color:#a5d6ff">700</span>, n) <span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> counts]
+</span></span><span style="display:flex;"><span>short_form <span style="color:#ff7b72;font-weight:bold">=</span> list(map(<span style="color:#ff7b72">lambda</span> n: <span style="color:#a5d6ff">700</span> <span style="color:#ff7b72;font-weight:bold">*</span> n, counts))
+</span></span><span style="display:flex;"><span>print(long_form)
+</span></span><span style="display:flex;"><span>print(short_form)
+</span></span><span style="display:flex;"><span>print(long_form <span style="color:#ff7b72;font-weight:bold">==</span> expected, short_form <span style="color:#ff7b72;font-weight:bold">==</span> expected)
+</span></span></code></pre></div><p><code>lambda n: 700 * n</code>은 수량 하나를 받아 값을 돌려주는 작은 함수입니다. <code>map</code>은 이 함수를 수량에 차례로 적용합니다. <code>list</code>로 계산 결과를 모으면 두 목록 모두 <code>[0, 700, 2100]</code>입니다.</p>
+<details><summary>두 함수가 내놓은 목록끼리만 비교해도 충분할까요?</summary>양쪽 모두 덧셈으로 바꾸면 두 목록이 똑같이 틀립니다. 위 코드에서 곱셈 기호를 양쪽 모두 덧셈 기호로 바꿔 보세요. 함수끼리는 같은데 마지막 줄에 거짓이 두 번 나와야 합니다. 값을 미리 적은 이유입니다.</details>
+
+<p><a href="https://docs.python.org/ko/3/tutorial/controlflow.html#lambda-expressions">람다 표현식의 문법</a> · <a href="https://docs.python.org/ko/3/library/functions.html#map">map이 값을 내놓는 방식</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>점수가 높은 순서로 정렬하되 동점이면 이름이 앞선 쪽을 먼저 보여 주세요. 정렬 기준의 음수 기호는 어느 값에만 붙을까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">9</span>), (<span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">7</span>), (<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">9</span>)]
@@ -79,12 +117,15 @@
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/spelling/">← 이전 글<strong>같은 ‘가방’인데 검색 결과가 두 줄인 이유</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">다음 글 →<strong>Git 커밋부터 GitHub에 올리기까지</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#가격이-같으면-어떤-상품을-먼저-보여-줄까">가격이 같으면 어떤 상품을 먼저 보여 줄까</a></li>
     <li><a href="#가격은-내림차순-이름은-오름차순">가격은 내림차순, 이름은 오름차순</a></li>
     <li><a href="#이름과-가격을-한-쌍으로-묶어-둔-이유">이름과 가격을 한 쌍으로 묶어 둔 이유</a></li>
+    <li><a href="#동점인데-이름-순서가-바뀌었다">동점인데 이름 순서가 바뀌었다</a></li>
+    <li><a href="#함수를-짧게-고친-뒤에도-빵값이-같을까">함수를 짧게 고친 뒤에도 빵값이 같을까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

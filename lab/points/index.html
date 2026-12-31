@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="points">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,14 +41,18 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</h1><p class="entry">빵값을 올리면 더 잘 팔릴까요? 여섯 점을 한꺼번에 읽을 때와 가게별로 읽을 때 선이 다르게 기웁니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 6분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</a></li>
     <li><a href="#상관계수를-직접-구하기">상관계수를 직접 구하기</a></li>
     <li><a href="#컴퓨터에서-네-종류의-그림-비교하기">컴퓨터에서 네 종류의 그림 비교하기</a></li>
+    <li><a href="#점-여섯-개를-가로와-세로로-밀어-보면">점 여섯 개를 가로와 세로로 밀어 보면</a></li>
+    <li><a href="#가게-나를-화면-밖으로-밀어-보기">가게 ‘나’를 화면 밖으로 밀어 보기</a></li>
     <li><a href="#함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</a></li>
+    <li><a href="#세-번-팔았는데-왜-2로-나눌까">세 번 팔았는데 왜 2로 나눌까</a></li>
     <li><a href="#막대-두-개로-바꾸면-사라지는-정보">막대 두 개로 바꾸면 사라지는 정보</a></li>
+    <li><a href="#점과-점을-이어도-되는-경우">점과 점을 이어도 되는 경우</a></li>
   </ul>
 </nav></details>
 
@@ -80,7 +95,7 @@
 
 <p>‘가게별로’를 누르면 같은 여섯 점 사이에 두 줄이 생깁니다. 점의 위치는 한 번도 바뀌지 않았습니다.</p>
 <h2 id="점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>가게</th>
@@ -120,7 +135,7 @@
 					<td>52</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>두 열을 한꺼번에 그린 그림이 <strong class="compact">산점도</strong>입니다. 오른쪽 위에 있는 네모 세 개는 모두 ‘나’의 기록입니다. ‘나’는 가장 저렴한 날에도 ‘가’의 어느 날보다 가격이 높습니다. 손님 수도 원래 많은 상권일지 모릅니다. 표에는 손님 수나 상권 정보가 없어 확인할 수 없습니다.</p>
 <p>그래서 “가게 ‘가’에서 가격을 100원 올리면 더 많이 팔릴까요?”에 답할 때는 두 가게의 차이와 같은 가게 안에서의 차이를 구분해야 합니다. 묶어서 본 경향이 집단별로 보았을 때 뒤집히는 현상을 <strong class="compact">심슨의 역설</strong>이라고 부릅니다.</p>
 <h2 id="상관계수를-직접-구하기">상관계수를 직접 구하기</h2>
@@ -139,17 +154,80 @@
 <p><a href="/yd/experiments.zip">데이터와 모델 실습 파일</a>의 <code>01-table/scatter.py</code>를 실행합니다. 왼쪽 위에는 합쳐서 그린 추세선이, 오른쪽 위에는 가게별 선이 있습니다. 아래에는 자료를 어느 정도 모았는지와 값의 분포를 함께 그렸습니다.</p>
 <p>아래 왼쪽 <strong class="compact">countplot</strong>에 막대가 둘 다 3까지 올라갑니다. 팔린 빵을 센 것이 아니라 기록한 날짜가 세 개씩이라서 그렇습니다. 오른쪽 <strong class="compact">상자그림</strong>에는 수량이 들어갑니다. 각 상자 가운데 선은 중앙값입니다. 여기서는 자료가 세 개씩이므로 원래 점도 꼭 살펴보세요.</p>
 <p><a href="https://seaborn.pydata.org/tutorial/relational.html">Seaborn으로 두 변수의 관계 그리기</a> · <a href="https://seaborn.pydata.org/tutorial/categorical.html">범주에 따라 나눠 그리기</a></p>
+<h2 id="점-여섯-개를-가로와-세로로-밀어-보면">점 여섯 개를 가로와 세로로 밀어 보면</h2>
+<p><code>scatter.py</code>가 여는 두 번째 그림에는 위와 오른쪽에도 막대가 있습니다. 가운데 점 여섯 개를 똑바로 위로 밀어 보세요. 어느 가격대에서 몇 번 기록했는지가 남습니다. 오른쪽으로 밀면 판매량이 비슷한 날끼리 모입니다. 각 축만 따로 보았을 때의 분포를 <strong class="compact">주변 분포</strong>라고 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">seaborn</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">sns</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>sales <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;price&#34;</span>: [<span style="color:#a5d6ff">1000</span>, <span style="color:#a5d6ff">1100</span>, <span style="color:#a5d6ff">1200</span>, <span style="color:#a5d6ff">1800</span>, <span style="color:#a5d6ff">1900</span>, <span style="color:#a5d6ff">2000</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;sold&#34;</span>: [<span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">26</span>, <span style="color:#a5d6ff">22</span>, <span style="color:#a5d6ff">60</span>, <span style="color:#a5d6ff">56</span>, <span style="color:#a5d6ff">52</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>grid <span style="color:#ff7b72;font-weight:bold">=</span> sns<span style="color:#ff7b72;font-weight:bold">.</span>jointplot(data<span style="color:#ff7b72;font-weight:bold">=</span>sales, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;price&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;sold&#34;</span>,
+</span></span><span style="display:flex;"><span>                     marginal_kws<span style="color:#ff7b72;font-weight:bold">=</span>{<span style="color:#a5d6ff">&#34;bins&#34;</span>: <span style="color:#a5d6ff">4</span>}, height<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">5</span>)
+</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
+</span></span></code></pre></div><p>위쪽 막대는 1,000원부터 2,000원까지를 똑같이 네 구간으로 나눕니다. 첫 칸과 마지막 칸은 세 번씩이고 가운데 두 칸에는 기록이 없습니다. 1,500원에서 몇 개 팔릴지 말하기 전에 실제로 그 가격을 매긴 날이 있었는지 봐야 합니다.</p>
+<details><summary>두 가장자리의 막대만 보고 1,000원일 때 몇 개가 팔렸는지 알 수 있을까요?</summary>막대는 가격과 판매량의 짝을 알려 주지 않습니다. 가운데에서 가로축의 1,000원에 놓인 점을 찾아야 30개를 읽을 수 있습니다.</details>
+
+<p>예제에 필요한 여섯 줄은 코드 안에 있습니다. 패키지를 설치했다면 자료를 내려받을 필요가 없습니다. 다른 예제를 실행하다 인증서 오류가 떠도 인증서 검증을 끄지 마세요. 우선 위 표로 그림을 그릴 수 있습니다.</p>
+<p><a href="https://seaborn.pydata.org/generated/seaborn.jointplot.html">Seaborn의 jointplot 사용법</a> · <a href="https://docs.python.org/3/library/ssl.html#best-defaults">파이썬에서 서버 인증서를 확인하는 이유</a></p>
+<h2 id="가게-나를-화면-밖으로-밀어-보기">가게 ‘나’를 화면 밖으로 밀어 보기</h2>
+<p>가게 ‘가’의 점만 확대해도 상관계수가 −1로 바뀔까요? 아래 코드는 컴퓨터에서 pandas, Matplotlib, Seaborn으로 실행합니다. 왼쪽 그림에 보이는 점 수와 오른쪽 표에 쓰인 행 수를 비교해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">seaborn</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">sns</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>df <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;row&#34;</span>: range(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">7</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;price&#34;</span>: [<span style="color:#a5d6ff">1000</span>, <span style="color:#a5d6ff">1100</span>, <span style="color:#a5d6ff">1200</span>, <span style="color:#a5d6ff">1800</span>, <span style="color:#a5d6ff">1900</span>, <span style="color:#a5d6ff">2000</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;sold&#34;</span>: [<span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">26</span>, <span style="color:#a5d6ff">22</span>, <span style="color:#a5d6ff">60</span>, <span style="color:#a5d6ff">56</span>, <span style="color:#a5d6ff">52</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>cols <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;price&#34;</span>, <span style="color:#a5d6ff">&#34;sold&#34;</span>]
+</span></span><span style="display:flex;"><span>fig, (plot, heat) <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">3</span>))
+</span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>scatterplot(data<span style="color:#ff7b72;font-weight:bold">=</span>df, x<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;price&#34;</span>, y<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;sold&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>plot)
+</span></span><span style="display:flex;"><span>plot<span style="color:#ff7b72;font-weight:bold">.</span>set_xlim(<span style="color:#a5d6ff">950</span>, <span style="color:#a5d6ff">1250</span>)
+</span></span><span style="display:flex;"><span>corr <span style="color:#ff7b72;font-weight:bold">=</span> df[cols]<span style="color:#ff7b72;font-weight:bold">.</span>corr()
+</span></span><span style="display:flex;"><span>sns<span style="color:#ff7b72;font-weight:bold">.</span>heatmap(corr, vmin<span style="color:#ff7b72;font-weight:bold">=-</span><span style="color:#a5d6ff">1</span>, vmax<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>, center<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>, annot<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>,
+</span></span><span style="display:flex;"><span>            fmt<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;.3f&#34;</span>, cmap<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;vlag&#34;</span>, ax<span style="color:#ff7b72;font-weight:bold">=</span>heat)
+</span></span><span style="display:flex;"><span>fig<span style="color:#ff7b72;font-weight:bold">.</span>tight_layout()
+</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(len(df), round(corr<span style="color:#ff7b72;font-weight:bold">.</span>loc[<span style="color:#a5d6ff">&#34;price&#34;</span>, <span style="color:#a5d6ff">&#34;sold&#34;</span>], <span style="color:#a5d6ff">3</span>))
+</span></span><span style="display:flex;"><span>near <span style="color:#ff7b72;font-weight:bold">=</span> df<span style="color:#ff7b72;font-weight:bold">.</span>loc[df[<span style="color:#a5d6ff">&#34;price&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>between(<span style="color:#a5d6ff">950</span>, <span style="color:#a5d6ff">1250</span>), cols]
+</span></span><span style="display:flex;"><span>print(len(near), round(near<span style="color:#ff7b72;font-weight:bold">.</span>corr()<span style="color:#ff7b72;font-weight:bold">.</span>loc[<span style="color:#a5d6ff">&#34;price&#34;</span>, <span style="color:#a5d6ff">&#34;sold&#34;</span>], <span style="color:#a5d6ff">3</span>))
+</span></span></code></pre></div><p>화면에는 점 세 개가 보입니다. <code>set_xlim</code>이 가로축의 범위만 바꿨으므로 오른쪽 <strong class="compact">히트맵</strong>은 여전히 여섯 줄로 계산한 0.915를 보여 줍니다. <code>between</code>으로 세 줄을 고른 뒤 다시 계산한 값은 −1입니다. 처음 표에 있던 여섯 줄은 그대로입니다.</p>
+<p>대각선의 1은 각 열과 자기 자신의 관계입니다. 나머지 두 칸이 같은 숫자인 이유는 가격과 수량의 순서를 바꿔도 상관계수가 같기 때문입니다. ‘row’는 줄 번호라서 관계를 물을 두 열에서 뺐습니다. 행을 정렬한 순서에 의미가 없을 때는 번호와 판매량의 상관관계가 높아도 설명할 내용이 없습니다.</p>
 <h2 id="함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</h2>
 <p>매일의 가격에서 평균 가격을 빼고 판매량에서도 평균 판매량을 뺍니다. 두 차이를 곱해 더한 뒤 나누는 계산이 <strong class="compact">공분산</strong>입니다. 표본 공분산은 관측 수에서 1을 뺀 값으로 나눕니다. 원 대신 천 원 단위로 바꾸면 가격 차이가 1,000분의 1이 되고 공분산도 1,000분의 1이 됩니다.</p>
 <p>공분산을 두 표준편차의 곱으로 나눠 구하는 피어슨 상관계수는 단위를 바꿔도 그대로입니다. 그래도 가게를 섞은 문제는 남습니다. 매장 크기처럼 두 수치에 함께 작용하는 조건 때문에 생긴 <strong class="compact">허위 상관</strong>을 인과관계로 해석하지 않도록 주의하세요.</p>
 <p>평균과 상관계수가 비슷해도 전혀 다른 점 그림이 나올 수 있습니다. 이 현상을 보여 주는 네 자료를 <strong class="compact">앤스컴 콰르텟</strong>이라고 부릅니다. <a href="/lab/bars/">숫자가 그대로인데 막대 길이의 비가 달라지는 경우</a>도 확인해 보세요.</p>
+<h2 id="세-번-팔았는데-왜-2로-나눌까">세 번 팔았는데 왜 2로 나눌까</h2>
+<p>첫 가게의 사흘로 돌아가 봅시다. 평균 가격은 1,100원, 평균 판매량은 26개입니다. 첫날은 가격이 평균보다 100원 낮고 판매량이 4개 많았습니다. 두 차이를 곱하면 −400입니다. 둘째 날에는 0, 마지막 날에는 다시 −400입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> covariance
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>price <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1000</span>, <span style="color:#a5d6ff">1100</span>, <span style="color:#a5d6ff">1200</span>]
+</span></span><span style="display:flex;"><span>sold <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">26</span>, <span style="color:#a5d6ff">22</span>]
+</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> sum((x <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1100</span>) <span style="color:#ff7b72;font-weight:bold">*</span> (y <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">26</span>) <span style="color:#ff7b72">for</span> x, y <span style="color:#ff7b72;font-weight:bold">in</span> zip(price, sold))
+</span></span><span style="display:flex;"><span>print(total)
+</span></span><span style="display:flex;"><span>print(round(total <span style="color:#ff7b72;font-weight:bold">/</span> len(price), <span style="color:#a5d6ff">2</span>))
+</span></span><span style="display:flex;"><span>print(covariance(price, sold))
+</span></span></code></pre></div><p>사흘 자체를 전부로 보고 공분산을 구하면 −800을 3으로 나눠 약 −266.67이 됩니다. 더 긴 기간에서 독립적으로 뽑은 표본이라고 가정하고 모집단의 공분산을 추정할 때는 2로 나눕니다. 파이썬의 <code>statistics.covariance</code>가 이렇게 계산해 −400을 돌려줍니다.</p>
+<details><summary>두 값의 크기가 다른데도 앞에서 구한 상관계수가 그대로인 이유는요?</summary>공분산과 두 표준편차에 같은 기준을 쓰면 분자와 분모에 들어간 보정이 서로 약분됩니다. 두 경우 모두 이 세 점은 한 직선 위에서 오른쪽으로 갈수록 내려갑니다.</details>
+
 <h2 id="막대-두-개로-바꾸면-사라지는-정보">막대 두 개로 바꾸면 사라지는 정보</h2>
 <p>매장별로 판매량의 합계만 시각화한다면 Matplotlib의 막대그래프 함수 <code>bar</code>를 쓸 수 있습니다. 첫 가게는 30 + 26 + 22로 78개, 둘째 가게는 60 + 56 + 52로 168개입니다. 막대 두 개면 어느 가게가 더 많이 팔았는지는 읽을 수 있습니다.</p>
 <details><summary>합계만 남기고도 가격과 판매량의 상관관계 분석을 할 수 있을까요?</summary>어느 가격에 몇 개가 팔렸는지 짝이 사라졌습니다. 가게 안에서 가격이 오른 날에 덜 팔렸는지 확인하려면 매장, 날짜, 가격, 판매량을 담은 원래 여섯 줄이 필요합니다.</details>
 
+<h2 id="점과-점을-이어도-되는-경우">점과 점을 이어도 되는 경우</h2>
+<p>매출과 손님 수를 매달 한 점씩 찍었습니다. 1월부터 4월까지 손님 수가 80명, 120명, 100명, 90명이었습니다. 가로축을 손님 수로 그린 뒤 왼쪽에서 오른쪽으로 점을 이으면 <strong>1월, 4월, 3월, 2월</strong> 순서가 됩니다. 시간의 흐름은 사라집니다.</p>
+<p>연결 산점도에서는 표를 먼저 시간순으로 정렬합니다. 첫 점과 끝 점에 월을 쓰고 중간에 방향을 표시합니다. 손님이 가장 많았던 달은 여전히 가로축에서 가장 오른쪽에 있습니다.</p>
+<details><summary>두 가게의 월별 기록을 합쳤다면 선을 어디서 끊을까요?</summary>가게마다 따로 잇습니다. 한 가게의 4월에서 다른 가게의 1월로 잇는 선은 어느 가게의 변화도 보여 주지 않습니다. 한 가게에서 한 달이 빠졌을 때도 그 공백을 표시해야 합니다.</details>
+
 </div>
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/inventory/">← 이전 글<strong>어제의 최저가와 오늘의 품절을 한 표에 놓으면</strong></a><a href="/lab/bars/">다음 글 →<strong>수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
@@ -157,8 +235,12 @@
     <li><a href="#점-하나를-다시-표-한-줄로">점 하나를 다시 표 한 줄로</a></li>
     <li><a href="#상관계수를-직접-구하기">상관계수를 직접 구하기</a></li>
     <li><a href="#컴퓨터에서-네-종류의-그림-비교하기">컴퓨터에서 네 종류의 그림 비교하기</a></li>
+    <li><a href="#점-여섯-개를-가로와-세로로-밀어-보면">점 여섯 개를 가로와 세로로 밀어 보면</a></li>
+    <li><a href="#가게-나를-화면-밖으로-밀어-보기">가게 ‘나’를 화면 밖으로 밀어 보기</a></li>
     <li><a href="#함께-움직이는-폭에는-단위가-붙습니다">함께 움직이는 폭에는 단위가 붙습니다</a></li>
+    <li><a href="#세-번-팔았는데-왜-2로-나눌까">세 번 팔았는데 왜 2로 나눌까</a></li>
     <li><a href="#막대-두-개로-바꾸면-사라지는-정보">막대 두 개로 바꾸면 사라지는 정보</a></li>
+    <li><a href="#점과-점을-이어도-되는-경우">점과 점을 이어도 되는 경우</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

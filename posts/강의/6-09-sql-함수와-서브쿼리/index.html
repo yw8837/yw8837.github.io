@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-09T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note12">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,13 +41,16 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-09"><span class="sr-only">기록일 </span>2026. 6. 9.</time></div>
 <h1>집계 함수와 서브쿼리</h1><p class="entry">전체 평균보다 큰 주문만 찾으려면 평균을 먼저 별도 질문으로 만듭니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
     <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
+    <li><a href="#비싼-두-건을-골라-주문-순서로-보여-주세요">비싼 두 건을 골라 주문 순서로 보여 주세요</a></li>
     <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
+    <li><a href="#우리-팀-최고-기록이-다른-팀에도-있다">우리 팀 최고 기록이 다른 팀에도 있다</a></li>
     <li><a href="#평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</a></li>
+    <li><a href="#평균보다-비싸다와-모두보다-비싸다">‘평균보다 비싸다’와 ‘모두보다 비싸다’</a></li>
   </ul>
 </nav></details>
 
@@ -63,15 +77,58 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>amount<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AVG</span>(amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders)<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
 </span></span></span></code></pre></div><p>괄호 안에 다른 질문을 넣었습니다. 이런 질의를 <strong class="compact">서브쿼리</strong>라고 합니다. 여기서는 안쪽 질문이 숫자 하나를 돌려주고 바깥쪽에서 주문마다 그 값보다 큰지 따집니다. 결과는 2번 한 건입니다. <code>&gt;</code>를 <code>&gt;=</code>로 바꾸면 1번도 나옵니다.</p>
+<h2 id="비싼-두-건을-골라-주문-순서로-보여-주세요">비싼 두 건을 골라 주문 순서로 보여 주세요</h2>
+<p>4번 주문이 가장 비싸고, 2번과 3번은 금액이 같습니다. 같은 금액이면 번호가 작은 주문을 고릅니다. 고른 뒤에는 주방에서 번호순으로 찾을 수 있게 보여 줍니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>amount)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">800</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1600</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1600</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">4</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2400</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>picked<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>amount<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>amount<span style="color:#6e7681"> </span><span style="color:#ff7b72">DESC</span>,<span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">LIMIT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>amount<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>picked<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>안쪽은 4번, 2번을 고릅니다. 바깥쪽 결과 표에는 2번, 4번이 차례로 나옵니다. <code>LIMIT 2</code>를 바깥쪽 <code>ORDER BY id</code> 뒤로 옮겨 실행하면 1번과 2번입니다. 어느 두 건을 고를지와 그 둘을 어떤 순서로 보여 줄지를 구분해 보세요.</p>
+<p>안쪽에서 정렬했더라도 바깥 결과의 순서가 중요하면 바깥에도 <code>ORDER BY</code>를 씁니다. 금액이 같을 때에도 늘 같은 두 건을 원하면 안쪽의 두 번째 정렬 기준도 남겨야 합니다. <a href="https://www.sqlite.org/lang_select.html">SQLite의 정렬과 개수 제한</a></p>
 <h2 id="가게별로-따로-계산할-때">가게별로 따로 계산할 때</h2>
 <p><strong class="compact">집계 함수</strong>는 여러 행을 모아 한 값을 냅니다. <code>GROUP BY shop</code>을 붙이면 가게마다 한 줄을 만들고, <code>HAVING COUNT(*) &gt;= 2</code>를 붙이면 그중 두 행 이상인 가게를 남길 수 있습니다.</p>
 <p><code>WHERE amount IS NOT NULL</code>은 집계에 들어갈 행 자체를 줄입니다. 모르는 금액을 찾을 때 <code>= NULL</code> 대신 <code>IS NULL</code>을 쓰는 이유도 여기 있습니다. 값이 알려지지 않았다면 같은 값인지 비교해도 참이라고 단정하지 못합니다.</p>
 <details><summary>합계가 2,400원이면 오늘 매출이 2,400원이라고 써도 될까요?</summary>확인된 세 건의 합계라고 표시합니다. 네 번째 주문이 유료인지, 취소된 주문인지 아직 확인하지 못했습니다.</details>
 
+<h2 id="우리-팀-최고-기록이-다른-팀에도-있다">우리 팀 최고 기록이 다른 팀에도 있다</h2>
+<p>오전 팀의 최고 기록은 9, 오후 팀은 7입니다. <strong>팀별 최고 기록을 낸 사람을 모두</strong> 골라야 합니다. 먼저 아래 쿼리를 실행하고 오전 팀에서 한 사람이 더 나온 이유를 찾아보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>scores(team,<span style="color:#6e7681"> </span>person,<span style="color:#6e7681"> </span>points)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오전&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;봄&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">9</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오전&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;여름&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">&#39;오후&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;가을&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오후&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;겨울&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>team,<span style="color:#6e7681"> </span>person,<span style="color:#6e7681"> </span>points<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>scores<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>points<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(points)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>scores<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>team)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>team,<span style="color:#6e7681"> </span>person;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>네 명이 다 나옵니다. 괄호 안에서 나온 점수는 9와 7입니다. ‘여름’의 7도 조건을 통과하지만 오전 팀에서 최고 기록은 아닙니다. <code>IN (9, 7, 7)</code>처럼 7을 한 번 더 써도 한 사람의 행이 두 번 나오지는 않습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>scores(team,<span style="color:#6e7681"> </span>person,<span style="color:#6e7681"> </span>points)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오전&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;봄&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">9</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오전&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;여름&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">&#39;오후&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;가을&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;오후&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;겨울&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">7</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>best<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>team,<span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(points)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>top_points<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>scores<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>team<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>s.team,<span style="color:#6e7681"> </span>s.person,<span style="color:#6e7681"> </span>s.points<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>scores<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>s<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>best<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>b<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>s.team<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>b.team<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>s.points<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>b.top_points<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>s.team,<span style="color:#6e7681"> </span>s.person;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>이번에는 팀과 점수가 <strong class="compact">한 쌍으로</strong> 일치해야 합니다. ‘봄’과 ‘가을’, ‘겨울’이 남습니다. 조건에 부서별, 가게별, 반별처럼 묶는 단위가 보이면 결과를 원래 표로 가져올 때도 그 열이 남았는지 봅니다.</p>
 <h2 id="평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</h2>
 <p>한 줄을 돌려주는 쿼리를 단일행 서브쿼리라고 합니다. 그중 열도 하나라서 값 하나처럼 쓰는 것이 스칼라 서브쿼리입니다. 전체 주문의 평균과 비교하는 자리라면 가게별로 그룹을 나눌 이유가 없습니다.</p>
 <details><summary>가게가 세 곳이라서 LIMIT 1을 붙였다면</summary>가게 세 곳의 평균 중 하나만 남습니다. 전체 평균으로 바뀌지는 않습니다. 이를테면 첫 가게에서 100원짜리 두 건, 둘째와 셋째 가게에서 각각 400원짜리 한 건을 받았다면 전체 평균은 250원입니다. 어느 가게의 평균과도 다릅니다.</details>
 
+<h2 id="평균보다-비싸다와-모두보다-비싸다">‘평균보다 비싸다’와 ‘모두보다 비싸다’</h2>
+<p>근처 두 가게에서 빵을 800원과 1,600원에 팝니다. 우리 가게의 빵은 1,300원입니다. 두 가게 평균인 1,200원보다는 비싸지만, 더 비싸게 파는 가게도 한 곳 있습니다.</p>
+<p>비교 문장을 읽을 때 <strong class="compact">하나라도</strong>와 <strong class="compact">모두</strong>에 밑줄을 그어 보세요. <code>&gt; ANY</code>는 적어도 하나보다 큰지, <code>&gt; ALL</code>은 전부보다 큰지 묻습니다. 지금처럼 비교할 금액이 하나 이상이고 모두 적혀 있을 때는 SQLite에서 각각 가장 싼 값, 가장 비싼 값과 비교해도 됩니다.</p>
+<p>그런데 1,600원이 적힌 칸이 비어 있었다면 어떨까요? <code>MAX</code>는 비어 있는 칸을 건너뛰고 800원만 돌려줍니다. 이 결과로는 우리 빵이 <strong class="compact">모든 가게보다</strong> 비싸다고 말할 수 없습니다. <a href="/lab/anyall/">배송 기록을 바꿔 가며 빈칸과 빈 표 비교하기</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가격을 모르는 한 건과 무료 한 건이 있습니다. 행 수와 가격을 아는 건수가 어떻게 다를까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -89,13 +146,17 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/sqlsafe/">← 이전 글<strong>UPDATE를 실행하기 전, 몇 줄이 바뀔까?</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>집계와 서브쿼리 연습</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#네-줄을-세는-것과-금액을-더하는-것">네 줄을 세는 것과 금액을 더하는 것</a></li>
     <li><a href="#평균보다-큰-주문만-다시-읽기">평균보다 큰 주문만 다시 읽기</a></li>
+    <li><a href="#비싼-두-건을-골라-주문-순서로-보여-주세요">비싼 두 건을 골라 주문 순서로 보여 주세요</a></li>
     <li><a href="#가게별로-따로-계산할-때">가게별로 따로 계산할 때</a></li>
+    <li><a href="#우리-팀-최고-기록이-다른-팀에도-있다">우리 팀 최고 기록이 다른 팀에도 있다</a></li>
     <li><a href="#평균-하나가-필요했던-자리에-세-값이-돌아오면">평균 하나가 필요했던 자리에 세 값이 돌아오면</a></li>
+    <li><a href="#평균보다-비싸다와-모두보다-비싸다">‘평균보다 비싸다’와 ‘모두보다 비싸다’</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

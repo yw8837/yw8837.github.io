@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:48:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="clean">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-plan">머신러닝</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>결측값을 채우기 전에 표부터 나누기</h1><p class="entry">나이가 빠진 한 칸에 검증 자료의 정보가 들어가는 과정을 직접 확인합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#학습에서-정하고-검증에는-적용만-하기">학습에서 정하고 검증에는 적용만 하기</a></li>
     <li><a href="#빈칸을-채울-숫자는-어디서-가져올까">빈칸을 채울 숫자는 어디서 가져올까?</a></li>
     <li><a href="#빈칸-표시와-채우는-규칙은-따로-정합니다">빈칸 표시와 채우는 규칙은 따로 정합니다</a></li>
+    <li><a href="#채울-열을-하나만-고르는-이유">채울 열을 하나만 고르는 이유</a></li>
+    <li><a href="#처음-보는-접수-방법이-들어오면">처음 보는 접수 방법이 들어오면</a></li>
     <li><a href="#검증-자료를-보기-전에-분리해-둘-것">검증 자료를 보기 전에 분리해 둘 것</a></li>
   </ul>
 </nav></details>
@@ -58,6 +71,58 @@
 <h2 id="빈칸-표시와-채우는-규칙은-따로-정합니다">빈칸 표시와 채우는 규칙은 따로 정합니다</h2>
 <p>실제 표에서는 값이 없는 상태(missing value)를 <code>None</code>, <code>NaN</code>, <code>pd.NA</code> 같은 여러 기호로 만납니다. 숫자 배열의 <code>np.isnan</code>은 NaN을 찾습니다. 글자와 숫자가 섞인 pandas 표라면 <code>isna()</code>로 먼저 열마다 빈칸을 세고, 이유를 확인한 뒤 <code>fillna</code>로 정한 값을 넣습니다. 공백 한 칸이 든 문자열까지 자동으로 빈칸이 되는지는 직접 확인하세요.</p>
 <p><a href="/lab/outliers/">24분짜리 기다림</a>처럼 값은 들어 있지만 유난히 큰 기록도 있습니다. 입력한 숫자가 이상해 보인다는 이유로 곧바로 빈칸으로 바꾸면 나중에 원인을 찾을 수 없습니다.</p>
+<h2 id="채울-열을-하나만-고르는-이유">채울 열을 하나만 고르는 이유</h2>
+<p>택배 기록에서 무게를 못 잰 상자가 하나 있습니다. 배송이 끝나지 않은 상자는 배송일 칸이 비어 있고요. 무게의 대표값을 구했다고 빈칸마다 그 숫자를 넣으면, 아직 도착하지 않은 상자에 배송일까지 생깁니다.</p>
+<p>컴퓨터에서 pandas로 두 칸을 따로 다뤄 봅니다. 무게는 kg, 배송일은 날짜입니다. 먼저 세 숫자 2, 3, 25의 평균과 중앙값 중 어느 쪽이 더 클지 짐작해 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>train <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;kg&#34;</span>: [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">25</span>, <span style="color:#79c0ff">None</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;도착일&#34;</span>: [<span style="color:#a5d6ff">&#34;4일&#34;</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">&#34;5일&#34;</span>, <span style="color:#a5d6ff">&#34;7일&#34;</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>valid <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;kg&#34;</span>: [<span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">80</span>], <span style="color:#a5d6ff">&#34;도착일&#34;</span>: [<span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">&#34;8일&#34;</span>]})
+</span></span><span style="display:flex;"><span>print(train[<span style="color:#a5d6ff">&#34;kg&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean(), train[<span style="color:#a5d6ff">&#34;kg&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>median())
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>fill <span style="color:#ff7b72;font-weight:bold">=</span> train[<span style="color:#a5d6ff">&#34;kg&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>median()
+</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> valid<span style="color:#ff7b72;font-weight:bold">.</span>copy()
+</span></span><span style="display:flex;"><span>result[<span style="color:#a5d6ff">&#34;미측정&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> valid[<span style="color:#a5d6ff">&#34;kg&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>isna()
+</span></span><span style="display:flex;"><span>result[<span style="color:#a5d6ff">&#34;kg&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> valid[<span style="color:#a5d6ff">&#34;kg&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>fillna(fill)
+</span></span><span style="display:flex;"><span>print(result<span style="color:#ff7b72;font-weight:bold">.</span>to_string(index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>))
+</span></span></code></pre></div><p>평균은 10kg, 중앙값은 3kg입니다. 검증 표 첫 줄에는 3kg과 <code>True</code>가 함께 찍힙니다. 도착일은 여전히 비어 있습니다. 25를 250으로 바꾸면 평균은 85kg으로 뛰지만 중앙값은 그대로입니다.</p>
+<details><summary>무거운 짐만 저울에 못 올렸다면 3kg을 넣어도 될까요?</summary>그렇게 채우면 무거운 짐의 무게를 계속 낮춰 잡게 됩니다. 저울의 측정 한도와 미측정 사유를 먼저 확인하세요. 입력에서 빈칸을 채워야 하는 경우에도 추정치라는 표시를 남기고, 실제 운임 정산에서는 다시 측정한 값을 써야 합니다.</details>
+
+<h2 id="처음-보는-접수-방법이-들어오면">처음 보는 접수 방법이 들어오면</h2>
+<p>짐의 무게 옆에 접수 방법을 적습니다. 훈련에 쓴 네 건은 점포에서 받았거나 택배로 왔습니다. 이번 주에 처음으로 보관함에서 짐을 받았습니다. 점포와 택배에 번호를 하나씩 붙이면 자칫 크고 작은 순서가 있는 것처럼 계산하게 됩니다. 여기서는 접수 방법마다 한 열을 만들어 해당하면 1을 적습니다. 이런 방식을 <strong class="compact">원핫 인코딩</strong>이라고 합니다.</p>
+<p><a href="/yd/experiments.zip">실험 파일</a>에서 <code>02-model/columns.py</code>를 열어 보세요. 표와 기본 모델 환경에서 실행합니다. 숫자 열과 글자 열의 처리 과정을 따로 적고 <code>ColumnTransformer</code>로 묶었습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>이번 주 짐</th>
+					<th style="text-align: right">표준화한 무게</th>
+					<th style="text-align: right">점포</th>
+					<th style="text-align: right">택배</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>무게 미측정, 점포</td>
+					<td style="text-align: right">−0.542</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>80kg, 보관함</td>
+					<td style="text-align: right">7.413</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><strong class="compact">첫 줄</strong>은 훈련용 무게 2, 3, 25의 중앙값인 3kg으로 빈칸을 채웠습니다. 훈련 표 자체의 빈칸도 채워서 네 값의 평균은 8.25kg입니다. 3kg은 평균보다 가벼워서 표준화한 값이 음수가 됩니다.</p>
+<p><strong class="compact">둘째 줄</strong>은 두 칸이 모두 0입니다. <code>handle_unknown=&quot;ignore&quot;</code>를 지정해서 훈련 때 없던 방식을 표시할 열이 생기지 않았습니다. 보관함 접수가 없었다고 읽으면 안 됩니다. 파일 맨 아래에서 낯선 값이 무엇이었는지 원래 열로 확인해 보세요.</p>
+<details><summary>검증 표에서도 fit_transform을 하면 어떤 일이 생길까요?</summary>이번에는 점포와 보관함을 보고 열을 만듭니다. 열 개수가 같아 보여도 뜻이 달라집니다. 무게를 채우는 값과 표준화 기준까지 바뀝니다. 검증할 때는 훈련에 쓴 변환기의 <code>transform</code>을 호출하세요.</details>
+
+<p><a href="https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html">열마다 다른 전처리 적용하기</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html">OneHotEncoder의 새 범주 처리</a></p>
 <h2 id="검증-자료를-보기-전에-분리해-둘-것">검증 자료를 보기 전에 분리해 둘 것</h2>
 <p>빈칸을 채울 값만 학습 자료에서 정하고 큰 값은 전체 표를 보고 잘라 버리면 어떻게 될까요? 무엇을 이상치로 볼지 정하는 과정에 검증 자료가 끼어듭니다. 다음 주 주문이 아직 도착하지 않았다고 생각하고, 그 상태에서도 정할 수 있는 기준만 남겨 보세요.</p>
 <hr>
@@ -66,12 +131,15 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/explore/">← 이전 글<strong>표를 합치고 나서 줄 수부터 세는 이유</strong></a><a href="/lab/outliers/">다음 글 →<strong>24분을 기다렸다는 기록을 지워도 될까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#학습에서-정하고-검증에는-적용만-하기">학습에서 정하고 검증에는 적용만 하기</a></li>
     <li><a href="#빈칸을-채울-숫자는-어디서-가져올까">빈칸을 채울 숫자는 어디서 가져올까?</a></li>
     <li><a href="#빈칸-표시와-채우는-규칙은-따로-정합니다">빈칸 표시와 채우는 규칙은 따로 정합니다</a></li>
+    <li><a href="#채울-열을-하나만-고르는-이유">채울 열을 하나만 고르는 이유</a></li>
+    <li><a href="#처음-보는-접수-방법이-들어오면">처음 보는 접수 방법이 들어오면</a></li>
     <li><a href="#검증-자료를-보기-전에-분리해-둘-것">검증 자료를 보기 전에 분리해 둘 것</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

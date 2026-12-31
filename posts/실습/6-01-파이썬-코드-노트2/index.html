@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-01T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice4">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,14 +41,17 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 실습</span><time datetime="2026-06-01"><span class="sr-only">기록일 </span>2026. 6. 1.</time></div>
 <h1>반복문과 함수로 목록 다루기</h1><p class="entry">입력 목록이 비어 있을 때도 함수가 제대로 작동하는지 시험합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
     <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
+    <li><a href="#숫자-5가-보이는데-1을-못-더한다">숫자 5가 보이는데 1을 못 더한다</a></li>
     <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
     <li><a href="#정답이-빠진-자리까지-세기">정답이 빠진 자리까지 세기</a></li>
     <li><a href="#기록이-없는-날의-최댓값">기록이 없는 날의 최댓값</a></li>
+    <li><a href="#누가-몇-번-빌렸는지-세기">누가 몇 번 빌렸는지 세기</a></li>
+    <li><a href="#수요일이-사라진-까닭">수요일이 사라진 까닭</a></li>
   </ul>
 </nav></details>
 
@@ -63,6 +77,20 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
 </span></span><span style="display:flex;"><span>        print(result)
 </span></span></code></pre></div><p><code>2.5</code>, ‘기록 없음’, <code>0.0</code>이 순서대로 나옵니다. <code>if not result:</code>라고 썼다면 숫자 0까지 기록이 없는 쪽으로 갑니다. 여기서는 <code>None</code>인지 정확하게 비교합니다.</p>
+<h2 id="숫자-5가-보이는데-1을-못-더한다">숫자 5가 보이는데 1을 못 더한다</h2>
+<p>평균이 5라면 거기에 1을 더해 6을 만들 수 있을까요? 첫 번째 함수가 끝난 뒤 <code>shown</code>에 뭐가 남을지 먼저 적어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">show_mean</span>(xs):
+</span></span><span style="display:flex;"><span>    print(sum(xs) <span style="color:#ff7b72;font-weight:bold">/</span> len(xs))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">get_mean</span>(xs):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> sum(xs) <span style="color:#ff7b72;font-weight:bold">/</span> len(xs)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>data <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">9</span>]
+</span></span><span style="display:flex;"><span>shown <span style="color:#ff7b72;font-weight:bold">=</span> show_mean(data)
+</span></span><span style="display:flex;"><span>saved <span style="color:#ff7b72;font-weight:bold">=</span> get_mean(data)
+</span></span><span style="display:flex;"><span>print(shown)
+</span></span><span style="display:flex;"><span>print(saved <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>)
+</span></span></code></pre></div><p>화면에는 <code>5.0</code>, <code>None</code>, <code>6.0</code>이 한 줄씩 나옵니다. 첫 번째 5는 함수를 실행하는 도중에 찍혔습니다. <code>return</code>이 없어 호출한 자리에는 <code>None</code>이 남았습니다. 그래서 마지막 줄의 <code>saved</code>를 <code>shown</code>으로 바꾸면 <code>None</code>에 숫자를 더할 수 없다는 오류가 납니다. 이 예제는 값이 하나 이상 있는 목록에서만 동작합니다. 위의 빈 목록 검사까지 덧붙여 보세요.</p>
 <h2 id="두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</h2>
 <p>각 날짜에서 첫 번째 대량 주문 하나를 찾습니다. 기준은 한 번에 5개입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>days <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">8</span>], [<span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">5</span>]]
@@ -81,6 +109,27 @@
 <p><code>max([3, 2])</code>를 실행하면 큰 수인 3이 나옵니다. 괄호 안에서 함수에 넘긴 목록을 인자라고 합니다. 기온처럼 음수가 들어올 수 있는 자료는 ‘값이 없으면 0’이라는 규칙을 쓰기 전에 한 번 더 살펴보세요.</p>
 <details><summary>화요일 기록이 비었을 때 0과 빈칸을 구별하려면</summary><code>max([], default=None)</code>은 <code>None</code>을, <code>max([0], default=None)</code>은 0을 돌려줍니다. 수요일에는 0을 직접 관측했고 화요일에는 관측 자체가 없었습니다.</details>
 
+<h2 id="누가-몇-번-빌렸는지-세기">누가 몇 번 빌렸는지 세기</h2>
+<p>사물함에서 우산을 빌릴 때마다 대여자 이름이 한 줄씩 남습니다. 같은 사람이 두 번 오면 이름 옆 숫자만 늘리고, 이름은 처음 나타난 자리에 둡니다.</p>
+<p>먼저 종이에 이름을 한 번씩만 쓰고 옆에 빗금을 하나씩 그어 보세요. 코드에서는 이름을 열쇠로 삼는 사전이 이 종이 역할을 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>logs <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;지우&#34;</span>, <span style="color:#a5d6ff">&#34;솔&#34;</span>, <span style="color:#a5d6ff">&#34;솔&#34;</span>, <span style="color:#a5d6ff">&#34;지우&#34;</span>, <span style="color:#a5d6ff">&#34;지우&#34;</span>]
+</span></span><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name <span style="color:#ff7b72;font-weight:bold">in</span> logs:
+</span></span><span style="display:flex;"><span>    counts[name] <span style="color:#ff7b72;font-weight:bold">=</span> counts<span style="color:#ff7b72;font-weight:bold">.</span>get(name, <span style="color:#a5d6ff">0</span>) <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name, count <span style="color:#ff7b72;font-weight:bold">in</span> counts<span style="color:#ff7b72;font-weight:bold">.</span>items():
+</span></span><span style="display:flex;"><span>    print(name, count)
+</span></span></code></pre></div><p>지우 3, 솔 2가 이 순서로 나옵니다. <code>get(name, 0)</code>의 0은 처음 보는 이름에만 씁니다. 여기에 두 지우가 섞여 있다면 이름 대신 회원 번호로 세어야 합니다.</p>
+<h2 id="수요일이-사라진-까닭">수요일이 사라진 까닭</h2>
+<p>요일과 권수를 따로 기록하다가 수요일 숫자 하나를 빼먹었습니다. 목록 둘을 <code>zip</code>으로 묶으면 어디까지 나올까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>days <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;월&#34;</span>, <span style="color:#a5d6ff">&#34;화&#34;</span>, <span style="color:#a5d6ff">&#34;수&#34;</span>]
+</span></span><span style="display:flex;"><span>books <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">0</span>]
+</span></span><span style="display:flex;"><span>print(list(zip(days, books)))
+</span></span><span style="display:flex;"><span>books<span style="color:#ff7b72;font-weight:bold">.</span>insert(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>)
+</span></span><span style="display:flex;"><span>print(dict(zip(days, books)))
+</span></span></code></pre></div><p>처음에는 짝이 있는 월요일과 화요일만 나옵니다. 수요일은 0권이었는지, 기록을 잊었는지 모릅니다. 대출대장에 수요일 3권이 있는 걸 확인했다고 해 봅시다. <code>insert(2, 3)</code>으로 세 번째 자리에 3을 넣은 뒤 사전을 만드니 수요일도 보입니다.</p>
+<details><summary>화요일 숫자가 빠졌는데 맨 뒤에 보충하면 어떻게 될까요?</summary>기존의 둘째 숫자가 수요일 기록이라면 화요일 값과 뒤바뀝니다. 길이가 맞는지만 봐서는 찾지 못합니다. 처음부터 날짜와 수량을 한 줄에 붙여 적으면 서로 어긋날 일이 줄어듭니다.</details>
+
+<p>파이썬 3.10부터는 <code>list(zip(days, books, strict=True))</code>로 두 목록을 끝까지 읽을 때 짝이 남으면 오류를 낼 수 있습니다. <a href="https://docs.python.org/ko/3/library/functions.html#zip">zip의 기본 동작과 길이 검사</a> · <a href="https://docs.python.org/ko/3/tutorial/datastructures.html#more-on-lists">목록을 고치는 메서드</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>첫날에는 두 번 기록했지만 둘째 날에는 기록이 없습니다. 빈 목록을 넣으면 함수가 무엇을 돌려줄까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">total</span>(values):
@@ -102,14 +151,18 @@
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%882/">← 이전 글<strong>반복문과 함수로 중복 줄이기</strong></a><a href="/lab/scope/">다음 글 →<strong>할인한 가격은 함수가 끝나면 어디로 갈까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#기록이-없던-화요일">기록이 없던 화요일</a></li>
     <li><a href="#나눗셈-전에-물어볼-한-가지">나눗셈 전에 물어볼 한 가지</a></li>
+    <li><a href="#숫자-5가-보이는데-1을-못-더한다">숫자 5가 보이는데 1을 못 더한다</a></li>
     <li><a href="#두-번-반복하는-코드에서-안쪽만-멈추기">두 번 반복하는 코드에서 안쪽만 멈추기</a></li>
     <li><a href="#정답이-빠진-자리까지-세기">정답이 빠진 자리까지 세기</a></li>
     <li><a href="#기록이-없는-날의-최댓값">기록이 없는 날의 최댓값</a></li>
+    <li><a href="#누가-몇-번-빌렸는지-세기">누가 몇 번 빌렸는지 세기</a></li>
+    <li><a href="#수요일이-사라진-까닭">수요일이 사라진 까닭</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

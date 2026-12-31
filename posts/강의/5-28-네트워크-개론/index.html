@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-05-28T18:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note3">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,22 +41,26 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step0">컴퓨터 기초</a> / 강의</span><time datetime="2026-05-28"><span class="sr-only">기록일 </span>2026. 5. 28.</time></div>
 <h1>네트워크에서 주소와 응답 구분하기</h1><p class="entry">웹페이지가 안 열리면 주소를 못 찾은 상황인지, 서버가 오류를 돌려준 상황인지 나눠 보세요.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</a></li>
     <li><a href="#내-기기에서-서버까지">내 기기에서 서버까지</a></li>
     <li><a href="#같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</a></li>
+    <li><a href="#점-세-개를-잇는-두-가지-방법">점 세 개를 잇는 두 가지 방법</a></li>
+    <li><a href="#사진이-어디까지-왔을까">사진이 어디까지 왔을까</a></li>
     <li><a href="#같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</a></li>
+    <li><a href="#휴대폰에서-읽은-메일이-노트북에선-왜-그대로일까">휴대폰에서 읽은 메일이 노트북에선 왜 그대로일까</a></li>
     <li><a href="#사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</a></li>
     <li><a href="#옆자리에서는-새-메뉴가-보이는데">옆자리에서는 새 메뉴가 보이는데</a></li>
+    <li><a href="#내-기기에-처음-여는-사진도-저장된-사본일-수-있다">내 기기에 처음 여는 사진도 저장된 사본일 수 있다</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</h2>
 <p>카페 와이파이에 연결됐는데 한 페이지가 열리지 않습니다. 다른 페이지는 열립니다. 주소 한 글자를 고쳤더니 이번에는 404가 떴습니다. 이때는 전파 세기보다 <strong>어느 단계까지 갔는지</strong>가 더 좋은 단서입니다.</p>
 <p>가상의 주소 <code>https://shop.example/menu?day=mon</code>을 잘라 봅시다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>조각</th>
@@ -70,7 +85,7 @@
 					<td>월요일이라는 추가 조건</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p><code>.example</code>은 설명용 이름입니다. 연결 시험에는 이 블로그의 <a href="/yd/bakery/">공개 메뉴 실습</a>처럼 실제로 열 수 있는 페이지를 쓰세요.</p>
 <h2 id="내-기기에서-서버까지">내 기기에서 서버까지</h2>
 <ol>
@@ -81,7 +96,7 @@
 </ol>
 <p><strong class="compact">TCP</strong>를 쓰면 연결 안의 바이트를 순서대로 받습니다. <strong class="compact">UDP</strong>는 각각의 데이터를 보내고, 전달 여부와 순서를 보장하지 않습니다. UDP 위에 필요한 기능을 더하는 방식도 있습니다. HTTP/3에 쓰이는 QUIC이 그 예입니다. <a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">인터넷 동작 원리</a></p>
 <h2 id="같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>눈에 보이는 기록</th>
@@ -111,18 +126,70 @@
 					<td>받은 데이터 이름과 표시 규칙</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <details><summary>404가 보이면 서버에서 답을 받았을까요?</summary>네. HTTP 응답을 받았고 해당 경로의 자원을 찾지 못했다는 뜻입니다.</details>
 
 <p>다른 사이트의 자료를 자바스크립트로 읽을 때는 <strong class="compact">CORS</strong> 오류가 날 수도 있습니다. 프로토콜, 호스트, 포트 중 하나가 다르면 출처가 다릅니다. 응답을 스크립트가 읽어도 되는지 브라우저가 검사합니다. 서버의 허용 설정과 요청한 출처를 <a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/CORS">MDN의 CORS 예</a>에서 확인할 수 있습니다.</p>
+<h2 id="점-세-개를-잇는-두-가지-방법">점 세 개를 잇는 두 가지 방법</h2>
+<p>노트북 세 대를 그립니다. 첫 번째 그림은 선 하나에 세 기기를 차례로 연결합니다. 한 통신선을 함께 쓰는 버스형입니다. 두 번째 그림은 중앙 장치와 각 기기를 따로 연결합니다. 별 모양이라 스타형이라고 합니다. 그림마다 선을 하나씩 가려 어느 쪽끼리 길이 남는지 확인하세요.</p>
+<p>이제 연결한 <strong class="compact">모양</strong>과 통신의 <strong class="compact">범위</strong>를 구별합니다. 서로 다른 건물에 있는 두 개의 작은 근거리 통신망(LAN)을 넓은 지역의 통신망(WAN)으로 이어도 건물 안의 별 모양은 그대로일 수 있습니다.</p>
+<h2 id="사진이-어디까지-왔을까">사진이 어디까지 왔을까</h2>
+<p>같은 사진 한 장을 보낼 때 할 일을 <a href="https://www.ibm.com/think/topics/osi-model">OSI 7계층 모형</a>에 따라 나눠 봅니다. 아래에서 위로 한 칸씩 읽어 보세요.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>층</th>
+					<th>확인할 일</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1 물리</td>
+					<td>선이나 전파로 신호가 오가는가</td>
+			</tr>
+			<tr>
+					<td>2 데이터 링크</td>
+					<td>바로 이웃한 장치로 한 묶음을 보낼 수 있는가</td>
+			</tr>
+			<tr>
+					<td>3 네트워크</td>
+					<td>다른 망의 목적지 주소까지 갈 길이 있는가</td>
+			</tr>
+			<tr>
+					<td>4 전송</td>
+					<td>어느 프로그램에 보낼까, 빠진 부분은 어떻게 다룰까</td>
+			</tr>
+			<tr>
+					<td>5 세션</td>
+					<td>대화를 열고 이어 가고 마치는 순서를 어떻게 정할까</td>
+			</tr>
+			<tr>
+					<td>6 표현</td>
+					<td>주고받는 쪽이 사진의 표현 형식을 함께 이해하는가</td>
+			</tr>
+			<tr>
+					<td>7 응용</td>
+					<td>사진을 어느 주소에서 어떤 방식으로 요청하는가</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>이 표는 역할을 나누는 모형입니다. 웹 요청 하나에 서로 독립된 프로그램 일곱 개가 차례로 실행된다고 해석하면 곤란합니다. 사진 요청에 404라는 응답이 왔다면 적어도 응답을 보낸 곳까지는 오갈 수 있었습니다. 케이블부터 바꾸기 전에 <a href="/lab/http/">요청 주소를 비교</a>해 보세요.</p>
 <h2 id="같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</h2>
 <p>메일을 보낼 때 SMTP, 다른 컴퓨터의 명령줄에 안전하게 연결할 때 SSH라는 이름을 만납니다. FTP는 파일 전송용 프로토콜입니다. 로그인한 사람을 구분할 때는 쿠키와 세션 같은 개념도 등장합니다. <a href="/lab/session/">인증과 권한의 차이</a>에서 이어집니다.</p>
+<h2 id="휴대폰에서-읽은-메일이-노트북에선-왜-그대로일까">휴대폰에서 읽은 메일이 노트북에선 왜 그대로일까</h2>
+<p>친구가 보낸 메일을 휴대폰에서 읽었습니다. 노트북에도 편지는 도착했는데 읽지 않았다는 표시가 남아 있습니다. 친구에게 다시 보내 달라고 해야 할까요?</p>
+<p>먼저 노트북에서 받은편지함을 새로 고쳐 봅니다. SMTP가 주로 맡는 일은 메일을 보내고 다른 메일 서버로 넘기는 것입니다. 두 기기가 IMAP으로 같은 편지함을 읽는다면 서버에 남은 편지와 읽음 표시를 각각 가져옵니다. 한쪽이 오프라인이면 표시가 뒤늦게 바뀔 수 있습니다. 두 기기가 같은 계정의 같은 편지함을 열었는지도 확인하세요.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc5321">메일 전송 규약 SMTP</a> · <a href="https://www.rfc-editor.org/rfc/rfc9051">편지함을 다루는 IMAP</a></p>
 <h2 id="사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</h2>
 <p>네트워크(network)는 여러 장치가 데이터를 주고받도록 연결한 환경입니다. ‘인터넷이 안 돼요’만 적으면 어디서 멈췄는지 알기 어렵습니다. 화면에 숫자가 있는 응답이 왔는지, 같은 연결에서 다른 페이지는 열리는지, 마지막으로 잘 열렸던 시각이 언제인지 순서대로 적습니다.</p>
 <p>예를 들어 ‘10시에는 첫 화면과 글 목록이 열렸고, 두 번째 글 주소를 누르면 404가 떴다’고 적으면 어떤 링크를 확인할지 좁힐 수 있습니다. 공유할 화면에서 계정명과 주소에 들어 있는 개인용 값은 가리세요.</p>
 <h2 id="옆자리에서는-새-메뉴가-보이는데">옆자리에서는 새 메뉴가 보이는데</h2>
 <p>기기가 전에 받은 그림을 저장해 두었다가 다시 쓰는 곳을 캐시라고 합니다. 메뉴판의 글자는 오늘 날짜인데 사진은 어제 것이라면, 사진 주소가 바뀌었는지와 브라우저가 사진을 다시 받았는지를 먼저 확인합니다. 같은 사진인지 비교할 때 파일 내용으로 계산한 짧은 값인 해시를 쓰기도 합니다.</p>
 <p>네트워크 문제를 층별로 구분하는 OSI 모형을 배울 때도 이 장면이 도움이 됩니다. 무선 신호를 받는 일, 목적지로 데이터를 보내는 일, 웹에서 사진을 요청하는 일은 각각 다른 층의 문제입니다. 보안 연결을 설명하는 예전 자료의 SSL은 오늘날 웹에서 주로 쓰는 TLS의 전신입니다.</p>
+<h2 id="내-기기에-처음-여는-사진도-저장된-사본일-수-있다">내 기기에 처음 여는 사진도 저장된 사본일 수 있다</h2>
+<p>새 휴대폰으로 처음 연 메뉴판에 어제 사진이 보입니다. 어디에 사본이 남아 있을까요? 사진을 여러 곳의 서버에 나누어 두고 가까운 곳에서 보내 주는 <a href="https://developer.mozilla.org/en-US/docs/Glossary/CDN">콘텐츠 전송 네트워크(CDN)</a>도 있습니다. 브라우저에서 지운 사본과 이 서버에 둔 사본은 별개입니다.</p>
+<details><summary>다른 기기 두 대에서도 어제 사진이 뜨면 CDN이 원인일까요?</summary>아직 모릅니다. 원래 사진이 바뀌지 않았거나 페이지가 여전히 옛 주소를 가리킬 수도 있습니다. 먼저 같은 주소에 접속했는지, 사진의 주소까지 같은지 나눠서 봅니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>A는 주소를 연 뒤 HTTP 404를 받았습니다. B는 기다리다 응답 시간이 초과됐습니다. 두 기록 중 요청에 대한 HTTP 응답이 확인된 것은 어느 쪽일까요?</p>
   <details><summary>결과와 풀이</summary><p>A입니다. 404는 요청한 자원을 찾지 못했다는 응답입니다. B는 정해진 시간 안에 응답을 확인하지 못했다는 뜻입니다. 이 기록만으로 원인을 한 곳에 단정할 수 없습니다.</p>
@@ -137,15 +204,20 @@
 
 <div class="step-guide"><span>파일과 프로그램부터 익히고 싶다면</span><a href="/begin/">화면에서 길 찾기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/5-28-%EB%A6%AC%EB%88%85%EC%8A%A4-%EC%97%B0%EC%8A%B5/">← 이전 글<strong>리눅스에서 경로와 파일 확인하기</strong></a><a href="/lab/strings/">다음 글 →<strong>2와 3을 더했는데 왜 ‘23’이 나올까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#인터넷이-안-돼요라고-말하기-전에">‘인터넷이 안 돼요’라고 말하기 전에</a></li>
     <li><a href="#내-기기에서-서버까지">내 기기에서 서버까지</a></li>
     <li><a href="#같은-무응답처럼-보여도-다음-행동은-다르다">같은 무응답처럼 보여도 다음 행동은 다르다</a></li>
+    <li><a href="#점-세-개를-잇는-두-가지-방법">점 세 개를 잇는 두 가지 방법</a></li>
+    <li><a href="#사진이-어디까지-왔을까">사진이 어디까지 왔을까</a></li>
     <li><a href="#같은-연결로-하는-다른-일">같은 연결로 하는 다른 일</a></li>
+    <li><a href="#휴대폰에서-읽은-메일이-노트북에선-왜-그대로일까">휴대폰에서 읽은 메일이 노트북에선 왜 그대로일까</a></li>
     <li><a href="#사람에게-장애를-설명할-때">사람에게 장애를 설명할 때</a></li>
     <li><a href="#옆자리에서는-새-메뉴가-보이는데">옆자리에서는 새 메뉴가 보이는데</a></li>
+    <li><a href="#내-기기에-처음-여는-사진도-저장된-사본일-수-있다">내 기기에 처음 여는 사진도 저장된 사본일 수 있다</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

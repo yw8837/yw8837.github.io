@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="filters">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,16 +41,17 @@
 
 <div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>조건 세 개로 오늘 구울 빵 고르기</h1><p class="entry">예약과 접수는 남기고 취소는 뺍니다. 수량 범위와 이름 조건을 더한 뒤 괄호 하나가 바꾼 결과를 봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#접수-주문만-유독-많다면">접수 주문만 유독 많다면</a></li>
+    <li><a href="#자정-주문은-어느-날-매출일까">자정 주문은 어느 날 매출일까</a></li>
     <li><a href="#이름이-두-글자인-빵만-남기기">이름이 두 글자인 빵만 남기기</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><p>주방에서 이런 요청을 받았습니다. “오늘은 예약과 접수 중 두 개에서 네 개 사이로 들어온 빵 주문만 주세요.” 여기에 차 주문은 넣지 않습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>번호</th>
@@ -80,7 +92,7 @@
 					<td>접수</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>눈으로 고르면 1번과 3번입니다. SQL에 같은 조건을 적어 볼게요.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#a5d6ff">&#39;밤빵&#39;</span>,<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">&#39;접수&#39;</span>),(<span style="color:#a5d6ff">2</span>,<span style="color:#a5d6ff">&#39;차&#39;</span>,<span style="color:#a5d6ff">3</span>,<span style="color:#a5d6ff">&#39;예약&#39;</span>),<span style="color:#6e7681">
@@ -113,6 +125,22 @@
 </span></span></code></pre></div><details><summary>한 건만 구우려면 LIMIT 1을 붙이면 될까요?</summary>어느 주문을 먼저 받을지 정해야 합니다. 수량이 많을수록 먼저라면 ORDER BY qty DESC, id 다음에 LIMIT 1을 씁니다. 수량이 같을 때는 작은 번호가 먼저 옵니다.</details>
 
 <p>실제 표에 어떤 열이 있는지 모를 때도 있습니다. 이 글의 <code>WITH</code>에서는 첫 줄 괄호에 열 이름을 적었습니다. 이미 저장된 표라면 SQLite에서는 <a href="https://www.sqlite.org/pragma.html#pragma_table_info">PRAGMA table_info</a>로 확인할 수 있습니다. <a href="https://www.sqlite.org/lang_expr.html">SQLite 비교 연산자</a></p>
+<h2 id="자정-주문은-어느-날-매출일까">자정 주문은 어느 날 매출일까</h2>
+<p>숫자 범위에 쓰던 <code>BETWEEN</code>을 시각에 적용해 보겠습니다. 이 연습에서는 모든 시각을 같은 시간대, 같은 자릿수로 적었습니다. 9월 18일 주문만 찾으려는데 아래 두 조건의 결과가 다릅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>sales(id,<span style="color:#6e7681"> </span>paid)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-18 00:00:00&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-18 23:59:59&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-19 00:00:00&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>paid<span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-18 00:00:00&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">                </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-19 00:00:00&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>both_ends,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>paid<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-18 00:00:00&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>paid<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;2026-09-19 00:00:00&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>first_day<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>sales<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>SQLite에서 참은 1, 거짓은 0으로 보입니다. 3번 주문은 <code>both_ends</code>가 1이고 <code>first_day</code>가 0입니다. <a href="https://www.sqlite.org/lang_expr.html#the_between_operator">BETWEEN</a>은 끝 값도 포함하므로 19일 자정이 들어옵니다. 매일 같은 방식으로 집계한다면 이 주문은 다음 날에도 한 번 더 들어갑니다.</p>
+<p>하루치라면 시작을 포함하고 다음 날 시작은 제외하는 편이 안전합니다. 마지막 순간을 밤 11시 59분 59초로 정하면 그 뒤에 소수점 단위의 시간이 남을 수도 있습니다. 서로 다른 시간대의 값이 섞여 있다면 <a href="/lab/aws/">시각부터 맞추고</a> 비교하세요.</p>
 <h2 id="이름이-두-글자인-빵만-남기기">이름이 두 글자인 빵만 남기기</h2>
 <p>‘접수이거나 예약’이라는 뜻으로 <code>OR</code>를 쓸 때와 달리, 이번에는 이름만 비교합니다. 첫 예제에서 수량과 상태 조건을 잠깐 치우고 <code>WHERE item LIKE '%빵'</code>만 남겨 보세요. 이름 끝이 ‘빵’인 행이 나옵니다. <code>%</code>는 앞에 아무 글자도 없거나 여러 글자가 있어도 맞습니다. 이런 빈자리를 와일드카드라고 합니다.</p>
 <details><summary>퍼센트 기호를 밑줄 하나로 바꾸면</summary><code>LIKE '_빵'</code>에서 밑줄은 딱 한 글자 자리입니다. 밤빵 한 건과 식빵 두 건이 남고 세 글자인 단팥빵은 빠집니다. 유사한 값을 찾을 때도 조건을 직접 정해야 합니다. ‘빵’과 뜻이 비슷하다고 해서 ‘케이크’가 나오지는 않습니다.</details>
@@ -121,10 +149,12 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/">← 이전 글<strong>SQL로 표에서 필요한 행 꺼내기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-08-sql-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>SELECT와 데이터 변경 연습</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#접수-주문만-유독-많다면">접수 주문만 유독 많다면</a></li>
+    <li><a href="#자정-주문은-어느-날-매출일까">자정 주문은 어느 날 매출일까</a></li>
     <li><a href="#이름이-두-글자인-빵만-남기기">이름이 두 글자인 빵만 남기기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

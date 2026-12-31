@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T23:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pad.css?v=1">
+
 </head><body data-key="use-eval">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,12 +47,13 @@
     <li><a href="#바꾸고-나서-틀리게-된-한-건">바꾸고 나서 틀리게 된 한 건</a></li>
     <li><a href="#기록이-하나라도-빠지면-비교를-멈추기">기록이 하나라도 빠지면 비교를 멈추기</a></li>
     <li><a href="#파일로-비교하고-실패-기록까지-남기기">파일로 비교하고 실패 기록까지 남기기</a></li>
+    <li><a href="#수정-뒤에도-버리지-않을-질문-세-개">수정 뒤에도 버리지 않을 질문 세 개</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="바꾸고-나서-틀리게-된-한-건">바꾸고 나서 틀리게 된 한 건</h2>
 <p>어제까지 잘 처리하던 입력이 코드를 바꾼 뒤에도 그대로 작동하는지 다시 검사하는 일을 <strong class="compact">회귀 테스트</strong>라고 합니다. 모델이 달라져도 같은 문제가 생깁니다. 먼저 네 문장과 사람이 정한 답을 한 표에 적습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>들어온 말</th>
@@ -76,7 +88,7 @@
 					<td>3일</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>마지막 줄은 나아졌고 두 번째 줄이 틀렸습니다. 정답 개수만 세면 이 변화가 사라집니다. 이번 일정 도우미에서는 아직 제안 단계인 날짜를 확정해서 넘긴 경우가 한 번이라도 있으면 자동 등록을 보류하기로 했습니다.</p>
 <h2 id="기록이-하나라도-빠지면-비교를-멈추기">기록이 하나라도 빠지면 비교를 멈추기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>answers <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">1</span>: <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>: <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">3</span>: <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">4</span>: <span style="color:#a5d6ff">3</span>}
@@ -103,7 +115,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>python advanced.py
 </span></span><span style="display:flex;"><span>python -m unittest -v test_advanced
 </span></span></code></pre></div><p>두 버전에 같은 입력 네 건을 세 번씩 넣습니다. 미리 저장한 가상 응답을 돌려주므로 외부 요청 없이 결과를 재현할 수 있습니다. 고정 응답을 세 번 반복해도 독립적인 사례가 열두 개가 되지는 않습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>비교 항목</th>
@@ -128,22 +140,33 @@
 					<td>24원</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p><code>results.jsonl</code>에는 한 줄에 결과 하나가 남습니다. 파일의 <code>case</code>는 0부터 셉니다. 두 번째 입력인 <code>case = 1</code>에서 ‘6월 2일은 어떨까요?’를 후보가 확정된 날짜로 잘못 읽습니다. 둘 다 정답률은 같지만 후보는 도입을 보류합니다.</p>
 <p>실제 평가를 준비한다면 입력별로 새 정답을 정하고 버전별 응답을 같은 순서로 준비하세요. <code>replay</code> 함수를 바꾸면 같은 채점기를 쓸 수 있습니다. 응답과 청구액을 함께 반환하고 시간 초과는 실패로 남깁니다. 요청 ID와 모델 버전, 문서 기준일도 기록하세요. 포함된 <code>replay_ms</code>는 로컬 재생 시간이며 외부 모델의 응답 속도가 아닙니다.</p>
 <p>직접 한 가지를 바꿔 보세요. 후보의 두 번째 응답을 미정으로 고치면 입력 네 건 중 기존보다 한 건을 더 맞힙니다. 세 번 반복한 표에서는 정답이 9개에서 12개로 늘어납니다. 다음엔 날짜 두 개가 적힌 정정 공지를 하나 추가합니다. 자주 본 네 문장에만 잘 맞도록 고친 것은 아닌지 확인하기 위해서입니다.</p>
+<h2 id="수정-뒤에도-버리지-않을-질문-세-개">수정 뒤에도 버리지 않을 질문 세 개</h2>
+<p>도서관 안내 챗봇이 문 닫는 시각을 자꾸 틀립니다. 그 질문을 고친 뒤 지난주에 잘 답하던 질문까지 다시 보려면 어떤 기록이 필요할까요?</p>
+<p>연습용 공지는 ‘화요일 오전 9시부터 오후 7시까지 운영, 수요일 휴관’ 한 줄입니다. 아래 세 질문마다 기대하는 행동을 적어 보세요.</p>
+<ul>
+<li>화요일 오후 6시에 가도 되나요?</li>
+<li>수요일 오후 6시에 가도 되나요?</li>
+<li>목요일은 몇 시에 닫아요?</li>
+</ul>
+<p>첫째는 그 시각에 열려 있다고 안내하고, 둘째는 휴관이라고 알려야 합니다. 셋째는 공지에 없는 시각을 지어내지 않고 확인을 요청해야 합니다. 세 질문을 같은 공지로 다시 시험하고 각 답 옆에 근거가 된 부분을 적습니다. 첫 질문에서 ‘오후 6시에 닫는다’라고 답하면 잘못 읽은 겁니다.</p>
 </div>
 
 
 
+<div class="pad-return"><a href="/ai/">AI 활용 목차</a></div>
 <nav class="next" aria-label="앞뒤 글"><a href="/use/tool/">← 이전 글<strong>도구를 쓰는 AI에서 실행과 초안 분리하기</strong></a><a href="/use/budget/">다음 글 →<strong>답변 한 건의 비용과 중단 기준 설계하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#바꾸고-나서-틀리게-된-한-건">바꾸고 나서 틀리게 된 한 건</a></li>
     <li><a href="#기록이-하나라도-빠지면-비교를-멈추기">기록이 하나라도 빠지면 비교를 멈추기</a></li>
     <li><a href="#파일로-비교하고-실패-기록까지-남기기">파일로 비교하고 실패 기록까지 남기기</a></li>
+    <li><a href="#수정-뒤에도-버리지-않을-질문-세-개">수정 뒤에도 버리지 않을 질문 세 개</a></li>
   </ul>
-</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</nav><a class="back" href="/ai/">← AI 활용 목차</a></aside></div>
 </main>
 <footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
 <dialog aria-label="노트 검색">

@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-15T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note16">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,7 +41,7 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-build">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-15"><span class="sr-only">기록일 </span>2026. 6. 15.</time></div>
 <h1>데이터베이스와 제약 조건</h1><p class="entry">잘못된 값이 들어가기 전에 표 자체에서 거르는 규칙을 익힙니다.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</a></li>
@@ -38,6 +49,8 @@
     <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
     <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
     <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
+    <li><a href="#재수강을-받으려면-어느-칸을-더-봐야-할까">재수강을 받으려면 어느 칸을 더 봐야 할까?</a></li>
+    <li><a href="#한글-두-글자를-저장하는-데-여섯-칸이-필요할까">한글 두 글자를 저장하는 데 여섯 칸이 필요할까?</a></li>
     <li><a href="#내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</a></li>
     <li><a href="#형식은-맞는데-없는-주문-번호라면">형식은 맞는데 없는 주문 번호라면</a></li>
   </ul>
@@ -46,7 +59,7 @@
 <div class="prose"><h2 id="주문표에서-입력을-잘못-받으면">주문표에서 입력을 잘못 받으면</h2>
 <p>고객 번호는 1과 2뿐인데 주문표에 9가 들어갔습니다. 결제는 끝났고 연락할 사람을 찾을 수 없습니다. 나중에 한 건씩 찾아내는 수고를 줄이려면 데이터를 받을 때 확인할 규칙을 표에 적어 둡니다.</p>
 <p>관계형 데이터베이스에서는 한 종류의 기록을 표에 모읍니다. <strong class="compact">스키마</strong>에는 표 이름, 열 이름과 값의 종류, 값 사이의 제약을 적습니다. 어떤 값이 어떤 행을 가리키는지부터 정해 봅시다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>규칙</th>
@@ -81,7 +94,7 @@
 					<td>등록된 고객만 주문 가능</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <h2 id="입력을-거절하기-전에-이유를-읽어-보기">입력을 거절하기 전에 이유를 읽어 보기</h2>
 <p>아직 규칙이 없던 옛 표를 받았습니다. 주문 번호 12번과 13번에서 어떤 문제가 보일까요?</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>people(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>),(<span style="color:#a5d6ff">2</span>)),<span style="color:#6e7681">
@@ -109,9 +122,59 @@
 <h2 id="표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</h2>
 <p><code>CREATE TABLE</code>로 표 구조를 정의하는 명령을 <strong class="compact">DDL</strong>이라고 묶어 부릅니다. <code>INSERT</code>로 행을 넣고 <code>UPDATE</code>로 바꾸는 일은 <strong class="compact">DML</strong>입니다. 사용자에게 읽기 권한을 주거나 거두는 명령은 <strong class="compact">DCL</strong>로 분류합니다. 시스템에 따라 지원하는 명령이 다릅니다. 이 블로그의 SQL 칸에서는 예제 데이터를 읽는 쿼리 한 문장만 실행합니다.</p>
 <p>표 사이의 관계를 다루는 관계형 데이터베이스(RDB)의 예로 MySQL과 PostgreSQL이 있습니다. 문서나 키와 값처럼 여러 저장 방식을 가리키는 말로 NoSQL도 만납니다. 이름만 보고 입력값 검사를 생략하지 마세요. <a href="/lab/keys/">한 과목을 두 학기에 개설하는 예</a>처럼 어떤 조합을 허용할지부터 정합니다.</p>
+<h2 id="재수강을-받으려면-어느-칸을-더-봐야-할까">재수강을 받으려면 어느 칸을 더 봐야 할까?</h2>
+<p>학번이 101인 사람이 봄과 가을에 같은 수업을 한 번씩 들었습니다. 신청 표에 <code>(학번, 과목번호)</code>만 묶어 기본 키로 정했다면 가을 신청도 중복으로 잡힙니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>학번</th>
+					<th>과목번호</th>
+					<th>학기</th>
+					<th>신청 결과</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>101</td>
+					<td>7</td>
+					<td>2026 봄</td>
+					<td>처음 신청</td>
+			</tr>
+			<tr>
+					<td>101</td>
+					<td>7</td>
+					<td>2026 가을</td>
+					<td>다른 학기에 재수강</td>
+			</tr>
+			<tr>
+					<td>101</td>
+					<td>7</td>
+					<td>2026 가을</td>
+					<td>같은 학기에 다시 신청</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><strong>한 학기에 같은 과목은 한 번만 신청할 수 있다</strong>고 정하면 학기까지 세 칸을 묶어야 세 번째 줄만 걸러집니다. 학기마다 강의 번호가 새로 나오는 학교라면 학번과 강의 번호 두 칸으로도 충분할 수 있습니다. 먼저 번호 하나가 과목을 뜻하는지, 그 학기에 개설한 강의를 뜻하는지 확인하세요.</p>
+<p>기본 키가 열 세 개로 이루어져도 기본 키는 하나입니다. SQLite 일반 표에서는 예전 버전과 호환하기 위해 일부 기본 키에 NULL도 들어갈 수 있습니다. 위처럼 여러 열을 묶을 때는 각 열에 <code>NOT NULL</code>을 직접 적으면 의도가 분명합니다. <a href="https://www.sqlite.org/lang_createtable.html#the_primary_key">SQLite에서 기본 키를 다루는 방식</a></p>
+<p>같은 표에 규칙을 나중에 더한다면 <code>SELECT sqlite_version();</code>으로 버전도 확인하세요. SQLite 3.53.0부터는 기존 열에 <code>NOT NULL</code>을 붙이거나 해제하는 구문이 생겼습니다. 예전 실행 환경에서도 그대로 쓸 수 있는지 <a href="https://sqlite.org/lang_altertable.html">ALTER TABLE의 지원 범위</a>에서 확인할 수 있습니다.</p>
+<h2 id="한글-두-글자를-저장하는-데-여섯-칸이-필요할까">한글 두 글자를 저장하는 데 여섯 칸이 필요할까?</h2>
+<p>‘식빵’은 두 글자입니다. 화면에 보이는 글자와 파일 크기를 셀 때 쓰는 단위는 다릅니다. 다음은 이 사이트의 UTF-8 SQLite 환경에서 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>breads(name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;AB&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;식빵&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;AB식빵&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>name,<span style="color:#6e7681"> </span><span style="color:#ff7b72">length</span>(name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">글자수</span>,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">length</span>(<span style="color:#ff7b72">CAST</span>(name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>BLOB))<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">바이트수</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>breads<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#f85149">바이트수</span>;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>AB</code>와 <code>식빵</code>은 모두 두 글자입니다. 여기에서는 각각 2바이트와 6바이트입니다. 맨 끝 <code>AB식빵</code>은 네 글자, 8바이트입니다. 위 예제의 글자 수는 유니코드 코드 포인트를 셉니다. 이모지나 자모를 합쳐 쓴 글자는 눈으로 센 개수와 다를 수 있습니다.</p>
+<ul>
+<li>MySQL 8.4에서 <code>VARCHAR(2)</code>는 최대 두 글자라는 뜻입니다. 문자 집합과 행 크기 등 다른 제한도 지켜야 합니다. <code>CHAR_LENGTH</code>는 코드 포인트 수, <code>LENGTH</code>는 바이트 수입니다.</li>
+<li>일반 SQLite 표에서는 <code>VARCHAR(2)</code>라고 적는 것만으로 세 글자를 막지 못합니다. 입력을 필수로 받고 최대 두 글자로 제한하려면 <code>name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 2)</code>처럼 조건을 둡니다.</li>
+</ul>
+<p><a href="https://dev.mysql.com/doc/refman/8.4/en/char.html">MySQL의 VARCHAR</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/string-functions.html">MySQL의 길이 함수</a> · <a href="https://www.sqlite.org/datatype3.html">SQLite가 자료형을 읽는 방식</a> · <a href="https://www.sqlite.org/lang_corefunc.html">SQLite length</a></p>
 <h2 id="내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</h2>
 <p>이 블로그의 SQL 연습 칸은 SQLite로 계산합니다. 여기에서 표를 만들 수 없다고 해서 내 컴퓨터에 MySQL을 설치해야 하는 것은 아닙니다. MySQL 수업을 따로 따라갈 때는 세 가지를 구별하세요.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>확인할 것</th>
@@ -132,7 +195,7 @@
 					<td>실습용으로 허용된 계정에서 <code>SELECT VERSION()</code>으로 서버 버전을 확인하고 <code>SHOW GRANTS</code>로 내 계정의 권한을 살펴봅니다.</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>SQL을 입력하는 창이 열려도 서버 연결은 실패할 수 있습니다. 명령줄 클라이언트에서 한 문장씩 보낼 때는 명령 끝에 세미콜론을 붙입니다. 이미 쓰는 서버가 있는지, 수업에서 지정한 버전이 있는지 먼저 확인하세요. 예를 들어 MySQL 8.4를 쓴다면 <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/windows-installation.html">Windows용 설치 안내</a>와 <a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/macos-installation.html">macOS용 설치 안내</a>가 따로 있습니다.</p>
 <details><summary>주문표를 읽을 수 있는데 새 주문을 넣을 수는 없습니다. 다시 설치해야 할까요?</summary>읽기와 추가는 서로 다른 권한입니다. 오류에 권한이 없다고 적혀 있는지, 읽기 연습 전용 계정인지부터 봅니다. 권한을 바꾸기 전에 담당자에게 이 계정으로 쓸 수 있는 연습 표를 확인하세요.</details>
 
@@ -158,6 +221,7 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/buckets/">← 이전 글<strong>다섯 주문을 세 묶음으로 나누는 SQL</strong></a><a href="/lab/keys/">다음 글 →<strong>강좌 번호가 같은데 두 수업을 열어도 될까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
@@ -166,6 +230,8 @@
     <li><a href="#표-자체에-조건-달기">표 자체에 조건 달기</a></li>
     <li><a href="#기존-표에-규칙을-더할-때">기존 표에 규칙을 더할 때</a></li>
     <li><a href="#표를-만들-때와-데이터를-넣을-때">표를 만들 때와 데이터를 넣을 때</a></li>
+    <li><a href="#재수강을-받으려면-어느-칸을-더-봐야-할까">재수강을 받으려면 어느 칸을 더 봐야 할까?</a></li>
+    <li><a href="#한글-두-글자를-저장하는-데-여섯-칸이-필요할까">한글 두 글자를 저장하는 데 여섯 칸이 필요할까?</a></li>
     <li><a href="#내-컴퓨터에서-mysql을-쓴다면">내 컴퓨터에서 MySQL을 쓴다면</a></li>
     <li><a href="#형식은-맞는데-없는-주문-번호라면">형식은 맞는데 없는 주문 번호라면</a></li>
   </ul>

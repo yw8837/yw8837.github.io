@@ -10,8 +10,19 @@
 
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+<link rel="stylesheet" href="/yd/further.css?v=2"><script defer src="/yd/further.js?v=1"></script>
+
+
+
+
+
+
+
+
 </head><body data-key="route-extra">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,47 +41,60 @@
 
 <div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
 <h1>코딩 문제를 다시 풀 때 확인할 것</h1><p class="entry">틀린 이유를 줄 단위로 찾는 연습입니다. 각 문제에 가장 작은 입력을 하나 더 붙여서 예상한 결과와 대조해 보세요.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>15개 단원</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
-    <li><a href="#파이썬으로-입력-다루기">파이썬으로 입력 다루기</a>
+    <li><a href="#조건-집계와-두-표의-연결">조건, 집계와 두 표의 연결</a>
       <ul>
         <li><a href="#section-0-0">입력과 출력 예를 먼저 적기</a></li>
-        <li><a href="#section-0-1">같은 코드를 두 번 실행해 보기</a></li>
-        <li><a href="#section-0-2">묶음별로 횟수 세기</a></li>
-        <li><a href="#section-0-3">틀린 입력을 줄여 가며 원인 찾기</a></li>
-        <li><a href="#section-0-4">정렬과 동점 처리</a></li>
+        <li><a href="#section-0-1">상품을 센 걸까, 주문을 센 걸까</a></li>
+        <li><a href="#section-0-2">어디까지 포함한 평균일까</a></li>
+        <li><a href="#section-0-3">맨 앞자리에서 0을 잃어버렸다</a></li>
+        <li><a href="#section-0-4">두 조회 결과를 아래로 붙일 때</a></li>
       </ul>
     </li>
-    <li><a href="#행렬과-데이터">행렬과 데이터</a>
+    <li><a href="#행렬과-확률로-읽는-데이터">행렬과 확률로 읽는 데이터</a>
       <ul>
         <li><a href="#section-0-5">내적의 단위 읽기</a></li>
         <li><a href="#section-0-6">곱할 수 있는 행렬 고르기</a></li>
-        <li><a href="#section-0-7">줄인 데이터에서 잃은 차이</a></li>
+        <li><a href="#section-0-7">두 집단의 비율을 합치는 법</a></li>
       </ul>
     </li>
     <li><a href="#분석-코드와-화면-확인">분석 코드와 화면 확인</a>
       <ul>
         <li><a href="#section-0-8">분석 코드에서 값과 위치 구분하기</a></li>
-        <li><a href="#section-0-9">오답 한 건을 기록하는 방법</a></li>
+        <li><a href="#section-0-9">검증보다 먼저 해도 되는 작업일까</a></li>
         <li><a href="#section-0-10">버튼 한 개부터 시험하기</a></li>
       </ul>
     </li>
-    <li><a href="#웹과-서버-복습">웹과 서버 복습</a>
+    <li><a href="#화면과-서버-모델-입력-점검">화면과 서버, 모델 입력 점검</a>
       <ul>
         <li><a href="#section-0-11">목록을 화면으로 바꾸기</a></li>
         <li><a href="#section-0-12">상태 변화 종이에 쓰기</a></li>
-        <li><a href="#section-0-13">요청별 기대 결과 나누기</a></li>
-        <li><a href="#section-0-14">다음 사람이 다시 돌릴 예시 고르기</a></li>
+        <li><a href="#section-0-13">조회한 값이 비어 있을 때</a></li>
+        <li><a href="#section-0-14">목록과 전체 건수가 맞지 않을 때</a></li>
       </ul>
     </li>
   </ul>
 </nav></details>
 
 <div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-0-0">연습 문제만 보기</a></p>
-<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
-<h2 id="파이썬으로-입력-다루기">파이썬으로 입력 다루기</h2>
+<p>관심 있는 단원에서 연습을 펼쳐 보세요. 결과를 예상한 다음 예제와 비교해 보세요. 아래에 있는 글을 읽으면 풀이에 쓰인 개념을 더 살펴볼 수 있습니다.</p>
+<h2 id="조건-집계와-두-표의-연결">조건, 집계와 두 표의 연결</h2>
 <h3 id="section-0-0">입력과 출력 예를 먼저 적기</h3>
+<p>빵집에서 주문마다 수량을 한 줄씩 보냅니다. 주방에서 알고 싶은 건 오늘 구워야 할 빵의 총개수입니다. 주문이 세 줄이어도 답은 한 줄이어야 합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>입력이 한 줄이면 출력도 한 줄일까</summary>
+<p><code>[3, 1, 2]</code>를 받아 <code>6</code>을 출력하려고 합니다. <code>print</code>의 위치를 두 군데 중 어디로 정할까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>orders <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>]
+</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> count <span style="color:#ff7b72;font-weight:bold">in</span> orders:
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">+=</span> count
+</span></span><span style="display:flex;"><span>print(total)
+</span></span></code></pre></div><p>마지막 줄을 들여쓰면 3, 4, 6이 한 줄씩 나옵니다. 마지막 수는 맞아도 주방이 요청한 출력 형식과 다릅니다. 한 건인 <code>[6]</code>만 시험했다면 두 코드의 차이를 알아차릴 수 있었을까요?</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 첫 계산과 조건문</a></li>
@@ -78,107 +102,341 @@
 </ul>
 <details><summary>합계 계산에 숫자가 하나만 들어오면 어떻게 될까요?</summary>그 숫자 자체가 합계여야 합니다. 값 하나와 빈 목록을 나눠 처음의 가정을 확인합니다.<p><a href="/yd/review.html#section-0-0">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-1">같은 코드를 두 번 실행해 보기</h3>
+<h3 id="section-0-1">상품을 센 걸까, 주문을 센 걸까</h3>
+<p>문구점에 펜 두 종류와 공책 한 종류가 있습니다. 오늘은 펜 한 종류만 두 번 팔렸습니다. 카탈로그에 등록한 종류와 주문 건수를 표 한 장에 적어 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>주문이 한 번도 없는 상품도 카탈로그에 남기기</summary>
+<p><code>LEFT JOIN</code>으로 왼쪽에 둔 상품을 모두 남깁니다. 주문이 없는 펜과 공책의 주문 번호가 무엇이 되는지 예상하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">catalog</span>(id,<span style="color:#6e7681"> </span>category)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;펜&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">11</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;펜&#39;</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">12</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;공책&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>),<span style="color:#6e7681"> </span>orders(ticket,<span style="color:#6e7681"> </span>item)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.category,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72">DISTINCT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>kinds,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(o.ticket)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>purchases,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>rows_seen<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">catalog</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>o<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>o.item<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.category<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.category;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>공책은 한 종류, 주문은 0건입니다. 공책을 남겨 둔 행 자체가 있어 <code>COUNT(*)</code>는 1이고, 그 행에서 주문 번호는 <code>NULL</code>이라 <code>COUNT(o.ticket)</code>은 0입니다. 펜은 두 종류에 주문 두 건이지만 결과를 만들 때 쓴 행은 세 줄입니다. 주문이 없는 11번도 남겼기 때문입니다.</p>
+
+</details>
+
+<ul>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">집계와 서브쿼리 연습</a></li>
+<li><a href="/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94/">JOIN으로 두 표 연결하기</a></li>
+</ul>
+<details><summary>상품 한 가지를 주문한 내역이 두 줄입니다. 상품 표와 합친 뒤 행을 세면 무엇을 센 건가요?</summary>같은 상품 번호가 두 번 들어 있는 주문 내역 두 줄입니다. 상품 종류를 세려면 중복을 뺀 상품 번호를 셉니다.<p><a href="/yd/review.html#section-0-1">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-2">어디까지 포함한 평균일까</h3>
+<p>배달 네 건의 소요 시간이 차례로 12분, 25분, 30분, 42분입니다. 늦은 배달을 살펴보려고 30분 이상만 골랐습니다. 평균을 보고할 때 어느 쪽이 분모일까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>조건 하나로 빠진 배달 두 건</summary>
+<p>선택한 값과 개수를 함께 출력해 보세요. 판다스의 조건 필터를 배우기 전에 파이썬 목록으로 같은 일을 해 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>minutes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">25</span>, <span style="color:#a5d6ff">30</span>, <span style="color:#a5d6ff">42</span>]
+</span></span><span style="display:flex;"><span>late <span style="color:#ff7b72;font-weight:bold">=</span> [m <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> minutes <span style="color:#ff7b72">if</span> m <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">30</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> sample <span style="color:#ff7b72;font-weight:bold">in</span> [minutes, late]:
+</span></span><span style="display:flex;"><span>    print(sample, len(sample), sum(sample) <span style="color:#ff7b72;font-weight:bold">/</span> len(sample))
+</span></span></code></pre></div><p>전체는 4건에 평균 27.25분, 고른 두 건은 평균 36분입니다. <code>&gt;=</code>를 <code>&gt;</code>로 바꾸면 42분 한 건만 남습니다. 판다스에서는 같은 열을 <code>df.loc[df[&quot;분&quot;] &gt;= 30, &quot;분&quot;]</code>으로 고릅니다. 이 필터로 고른 배달에서만 거리와 시간의 관계를 살폈다면 그 결론을 어디까지 적용할 수 있을까요?</p>
+
+</details>
+
+<ul>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">pandas로 표를 읽고 시각화하기</a></li>
+<li><a href="/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li>
+<li><a href="/read-data/">표 한 줄과 AI의 답을 어디까지 믿을까요?</a></li>
+</ul>
+<details><summary>30분 이상 걸린 배달의 평균 시간은 전체 배달의 평균과 같을까요?</summary>30분 미만인 배달을 먼저 걸러 냈습니다. 두 평균을 비교하려면 몇 건을 제외했는지, 기준인 30분을 어느 쪽에 넣었는지 밝혀야 합니다.<p><a href="/yd/review.html#section-0-2">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-3">맨 앞자리에서 0을 잃어버렸다</h3>
+<p>버스 분실물 접수 번호에 0이 들어갑니다. ‘접수 번호의 왼쪽 첫 글자’와 ‘오른쪽에서 두 번째 숫자’가 같은 위치인지 한 글자, 두 글자, 세 글자 번호로 비교합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>오른쪽에서 두 번째 숫자 찾아보기</summary>
+<p>오른쪽에서 두 번째가 없는 번호도 들어옵니다. 너무 짧은 번호를 먼저 거르는 줄을 찾아보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> ticket <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;8&#34;</span>, <span style="color:#a5d6ff">&#34;21&#34;</span>, <span style="color:#a5d6ff">&#34;021&#34;</span>, <span style="color:#a5d6ff">&#34;103&#34;</span>]:
+</span></span><span style="display:flex;"><span>    second <span style="color:#ff7b72;font-weight:bold">=</span> ticket[<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">2</span>] <span style="color:#ff7b72">if</span> len(ticket) <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72">else</span> <span style="color:#a5d6ff">&#34;없음&#34;</span>
+</span></span><span style="display:flex;"><span>    print(ticket, ticket[<span style="color:#a5d6ff">0</span>], second)
+</span></span></code></pre></div><p><code>21</code>과 <code>021</code>은 왼쪽 첫 글자는 다르고 오른쪽에서 두 번째는 2로 같습니다. <code>103</code>의 가운데는 0입니다. <code>&quot;8&quot;</code>이면 <code>ticket[-2]</code>를 읽을 수 없어서 ‘없음’으로 표시했습니다. 이번에는 빈 문자열도 보냅니다. 첫 글자를 읽기 전에도 길이 확인이 필요할까요?</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">반복문과 함수로 목록 다루기</a></li>
+<li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">파이썬 첫 계산과 조건문</a></li>
 </ul>
-<details><summary>함수의 첫 실행은 맞지만 두 번째 값이 더 큽니다. 어디를 볼까요?</summary>이전 호출의 합계나 목록이 함수 바깥에 남아 있는지 확인합니다. 독립적인 계산이라면 호출할 때 새로 시작합니다.<p><a href="/yd/review.html#section-0-1">복습장에 내 답 적기</a></p></details>
+<details><summary>021과 21을 숫자로 바꿔 비교하면 원래 어느 쪽이 세 글자였는지 알 수 있을까요?</summary>두 값 모두 정수 21이 됩니다. 자리가 중요한 번호는 글자 상태로 읽고 필요한 자리만 따로 살핍니다.<p><a href="/yd/review.html#section-0-3">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-2">묶음별로 횟수 세기</h3>
+<h3 id="section-0-4">두 조회 결과를 아래로 붙일 때</h3>
+<p>오전과 오후의 판매 표를 합쳤더니 상품 이름 아래에 900이 보입니다. 열 수가 같다는 이유만으로 결과를 믿기는 어렵습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>메뉴 이름 아래에 가격이 들어간 까닭</summary>
+<p>조회 두 개를 합칠 때 SQL은 열 이름을 찾아 옮겨 주지 않습니다. 먼저 각 열이 어떤 순서로 나오는지 적어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>morning(item,<span style="color:#6e7681"> </span>price)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">900</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">     </span>evening(price,<span style="color:#6e7681"> </span>item)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">900</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;빵&#39;</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>price<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>morning<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>price<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>evening;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>지금은 ‘빵, 900’이 두 줄 나옵니다. 마지막 줄만 <code>SELECT price, item FROM evening;</code>으로 고치면 SQLite는 두 번째 줄에 ‘900, 빵’을 놓습니다. 열 수는 맞아도 뜻은 뒤바뀝니다.</p>
+<p>원래 순서로 돌린 뒤 <code>ALL</code>을 지우면 두 줄이 한 줄로 줄어듭니다. 같은 물건을 두 번 판 기록이라면 매출을 더하기 전에 행이 줄어도 되는지 확인하세요.</p>
+
+</details>
+
 <ul>
-<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
+<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">집합과 계층형 질의 연습</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">집합 연산과 계층형 질의</a></li>
+<li><a href="/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li>
 </ul>
-<details><summary>사과, 귤, 사과를 처음 본 순서대로 한 번만 적으려면요?</summary>이미 본 이름인지 확인한 뒤 처음일 때만 목록에 넣습니다. 빈도도 필요하다면 사전에 횟수를 기록합니다.<p><a href="/yd/review.html#section-0-2">복습장에 내 답 적기</a></p></details>
+<details><summary>앞 표에는 상품 번호와 가격이 있고 뒤 표에는 상품 번호만 있습니다. UNION으로 곧바로 붙여도 될까요?</summary>두 쿼리가 같은 수의 열을 내놓아야 합니다. 빠진 칸은 의미에 맞게 비워 두고, 열 순서와 중복 처리도 정합니다.<p><a href="/yd/review.html#section-0-4">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-3">틀린 입력을 줄여 가며 원인 찾기</h3>
-<ul>
-<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
-<li><a href="/errors/">파이썬이 멈췄을 때 오류 메시지 읽는 법</a></li>
-</ul>
-<details><summary>길이 100인 목록에서 실패했습니다. 99개를 지워도 같은 오류가 난다면요?</summary>남은 한 항목으로 먼저 고칩니다. 고친 뒤 처음 100개를 다시 넣어 같은 문제가 사라졌는지 확인합니다.<p><a href="/yd/review.html#section-0-3">복습장에 내 답 적기</a></p></details>
-
-<h3 id="section-0-4">정렬과 동점 처리</h3>
-<ul>
-<li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-04-%EC%8B%A4%EB%AC%B4-%EB%AC%B8%EB%B2%95-%ED%8C%A8%ED%84%B4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">정렬과 컴프리헨션 연습</a></li>
-<li><a href="/lab/loops/">코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</a></li>
-</ul>
-<details><summary>점수가 같을 때 접수 순서를 지키려면 어떤 정보가 필요할까요?</summary>이미 접수 순이라면 같은 점수의 순서를 보존하는 정렬을 씁니다. 순서가 바뀌었다면 접수 번호를 함께 남겨야 합니다.<p><a href="/yd/review.html#section-0-4">복습장에 내 답 적기</a></p></details>
-
-<h2 id="행렬과-데이터">행렬과 데이터</h2>
+<h2 id="행렬과-확률로-읽는-데이터">행렬과 확률로 읽는 데이터</h2>
 <h3 id="section-0-5">내적의 단위 읽기</h3>
+<p>사과 한 봉지에 세 개씩 들어 있습니다. 봉지 가격에 낱개 수를 곱하면 영수증 금액이 세 배로 부풀어 오릅니다. 곱하기 전에 두 수의 단위를 붙여 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>한 봉지 값과 한 개 값을 곱해도 될까</summary>
+<p>사과 두 봉지와 주스 한 병을 샀습니다. 가격과 수량은 같은 물건끼리 한 쌍이 되도록 순서를 맞춥니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>prices <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">4500</span>, <span style="color:#a5d6ff">1800</span>]
+</span></span><span style="display:flex;"><span>counts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>print([p <span style="color:#ff7b72;font-weight:bold">*</span> q <span style="color:#ff7b72">for</span> p, q <span style="color:#ff7b72;font-weight:bold">in</span> zip(prices, counts)])
+</span></span><span style="display:flex;"><span>print(sum(p <span style="color:#ff7b72;font-weight:bold">*</span> q <span style="color:#ff7b72">for</span> p, q <span style="color:#ff7b72;font-weight:bold">in</span> zip(prices, counts)))
+</span></span></code></pre></div><p>첫 줄의 9,000원과 1,800원을 더한 10,800원이 두 목록의 내적입니다. 원/봉지에 봉지를 곱하면 원이 남고 원/병에 병을 곱해도 원이 남습니다. <code>counts</code>를 <code>[6, 1]</code>로 바꾸려면 사과 가격도 낱개당 1,500원으로 바꿔야 합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
 <li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
+<li><a href="/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li>
 </ul>
 <details><summary>개당 가격에 수량을 곱해 더했습니다. 답의 단위가 무엇인가요?</summary>각 항의 단위가 원입니다. 항목이 몇 가지여도 합계의 단위 역시 원입니다.<p><a href="/yd/review.html#section-0-5">복습장에 내 답 적기</a></p></details>
 
 <h3 id="section-0-6">곱할 수 있는 행렬 고르기</h3>
+<p>세 매장이 연필과 지우개를 팝니다. 매장 한 곳마다 수량 두 칸을 가격 두 칸과 짝지어 합계 한 칸으로 바꿔 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>매장마다 나온 합계가 몇 개인지 예상하기</summary>
+<p>숫자를 계산하기 전에 영수증이 몇 장 나오는지 세어 보세요. 아래 수량표에서 한 줄은 매장 한 곳입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>shops <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>], [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">3</span>], [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">0</span>]]
+</span></span><span style="display:flex;"><span>prices <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">500</span>, <span style="color:#a5d6ff">300</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> pencil, eraser <span style="color:#ff7b72;font-weight:bold">in</span> shops:
+</span></span><span style="display:flex;"><span>    print(pencil <span style="color:#ff7b72;font-weight:bold">*</span> prices[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">+</span> eraser <span style="color:#ff7b72;font-weight:bold">*</span> prices[<span style="color:#a5d6ff">1</span>])
+</span></span></code></pre></div><p>1,100원, 900원, 1,000원입니다. 수량표의 크기는 3행 2열입니다. 가격을 2행 1열의 세로 표로 쓰면 각 행마다 두 번 곱하고 더해서 3행 1열을 얻습니다. 가격의 순서를 바꾸면 크기는 같아도 금액은 달라집니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
-<li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
 <li><a href="/lab/rank/">열이 두 개인데 숫자 한 줄만 보관해도 될까</a></li>
+<li><a href="/lab/vector/">벡터와 행렬로 두 역의 이동량 계산하기</a></li>
+<li><a href="/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li>
 </ul>
 <details><summary>가게 3곳과 물건 2종의 수량표에 가격표를 곱합니다. 가격표는 몇 행이어야 할까요?</summary>수량표가 3행 2열이면 가격표는 2행이어야 합니다. 물건의 순서까지 같아야 의미가 맞습니다.<p><a href="/yd/review.html#section-0-6">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-7">줄인 데이터에서 잃은 차이</h3>
+<h3 id="section-0-7">두 집단의 비율을 합치는 법</h3>
+<p>오전 손님 10명 중 9명, 오후 손님 90명 중 27명이 영수증을 받았습니다. 오전은 90%, 오후는 30%입니다. 두 비율의 중간인 60%를 하루 수령률이라고 써도 될까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>두 줄의 비율로 오늘 하루를 설명할 수 있을까</summary>
+<p>손님을 한 명씩 센 비율과 각 시간대의 비율을 반씩 반영한 값을 나란히 구합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rates <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">9</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">27</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">90</span>]
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;시간대 평균&#34;</span>, sum(rates) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span>)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;전체 손님&#34;</span>, (<span style="color:#a5d6ff">9</span> <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">27</span>) <span style="color:#ff7b72;font-weight:bold">/</span> (<span style="color:#a5d6ff">10</span> <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">90</span>))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;손님 비중을 곱한 값&#34;</span>, round(rates[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">0.1</span> <span style="color:#ff7b72;font-weight:bold">+</span> rates[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">0.9</span>, <span style="color:#a5d6ff">2</span>))
+</span></span></code></pre></div><p>오전과 오후에 한 표씩 주면 0.6이지만 손님에게 한 표씩 주면 0.36입니다. 오전 손님일 확률 0.1에 그때 받을 확률 0.9를 곱하면 전체 중 오전에 받은 비율 0.09가 됩니다. 오후도 같은 방법으로 구해 더합니다. 이렇게 겹치지 않고 모두를 포함하는 경우로 나눠 전체 확률을 구합니다.</p>
+
+</details>
+
 <ul>
-<li><a href="/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li>
-<li><a href="/lab/algebra/">행렬이 화살표의 길이만 바꾸는 방향</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94/">평균과 중앙값을 고르는 기준</a></li>
+<li><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">표본에서 모집단을 추론하는 법</a></li>
+<li><a href="/lab/points/">두 가게를 한 표에 넣었더니 그래프가 뒤집혔다</a></li>
+<li><a href="/lab/expectation/">쿠폰은 한 장에 300원일까</a></li>
 </ul>
-<details><summary>두 열이 항상 같다면 한 열을 보관해도 원래 표를 만들 수 있을까요?</summary>나머지 열도 같다는 규칙을 알면 복원할 수 있습니다. 거의 같을 뿐이라면 차이만큼 복원 오차가 남습니다.<p><a href="/yd/review.html#section-0-7">복습장에 내 답 적기</a></p></details>
+<details><summary>작은 매장에서 2명 중 2명, 큰 매장에서 8명 중 2명이 쿠폰을 썼습니다. 전체 사용률은 몇 퍼센트인가요?</summary>10명 중 4명이 사용했으므로 40%입니다. 두 사용률을 더해 2로 나누면 크기가 다른 두 집단에 같은 비중을 주게 됩니다.<p><a href="/yd/review.html#section-0-7">복습장에 내 답 적기</a></p></details>
 
 <h2 id="분석-코드와-화면-확인">분석 코드와 화면 확인</h2>
 <h3 id="section-0-8">분석 코드에서 값과 위치 구분하기</h3>
+<p>접수 번호 10, 11, 12 중 가운데 신청이 취소됐습니다. 이제 두 번째 사람을 찾는 일과 12번 신청을 찾는 일이 언제 달라지는지 확인합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>삭제된 행 번호의 빈자리 찾기</summary>
+<p><code>rows</code>에서 앞의 숫자는 접수 번호이고 목록의 위치는 0부터 다시 셉니다. 두 사람이 남은 뒤 순서를 뒤집습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">&#34;한&#34;</span>), (<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">&#34;이&#34;</span>), (<span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">&#34;문&#34;</span>)]
+</span></span><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [r <span style="color:#ff7b72">for</span> r <span style="color:#ff7b72;font-weight:bold">in</span> rows <span style="color:#ff7b72">if</span> r[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">!=</span> <span style="color:#a5d6ff">11</span>]
+</span></span><span style="display:flex;"><span>print(rows[<span style="color:#a5d6ff">1</span>], dict(rows)[<span style="color:#a5d6ff">12</span>])
+</span></span><span style="display:flex;"><span>rows<span style="color:#ff7b72;font-weight:bold">.</span>reverse()
+</span></span><span style="display:flex;"><span>print(rows[<span style="color:#a5d6ff">1</span>], dict(rows)[<span style="color:#a5d6ff">12</span>])
+</span></span></code></pre></div><p>처음엔 둘 다 문을 찾습니다. 순서를 뒤집으면 두 번째는 한이고 12번은 여전히 문입니다. 판다스에서 위치로 고르는 <code>iloc</code>과 행 이름으로 찾는 <code>loc</code>을 고를 때도 먼저 어느 질문인지 정합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/clean/">결측값을 채우기 전에 표부터 나누기</a></li>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">pandas로 표를 읽고 시각화하기</a></li>
 </ul>
 <details><summary>중간 행을 삭제한 뒤 행 번호 2가 반드시 세 번째 행인가요?</summary>인덱스에 빈 번호가 남을 수 있습니다. 이름으로 찾는 loc와 위치로 찾는 iloc를 구분합니다.<p><a href="/yd/review.html#section-0-8">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-9">오답 한 건을 기록하는 방법</h3>
+<h3 id="section-0-9">검증보다 먼저 해도 되는 작업일까</h3>
+<p>수리 기록 세 건에서 걸린 시간이 10분, 미기록, 20분입니다. 성능을 확인할 때만 쓸 네 번째 기록은 90분입니다. 미기록 한 칸을 평균으로 채워 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>비어 있던 칸을 채워 보니 학습 자료가 달라졌다</summary>
+<p>빈칸을 건너뛰고 평균을 냅니다. 기준을 구할 때 어느 행을 봤는지 왼쪽에 써 두세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>train <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">10</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">20</span>]
+</span></span><span style="display:flex;"><span>test <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">90</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> rows <span style="color:#ff7b72;font-weight:bold">in</span> [train, train <span style="color:#ff7b72;font-weight:bold">+</span> test]:
+</span></span><span style="display:flex;"><span>    known <span style="color:#ff7b72;font-weight:bold">=</span> [m <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> rows <span style="color:#ff7b72">if</span> m <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#79c0ff">None</span>]
+</span></span><span style="display:flex;"><span>    mean <span style="color:#ff7b72;font-weight:bold">=</span> sum(known) <span style="color:#ff7b72;font-weight:bold">/</span> len(known)
+</span></span><span style="display:flex;"><span>    print([mean <span style="color:#ff7b72">if</span> m <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span> <span style="color:#ff7b72">else</span> m <span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> train])
+</span></span></code></pre></div><p>첫 번째는 15분이고 두 번째는 40분입니다. 네 번째 기록을 9분으로 바꾸면 첫 줄은 그대로여도 둘째 줄은 달라집니다. 검증용 기록을 바꿨는데 학습할 값까지 바뀐다면 데이터가 섞일 곳이 있는 겁니다.</p>
+<p>같은 점검을 특성 표준화와 표본 늘리기에도 적용합니다. 검증 표에만 있는 값을 고쳤을 때 학습 표에서 고른 이웃이 달라지는지 <a href="https://yw8837.github.io/lab/knn/">KNN 실습</a>에서 확인해 보세요.</p>
+
+</details>
+
 <ul>
-<li><a href="/lab/threshold/">분류 기준선을 움직여 정밀도와 재현율 보기</a></li>
-<li><a href="/lab/regression/">회귀에서 큰 실수 한 번의 비용</a></li>
+<li><a href="/lab/features/">배달 거리를 바꿔 보면 모델이 믿는 단서가 보인다</a></li>
+<li><a href="/lab/knn/">가장 가까운 주문 하나와 세 개가 다른 답을 내놓는다</a></li>
+<li><a href="/lab/resample/">드문 사례를 복사하기 전에 표부터 나누기</a></li>
+<li><a href="/lab/trees/">의사결정나무가 고르는 첫 질문</a></li>
+<li><a href="/lab/ensemble/">랜덤 포레스트와 부스팅을 비교하는 순서</a></li>
+<li><a href="/lab/pca/">PCA로 두 열을 한 축에 비춰 보기</a></li>
 </ul>
-<details><summary>예측값이 80이고 실제가 100일 때 20만 남기면 무엇을 잃나요?</summary>절대오차는 크기만 남깁니다. 예측이 20만큼 작았는지 컸는지 확인하려면 예측값과 실제값을 나란히 기록합니다.<p><a href="/yd/review.html#section-0-9">복습장에 내 답 적기</a></p></details>
+<details><summary>자료를 둘로 나누기 전에 전체의 평균으로 빈칸을 채웠습니다. 정답 열을 뺐다면 괜찮을까요?</summary>검증할 자료의 정보가 이미 평균에 들어갔습니다. 학습 표에서 구한 평균으로 두 표의 빈칸을 채우세요.<p><a href="/yd/review.html#section-0-9">복습장에 내 답 적기</a></p></details>
 
 <h3 id="section-0-10">버튼 한 개부터 시험하기</h3>
+<p>찜 버튼 한 번에 숫자가 하나 올라가야 합니다. 화면을 고치기 전에 클릭했을 때 부르는 계산만 떼어서 확인해 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>버튼을 눌렀는데 숫자가 그대로다</summary>
+<p>브라우저가 버튼을 눌렀다고 가정하고 함수만 두 번 부릅니다. 코드를 한 줄씩 내려가며 <code>n</code>의 값을 적어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> addOne(value) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> value <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">let</span> n <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span>addOne(n);
+</span></span><span style="display:flex;"><span>console.log(n);
+</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> addOne(n);
+</span></span><span style="display:flex;"><span>console.log(n);
+</span></span></code></pre></div><p>0과 1이 나옵니다. 처음에는 돌려받은 값을 쓰지 않았습니다. 다음 줄처럼 결과를 저장한 뒤에도 화면이 그대로라면 클릭할 때 함수가 불리는지, 새 숫자가 화면에 전달되는지 차례로 살펴봅니다.</p>
+
+</details>
+
 <ul>
-<li><a href="/lab/web/">반응형 웹에서 가로 스크롤 없애기</a></li>
+<li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
+<li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
 <li><a href="/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li>
+<li><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li>
 </ul>
 <details><summary>스타일을 다 뺀 뒤에도 버튼이 동작하지 않습니다. 어디를 볼까요?</summary>요소가 존재할 때 이벤트를 연결했는지, 처리 함수가 값을 고치는지, 새 값을 다시 그리는지 확인합니다.<p><a href="/yd/review.html#section-0-10">복습장에 내 답 적기</a></p></details>
 
-<h2 id="웹과-서버-복습">웹과 서버 복습</h2>
+<h2 id="화면과-서버-모델-입력-점검">화면과 서버, 모델 입력 점검</h2>
 <h3 id="section-0-11">목록을 화면으로 바꾸기</h3>
+<p>독서 목록에서 두 번째 책을 읽었다고 표시했습니다. 첫 책을 지우자 체크가 다른 책으로 옮겨 갑니다. 표시를 저장할 때 어떤 정보를 썼는지 확인합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>가운데 줄을 지워도 체크가 따라갈까</summary>
+<p>위치 1과 책 번호 21을 기억해 두고 첫 줄을 없앱니다. 두 방법이 같은 책을 가리키는지 예상하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> books <span style="color:#ff7b72;font-weight:bold">=</span> [{id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">20</span>}, {id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">21</span>}, {id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">22</span>}];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> remaining <span style="color:#ff7b72;font-weight:bold">=</span> books.slice(<span style="color:#a5d6ff">1</span>);
+</span></span><span style="display:flex;"><span>console.log(remaining[<span style="color:#a5d6ff">1</span>].id);
+</span></span><span style="display:flex;"><span>console.log(remaining.find(book =&gt; book.id <span style="color:#ff7b72;font-weight:bold">===</span> <span style="color:#a5d6ff">21</span>).id);
+</span></span></code></pre></div><p>위치 1은 22번을, 책 번호 검색은 21번을 찾습니다. 목록 순서가 달라질 수 있다면 선택한 책의 번호를 저장합니다. React에서도 같은 책의 화면을 계속 알아보도록 각 항목에 고유한 번호를 <code>key</code>로 줍니다.</p>
+
+</details>
+
 <ul>
+<li><a href="/lab/markup/">클릭할 곳을 파란 글씨로만 만들면</a></li>
+<li><a href="/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></li>
+<li><a href="/lab/motion/">버튼이 움직여도 옆 글자는 제자리에 두기</a></li>
+<li><a href="/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li>
 <li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
+<li><a href="/lab/react/">React 상태를 교체할 때 원본이 변하지 않게 하기</a></li>
 <li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
 </ul>
 <details><summary>목록 중간의 상품을 지웠더니 체크 표시가 다른 상품으로 옮겨 갔습니다. 무엇이 바뀌었나요?</summary>행의 위치가 바뀌었습니다. 위치 번호 대신 항목마다 변하지 않는 고유한 키를 사용합니다.<p><a href="/yd/review.html#section-0-11">복습장에 내 답 적기</a></p></details>
 
 <h3 id="section-0-12">상태 변화 종이에 쓰기</h3>
+<p>장바구니 수량이 0일 때 빼기 버튼을 누르면 그대로 0이어야 합니다. 같은 버튼을 여러 번 눌러도 규칙이 지켜지는지 기록합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>취소가 먼저 도착한 장바구니</summary>
+<p>더하기는 1, 빼기는 -1로 적었습니다. 끝에 남을 숫자와 중간에 거칠 숫자를 나눠 써 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> actions <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">let</span> count <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> delta <span style="color:#ff7b72">of</span> actions) {
+</span></span><span style="display:flex;"><span>  count <span style="color:#ff7b72;font-weight:bold">=</span> Math.max(<span style="color:#a5d6ff">0</span>, count <span style="color:#ff7b72;font-weight:bold">+</span> delta);
+</span></span><span style="display:flex;"><span>  console.log(count);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>0, 1, 2, 1을 거칩니다. 처음의 빼기를 무시한 셈입니다. 변화를 전부 더하고 맨 끝에서만 0보다 작은지 확인하면 0이 됩니다. 화면에서 어떤 동작을 허용할지 정하면 계산 순서도 달라집니다.</p>
+
+</details>
+
 <ul>
+<li><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></li>
+<li><a href="/lab/dom/">클릭 한 번에 결과가 두 번 바뀌는 이유</a></li>
+<li><a href="/lab/timing/">검색 요청을 줄였더니 마지막 글자가 사라졌다</a></li>
+<li><a href="/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></li>
+<li><a href="/lab/component/">리액트 화면에서 숫자 3의 출처 찾기</a></li>
 <li><a href="/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li>
 <li><a href="/lab/hooks/">수량을 바꾸면 브라우저 탭 제목도 바뀐다</a></li>
 </ul>
 <details><summary>수량이 0인 상태에서 두 번 추가하고 한 번 지웠습니다. 과정은 어떻게 되나요?</summary>0에서 1, 2, 1 순입니다. 중간 결과를 적으면 어떤 동작에서 예상과 달라졌는지 좁힐 수 있습니다.<p><a href="/yd/review.html#section-0-12">복습장에 내 답 적기</a></p></details>
 
-<h3 id="section-0-13">요청별 기대 결과 나누기</h3>
-<ul>
-<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
-<li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
-</ul>
-<details><summary>등록된 번호, 없는 번호, 형식이 잘못된 번호에 같은 답을 줘야 할까요?</summary>성공, 찾지 못함, 잘못된 입력 세 가지를 구분합니다. 사용할 상태 코드와 응답 형식을 미리 합의합니다.<p><a href="/yd/review.html#section-0-13">복습장에 내 답 적기</a></p></details>
+<h3 id="section-0-13">조회한 값이 비어 있을 때</h3>
+<p>작은 서점에서 여행 책을 검색했습니다. 맨 위의 한 권만 고르는 화면과 검색한 책을 전부 보여 주는 화면을 만들려면 결과를 어떻게 받아야 할까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>새 책을 한 권만 찾을까, 전부 찾을까</summary>
+<p>서버에서 응답을 다 받은 뒤라고 가정합니다. 배열의 <code>find</code>는 처음으로 조건에 맞는 항목을 돌려주고 <code>filter</code>는 맞는 항목을 모두 담은 배열을 만듭니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> books <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;항구&#34;</span>, kind<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;여행&#34;</span>},
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;강변&#34;</span>, kind<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;여행&#34;</span>},
+</span></span><span style="display:flex;"><span>  {name<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;폭우&#34;</span>, kind<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;소설&#34;</span>}
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> kind <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">&#34;여행&#34;</span>, <span style="color:#a5d6ff">&#34;동화&#34;</span>]) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> matches <span style="color:#ff7b72;font-weight:bold">=</span> book =&gt; book.kind <span style="color:#ff7b72;font-weight:bold">===</span> kind;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> first <span style="color:#ff7b72;font-weight:bold">=</span> books.find(matches);
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> all <span style="color:#ff7b72;font-weight:bold">=</span> books.filter(matches);
+</span></span><span style="display:flex;"><span>  console.log(kind, first<span style="color:#ff7b72;font-weight:bold">?</span>.name <span style="color:#ff7b72;font-weight:bold">??</span> <span style="color:#a5d6ff">&#34;없음&#34;</span>, all.length);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>여행은 ‘항구’와 2가, 동화는 ‘없음’과 0이 나옵니다. <code>first</code>가 없을 때도 <code>?.</code> 덕분에 다음 줄을 계속 실행할 수 있습니다. 서버가 목록 자체를 주지 않은 경우와는 다릅니다. ‘결과 없음’과 ‘검색 실패’가 각각 나올 조건을 적어 보세요.</p>
 
-<h3 id="section-0-14">다음 사람이 다시 돌릴 예시 고르기</h3>
+</details>
+
 <ul>
-<li><a href="/lab/comparellm/">둘 다 네 문제 중 세 개를 맞혔다</a></li>
-<li><a href="/lab/present/">발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</a></li>
+<li><a href="/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li>
+<li><a href="/lab/array/">품절된 빵을 빼고 합계 구하기</a></li>
+<li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
+<li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
+<li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
 </ul>
-<details><summary>가장 잘된 결과 한 건만 남기면 고친 코드가 나빠졌는지 알 수 있나요?</summary>정상 입력 외에 빈칸, 경계값, 과거에 실패한 입력도 남깁니다. 수정 전후를 같은 입력으로 비교합니다.<p><a href="/yd/review.html#section-0-14">복습장에 내 답 적기</a></p></details>
+<details><summary>응답이 성공했는데 조건에 맞는 상품은 하나도 없습니다. 첫 상품의 이름을 읽어도 될까요?</summary>먼저 결과가 있는지 확인하세요. 자바스크립트 배열에서 find는 일치하는 항목이 없으면 undefined를 돌려줍니다.<p><a href="/yd/review.html#section-0-13">복습장에 내 답 적기</a></p></details>
+
+<h3 id="section-0-14">목록과 전체 건수가 맞지 않을 때</h3>
+<p>도서관 웹사이트에는 공개 공지와 작성 중인 초안이 섞여 있습니다. 첫 쪽에는 두 건이 보입니다. 둘째 쪽은 한 건뿐이고 셋째 쪽으로 가니 아무것도 없습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>마지막 쪽이 비어 있는 이유</summary>
+<p>한 쪽에 두 건씩 올립니다. 공개 공지는 양수, 초안은 음수로 표시한 작은 표로 어느 단계에서 개수를 세야 할지 확인합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>posts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">31</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">32</span>, <span style="color:#a5d6ff">33</span>, <span style="color:#a5d6ff">34</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">35</span>]
+</span></span><span style="display:flex;"><span>published <span style="color:#ff7b72;font-weight:bold">=</span> [p <span style="color:#ff7b72">for</span> p <span style="color:#ff7b72;font-weight:bold">in</span> posts <span style="color:#ff7b72">if</span> p <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">0</span>]
+</span></span><span style="display:flex;"><span>size <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> base <span style="color:#ff7b72;font-weight:bold">in</span> [posts, published]:
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">=</span> (len(base) <span style="color:#ff7b72;font-weight:bold">+</span> size <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72;font-weight:bold">//</span> size
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> page <span style="color:#ff7b72;font-weight:bold">in</span> range(total):
+</span></span><span style="display:flex;"><span>        start <span style="color:#ff7b72;font-weight:bold">=</span> page <span style="color:#ff7b72;font-weight:bold">*</span> size
+</span></span><span style="display:flex;"><span>        print(page <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">1</span>, published[start:start <span style="color:#ff7b72;font-weight:bold">+</span> size])
+</span></span></code></pre></div><p>처음에는 초안까지 다섯 건으로 세서 세 쪽을 만들었습니다. 공개 공지 세 건으로 다시 계산하면 세 번째 줄의 빈 목록이 사라집니다. <code>//</code>는 몫만 얻는 연산입니다. 한 쪽을 다 못 채운 나머지도 한 쪽으로 세려고 나누기 전에 <code>size - 1</code>을 더합니다.</p>
+<p>실제 서비스에서는 공개 조건과 분류 조건을 정해 목록과 건수 조회에 함께 씁니다. 두 조회 중 하나만 실패한 때에도 숫자가 맞는 것처럼 보이지 않도록 화면에 무엇을 남겨야 할지 적어 보세요.</p>
+
+</details>
+
+<ul>
+<li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+<li><a href="/lab/promises/">먼저 적은 줄이 나중에 출력되는 이유</a></li>
+<li><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></li>
+<li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
+<li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
+<li><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li>
+<li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
+</ul>
+<details><summary>총 6건, 한 쪽에 2건이어서 세 쪽을 만들었습니다. 공개 글은 4건입니다. 공개 글 목록에 쪽이 몇 개 있어야 할까요?</summary>공개 조건을 먼저 적용하면 두 쪽입니다. 쪽수를 구할 때도 목록을 불러올 때와 같은 조건을 사용합니다.<p><a href="/yd/review.html#section-0-14">복습장에 내 답 적기</a></p></details>
 
 <hr>
 <p><a href="/course/">주차별 목차</a> · <a href="/posts/">전체 글</a></p>
@@ -187,37 +445,38 @@
 
 
 
+
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
-    <li><a href="#파이썬으로-입력-다루기">파이썬으로 입력 다루기</a>
+    <li><a href="#조건-집계와-두-표의-연결">조건, 집계와 두 표의 연결</a>
       <ul>
         <li><a href="#section-0-0">입력과 출력 예를 먼저 적기</a></li>
-        <li><a href="#section-0-1">같은 코드를 두 번 실행해 보기</a></li>
-        <li><a href="#section-0-2">묶음별로 횟수 세기</a></li>
-        <li><a href="#section-0-3">틀린 입력을 줄여 가며 원인 찾기</a></li>
-        <li><a href="#section-0-4">정렬과 동점 처리</a></li>
+        <li><a href="#section-0-1">상품을 센 걸까, 주문을 센 걸까</a></li>
+        <li><a href="#section-0-2">어디까지 포함한 평균일까</a></li>
+        <li><a href="#section-0-3">맨 앞자리에서 0을 잃어버렸다</a></li>
+        <li><a href="#section-0-4">두 조회 결과를 아래로 붙일 때</a></li>
       </ul>
     </li>
-    <li><a href="#행렬과-데이터">행렬과 데이터</a>
+    <li><a href="#행렬과-확률로-읽는-데이터">행렬과 확률로 읽는 데이터</a>
       <ul>
         <li><a href="#section-0-5">내적의 단위 읽기</a></li>
         <li><a href="#section-0-6">곱할 수 있는 행렬 고르기</a></li>
-        <li><a href="#section-0-7">줄인 데이터에서 잃은 차이</a></li>
+        <li><a href="#section-0-7">두 집단의 비율을 합치는 법</a></li>
       </ul>
     </li>
     <li><a href="#분석-코드와-화면-확인">분석 코드와 화면 확인</a>
       <ul>
         <li><a href="#section-0-8">분석 코드에서 값과 위치 구분하기</a></li>
-        <li><a href="#section-0-9">오답 한 건을 기록하는 방법</a></li>
+        <li><a href="#section-0-9">검증보다 먼저 해도 되는 작업일까</a></li>
         <li><a href="#section-0-10">버튼 한 개부터 시험하기</a></li>
       </ul>
     </li>
-    <li><a href="#웹과-서버-복습">웹과 서버 복습</a>
+    <li><a href="#화면과-서버-모델-입력-점검">화면과 서버, 모델 입력 점검</a>
       <ul>
         <li><a href="#section-0-11">목록을 화면으로 바꾸기</a></li>
         <li><a href="#section-0-12">상태 변화 종이에 쓰기</a></li>
-        <li><a href="#section-0-13">요청별 기대 결과 나누기</a></li>
-        <li><a href="#section-0-14">다음 사람이 다시 돌릴 예시 고르기</a></li>
+        <li><a href="#section-0-13">조회한 값이 비어 있을 때</a></li>
+        <li><a href="#section-0-14">목록과 전체 건수가 맞지 않을 때</a></li>
       </ul>
     </li>
   </ul>

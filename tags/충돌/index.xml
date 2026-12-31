@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>충돌 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%B6%A9%EB%8F%8C/</link>
+		<description>Recent content in 충돌 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%B6%A9%EB%8F%8C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>되돌리기 전에 파일과 커밋부터 구분하기</title>
+				<link>https://yw8837.github.io/use/rollback/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/rollback/</guid>
+				<description>&lt;h2 id=&#34;버튼을-고치다-안내-문구가-사라졌습니다&#34;&gt;버튼을 고치다 안내 문구가 사라졌습니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/use/publish/&#34;&gt;질문장&lt;/a&gt;의 ‘백업과 복원’ 버튼에서 ‘복원’이라는 말이 빠졌다고 합시다. 하루 전으로 돌아가면 오늘 쓴 다른 기능도 없어질 수 있습니다. 우선 내 작업 폴더에서 어느 단계까지 갔는지 봅니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git status --short&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git log --oneline -5&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;같은 파일에 내 변경과 AI의 변경이 섞여 있다면 복사본을 저장소 밖에 따로 보관합니다. 새로 만든 파일도 포함하세요. 브라우저의 메모는 Git에 들어 있지 않으니 &lt;a href=&#34;https://yw8837.github.io/use/restore/&#34;&gt;백업 파일도 별도로 받습니다&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;첫-번째-연습은-파일을-그대로-두는-겁니다&#34;&gt;첫 번째 연습은 파일을 그대로 두는 겁니다&lt;/h2&gt;&#xA;&lt;p&gt;이전 커밋이 있는 &lt;strong&gt;연습용 사본&lt;/strong&gt;에서 &lt;code&gt;docs/index.html&lt;/code&gt;의 버튼 문구를 잠깐 ‘백업’으로 줄입니다. 파일을 저장한 뒤 아래 두 줄을 실행합니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>한쪽은 문구를, 다른 쪽은 테스트를 고친다면</title>
+				<link>https://yw8837.github.io/use/worktree/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/worktree/</guid>
+				<description>&lt;h2 id=&#34;새-연습-저장소를-하나-준비합니다&#34;&gt;새 연습 저장소를 하나 준비합니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/question-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;04-release&lt;/code&gt;를 &lt;code&gt;one-line&lt;/code&gt;으로 복사합니다. 다른 과제의 Git 저장소 안쪽은 피하세요. &lt;a href=&#34;https://yw8837.github.io/use/baseline/&#34;&gt;첫 커밋을 만드는 순서&lt;/a&gt;를 따라 &lt;code&gt;git init -b main&lt;/code&gt;과 작성자 설정을 합니다. 이번엔 &lt;code&gt;core.js&lt;/code&gt;와 검사 파일까지 있으므로 추가할 목록을 다음과 같이 바꿉니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git add -- AGENTS.md CLAUDE.md package.json serve.cjs docs/index.html docs/style.css docs/app.js docs/core.js test/core.test.cjs&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached --stat&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git commit -m &amp;#34;질문장 배포 전 상태&amp;#34;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;node --test&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git status --short --branch&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;기준은 &lt;code&gt;main&lt;/code&gt;, 파일 아홉 개, 검사 열네 개 통과입니다. 이미 이 상태라면 다음으로 갑니다. 이번 실습은 인터넷에 올릴 필요가 없습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

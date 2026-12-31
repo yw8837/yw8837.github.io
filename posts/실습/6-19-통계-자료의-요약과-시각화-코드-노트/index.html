@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-19T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice19">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,14 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-06-19"><span class="sr-only">기록일 </span>2026. 6. 19.</time></div>
 <h1>통계량과 분포 그리기</h1><p class="entry">히스토그램의 구간 수를 바꾸고 분포가 어떻게 달라 보이는지 살펴보세요.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#기다린-사람은-열-명-그대로">기다린 사람은 열 명 그대로</a></li>
+    <li><a href="#2분이-두-번-나왔다는-것도-남길-수-있을까">2분이 두 번 나왔다는 것도 남길 수 있을까</a></li>
     <li><a href="#같은-표를-코드로-만들기">같은 표를 코드로 만들기</a></li>
+    <li><a href="#10분-안에-들어간-사람은-몇-명일까">10분 안에 들어간 사람은 몇 명일까</a></li>
+    <li><a href="#막대-네-개만-남았을-때-평균을-되찾을-수-있을까">막대 네 개만 남았을 때 평균을 되찾을 수 있을까</a></li>
     <li><a href="#발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</a></li>
     <li><a href="#그림의-종류를-고르는-기준">그림의 종류를 고르는 기준</a></li>
     <li><a href="#같은-10명을-다른-폭으로-묶으면">같은 10명을 다른 폭으로 묶으면</a></li>
@@ -48,6 +62,7 @@
   <div class="hist-top" hidden><strong class="compact">한 구간의 폭</strong>
     <div role="group" aria-label="시간 간격"><button type="button" data-width="2" aria-pressed="false">2분</button><button type="button" data-width="5" aria-pressed="true">5분</button><button type="button" data-width="10" aria-pressed="false">10분</button></div>
   </div>
+  <label class="connect-bins" hidden><input type="checkbox"> 구간의 가운데를 선으로 잇기</label>
   <div class="hist-plot" aria-hidden="true" hidden>
     <span class="people">명</span>
     <span class="scale"><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></span>
@@ -55,10 +70,34 @@
     <span class="minute">대기 시간(분)</span>
   </div>
   <output aria-live="polite">5분씩 묶으면 0분부터 차례로 5명, 3명, 1명, 1명입니다. 모두 10명입니다.</output>
+  <details class="bin-counts" hidden>
+    <summary>도수분포표로 확인하기</summary>
+    <div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+      <caption>구간별 대기 인원</caption>
+      <thead><tr><th scope="col">시간(분)</th><th scope="col">인원</th><th scope="col">비율</th><th scope="col">누적</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p>대기 시간은 1분 단위입니다. 비율은 열 명 중 이 구간에 든 사람의 몫입니다. 누적 인원은 첫 구간부터 더한 값입니다.</p>
+  </details>
 </section>
 
 <p>폭을 10분으로 잡으면 10분 전에 들어간 사람 여덟 명이 막대 하나로 묶입니다. 9분을 기다린 사람이 있었는지 알기 어렵습니다. 2분씩 묶으면 기다린 사람이 없는 구간도 생깁니다. 조사 대상은 그대로입니다.</p>
 <details><summary>구간을 잘게 나누면 표본도 늘어날까요?</summary>관측값 수는 같습니다. 빈 구간이 늘어날 수 있어 여러 구간 폭으로 비교하는 편이 좋습니다.</details>
+
+<h2 id="2분이-두-번-나왔다는-것도-남길-수-있을까">2분이 두 번 나왔다는 것도 남길 수 있을까</h2>
+<p>막대 높이에 가려진 값을 다시 보고 싶을 때 <strong class="compact">줄기와 잎 그림</strong>을 씁니다. 두 자리 수에서 십의 자리를 줄기로 쓰고 일의 자리는 잎으로 늘어놓습니다. 이 표의 한 자리 수는 줄기 0에 들어갑니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>minutes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">18</span>]
+</span></span><span style="display:flex;"><span>leaves <span style="color:#ff7b72;font-weight:bold">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> m <span style="color:#ff7b72;font-weight:bold">in</span> sorted(minutes):
+</span></span><span style="display:flex;"><span>    stem, leaf <span style="color:#ff7b72;font-weight:bold">=</span> divmod(m, <span style="color:#a5d6ff">10</span>)
+</span></span><span style="display:flex;"><span>    leaves<span style="color:#ff7b72;font-weight:bold">.</span>setdefault(stem, [])<span style="color:#ff7b72;font-weight:bold">.</span>append(leaf)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> stem, row <span style="color:#ff7b72;font-weight:bold">in</span> leaves<span style="color:#ff7b72;font-weight:bold">.</span>items():
+</span></span><span style="display:flex;"><span>    print(stem, <span style="color:#a5d6ff">&#34;│&#34;</span>, <span style="color:#ff7b72;font-weight:bold">*</span>row)
+</span></span></code></pre></div><p><code>divmod(12, 10)</code>은 10으로 나눈 몫 1과 나머지 2를 돌려줍니다. <code>setdefault</code>는 처음 만난 줄기에 빈 목록을 만들고 이미 있으면 그 줄기의 목록을 꺼냅니다. <code>*row</code>의 별표가 목록 안의 숫자를 하나씩 펼칩니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>0 │ 1 2 2 3 4 5 6 9
+</span></span><span style="display:flex;"><span>1 │ 2 8
+</span></span></code></pre></div><details><summary>잎에 2가 세 번 보이는데 2분을 기다린 사람은 몇 명일까요?</summary>줄기 0에 2가 두 번 있으니 두 명입니다. 줄기 1에 붙은 2는 12분입니다. 맨 끝의 8은 18분입니다. 같은 10분 구간으로 그린 막대에서는 구별할 수 없던 값들입니다.</details>
 
 <h2 id="같은-표를-코드로-만들기">같은 표를 코드로 만들기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>times <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">9</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">18</span>]
@@ -67,6 +106,50 @@
 </span></span><span style="display:flex;"><span>    count <span style="color:#ff7b72;font-weight:bold">=</span> sum(start <span style="color:#ff7b72;font-weight:bold">&lt;=</span> t <span style="color:#ff7b72;font-weight:bold">&lt;</span> start <span style="color:#ff7b72;font-weight:bold">+</span> width <span style="color:#ff7b72">for</span> t <span style="color:#ff7b72;font-weight:bold">in</span> times)
 </span></span><span style="display:flex;"><span>    print(start, <span style="color:#a5d6ff">&#34;분 이상&#34;</span>, start <span style="color:#ff7b72;font-weight:bold">+</span> width, <span style="color:#a5d6ff">&#34;분 미만&#34;</span>, count, <span style="color:#a5d6ff">&#34;명&#34;</span>)
 </span></span></code></pre></div><p>위에서부터 5명, 3명, 1명, 1명입니다. 각 구간에 든 횟수를 <strong class="compact">도수</strong>라고 합니다. 도수를 전체 10명으로 나누면 상대도수입니다. 첫 구간의 상대도수는 <code>5 / 10 = 0.5</code>입니다. <code>width</code>를 2와 10으로 바꿔 위 그림과 비교해 보세요.</p>
+<h2 id="10분-안에-들어간-사람은-몇-명일까">10분 안에 들어간 사람은 몇 명일까</h2>
+<p>여기서는 10분이 되기 <strong class="compact">전</strong>에 들어간 사람을 셉니다. 구간 폭을 5분으로 맞춘 뒤 도수분포표를 열어 보세요. 5분 미만인 5명에 5분 이상 10분 미만인 3명을 더합니다. 두 번째 줄의 누적 인원이 8명인 이유입니다. 열 명 중 8명이라서 누적 비율은 80%입니다.</p>
+<p>대기 시간 그림에서 구간의 가운데를 선으로 이어 보세요. 5분 간격에서 보이던 네 점이 10분 간격에서는 두 점으로 줄어듭니다. 각 점의 높이는 그 구간에 든 사람 수입니다. 중간을 이은 선이 실제 대기 순서를 뜻하지는 않습니다.</p>
+<h2 id="막대-네-개만-남았을-때-평균을-되찾을-수-있을까">막대 네 개만 남았을 때 평균을 되찾을 수 있을까</h2>
+<p>원래 열 줄을 잃어버리고 구간별 인원만 남았습니다. 한 구간에 들어온 사람이 모두 그 구간 한가운데에서 기다렸다고 가정해 봅시다. 그때의 대표값을 <strong class="compact">계급값</strong>이라고 합니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>기다린 시간</th>
+					<th style="text-align: right">계급값</th>
+					<th style="text-align: right">사람 수</th>
+					<th style="text-align: right">추정 대기 시간 합계</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0분 이상 5분 미만</td>
+					<td style="text-align: right">2.5분</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">12.5분</td>
+			</tr>
+			<tr>
+					<td>5분 이상 10분 미만</td>
+					<td style="text-align: right">7.5분</td>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">22.5분</td>
+			</tr>
+			<tr>
+					<td>10분 이상 15분 미만</td>
+					<td style="text-align: right">12.5분</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">12.5분</td>
+			</tr>
+			<tr>
+					<td>15분 이상 20분 미만</td>
+					<td style="text-align: right">17.5분</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">17.5분</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>합계는 65분입니다. 열 명이므로 한 명당 6.5분으로 추정합니다. 원래 기록을 모두 더하면 62분으로 평균은 6.2분입니다. 1분과 4분을 모두 2.5분으로 바꾼 만큼 차이가 날 수 있습니다.</p>
+<details><summary>9분을 기다린 사람이 8분만 기다렸다면 어떤 숫자가 바뀔까요?</summary>막대와 계급값, 추정 평균은 그대로입니다. 실제 합계만 61분으로 줄고 평균은 6.1분이 됩니다. 구간마다 몇 명인지 알아도 정확한 평균을 복원할 수 없는 이유입니다.</details>
+
 <h2 id="발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</h2>
 <p>컴퓨터에서 <a href="/yd/first-steps.zip">처음 배우는 코드 묶음</a>의 <code>03-table</code> 예제를 실행하면 같은 숫자를 Matplotlib으로 그려 볼 수 있습니다. 파일로 저장하려면 마지막에 <code>fig.savefig(&quot;wait.png&quot;)</code>를 씁니다. 같은 이름의 파일이 이미 있으면 새 이름을 고르세요.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
@@ -98,11 +181,15 @@
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/percentile/">← 이전 글<strong>아무도 13분을 기다리지 않았는데 90백분위수가 13분이다</strong></a><a href="/lab/crosstab/">다음 글 →<strong>취소가 두 건씩인데 취소율은 왜 다를까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#기다린-사람은-열-명-그대로">기다린 사람은 열 명 그대로</a></li>
+    <li><a href="#2분이-두-번-나왔다는-것도-남길-수-있을까">2분이 두 번 나왔다는 것도 남길 수 있을까</a></li>
     <li><a href="#같은-표를-코드로-만들기">같은 표를 코드로 만들기</a></li>
+    <li><a href="#10분-안에-들어간-사람은-몇-명일까">10분 안에 들어간 사람은 몇 명일까</a></li>
+    <li><a href="#막대-네-개만-남았을-때-평균을-되찾을-수-있을까">막대 네 개만 남았을 때 평균을 되찾을 수 있을까</a></li>
     <li><a href="#발표용-그림으로-옮길-때">발표용 그림으로 옮길 때</a></li>
     <li><a href="#그림의-종류를-고르는-기준">그림의 종류를 고르는 기준</a></li>
     <li><a href="#같은-10명을-다른-폭으로-묶으면">같은 10명을 다른 폭으로 묶으면</a></li>

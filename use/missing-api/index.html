@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI가 알려 준 파이썬 함수가 없을 때 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/missing-api/">
+<meta name="description" content="빵 주문 화면에 할인 내역을 여는 스위치를 붙이려는데 AttributeError가 납니다. 패키지를 다시 깔기 전에 함수 이름과 설치 위치부터 확인합니다.">
+<meta property="og:title" content="AI가 알려 준 파이썬 함수가 없을 때 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/missing-api/">
+<meta property="og:description" content="빵 주문 화면에 할인 내역을 여는 스위치를 붙이려는데 AttributeError가 납니다. 패키지를 다시 깔기 전에 함수 이름과 설치 위치부터 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-missing-api.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-missing-api.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI가 알려 준 파이썬 함수가 없을 때 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-missing-api.jpg"><meta name="twitter:image:alt" content="AI가 알려 준 파이썬 함수가 없을 때 · 이어드림 노트"><meta name="twitter:title" content="AI가 알려 준 파이썬 함수가 없을 때 · 이어드림 노트"><meta name="twitter:description" content="빵 주문 화면에 할인 내역을 여는 스위치를 붙이려는데 AttributeError가 납니다. 패키지를 다시 깔기 전에 함수 이름과 설치 위치부터 확인합니다.">
+<meta property="article:published_time" content="2026-12-31T15:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T16:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pad.css?v=1">
+
+</head><body data-key="use-missing-api">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/ai/">AI 활용 연습장</a> / 앱 만들기 / 중급</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
+<h1>AI가 알려 준 파이썬 함수가 없을 때</h1><p class="entry">빵 주문 화면에 할인 내역을 여는 스위치를 붙이려는데 AttributeError가 납니다. 패키지를 다시 깔기 전에 함수 이름과 설치 위치부터 확인합니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#주문-화면에서-스위치-하나가-안-보입니다">주문 화면에서 스위치 하나가 안 보입니다</a></li>
+    <li><a href="#질문장과-다른-빈-폴더를-엽니다">질문장과 다른 빈 폴더를 엽니다</a></li>
+    <li><a href="#두-이름을-한-번에-확인합니다">두 이름을 한 번에 확인합니다</a></li>
+    <li><a href="#결과를-켰다-껐다-해-보기">결과를 켰다 껐다 해 보기</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="주문-화면에서-스위치-하나가-안-보입니다">주문 화면에서 스위치 하나가 안 보입니다</h2>
+<p><a href="/lab/streamlit/">빵 주문 앱</a>에서 빵을 여덟 개 사면 두 개가 무료입니다. 계산은 그대로 두고 원할 때만 할인 내역이 보이게 하고 싶습니다. AI가 <code>st.toggle_button(&quot;할인 내역&quot;)</code>을 제안했다고 가정합시다. 그럴듯한 이름인데 실행해 보면 아래와 같은 문장이 뜹니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>AttributeError: module &#39;streamlit&#39; has no attribute &#39;toggle_button&#39;
+</span></span></code></pre></div><p>앞의 <code>streamlit</code>은 불러온 모듈 이름입니다. 그 안에서 다음 이름인 <code>toggle_button</code>을 찾지 못했습니다. 패키지 자체를 불러오지 못한 <code>ModuleNotFoundError</code>와는 해결 순서가 다릅니다.</p>
+<h2 id="질문장과-다른-빈-폴더를-엽니다">질문장과 다른 빈 폴더를 엽니다</h2>
+<p><a href="/posts/%EC%8B%A4%EC%8A%B5/5-29-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95/">파이썬 실행 환경</a>에서 파이썬을 설치했다면 <a href="https://docs.streamlit.io/get-started/installation/command-line">Streamlit이 지원하는 버전</a>을 확인합니다. 여기서는 이 글을 확인할 때 쓴 Streamlit 버전으로 맞춥니다. 설치에는 인터넷이 필요합니다. 가상 환경이 있는 폴더는 공개 저장소에 넣지 마세요.</p>
+<p>윈도우 PowerShell이라면 아래처럼 실행합니다. 첫 줄의 <code>py</code>가 없다면 <code>python --version</code>으로 버전을 확인한 뒤 <code>py</code> 대신 <code>python</code>을 씁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>py -m venv .<span style="color:#79c0ff">venv</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m pip install streamlit==<span style="color:#a5d6ff">1.69</span>.<span style="color:#79c0ff">0</span>
+</span></span><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m pip show streamlit
+</span></span></code></pre></div><p>맥과 리눅스에서는 실행 파일의 위치가 달라집니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv .venv
+</span></span><span style="display:flex;"><span>.venv/bin/python -m pip install <span style="color:#79c0ff">streamlit</span><span style="color:#ff7b72;font-weight:bold">==</span>1.69.0
+</span></span><span style="display:flex;"><span>.venv/bin/python -m pip show streamlit
+</span></span></code></pre></div><p>이렇게 <a href="https://docs.python.org/ko/3/library/venv.html">가상 환경의 파이썬</a>을 직접 부르면 터미널에서 별도로 활성화하지 않아도 됩니다. <code>pip show</code>의 Version과 Location을 봅니다. 설치된 경로에 개인 이름이 들어 있을 수 있으니 그대로 대화창에 붙여 넣지 않습니다.</p>
+<h2 id="두-이름을-한-번에-확인합니다">두 이름을 한 번에 확인합니다</h2>
+<p>아래 네 줄을 <code>which_name.py</code>로 저장합니다. <code>streamlit.py</code>라고 쓰면 설치한 패키지 대신 방금 만든 파일을 불러올 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">streamlit</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">st</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(st<span style="color:#ff7b72;font-weight:bold">.</span>__version__)
+</span></span><span style="display:flex;"><span>print(hasattr(st, <span style="color:#a5d6ff">&#34;toggle_button&#34;</span>), hasattr(st, <span style="color:#a5d6ff">&#34;toggle&#34;</span>))
+</span></span></code></pre></div><p>윈도우에서는 <code>.\.venv\Scripts\python.exe which_name.py</code>, 맥과 리눅스에서는 <code>.venv/bin/python which_name.py</code>를 실행합니다. 이 글의 환경에서는 <code>1.69.0</code> 다음에 <code>False True</code>가 출력됐습니다. 이름 하나는 없고 하나는 있습니다. 이제 <a href="https://docs.streamlit.io/develop/api-reference/widgets/st.toggle">st.toggle의 설명과 반환값</a>을 읽고 어떤 동작을 하는지 확인합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Streamlit 1.69.0에서 toggle_button은 없고 toggle은 있어.
+</span></span><span style="display:flex;"><span>빵 여덟 개 중 두 개가 무료야. 스위치를 켜면 할인 내역을 보여 주고
+</span></span><span style="display:flex;"><span>끄면 내역만 숨겨 줘. 금액은 양쪽 모두 4,800원이어야 해.
+</span></span><span style="display:flex;"><span>공식 문서에서 확인한 함수와 네가 추측한 내용을 구분해서 답해 줘.
+</span></span></code></pre></div><h2 id="결과를-켰다-껐다-해-보기">결과를 켰다 껐다 해 보기</h2>
+<p>다음은 비교용 <code>bakery.py</code>입니다. 스위치가 실제로 어느 줄에 영향을 주는지 들여쓰기를 살펴보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">streamlit</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">st</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>n <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>free <span style="color:#ff7b72;font-weight:bold">=</span> n <span style="color:#ff7b72;font-weight:bold">//</span> <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> st<span style="color:#ff7b72;font-weight:bold">.</span>toggle(<span style="color:#a5d6ff">&#34;할인 내역&#34;</span>):
+</span></span><span style="display:flex;"><span>    st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>n<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">개 중 </span><span style="color:#a5d6ff">{</span>free<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">개 무료&#34;</span>)
+</span></span><span style="display:flex;"><span>st<span style="color:#ff7b72;font-weight:bold">.</span>write(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;결제 금액 </span><span style="color:#a5d6ff">{</span>(n <span style="color:#ff7b72;font-weight:bold">-</span> free) <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">800</span><span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">원&#34;</span>)
+</span></span></code></pre></div><p>윈도우에서는 아래와 같이 실행합니다. 맥과 리눅스에서는 첫 단어만 <code>.venv/bin/python</code>으로 바꿉니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> -m streamlit run bakery.<span style="color:#79c0ff">py</span> --server.<span style="color:#79c0ff">address</span> <span style="color:#a5d6ff">127.0</span>.<span style="color:#79c0ff">0</span>.<span style="color:#79c0ff">1</span>
+</span></span></code></pre></div><details><summary>스위치를 끄자 결제 금액까지 사라졌습니다. 함수 이름이 또 틀렸을까요?</summary>마지막 <code>st.write</code>의 시작 위치를 확인합니다. 할인 내역과 같은 칸에 들여 쓰면 두 줄 모두 켰을 때만 실행됩니다. 금액은 <code>if</code>와 같은 칸에서 시작합니다. 스위치를 세 번 바꿔 보고 터미널에서 Ctrl+C로 종료하세요.</details>
+
+<p>예제에서 함수 이름을 확인할 수 있었다면 질문장으로 돌아가 <a href="/use/keep-notes/">새로고침한 뒤의 기록</a>을 다뤄 봅니다.</p>
+</div>
+
+
+
+<div class="pad-return"><a href="/ai/">AI 활용 목차</a><a href="/yd/again/">질문장 열기</a><a href="/yd/question-kit.zip" download>실습 파일 받기</a></div>
+
+  
+  
+  <nav class="next" aria-label="앞뒤 글">
+    <a href="/use/changes/">← 이전 글<strong>AI가 고친 한 줄을 검토하는 법</strong></a>
+    <a href="/use/keep-notes/">다음 글 →<strong>새로고침해도 내 질문이 남게 만들기</strong></a>
+    
+  </nav>
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#주문-화면에서-스위치-하나가-안-보입니다">주문 화면에서 스위치 하나가 안 보입니다</a></li>
+    <li><a href="#질문장과-다른-빈-폴더를-엽니다">질문장과 다른 빈 폴더를 엽니다</a></li>
+    <li><a href="#두-이름을-한-번에-확인합니다">두 이름을 한 번에 확인합니다</a></li>
+    <li><a href="#결과를-켰다-껐다-해-보기">결과를 켰다 껐다 해 보기</a></li>
+  </ul>
+</nav><a class="back" href="/ai/">← AI 활용 목차</a><a class="pad-link" href="/yd/question-kit.zip" download>앱 실습 파일 받기</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

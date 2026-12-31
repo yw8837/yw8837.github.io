@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>빵은 두 개인데 검출 상자는 세 개입니다 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/lab/boxes/">
+<meta name="description" content="그림 위에서 검출 기준을 바꿔 봅니다. 두 꼭짓점을 YOLO 라벨 한 줄로 옮기고, 같은 물체가 두 번 잡혔는지 확인합니다.">
+<meta property="og:title" content="빵은 두 개인데 검출 상자는 세 개입니다 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/lab/boxes/">
+<meta property="og:description" content="그림 위에서 검출 기준을 바꿔 봅니다. 두 꼭짓점을 YOLO 라벨 한 줄로 옮기고, 같은 물체가 두 번 잡혔는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/boxes.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/boxes.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="빵은 두 개인데 검출 상자는 세 개입니다 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/boxes.jpg"><meta name="twitter:image:alt" content="빵은 두 개인데 검출 상자는 세 개입니다 · 이어드림 노트"><meta name="twitter:title" content="빵은 두 개인데 검출 상자는 세 개입니다 · 이어드림 노트"><meta name="twitter:description" content="그림 위에서 검출 기준을 바꿔 봅니다. 두 꼭짓점을 YOLO 라벨 한 줄로 옮기고, 같은 물체가 두 번 잡혔는지 확인합니다.">
+<meta property="article:published_time" content="2026-12-31T06:55:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+<link rel="stylesheet" href="/yd/boxes.css?v=1"><script defer src="/yd/boxes.js?v=1"></script>
+
+
+
+
+
+
+
+
+
+</head><body data-key="boxes">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-tools">딥러닝</a> / 실습</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
+<h1>빵은 두 개인데 검출 상자는 세 개입니다</h1><p class="entry">왼쪽 빵에는 상자가 두 겹이고 오른쪽에는 하나입니다. 점수가 낮은 상자를 지우면 빵 개수가 맞을까요?</p>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#두-개를-맞혔는데-왜-틀렸을까">두 개를 맞혔는데 왜 틀렸을까</a></li>
+    <li><a href="#종이에-그린-네-숫자를-파일로-옮기기">종이에 그린 네 숫자를 파일로 옮기기</a></li>
+    <li><a href="#아직-표시하지-않은-사진부터-찾기">아직 표시하지 않은 사진부터 찾기</a></li>
+    <li><a href="#동영상-열-장에-같은-빵이-나왔다">동영상 열 장에 같은 빵이 나왔다</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><p>오븐 앞에서 사진을 찍었다고 해 보세요. 사진에 무엇이 있는지 묻자 모델이 ‘빵’이라고 답했습니다. 트레이에 놓인 빵을 하나씩 세려면 이 답에서 무엇이 더 필요할까요?</p>
+<p><a href="/lab/mnist/">손글씨 한 장을 분류할 때</a>는 사진 전체에 이름 하나를 붙였습니다. 이번에는 빵이 <strong class="compact">어디에</strong> 있는지도 표시해 보겠습니다. 모델이 찾은 물체마다 이름과 위치를 내놓는 작업을 <strong class="compact">객체 검출</strong>이라고 합니다.</p>
+<h2 id="두-개를-맞혔는데-왜-틀렸을까">두 개를 맞혔는데 왜 틀렸을까</h2>
+<p>아래 그림에서 A와 B는 같은 빵을 가리킵니다. C는 오른쪽 빵입니다. 상자마다 붙은 숫자는 모델이 매긴 점수입니다. 이 연습에서는 기준과 같거나 더 높은 점수만 남깁니다. 그림과 점수는 직접 만든 예입니다.</p>
+<section class="bun-frame" aria-label="검출 점수를 바꾸며 같은 빵에 표시된 상자 찾기">
+  <svg viewBox="0 0 400 200" role="img" aria-labelledby="bun-title bun-desc">
+    <title id="bun-title">빵 두 개가 놓인 오븐 트레이</title>
+    <desc id="bun-desc">왼쪽 빵에는 A와 B, 오른쪽 빵에는 C가 표시됩니다.</desc>
+    <defs>
+      <radialGradient id="crust" cx=".39" cy=".28" r=".77">
+        <stop offset="0" stop-color="#ffd886"/><stop offset=".51" stop-color="#e99b39"/>
+        <stop offset=".83" stop-color="#ba5412"/><stop offset="1" stop-color="#93360c"/>
+      </radialGradient>
+      <pattern id="punch" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#cfbe9c"/></pattern>
+      <g id="roll">
+        <ellipse cx="2" cy="4" rx="58" ry="46" fill="#692e09" opacity=".23"/>
+        <path d="M-58 -5C-54 -34 -36 -45 -12 -48Q18 -53 36 -37Q59 -21 59 3C60 32 36 49 1 49Q-33 48 -48 31Q-61 14 -58 -5" fill="url(#crust)" stroke="#963b12"/>
+        <g stroke-linejoin="round" stroke="#ad4d15" fill="#ffe6a1">
+          <path d="M-53 -7Q-42 -36 -19 -39Q-39 -23 -48 0Z"/>
+          <path d="M-30 22Q-29 -22 11 -43Q-15 -18 -22 26Z"/>
+          <path d="M1 32Q1 -9 33 -31Q13 -9 7 31Z"/>
+        </g>
+        <path d="M-46 17L-43 19M8 -27L12 -30M-8 17L-10 20M27 -6L31 -8M-15 -36L-19 -35M20 19L23 21M39 7L36 9M-4 4L-2 2M29 -15L32 -18M-39 -4L-36 -7M-9 29L-7 30M13 -12L15 -14M-18 4L-18 6" stroke-linecap="round" stroke-width="2.3" stroke="#fff3ca"/>
+      </g>
+    </defs>
+    <rect width="400" height="200" fill="#d9dfe0"/>
+    <rect x="9" y="9" width="382" height="182" rx="10" fill="#f7edda" stroke="#a1aaac" stroke-width="1.5"/>
+    <rect x="10" y="10" width="380" height="180" rx="10" fill="url(#punch)"/>
+    <use href="#roll" x="120" y="100"/>
+    <use href="#roll" x="280" y="100" transform="rotate(-9 280 100)"/>
+    <g font-size="14" font-weight="700" text-anchor="middle" fill="white">
+      <g data-score="90">
+        <rect x="60" y="50" width="120" height="100" fill="none" stroke="#143c9e" stroke-width="2.5"/>
+        <rect x="59" y="27" width="70" height="23" rx="2" fill="#143c9e"/>
+        <text x="94" y="43">A  0.90</text>
+      </g>
+      <g data-score="70">
+        <rect x="70" y="50" width="120" height="100" fill="none" stroke="#8f1c53" stroke-dasharray="6 5" stroke-width="2.5"/>
+        <rect x="121" y="150" width="70" height="23" rx="2" fill="#8f1c53"/>
+        <text x="156" y="166">B  0.70</text>
+      </g>
+      <g data-score="55">
+        <rect x="220" y="50" width="120" height="100" fill="none" stroke="#01624e" stroke-width="2.5"/>
+        <rect x="219" y="27" width="70" height="23" rx="2" fill="#01624e"/>
+        <text x="254" y="43">C  0.55</text>
+      </g>
+    </g>
+  </svg>
+  <div class="bun-options" hidden>
+    <div class="bun-level"><label for="bun-min">남길 점수</label> <output for="bun-min">0.50 이상</output></div>
+    <input type="range" id="bun-min" min="0" max="100" step="5" value="50" aria-describedby="bun-tip">
+    <div class="bun-check"><input id="bun-once" type="checkbox"><label for="bun-once">많이 겹치면 높은 점수만 남기기</label></div>
+  </div>
+  <div class="bun-state" role="status"><strong>상자 3개 · 찾은 빵 2개</strong><span>왼쪽 빵에 A와 B가 겹쳤습니다.</span></div>
+  <div class="bun-tip" id="bun-tip">A 0.90과 B 0.70은 왼쪽, C 0.55는 오른쪽입니다. 겹친 비율이 0.7을 넘을 때만 낮은 점수를 지웁니다.</div>
+</section>
+
+<details><summary>기준을 0.60으로 올렸더니 두 상자가 남았습니다. 오른쪽 빵도 찾았을까요?</summary>오른쪽 상자 C의 점수는 0.55입니다. 남은 A와 B가 모두 왼쪽에 있습니다. 개수는 맞아도 한 개는 중복이고 한 개는 누락입니다.</details>
+
+<p>두 상자가 얼마나 겹치는지 재는 방법이 있습니다. 겹친 넓이를 두 상자가 덮은 전체 넓이로 나눕니다. <strong class="compact">IoU</strong>라고 부르는 이 값은 완전히 포개지면 1이고 떨어져 있으면 0입니다.</p>
+<p>A는 가로 120, 세로 100입니다. B는 A를 오른쪽으로 10만큼 옮겼습니다. 겹친 폭은 110, 전체 폭은 130입니다. 높이가 같아서 넓이의 비는 110 ÷ 130, 약 0.85가 됩니다. 이 그림에서 같은 종류의 상자끼리 IoU가 0.7보다 크면 점수가 낮은 쪽을 지운다고 정해 봅시다. 처음 세 상자 중 B만 빠집니다. 이렇게 높은 점수부터 상자를 하나씩 남기는 방법을 <strong class="compact">비최대 억제</strong>(NMS)라고 합니다. 실제로 빵이 겹쳐 놓인 사진에서는 두 번째 빵의 상자도 지워질 수 있습니다. <a href="https://docs.pytorch.org/vision/main/generated/torchvision.ops.nms.html">NMS의 동작 기준</a></p>
+<h2 id="종이에-그린-네-숫자를-파일로-옮기기">종이에 그린 네 숫자를 파일로 옮기기</h2>
+<p>사진의 왼쪽 위를 (0, 0)으로 잡습니다. 오른쪽으로 갈수록 x가, 아래로 갈수록 y가 커집니다. 그림은 가로 400, 세로 200입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>표현</th>
+					<th>왼쪽 빵의 상자 A</th>
+					<th>읽는 순서</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>xyxy</code></td>
+					<td>60, 50, 180, 150</td>
+					<td>왼쪽, 위, 오른쪽, 아래</td>
+			</tr>
+			<tr>
+					<td><code>xywh</code></td>
+					<td>120, 100, 120, 100</td>
+					<td>중심 x, 중심 y, 폭, 높이</td>
+			</tr>
+			<tr>
+					<td><code>xywhn</code></td>
+					<td>0.30, 0.50, 0.30, 0.50</td>
+					<td>각 값을 사진 크기에 맞춰 나눈 비율</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>여기서는 x와 폭을 400으로, y와 높이를 200으로 나눕니다. 좌우 끝을 더해 2로 나누면 중심이 나오고, 오른쪽에서 왼쪽을 빼면 폭이 나옵니다. <a href="https://docs.ultralytics.com/modes/predict/">Ultralytics의 검출 결과 읽기</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>width, height <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">400</span>, <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>labels <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">60</span>, <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">180</span>, <span style="color:#a5d6ff">150</span>), (<span style="color:#a5d6ff">220</span>, <span style="color:#a5d6ff">50</span>, <span style="color:#a5d6ff">340</span>, <span style="color:#a5d6ff">150</span>)]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> left, top, right, bottom <span style="color:#ff7b72;font-weight:bold">in</span> labels:
+</span></span><span style="display:flex;"><span>    x <span style="color:#ff7b72;font-weight:bold">=</span> (left <span style="color:#ff7b72;font-weight:bold">+</span> right) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">/</span> width
+</span></span><span style="display:flex;"><span>    y <span style="color:#ff7b72;font-weight:bold">=</span> (top <span style="color:#ff7b72;font-weight:bold">+</span> bottom) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span> <span style="color:#ff7b72;font-weight:bold">/</span> height
+</span></span><span style="display:flex;"><span>    w <span style="color:#ff7b72;font-weight:bold">=</span> (right <span style="color:#ff7b72;font-weight:bold">-</span> left) <span style="color:#ff7b72;font-weight:bold">/</span> width
+</span></span><span style="display:flex;"><span>    h <span style="color:#ff7b72;font-weight:bold">=</span> (bottom <span style="color:#ff7b72;font-weight:bold">-</span> top) <span style="color:#ff7b72;font-weight:bold">/</span> height
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">0</span>, x, y, w, h)
+</span></span></code></pre></div><p>첫 줄은 <code>0 0.3 0.5 0.3 0.5</code>, 둘째 줄은 <code>0 0.7 0.5 0.3 0.5</code>입니다. 가운데 x만 다릅니다. 첫 칸의 0은 우리가 ‘빵’으로 정한 종류 번호입니다. <strong>정답을 달 때는 실제 빵마다 한 줄</strong>을 씁니다. 예측 상자 B와 모델 점수는 이 파일에 넣지 않습니다. <a href="https://docs.ultralytics.com/datasets/detect/">YOLO 검출용 라벨 형식</a></p>
+<details><summary>사진 전체를 가로 200, 세로 100으로 반듯하게 줄이면 파일도 고칠까요?</summary>모든 길이가 절반이 됩니다. 중심 x는 60, 가로 크기는 200이라서 60 ÷ 200은 여전히 0.3입니다. 사진 테두리를 자르거나 여백을 붙이면 좌표를 다시 확인하세요.</details>
+
+<h2 id="아직-표시하지-않은-사진부터-찾기">아직 표시하지 않은 사진부터 찾기</h2>
+<p>라벨은 사람이 정해 둔 정답입니다. Roboflow 같은 도구로 사진을 나눠 작업한다면 ‘확인한 빈 트레이’와 ‘아직 확인하지 않은 트레이’를 따로 기록하세요. 두 사진 모두 라벨 파일이 없을 수 있습니다. 미작업 사진에 빵이 있는데도 빈 사진으로 학습할 위험이 있습니다.</p>
+<p>먼저 열 장만 골라 내보낸 라벨을 다시 그려 보세요. 모두 왼쪽 위에 몰리면 비율을 픽셀로 읽었는지 살핍니다. 위치가 맞는데 종류가 전부 바뀌었다면 종류 번호와 이름의 순서부터 확인하세요.</p>
+<p>검증을 마치면 Ultralytics의 검출 지표를 <code>results_dict</code>로 펼쳐 볼 수 있습니다. <strong class="compact">정밀도</strong>는 남겨 둔 상자 중 몇 개가 맞았는지, <strong class="compact">재현율</strong>은 실제 빵 중 몇 개를 찾았는지 묻습니다. 기준 0.60에서 정답 하나에 상자 하나만 짝지으면 둘 다 1/2입니다. <a href="https://docs.ultralytics.com/reference/utils/metrics/">지표별 결과 읽기</a> · <a href="/lab/threshold/">점수 기준을 바꾸는 연습</a></p>
+<h2 id="동영상-열-장에-같은-빵이-나왔다">동영상 열 장에 같은 빵이 나왔다</h2>
+<p>연속된 열 장에 빵 하나가 계속 보입니다. 검출 결과를 모두 더하면 열 번입니다. 영상 속에서 새로 지나간 빵을 세려면 앞뒤 장면의 상자를 이어 주는 <strong class="compact">추적</strong>이 필요합니다.</p>
+<p>종류 번호가 0인 빵이 둘이라도 서로 다른 추적 번호를 가질 수 있습니다. 잠깐 가려졌다가 새 번호를 받으면 한 개를 두 번 셀 수도 있습니다. ‘트레이 가운데 선을 왼쪽에서 오른쪽으로 처음 통과했을 때’처럼 셀 순간을 정해 영상을 짧게 돌려 보세요. <a href="https://docs.ultralytics.com/modes/track/">영상에서 추적 번호와 종류 번호 구분하기</a></p>
+<p>컴퓨터에서 OpenCV로 영상을 직접 열었다면 종료 키로 반복문을 빠져나간 뒤 열었던 입력을 <code>release()</code>로 놓아줍니다. 미리보기 창을 띄웠다면 <code>destroyAllWindows()</code>로 닫습니다. <a href="https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html">OpenCV 영상 읽기 예제</a></p>
+</div>
+
+<div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
+
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/mnist/">← 이전 글<strong>MNIST 손글씨 분류에서 점수 10개 읽기</strong></a><a href="/lab/specimens/">다음 글 →<strong>시료 A를 세 번 재면 데이터가 세 배일까?</strong></a></nav>
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#두-개를-맞혔는데-왜-틀렸을까">두 개를 맞혔는데 왜 틀렸을까</a></li>
+    <li><a href="#종이에-그린-네-숫자를-파일로-옮기기">종이에 그린 네 숫자를 파일로 옮기기</a></li>
+    <li><a href="#아직-표시하지-않은-사진부터-찾기">아직 표시하지 않은 사진부터 찾기</a></li>
+    <li><a href="#동영상-열-장에-같은-빵이-나왔다">동영상 열 장에 같은 빵이 나왔다</a></li>
+  </ul>
+</nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

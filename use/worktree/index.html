@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한쪽은 문구를, 다른 쪽은 테스트를 고친다면 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/worktree/">
+<meta name="description" content="한 폴더에서 두 대화가 동시에 파일을 쓰면 결과를 가려내기 어렵습니다. Git으로 작업 폴더를 분리하고 두 변경을 하나씩 합칩니다.">
+<meta property="og:title" content="한쪽은 문구를, 다른 쪽은 테스트를 고친다면 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/worktree/">
+<meta property="og:description" content="한 폴더에서 두 대화가 동시에 파일을 쓰면 결과를 가려내기 어렵습니다. Git으로 작업 폴더를 분리하고 두 변경을 하나씩 합칩니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-worktree.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-worktree.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="한쪽은 문구를, 다른 쪽은 테스트를 고친다면 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-worktree.jpg"><meta name="twitter:image:alt" content="한쪽은 문구를, 다른 쪽은 테스트를 고친다면 · 이어드림 노트"><meta name="twitter:title" content="한쪽은 문구를, 다른 쪽은 테스트를 고친다면 · 이어드림 노트"><meta name="twitter:description" content="한 폴더에서 두 대화가 동시에 파일을 쓰면 결과를 가려내기 어렵습니다. Git으로 작업 폴더를 분리하고 두 변경을 하나씩 합칩니다.">
+<meta property="article:published_time" content="2026-12-31T15:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T16:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pad.css?v=1">
+
+</head><body data-key="use-worktree">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/ai/">AI 활용 연습장</a> / 앱 만들기 / 최상급</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
+<h1>한쪽은 문구를, 다른 쪽은 테스트를 고친다면</h1><p class="entry">한 폴더에서 두 대화가 동시에 파일을 쓰면 결과를 가려내기 어렵습니다. Git으로 작업 폴더를 분리하고 두 변경을 하나씩 합칩니다.</p>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#새-연습-저장소를-하나-준비합니다">새 연습 저장소를 하나 준비합니다</a></li>
+    <li><a href="#같은-기록에서-폴더를-두-개-엽니다">같은 기록에서 폴더를 두 개 엽니다</a>
+      <ul>
+        <li><a href="#one-line-copy에서">one-line-copy에서</a></li>
+        <li><a href="#one-line-test에서">one-line-test에서</a></li>
+      </ul>
+    </li>
+    <li><a href="#처음-폴더로-돌아옵니다">처음 폴더로 돌아옵니다</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="새-연습-저장소를-하나-준비합니다">새 연습 저장소를 하나 준비합니다</h2>
+<p><a href="/yd/question-kit.zip">실습 파일</a>의 <code>04-release</code>를 <code>one-line</code>으로 복사합니다. 다른 과제의 Git 저장소 안쪽은 피하세요. <a href="/use/baseline/">첫 커밋을 만드는 순서</a>를 따라 <code>git init -b main</code>과 작성자 설정을 합니다. 이번엔 <code>core.js</code>와 검사 파일까지 있으므로 추가할 목록을 다음과 같이 바꿉니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git add -- AGENTS.md CLAUDE.md package.json serve.cjs docs/index.html docs/style.css docs/app.js docs/core.js test/core.test.cjs
+</span></span><span style="display:flex;"><span>git diff --cached --stat
+</span></span><span style="display:flex;"><span>git diff --cached
+</span></span><span style="display:flex;"><span>git commit -m &#34;질문장 배포 전 상태&#34;
+</span></span><span style="display:flex;"><span>node --test
+</span></span><span style="display:flex;"><span>git status --short --branch
+</span></span></code></pre></div><p>기준은 <code>main</code>, 파일 아홉 개, 검사 열네 개 통과입니다. 이미 이 상태라면 다음으로 갑니다. 이번 실습은 인터넷에 올릴 필요가 없습니다.</p>
+<h2 id="같은-기록에서-폴더를-두-개-엽니다">같은 기록에서 폴더를 두 개 엽니다</h2>
+<p><a href="https://git-scm.com/docs/git-worktree">git worktree</a>는 한 저장소의 기록을 공유하면서 다른 브랜치를 별도 폴더에서 열어 줍니다. 브랜치는 코드 변경을 따로 이어 가는 작업 줄입니다. 아래 두 폴더 이름과 두 브랜치 이름이 비어 있을 때만 실행하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git worktree add -b explain ../one-line-copy main
+</span></span><span style="display:flex;"><span>git worktree add -b check-empty ../one-line-test main
+</span></span><span style="display:flex;"><span>git worktree list
+</span></span></code></pre></div><p>처음 폴더 옆에 두 폴더가 생깁니다. 별개 대화로 연습한다면 각 대화가 하나의 폴더만 열게 하고 시작 위치를 확인합니다. 혼자서 두 작업을 차례대로 해도 됩니다.</p>
+<h3 id="one-line-copy에서">one-line-copy에서</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>docs/index.html 첫 안내 문장만 고쳐 줘.
+</span></span><span style="display:flex;"><span>‘질문을 누르면 완료됩니다. 내 답은 메모에 적으세요.’로 바꿔 줘.
+</span></span><span style="display:flex;"><span>동작 코드는 건드리지 말고 커밋하지 마.
+</span></span></code></pre></div><p><code>git diff</code>로 한 줄을 읽고 <code>node serve.cjs 4174</code>로 화면을 확인합니다. 서버를 멈춘 뒤 그 폴더에서 <code>git add -- docs/index.html</code>, <code>git diff --cached</code>, <code>git commit -m &quot;질문과 메모 동작 설명&quot;</code>을 순서대로 실행합니다.</p>
+<h3 id="one-line-test에서">one-line-test에서</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>test/core.test.cjs 끝에 검사 하나만 추가해 줘.
+</span></span><span style="display:flex;"><span>빈 질문 목록에서 SQL을 찾아도 오류 없이 빈 배열이 나와야 해.
+</span></span><span style="display:flex;"><span>S.visible을 직접 호출하고 기존 열네 검사는 그대로 둬. 커밋하지 마.
+</span></span></code></pre></div><p>비교해 볼 추가 코드는 이렇습니다. 위 파일에 선언한 <code>S</code>와 <code>test</code>, <code>assert</code>를 그대로 씁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>test(<span style="color:#a5d6ff">&#34;빈 목록도 검색할 수 있다&#34;</span>, () =&gt; {
+</span></span><span style="display:flex;"><span>  assert.deepEqual(S.visible([], <span style="color:#a5d6ff">&#34;SQL&#34;</span>), []);
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><p><code>node --test</code>로 열다섯 개 통과를 확인합니다. <code>git add -- test/core.test.cjs</code>로 고르고, <code>git diff --cached</code>로 확인한 다음 <code>git commit -m &quot;빈 목록 검색 검사&quot;</code>를 실행합니다. 여기서도 서버가 필요하다면 4175를 사용합니다.</p>
+<h2 id="처음-폴더로-돌아옵니다">처음 폴더로 돌아옵니다</h2>
+<p>두 브랜치 모두 커밋됐는지, 원래 <code>one-line</code>의 현재 브랜치가 <code>main</code>이고 작업 중인 변경이 없는지 먼저 봅니다. 한 줄을 실행하고 결과를 확인한 뒤 다음으로 갑니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git status --short --branch
+</span></span><span style="display:flex;"><span>git merge --ff-only explain
+</span></span><span style="display:flex;"><span>git merge --no-edit check-empty
+</span></span><span style="display:flex;"><span>node --test
+</span></span><span style="display:flex;"><span>git log --oneline --graph -5
+</span></span></code></pre></div><p>첫 변경은 <code>main</code>이 출발점에 그대로 있어 그 기록으로 이동할 수 있습니다. 둘째는 두 방향으로 갈라졌던 기록을 <a href="https://git-scm.com/docs/git-merge">합칩니다</a>. 원래 계획대로 서로 다른 파일만 고쳤다면 충돌 없이 열다섯 검사가 통과하고 설명도 바뀝니다. 직접 앱을 열어 문구까지 읽습니다.</p>
+<p>충돌이 나면 다음 명령으로 넘어가지 마세요. <code>git status</code>에 적힌 파일을 열고 양쪽 의도를 대조합니다. 아직 판단하기 어렵고 병합이 진행 중이라면 <code>git merge --abort</code>로 이번 병합을 중단합니다. <code>--ff-only</code>가 거절된 경우에는 병합 자체가 시작되지 않았을 수 있습니다.</p>
+<details><summary>테스트 폴더에서 15개가 통과했습니다. 원래 폴더도 통과한 걸까요?</summary>아직 원래 폴더에는 검사가 열네 개뿐일 수 있습니다. 두 기록을 합친 다음 원래 폴더에서 다시 실행합니다. 서버도 어느 폴더에서 켰는지 봅니다. 다른 폴더를 열어도 같은 포트에서 이전 서버가 계속 응답할 수 있습니다.</details>
+
+<p>작업을 마쳤다면 두 추가 폴더에서 각각 <code>git status --short</code>로 남은 파일을 확인합니다. 병합이 끝났고 보관할 파일이 없을 때만 원래 폴더에서 <code>git worktree remove ../one-line-copy</code>와 <code>git worktree remove ../one-line-test</code>로 연습용 폴더를 정리합니다. 거절되면 강제로 지우지 말고 이유를 확인합니다.</p>
+</div>
+
+
+
+<div class="pad-return"><a href="/ai/">AI 활용 목차</a><a href="/yd/again/">질문장 열기</a><a href="/yd/question-kit.zip" download>실습 파일 받기</a></div>
+
+  
+  
+  <nav class="next" aria-label="앞뒤 글">
+    <a href="/use/context/">← 이전 글<strong>어제 하던 작업을 오늘 다시 잇는 법</strong></a>
+    <a href="/use/skills/">다음 글 →<strong>매번 쓰던 검토 요청을 내 스킬로 만들기</strong></a>
+    
+  </nav>
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#새-연습-저장소를-하나-준비합니다">새 연습 저장소를 하나 준비합니다</a></li>
+    <li><a href="#같은-기록에서-폴더를-두-개-엽니다">같은 기록에서 폴더를 두 개 엽니다</a>
+      <ul>
+        <li><a href="#one-line-copy에서">one-line-copy에서</a></li>
+        <li><a href="#one-line-test에서">one-line-test에서</a></li>
+      </ul>
+    </li>
+    <li><a href="#처음-폴더로-돌아옵니다">처음 폴더로 돌아옵니다</a></li>
+  </ul>
+</nav><a class="back" href="/ai/">← AI 활용 목차</a><a class="pad-link" href="/yd/question-kit.zip" download>앱 실습 파일 받기</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

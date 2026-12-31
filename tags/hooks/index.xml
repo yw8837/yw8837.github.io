@@ -18,7 +18,7 @@
 				<link>https://yw8837.github.io/lab/react/</link>
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/react/</guid>
-				<description>&lt;h2 id=&#34;렌더링-시점의-값을-보존하기&#34;&gt;렌더링 시점의 값을 보존하기&lt;/h2&gt;&#xA;&lt;p&gt;컴포넌트는 전달받은 props와 현재 state로 화면을 계산합니다. 상태 배열을 직접 수정하면 이전 화면이 참조하는 값도 달라지고 새로 그릴 필요를 감지하지 못할 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;React에서 setItems(prev =&amp;gt; prev.map(&amp;hellip;))처럼 새 배열을 반환해 보세요. 바꿀 항목만 새 객체로 만듭니다. 아래는 React를 설치하지 않고도 확인할 수 있는 JavaScript 부분입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;두-번째-할-일만-끝냈다고-표시하기&#34;&gt;두 번째 할 일만 끝냈다고 표시하기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;items&lt;/code&gt;는 누르기 전 화면에 있던 값입니다. 두 번째 항목을 바꾼 다음 원래 목록과 새 목록을 각각 읽습니다. 이 계산은 리액트를 설치하지 않고도 확인할 수 있습니다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;렌더링-시점의-값을-보존하기&#34;&gt;렌더링 시점의 값을 보존하기&lt;/h2&gt;&#xA;&lt;p&gt;컴포넌트는 전달받은 props와 현재 state로 화면을 계산합니다. 상태 배열을 직접 수정하면 이전 화면이 참조하는 값도 달라지고 새로 그릴 필요를 감지하지 못할 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;React에서 setItems(prev =&amp;gt; prev.map(&amp;hellip;))처럼 새 배열을 반환해 보세요. 바꿀 항목만 새 객체로 만듭니다. 아래는 React를 설치하지 않고도 확인할 수 있는 JavaScript 부분입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;주문이-세-건인데-왜-두-줄만-바뀔까&#34;&gt;주문이 세 건인데 왜 두 줄만 바뀔까?&lt;/h2&gt;&#xA;&lt;p&gt;진열대엔 빵이 두 종류, 주문서엔 수량이 세 줄 있습니다. 다음 날 같은 수량을 두 배씩 준비하려고 합니다. 첫 반복문에서 &lt;strong&gt;어디까지&lt;/strong&gt; 도는지와 &lt;strong&gt;무엇을&lt;/strong&gt; 꺼내는지 짝지어 보세요.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>수량을 바꾸면 브라우저 탭 제목도 바뀐다</title>

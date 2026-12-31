@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="finetune">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-ops">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>영업시간이 바뀔 때마다 다시 학습해야 할까?</h1><p class="entry">매장에 대한 답변 세 개가 각각 다른 이유로 틀렸습니다. 어떤 자료나 프로그램을 고칠지 한 건씩 판단합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-문장에-있는-오류-세-개">한 문장에 있는 오류 세 개</a></li>
     <li><a href="#미세조정이-후보가-되는-순간">미세조정이 후보가 되는 순간</a></li>
     <li><a href="#같은-질문에-붙일-답의-모양부터-정하기">같은 질문에 붙일 답의 모양부터 정하기</a></li>
+    <li><a href="#답을-고치기-전에-입력을-맞추는-순서">답을 고치기 전에 입력을 맞추는 순서</a></li>
   </ul>
 </nav></details>
 
@@ -45,7 +57,7 @@
 <p>이번 주 토요일은 오전 10시에 엽니다. 식빵은 개당 800원입니다. 네 개마다 한 개 값을 빼 드립니다.</p>
 </blockquote>
 <p>자동 답변은 “오전 9시에 오세요. 여덟 개 가격은 5,600원이에요!”였습니다. 서비스가 요구한 근거 문장도 없습니다. 틀렸다는 표시 하나만 남기면 다음에 무엇을 고칠지 알기 어렵습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>관찰한 오류</th>
@@ -70,7 +82,7 @@
 					<td>날짜를 뒷받침하는 문장이 화면에 남나</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>여덟 개면 두 개 값을 뺍니다. 6 × 800 = 4,800원입니다. <a href="/yd/bakery/">빵집 계산대</a>에서 네 가지 주문을 검사할 수 있습니다.</p>
 <h2 id="미세조정이-후보가-되는-순간">미세조정이 후보가 되는 순간</h2>
 <p>많은 문서를 읽으며 이미 학습한 모델을 가져와 우리 작업의 예로 가중치를 더 조정하는 과정을 <strong class="compact">미세조정</strong>이라고 합니다. 우선 같은 안내문과 몇 가지 좋은 답변 예를 주고 어느 부분에서 계속 실패하는지 모읍니다.</p>
@@ -82,10 +94,42 @@
 <p>‘토요일에 열어요?’라는 질문에 ‘영업시간’이라는 분류만 필요할 때가 있습니다. 모델의 마지막에 내가 정한 분류 점수를 내는 층을 붙일 수 있습니다. 이 출력 부분을 커스텀 헤드라고 합니다. 다른 층까지 얼마나 고쳐 가며 학습할지는 <a href="https://huggingface.co/docs/transformers/training">미세 조정(fine-tuning)</a>의 별도 선택입니다.</p>
 <details><summary>모델 이름에 Distill이 보이면 영업시간을 아는 모델일까요?</summary><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B">DeepSeek-R1-Distill-Qwen-1.5B의 모델 카드</a>에서 어떤 모델을 출발점으로 삼고 어떤 답변으로 훈련했는지 확인해 보세요. 이름에서 학습 방식을 짐작할 수 있어도 이번 주 가게의 공지까지 읽었는지는 별도로 확인해야 합니다.</details>
 
+<h2 id="답을-고치기-전에-입력을-맞추는-순서">답을 고치기 전에 입력을 맞추는 순서</h2>
+<p>토요일 영업시간을 묻는 문장으로 기본 모델과 대화용 모델을 비교한다고 합시다. 처음에는 기본 모델이 질문을 이어 쓰고 대화용 모델만 답을 했습니다. 이 한 건으로 어느 모델이 공지를 더 잘 읽는다고 결론 내릴 수 있을까요?</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>먼저 적을 것</th>
+					<th>실행 기록에서 볼 부분</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>보내려던 질문</td>
+					<td>두 쪽에 토요일 공지가 똑같이 들어갔는가</td>
+			</tr>
+			<tr>
+					<td>실제 모델 입력</td>
+					<td>각 모델이 기대하는 대화 형식과 응답 시작 표시를 썼는가</td>
+			</tr>
+			<tr>
+					<td>출력의 끝</td>
+					<td>답변이 끝났는가, 허용한 길이에서 잘렸는가</td>
+			</tr>
+			<tr>
+					<td>평가 결과</td>
+					<td>시간, 결제액, 근거 문장 중 어디에서 실수했는가</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>기본 모델은 이어 쓸 글의 예를 줘야 할 수 있습니다. 각 모델에 맞춘 입력을 썼으면 그 차이까지 기록하세요. 같은 본체에 어댑터만 붙인 효과를 살펴보려면 한 본체에서 입력과 생성 설정을 고정하고 어댑터만 바꿉니다.</p>
+<details><summary>추론용 모델이 더 오래 걸렸습니다. 느려진 이유를 알려면?</summary>먼저 응답이 몇 토큰에서 끝났는지 봅니다. 첫 토큰이 나오기까지의 시간과 마지막까지 걸린 시간도 나눠 적습니다. 답이 길어진 경우와 시작부터 늦어진 경우는 점검할 곳이 다릅니다.</details>
+
 <p><a href="/lab/pairs/">학습용 질문과 답 짝짓기</a> · <a href="/lab/trainer/">모델을 바꾸기 전에 평가 자료 나누기</a></p>
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/retrieve/">← 이전 글<strong>검색 기준을 높이면 더 정확해질까?</strong></a><a href="/lab/pairs/">다음 글 →<strong>좋은 답과 덜 좋은 답을 한 쌍으로 묶기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
@@ -93,6 +137,7 @@
     <li><a href="#한-문장에-있는-오류-세-개">한 문장에 있는 오류 세 개</a></li>
     <li><a href="#미세조정이-후보가-되는-순간">미세조정이 후보가 되는 순간</a></li>
     <li><a href="#같은-질문에-붙일-답의-모양부터-정하기">같은 질문에 붙일 답의 모양부터 정하기</a></li>
+    <li><a href="#답을-고치기-전에-입력을-맞추는-순서">답을 고치기 전에 입력을 맞추는 순서</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

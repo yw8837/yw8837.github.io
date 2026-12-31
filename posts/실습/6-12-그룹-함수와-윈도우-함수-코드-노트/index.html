@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-12T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice14">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,13 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-rank">SQL과 데이터베이스</a> / 실습</span><time datetime="2026-06-12"><span class="sr-only">기록일 </span>2026. 6. 12.</time></div>
 <h1>그룹별 순위와 이동 합계 구하기</h1><p class="entry">공동 1위가 둘일 때 다음 순위를 2위로 할지 3위로 할지 정해 보세요.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#첫째-둘이-동점일-때-셋째-줄은-몇-등일까">첫째 둘이 동점일 때 셋째 줄은 몇 등일까</a></li>
     <li><a href="#바로-전-거래와의-차이-구하기">바로 전 거래와의 차이 구하기</a></li>
+    <li><a href="#남은-금액을-더할-때는-어느-쪽을-볼까">남은 금액을 더할 때는 어느 쪽을 볼까</a></li>
+    <li><a href="#소계를-조합할-때-빠진-줄-찾기">소계를 조합할 때 빠진 줄 찾기</a></li>
   </ul>
 </nav></details>
 
@@ -65,6 +78,38 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
 </span></span></span></code></pre></div><p>첫 거래에는 앞 거래가 없어 차이도 <code>NULL</code>입니다. 2번은 2,000원 늘었고 3번은 1,000원 줄었습니다. 전체 금액 중 2번이 차지한 비율은 50%입니다. 마지막 열은 최근 두 건의 평균이라서 1,000원, 2,000원, 2,500원입니다.</p>
 <p>앞뒤를 바꿔 다음 금액이 궁금하면 <code>LAG</code> 자리에 <code>LEAD</code>를 넣습니다. 순위가 전체에서 어느 위치인지 나타내는 <code>PERCENT_RANK</code>와 현재 행의 동점까지 포함하는 누적 비율 <code>CUME_DIST</code>는 금액의 구성비와 다른 질문입니다.</p>
+<h2 id="남은-금액을-더할-때는-어느-쪽을-볼까">남은 금액을 더할 때는 어느 쪽을 볼까</h2>
+<p>주문 금액은 차례대로 1,000원, 3,000원, 2,000원입니다. 두 번째 주문을 처리하는 중입니다. 여기까지 합하면 4,000원입니다. 지금 손에 든 주문부터 끝까지 합하면 얼마일까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>won)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1000</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">3000</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2000</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>so_far,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(won)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>FOLLOWING<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>left_including_this<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>두 번째 행에는 4000과 5000이 나옵니다. 둘을 더하면 총액 6천 원보다 3천 원이 더 큽니다. <code>CURRENT ROW</code>가 양쪽 범위에 들어가서 지금 처리하는 금액을 두 번 센 겁니다. 두 번째 합계의 시작을 <code>1 FOLLOWING</code>으로 바꿔 보세요. 마지막 행에는 다음 주문이 없으므로 <code>SUM</code>이 <code>NULL</code>을 반환합니다.</p>
+<h2 id="소계를-조합할-때-빠진-줄-찾기">소계를 조합할 때 빠진 줄 찾기</h2>
+<p>시장점에서 식빵 2개와 단팥빵 1개를 팔았습니다. 역점에서는 식빵 4개를 팔았습니다. ‘가게별로 몇 개씩’과 ‘빵별로 몇 개씩’을 한 표에 넣습니다. 각각 손으로 합친 뒤 어느 열이 비는지 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>sold(shop,<span style="color:#6e7681"> </span>bread,<span style="color:#6e7681"> </span>cnt)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;시장점&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;시장점&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;단팥빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">           </span>(<span style="color:#a5d6ff">&#39;역점&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">4</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;가게별&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>kind,<span style="color:#6e7681"> </span>shop,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>bread,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(cnt)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>qty<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>sold<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>shop<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">UNION</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ALL</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;빵별&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>,<span style="color:#6e7681"> </span>bread,<span style="color:#6e7681"> </span><span style="color:#ff7b72">SUM</span>(cnt)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>sold<span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>bread<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>kind,<span style="color:#6e7681"> </span>shop,<span style="color:#6e7681"> </span>bread;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>가게별은 시장점 3개와 역점 4개입니다. 빵별은 식빵 6개와 단팥빵 1개입니다. 두 방식으로 본 같은 일곱 개입니다. 가게별 줄에서 빵 칸을 비운 이유는 그 가게의 모든 빵을 합쳤기 때문입니다.</p>
+<p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS">PostgreSQL의 그룹 묶음</a>에서는 이 두 소계를 <code>GROUPING SETS ((shop), (bread))</code>로 고를 수 있습니다. <code>ROLLUP(shop, bread)</code>는 가게와 빵의 조합, 가게별 합계, 전체 합계를 만듭니다. 빵별 합계만 따로 나오는 줄까지 원하면 <code>CUBE(shop, bread)</code>를 쓸 수 있습니다.</p>
+<details><summary>이 자료에서 CUBE로 나올 행 수는 몇 개일까요?</summary>자료에 있는 가게와 빵의 조합 세 줄, 가게별 두 줄, 빵별 두 줄, 전체 한 줄로 여덟 줄입니다. 역점의 단팥빵처럼 판매 기록에 없는 조합을 자동으로 새로 만들지는 않습니다.</details>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>공동 1등이 두 명일 때 다음 사람은 2등일까요, 3등일까요? 순위 열 두 개를 비교하세요.</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -86,11 +131,14 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98/">← 이전 글<strong>그룹 함수와 윈도우 함수</strong></a><a href="/lab/windows/">다음 글 →<strong>점수가 같은 두 사람 다음은 몇 등일까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#첫째-둘이-동점일-때-셋째-줄은-몇-등일까">첫째 둘이 동점일 때 셋째 줄은 몇 등일까</a></li>
     <li><a href="#바로-전-거래와의-차이-구하기">바로 전 거래와의 차이 구하기</a></li>
+    <li><a href="#남은-금액을-더할-때는-어느-쪽을-볼까">남은 금액을 더할 때는 어느 쪽을 볼까</a></li>
+    <li><a href="#소계를-조합할-때-빠진-줄-찾기">소계를 조합할 때 빠진 줄 찾기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

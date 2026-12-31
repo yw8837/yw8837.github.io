@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-17T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note18">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,19 +41,20 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 강의</span><time datetime="2026-06-17"><span class="sr-only">기록일 </span>2026. 6. 17.</time></div>
 <h1>NumPy 배열의 모양과 축</h1><p class="entry">표의 행과 열이 무엇인지 정한 다음 합계 방향을 고릅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#2행-3열을-소리-내서-읽기">2행 3열을 소리 내서 읽기</a></li>
     <li><a href="#파이썬-목록으로-먼저-해-보기">파이썬 목록으로 먼저 해 보기</a></li>
     <li><a href="#numpy의-axis는-어느-번호를-없앨까">NumPy의 axis는 어느 번호를 없앨까</a></li>
+    <li><a href="#같은-모양의-표를-이틀치-쌓으면">같은 모양의 표를 이틀치 쌓으면</a></li>
     <li><a href="#단가를-곱할-때">단가를 곱할 때</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="2행-3열을-소리-내서-읽기">2행 3열을 소리 내서 읽기</h2>
 <p>두 가게에서 아침, 점심, 저녁에 팔린 빵 개수를 적었습니다. 질문은 ‘점심에 두 가게에서 모두 몇 개를 팔았나?’입니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>가게</th>
@@ -65,7 +77,7 @@
 					<td style="text-align: right">6</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>행 하나는 가게입니다. 열 하나는 시간대입니다. 점심 열을 위에서 아래로 읽으면 <code>5 + 1 = 6</code>입니다. 숫자를 표로 받으면 <strong>어느 방향으로 더해야 하는지</strong> 정하기 전에 행과 열의 뜻을 적어 두세요.</p>
 <h2 id="파이썬-목록으로-먼저-해-보기">파이썬 목록으로 먼저 해 보기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">4</span>], [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>]]
@@ -85,6 +97,18 @@
 </span></span></code></pre></div><p><code>shape</code>는 <code>(2, 3)</code>입니다. 첫 위치인 0번 축은 가게이고 1번 축은 시간입니다. 0번 축에 걸쳐 합하면 가게 구분이 사라져 시간대별 세 값이 남습니다. 1번 축을 따라 합하면 시간 구분이 사라져 가게별 두 값이 남습니다.</p>
 <p><code>ndim</code>은 축 개수 2, <code>size</code>는 전체 원소 수 6입니다. 맨 아래 식의 콜론은 가게를 전부 고르고, 1은 두 번째 열을 고릅니다. 결과는 <code>[5 1]</code>입니다.</p>
 <details><summary>2행 3열 배열에 sum(axis=0)을 적용하면 결과는 몇 개일까요?</summary>행 방향을 줄이므로 열마다 하나씩 총 3개가 남습니다.</details>
+
+<h2 id="같은-모양의-표를-이틀치-쌓으면">같은 모양의 표를 이틀치 쌓으면</h2>
+<p>매장 두 곳이 하루 세 차례 재고를 기록합니다. 이틀치 표를 한꺼번에 만들고 이튿날 첫 매장의 마지막 칸에만 7을 넣겠습니다. 어떤 칸인지 표에 손가락으로 먼저 짚어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>stock <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>zeros((<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>), dtype<span style="color:#ff7b72;font-weight:bold">=</span>int)
+</span></span><span style="display:flex;"><span>stock[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">2</span>] <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">7</span>
+</span></span><span style="display:flex;"><span>print(stock<span style="color:#ff7b72;font-weight:bold">.</span>shape, stock<span style="color:#ff7b72;font-weight:bold">.</span>size)
+</span></span><span style="display:flex;"><span>print(stock[<span style="color:#a5d6ff">1</span>])
+</span></span><span style="display:flex;"><span>print(stock<span style="color:#ff7b72;font-weight:bold">.</span>sum(axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p>괄호 안 숫자는 차례로 날짜 수, 매장 수, 기록 횟수입니다. 모두 12칸이고 이튿날 첫 매장의 마지막 칸은 <code>[1, 0, 2]</code>입니다. <code>dtype=int</code>를 지정해 정수로 저장합니다. 세 시간대의 값을 더하면 <code>[[0, 0], [7, 0]]</code>입니다.</p>
+<details><summary>오전에도 7개, 오후에도 7개가 있으면 창고에 14개가 있을까요?</summary>보관 중인 같은 빵을 두 번 셌을 수도 있습니다. 특정 시각의 재고를 알고 싶다면 그 시각의 값만 읽습니다. 시간대별 판매량처럼 겹치지 않는 건수라면 합계를 낼 수 있습니다. 아직 확인하지 않은 재고도 0개라고 기록하지 않도록 주의하세요.</details>
 
 <h2 id="단가를-곱할-때">단가를 곱할 때</h2>
 <p>모든 빵이 800원이면 배열 전체에 <code>x * 800</code>을 계산할 수 있습니다. 시간대별 단가가 각각 800원, 800원, 600원이면 <code>x * np.array([800, 800, 600])</code>처럼 열 세 칸에 맞춰 곱할 수 있습니다. 작은 쪽을 호환되는 모양으로 맞춰 연산하는 규칙이 브로드캐스팅입니다. <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy 설명</a></p>
@@ -108,12 +132,14 @@
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/forms/">← 이전 글<strong>표를 셋으로 나눴더니 없는 예약이 생겼다</strong></a><a href="/lab/scales/">다음 글 →<strong>버스 번호의 평균을 내도 될까</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#2행-3열을-소리-내서-읽기">2행 3열을 소리 내서 읽기</a></li>
     <li><a href="#파이썬-목록으로-먼저-해-보기">파이썬 목록으로 먼저 해 보기</a></li>
     <li><a href="#numpy의-axis는-어느-번호를-없앨까">NumPy의 axis는 어느 번호를 없앨까</a></li>
+    <li><a href="#같은-모양의-표를-이틀치-쌓으면">같은 모양의 표를 이틀치 쌓으면</a></li>
     <li><a href="#단가를-곱할-때">단가를 곱할 때</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

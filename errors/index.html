@@ -10,8 +10,19 @@
 
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="errors">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
 <h1>파이썬이 멈췄을 때 오류 메시지 읽는 법</h1><p class="entry">영문이 열 줄이나 쏟아져도 처음에 찾을 것은 두 가지입니다. 어떤 오류가 났는지, 내가 쓴 몇 번째 줄에서 멈췄는지 확인해 보세요.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#버그를-한-번-만들어-봅시다">버그를 한 번 만들어 봅시다</a></li>
     <li><a href="#마지막-줄에-무엇이-쓰여-있나요">마지막 줄에 무엇이 쓰여 있나요?</a></li>
     <li><a href="#오류가-없는데-답이-이상할-때">오류가 없는데 답이 이상할 때</a></li>
+    <li><a href="#해결-방법을-두-번-따라-하기-전에">해결 방법을 두 번 따라 하기 전에</a></li>
+    <li><a href="#숫자로-바꿀-수-없는-한-줄을-만나면">숫자로 바꿀 수 없는 한 줄을 만나면</a></li>
     <li><a href="#도움을-청할-때">도움을 청할 때</a></li>
   </ul>
 </nav></details>
@@ -50,7 +63,7 @@
 <details><summary>첫 줄을 고칠 수 없어요. 입력 파일에서 항상 글자로 들어온다면요?</summary>세 번째 줄을 print(int(on) + off)로 고칩니다. int는 정수로 읽을 수 있는 글자를 수로 바꿉니다. 빈칸이나 ‘20명’처럼 단위가 든 값은 그대로 변환되지 않으니 먼저 입력을 확인하세요.</details>
 
 <h2 id="마지막-줄에-무엇이-쓰여-있나요">마지막 줄에 무엇이 쓰여 있나요?</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>오류 이름</th>
@@ -90,13 +103,13 @@
 					<td>승하차가 모두 0인 시간에도 비율을 계산했는지 확인하세요.</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <h2 id="오류가-없는데-답이-이상할-때">오류가 없는데 답이 이상할 때</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>on <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;20&#34;</span>
 </span></span><span style="display:flex;"><span>off <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;32&#34;</span>
 </span></span><span style="display:flex;"><span>print(on <span style="color:#ff7b72;font-weight:bold">+</span> off)
 </span></span></code></pre></div><p>이번에는 멈추지 않고 2032가 나옵니다. 두 값이 모두 문자열이라서 이어 붙였습니다. 프로그램이 끝까지 돌아가도 원한 답과 다를 수 있습니다. 그래서 고치기 전에 입력과 기대값을 한 줄씩 적어 둡니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th style="text-align: right">승차</th>
@@ -121,13 +134,63 @@
 					<td style="text-align: right">0</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <details><summary>첫 번째 경우만 통과하는 엉뚱한 코드도 있을까요?</summary>print(52)는 첫 번째 경우에만 맞습니다. 승차가 0일 때와 둘 다 0일 때도 실행해 보면 입력을 무시했다는 사실이 드러납니다.</details>
 
+<h2 id="해결-방법을-두-번-따라-하기-전에">해결 방법을 두 번 따라 하기 전에</h2>
+<p>‘입력값을 정수로 바꿔 보세요’라는 답을 읽었습니다. 위 예제에서 한쪽에만 <code>int</code>를 붙이면 이번에는 더하기 기호가 있는 줄에서 멈춥니다. 같은 답을 또 찾기 전에 어디까지 확인했는지 한 줄씩 적어 봅시다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>이미 해 본 일</th>
+					<th>실제로 본 결과</th>
+					<th>다음에 확인할 값</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>두 값을 그대로 더했다</td>
+					<td><code>2032</code></td>
+					<td>둘이 숫자인가?</td>
+			</tr>
+			<tr>
+					<td><code>int(on)</code>만 적용했다</td>
+					<td><code>TypeError</code></td>
+					<td><code>off</code>도 정수로 바꿨나?</td>
+			</tr>
+			<tr>
+					<td>양쪽을 바꾸고 더했다</td>
+					<td><code>52</code></td>
+					<td>0명이 탄 날에도 맞나?</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>아래에서 <code>int(off)</code>를 <code>off</code>로 바꿔 두 번째 줄의 상황을 만들어 보세요. 오류가 난 줄 바로 위까지 출력한 결과에 단서가 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>on, off <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;20&#34;</span>, <span style="color:#a5d6ff">&#34;32&#34;</span>
+</span></span><span style="display:flex;"><span>print(type(int(on)), type(off))
+</span></span><span style="display:flex;"><span>print(int(on) <span style="color:#ff7b72;font-weight:bold">+</span> int(off))
+</span></span></code></pre></div><p>출력에서 <code>int</code>는 정수, <code>str</code>은 문자열입니다. 맨 마지막에 두 값을 정수로 바꿔 더해도 <code>off</code> 자체에는 여전히 문자열이 들어 있습니다. 그 값을 바꿔서 계속 쓸 거라면 <code>off = int(off)</code>처럼 다시 저장합니다.</p>
+<h2 id="숫자로-바꿀-수-없는-한-줄을-만나면">숫자로 바꿀 수 없는 한 줄을 만나면</h2>
+<p>역마다 승차 인원을 보고받습니다. ‘0’은 아무도 안 탔다는 보고이고, ‘미집계’는 몇 명인지 모르는 상태입니다. 두 칸을 모두 0으로 채우면 어느 역에 다시 물어볼지 잊습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>reports <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;20&#34;</span>, <span style="color:#a5d6ff">&#34;미집계&#34;</span>, <span style="color:#a5d6ff">&#34;0&#34;</span>, <span style="color:#a5d6ff">&#34;12&#34;</span>]
+</span></span><span style="display:flex;"><span>known <span style="color:#ff7b72;font-weight:bold">=</span> []
+</span></span><span style="display:flex;"><span>missing <span style="color:#ff7b72;font-weight:bold">=</span> []
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> row, value <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(reports, start<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">try</span>:
+</span></span><span style="display:flex;"><span>        riders <span style="color:#ff7b72;font-weight:bold">=</span> int(value)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">except</span> <span style="color:#f0883e;font-weight:bold">ValueError</span>:
+</span></span><span style="display:flex;"><span>        missing<span style="color:#ff7b72;font-weight:bold">.</span>append(row)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
+</span></span><span style="display:flex;"><span>        known<span style="color:#ff7b72;font-weight:bold">.</span>append(riders)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;집계된 줄&#34;</span>, len(known), <span style="color:#a5d6ff">&#34;확인한 인원&#34;</span>, sum(known))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;다시 물어볼 줄&#34;</span>, missing)
+</span></span></code></pre></div><p>3개 줄에서 32명을 확인했습니다. 두 번째 줄은 인원을 묻는 목록에 남습니다. <code>&quot;미집계&quot;</code>를 <code>&quot;0&quot;</code>으로 바꿔 실행해 보세요. 확인한 인원은 같은데 집계한 줄은 4개가 됩니다.</p>
+<p><code>try</code> 안에는 실패를 예상한 변환 한 줄만 두었습니다. 숫자로 읽을 수 없을 때의 <code>ValueError</code>만 처리하고 나머지 오류는 보이게 둡니다. 예를 들어 따옴표 없이 <code>None</code>을 넣으면 <code>TypeError</code>에서 멈춥니다. 빈 값도 받아야 하는 표라면 그 의미부터 합의합니다. <a href="https://docs.python.org/ko/3/tutorial/errors.html#handling-exceptions">파이썬 예외 처리</a></p>
 <h2 id="도움을-청할-때">도움을 청할 때</h2>
 <p>AI나 동료에게는 실패를 재현하는 가장 짧은 코드, 예상한 결과, 실제 결과와 오류 이름을 보냅니다. 회사 자료나 실제 사람의 이름은 비슷한 모양의 가상 값으로 바꾸세요. 설명을 받은 뒤에는 처음 실패한 입력으로 다시 실행합니다.</p>
 <p><a href="/first/">첫 실습으로 돌아가기</a> · <a href="/use/debug/">AI에게 오류를 질문하는 예시</a> · <a href="/begin/">파일과 폴더를 구분하는 법</a></p>
 </div>
+
 
 
 
@@ -137,6 +200,8 @@
     <li><a href="#버그를-한-번-만들어-봅시다">버그를 한 번 만들어 봅시다</a></li>
     <li><a href="#마지막-줄에-무엇이-쓰여-있나요">마지막 줄에 무엇이 쓰여 있나요?</a></li>
     <li><a href="#오류가-없는데-답이-이상할-때">오류가 없는데 답이 이상할 때</a></li>
+    <li><a href="#해결-방법을-두-번-따라-하기-전에">해결 방법을 두 번 따라 하기 전에</a></li>
+    <li><a href="#숫자로-바꿀-수-없는-한-줄을-만나면">숫자로 바꿀 수 없는 한 줄을 만나면</a></li>
     <li><a href="#도움을-청할-때">도움을 청할 때</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

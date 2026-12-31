@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="modelcard">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-models">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>모델을 내려받기 전에 읽을 다섯 줄</h1><p class="entry">한국어 문의를 가격과 배송으로 나누려 합니다. 모델 소개 페이지에서 이 일을 맡길 수 있는지 알아봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#답장을-쓸까-담당자를-고를까">답장을 쓸까, 담당자를 고를까</a></li>
     <li><a href="#파일-셋을-맞춰-읽기">파일 셋을 맞춰 읽기</a></li>
+    <li><a href="#모델-하나에-가중치-파일이-두-개인데-둘-다-필요할까">모델 하나에 가중치 파일이 두 개인데 둘 다 필요할까</a></li>
+    <li><a href="#질문이-답변에-그대로-한-번-더-찍혔다">질문이 답변에 그대로 한 번 더 찍혔다</a></li>
     <li><a href="#내려받기-버튼-옆에-신청-안내가-보인다면">내려받기 버튼 옆에 신청 안내가 보인다면</a></li>
   </ul>
 </nav></details>
@@ -42,7 +55,7 @@
 <div class="prose"><h2 id="답장을-쓸까-담당자를-고를까">답장을 쓸까, 담당자를 고를까</h2>
 <p>“빵이 내일 도착할까요?”라는 문의를 받았습니다. 필요한 결과가 <code>배송</code> 한 단어라면 정해 둔 항목 중 하나를 고르는 <strong class="compact">분류</strong> 문제입니다. 손님에게 보낼 답장을 완성하려면 문장을 만드는 <strong class="compact">생성</strong>이 필요합니다. 먼저 종이에 내가 받으려는 결과를 써 두세요.</p>
 <p><a href="https://huggingface.co/models">허깅페이스 허브</a>에서 모델 이름을 열면 사용법과 주의사항을 적은 모델 카드가 나옵니다. 다음 표는 분류를 맡길 모델을 가정한 독서 메모입니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>살펴볼 곳</th>
@@ -71,7 +84,7 @@
 					<td>가중치를 올리고 입력까지 처리할 메모리가 있나?</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>카드에 설명이 없으면 <strong class="compact">미확인</strong>으로 둡니다. 다운로드 수로 이 다섯 줄을 채울 수는 없습니다. <a href="https://huggingface.co/docs/hub/model-cards">모델 카드 작성 항목</a></p>
 <h2 id="파일-셋을-맞춰-읽기">파일 셋을 맞춰 읽기</h2>
 <p>모델 저장소의 파일 탭에서 <code>config.json</code>을 엽니다. 입력 구조, 모델 종류, 분류 번호와 이름의 대응 등을 담을 수 있습니다. <code>tokenizer.json</code> 같은 파일은 글을 번호로 바꾸는 규칙에, <code>.safetensors</code> 형식의 가중치는 학습하면서 바꾼 숫자에 해당합니다. 실제 파일 이름과 개수는 모델마다 다릅니다.</p>
@@ -79,6 +92,20 @@
 <details><summary>예제 출력에 LABEL_1이 보입니다. 배송 부서로 바로 보낼까요?</summary>분류 이름을 확인해야 합니다. 예를 들어 1번이 긍정을 뜻한다면 이 모델의 분류 기준 자체가 다릅니다. 번호에 뜻을 임의로 붙일 수 없습니다.</details>
 
 <p>일부 모델은 로그인한 뒤 별도 접근 승인을 요구합니다. 접근 승인과 재배포 조건은 각각 확인하세요. 연습에는 공개된 카드만 읽어도 충분합니다. <a href="https://huggingface.co/docs/hub/models-gated">접근 제한 모델 안내</a></p>
+<h2 id="모델-하나에-가중치-파일이-두-개인데-둘-다-필요할까">모델 하나에 가중치 파일이 두 개인데 둘 다 필요할까</h2>
+<p>도서관에서 상·하권으로 나뉜 책을 찾는다고 생각하세요. <code>model-00001-of-00002.safetensors</code>와 <code>model-00002-of-00002.safetensors</code>는 같은 가중치를 둘로 나눠 담은 예입니다. 전체 모델을 불러올 때는 두 조각 모두 필요합니다.</p>
+<p>폴더 안의 <code>model.safetensors.index.json</code>을 먼저 엽니다. <code>weight_map</code>에서 왼쪽은 모델 안에서 쓰는 이름이고 오른쪽은 그 가중치를 담은 파일명입니다. 두 번째 조각이 필요하다는 오류가 났다면 색인이 가리키는 이름과 폴더 안 이름이 같은지 비교합니다. 파일 하나를 두 번 복사해도 빠진 숫자는 채워지지 않습니다.</p>
+<p>반면 같은 모델에 정밀도가 다른 완성본이 여럿 올라오기도 합니다. 파일 목록의 용량을 모두 더하기 전에 같은 묶음인지부터 살펴보세요. <a href="https://huggingface.co/docs/transformers/v4.49.0/big_models">가중치를 나눠 저장한 예시와 색인</a></p>
+<h2 id="질문이-답변에-그대로-한-번-더-찍혔다">질문이 답변에 그대로 한 번 더 찍혔다</h2>
+<p>디코더 방식의 언어 모델로 한 문장을 만들었습니다. 화면에는 내가 입력한 “언제 열어요?”와 모델이 답한 “열 시입니다.”가 함께 나옵니다. 모델이 질문을 되풀이했는지 확인하려면 문장을 출력한 줄부터 봅니다.</p>
+<p>아래 숫자는 토큰 번호를 흉내 낸 것입니다. 토큰은 모델이 글을 읽는 작은 단위입니다. 이 예에서는 생성 결과가 입력 번호까지 포함해 돌아온다고 가정합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>prompt_ids <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">19</span>, <span style="color:#a5d6ff">8</span>]
+</span></span><span style="display:flex;"><span>result_ids <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">19</span>, <span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">43</span>, <span style="color:#a5d6ff">52</span>, <span style="color:#a5d6ff">9</span>]
+</span></span><span style="display:flex;"><span>start <span style="color:#ff7b72;font-weight:bold">=</span> len(prompt_ids)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;입력도 포함했나&#34;</span>, result_ids[:start] <span style="color:#ff7b72;font-weight:bold">==</span> prompt_ids)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;새로 생성한 부분&#34;</span>, result_ids[start:])
+</span></span></code></pre></div><p><code>[43, 52, 9]</code>가 새로 만든 부분입니다. 반대로 결과가 처음부터 답변만 담고 있으면 같은 방식으로 자르는 순간 답까지 사라집니다. 두 번째 줄을 <code>result_ids = [43, 52, 9]</code>로 바꿔 확인하세요.</p>
+<p>대화용 모델은 누가 한 말인지 구별하는 표식도 입력으로 받습니다. 이 표식을 모델에 맞게 붙여 주는 규칙이 <a href="https://huggingface.co/docs/transformers/chat_templating">채팅 템플릿</a>입니다. 눈에 보이는 질문의 글자 수와 모델에 들어간 토큰 수가 달라지는 이유입니다.</p>
 <h2 id="내려받기-버튼-옆에-신청-안내가-보인다면">내려받기 버튼 옆에 신청 안내가 보인다면</h2>
 <p>Hugging Face에 올라온 대형 언어 모델(LLM) 중에는 사용 신청을 거쳐야 파일을 받을 수 있는 모델도 있습니다. 설명의 <a href="https://huggingface.co/docs/hub/models-gated">gated model</a>이 그 뜻입니다. 파일을 받을 수 있는지와 받은 파일을 다른 사람에게 나눠도 되는지는 별개의 질문입니다.</p>
 <details><summary>동료가 같은 실험을 해 보고 싶다면</summary>우선 모델 이름, 사용한 버전, 모델 카드 주소를 건네세요. 동료가 자기 계정으로 접근 조건과 사용 범위를 확인할 수 있습니다. 내 계정의 인증 정보를 건넬 이유는 없습니다.</details>
@@ -88,11 +115,14 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/session/">← 이전 글<strong>로그인한 사람이면 댓글을 지워도 될까?</strong></a><a href="/lab/tokenizer/">다음 글 →<strong>문장 끝의 ‘취소’가 사라진 까닭</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#답장을-쓸까-담당자를-고를까">답장을 쓸까, 담당자를 고를까</a></li>
     <li><a href="#파일-셋을-맞춰-읽기">파일 셋을 맞춰 읽기</a></li>
+    <li><a href="#모델-하나에-가중치-파일이-두-개인데-둘-다-필요할까">모델 하나에 가중치 파일이 두 개인데 둘 다 필요할까</a></li>
+    <li><a href="#질문이-답변에-그대로-한-번-더-찍혔다">질문이 답변에 그대로 한 번 더 찍혔다</a></li>
     <li><a href="#내려받기-버튼-옆에-신청-안내가-보인다면">내려받기 버튼 옆에 신청 안내가 보인다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

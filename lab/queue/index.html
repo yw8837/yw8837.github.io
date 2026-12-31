@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="queue">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-loop">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>첫 손님이 마지막에 불려 나온 이유</h1><p class="entry">대기 목록에 이름을 넣고 부르는 순서에 따라 pop의 결과가 어떻게 달라지는지 봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#점-뒤에-붙은-함수-읽기">점 뒤에 붙은 함수 읽기</a></li>
     <li><a href="#쉼표로-적은-명단을-받아-보기">쉼표로 적은 명단을 받아 보기</a></li>
+    <li><a href="#두-번째로-온-가영-씨가-예약을-취소했다">두 번째로 온 가영 씨가 예약을 취소했다</a></li>
     <li><a href="#이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</a></li>
     <li><a href="#주문-취소와-다음-손님-부르기는-순서가-다르다">주문 취소와 다음 손님 부르기는 순서가 다르다</a></li>
   </ul>
@@ -68,6 +80,14 @@
 </span></span></code></pre></div><p><code>split</code>은 쉼표 자리에서 문자열을 자르고 <code>strip</code>은 양끝의 공백을 지웁니다. 이름이 비어 있으면 명단에 넣지 않습니다. <code>insert(1, &quot;유진&quot;)</code>은 1번 자리에 유진을 넣고 원래 그 자리에 있던 사람부터 한 칸씩 뒤로 보냅니다. <code>join</code>은 이름 사이에 화살표를 넣어 한 줄로 보여 줍니다.</p>
 <p>매번 <code>call_next(line)</code>을 부르면 사람이 한 명씩 줄어듭니다. 다섯 번째 결과는 ‘대기자 없음’입니다. 함수 안에서 목록을 바꾸면 밖에서 쓰던 목록도 바뀐다는 점을 기억하세요.</p>
 <p><strong class="compact">한 줄 바꿔 보기</strong>. <code>raw</code>를 <code>&quot;가영, 가영&quot;</code>으로 바꾸세요. 이름이 같다는 이유로 한 명을 지워도 되는지, 접수 번호가 필요한지 생각해 봅니다.</p>
+<h2 id="두-번째로-온-가영-씨가-예약을-취소했다">두 번째로 온 가영 씨가 예약을 취소했다</h2>
+<p>동명이인 두 명 사이에 다은 씨가 기다립니다. 세 번째 사람이 취소했으니 남은 명단은 ‘가영, 다은’이어야 합니다. 이름으로 지워도 될까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>line <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;가영&#34;</span>, <span style="color:#a5d6ff">&#34;다은&#34;</span>, <span style="color:#a5d6ff">&#34;가영&#34;</span>]
+</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> line<span style="color:#ff7b72;font-weight:bold">.</span>remove(<span style="color:#a5d6ff">&#34;가영&#34;</span>)
+</span></span><span style="display:flex;"><span>print(line)
+</span></span><span style="display:flex;"><span>print(result)
+</span></span></code></pre></div><p>첫 줄에 <code>['다은', '가영']</code>이 나옵니다. <code>remove</code>는 값이 같은 <strong class="compact">첫 번째</strong> 항목을 지웁니다. 목록을 직접 바꾸고 돌려주는 값은 <code>None</code>입니다. 찾는 이름이 아예 없으면 <code>ValueError</code>가 납니다.</p>
+<p>예약 번호를 붙여 다시 해 보세요. <code>line</code>을 <code>[101, 102, 103]</code>으로 바꾸고 <code>line.remove(103)</code>을 쓰면 앞의 두 사람이 접수한 순서대로 남습니다. 세 번째 자리를 바로 고르는 <code>pop(2)</code>도 지금은 되지만 첫 손님이 먼저 들어가면 자리가 달라집니다.</p>
 <h2 id="이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</h2>
 <details><summary>‘ 가영 ’을 받아 양쪽 공백을 뗀 이름을 돌려주려면?</summary><code>def clean(name):</code> 다음 줄을 들여쓰고 <code>return name.strip()</code>을 적습니다. <code>clean(&quot; 가영 &quot;)</code>은 ‘가영’을 돌려줍니다. 함수에서 <code>return</code>을 빼고 화면에만 출력하면 호출한 쪽은 이름 대신 <code>None</code>을 받습니다. 이름 안쪽의 띄어쓰기는 <code>strip()</code>을 거쳐도 남습니다.</details>
 
@@ -78,11 +98,13 @@
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/scope/">← 이전 글<strong>할인한 가격은 함수가 끝나면 어디로 갈까</strong></a><a href="/lab/loops/">다음 글 →<strong>코딩 문제를 틀렸을 때 가장 짧은 반례 찾기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#점-뒤에-붙은-함수-읽기">점 뒤에 붙은 함수 읽기</a></li>
     <li><a href="#쉼표로-적은-명단을-받아-보기">쉼표로 적은 명단을 받아 보기</a></li>
+    <li><a href="#두-번째로-온-가영-씨가-예약을-취소했다">두 번째로 온 가영 씨가 예약을 취소했다</a></li>
     <li><a href="#이름-양쪽에-붙은-공백은-누가-지울까">이름 양쪽에 붙은 공백은 누가 지울까</a></li>
     <li><a href="#주문-취소와-다음-손님-부르기는-순서가-다르다">주문 취소와 다음 손님 부르기는 순서가 다르다</a></li>
   </ul>

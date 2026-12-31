@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>맥락 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%A7%A5%EB%9D%BD/</link>
+		<description>Recent content in 맥락 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%A7%A5%EB%9D%BD/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>어제 하던 작업을 오늘 다시 잇는 법</title>
+				<link>https://yw8837.github.io/use/context/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/context/</guid>
+				<description>&lt;h2 id=&#34;이어서-해-줘만으로-부족한-순간&#34;&gt;“이어서 해 줘”만으로 부족한 순간&lt;/h2&gt;&#xA;&lt;p&gt;어제 고친 것은 &lt;code&gt;03-safe&lt;/code&gt;의 검색 버그였습니다. 그런데 오늘 연 터미널은 &lt;code&gt;04-release&lt;/code&gt;에 있습니다. 어제 대화를 다시 열어도 그 사이 파일을 옮겼거나 팀원이 코드를 고쳤다면 설명과 실제 상태가 어긋날 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;터미널에서 폴더 이름과 다음 세 가지를 확인합니다. 아래는 Git으로 관리하는 연습 폴더 기준입니다. 압축만 풀었다면 파일 이름과 폴더 번호를 대조하세요.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git status --short --branch&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git log -1 --oneline&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;node --test&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;03-safe&lt;/code&gt;에는 검사 세 개, &lt;code&gt;04-release&lt;/code&gt;에는 열네 개가 있습니다. &lt;a href=&#34;https://yw8837.github.io/use/testing/&#34;&gt;직접 추가한 테스트&lt;/a&gt;가 있다면 숫자와 무엇을 추가했는지도 적습니다. 실패가 없어도 다른 폴더에서 실행한 결과라면 어제 변경을 확인한 증거로 쓸 수 없습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

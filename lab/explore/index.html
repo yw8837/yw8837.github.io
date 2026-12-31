@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="explore">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +46,7 @@
   <ul>
     <li><a href="#그래프를-그리기-전에-바뀐-것">그래프를 그리기 전에 바뀐 것</a></li>
     <li><a href="#분석을-시작할-때-쓰는-메모">분석을 시작할 때 쓰는 메모</a></li>
+    <li><a href="#설문이-매일-들어오면-무엇이-달라질까">설문이 매일 들어오면 무엇이 달라질까</a></li>
     <li><a href="#다른-쪽에서-사라진-응답도-찾기">다른 쪽에서 사라진 응답도 찾기</a></li>
   </ul>
 </nav></details>
@@ -51,7 +63,7 @@
 </span></span></code></pre></div><p>5점이 두 번 들어가면서 평균은 3.5점이 됐습니다. 이 결과가 틀렸는지는 <strong class="compact">응답 한 건</strong>을 세는지 <strong class="compact">수강한 반 한 곳</strong>을 세는지에 달려 있습니다.</p>
 <h2 id="분석을-시작할-때-쓰는-메모">분석을 시작할 때 쓰는 메모</h2>
 <p>탐색적 데이터 분석을 영어 첫 글자로 줄여 EDA라고 합니다. 큰 표라면 몇 줄을 뽑아 아래처럼 조사합니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>확인한 내용</th>
@@ -81,7 +93,40 @@
 					<td>원래 질문의 기준은 개인인가?</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
+<h2 id="설문이-매일-들어오면-무엇이-달라질까">설문이 매일 들어오면 무엇이 달라질까</h2>
+<p>응답 세 건을 연결하던 일을 모든 지점에서 매일 한다고 합시다. 담당자에게 서버부터 늘려 달라고 하기 전에 어떤 문제에 부딪힐지 적어 봅니다. 빅데이터의 특징을 가리키는 <strong class="compact">5V</strong>를 질문으로 바꾸면 다음과 같습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>관점</th>
+					<th>현장에서 확인할 일</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>규모(Volume)</td>
+					<td>한 달치 응답과 첨부 사진을 합치면 얼마나 될까?</td>
+			</tr>
+			<tr>
+					<td>다양성(Variety)</td>
+					<td>별점, 짧은 글, 사진 중 지금 필요한 자료는 무엇일까?</td>
+			</tr>
+			<tr>
+					<td>속도(Velocity)</td>
+					<td>불편 신고를 하루 한 번 모아도 제때 대응할 수 있을까?</td>
+			</tr>
+			<tr>
+					<td>신뢰성(Veracity)</td>
+					<td>같은 신고가 두 번 들어오면 어떻게 알아볼까?</td>
+			</tr>
+			<tr>
+					<td>가치(Value)</td>
+					<td>대기 줄이 긴 지점에 실제로 직원을 더 보낼 수 있을까?</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>신고가 두 번씩 들어오는 문제는 저장 공간을 늘려도 남습니다. 한 건을 구분할 번호가 있는지 먼저 확인한 이유입니다.</p>
 <h2 id="다른-쪽에서-사라진-응답도-찾기">다른 쪽에서 사라진 응답도 찾기</h2>
 <p>아래 반 목록에는 2번 학생이 없습니다. 연결 결과만 읽으면 2번이 빠진 사실을 모릅니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>answered <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>}
@@ -96,11 +141,13 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/targets/">← 이전 글<strong>여행비를 예측할까, 예산을 넘길지 맞힐까?</strong></a><a href="/lab/clean/">다음 글 →<strong>결측값을 채우기 전에 표부터 나누기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#그래프를-그리기-전에-바뀐-것">그래프를 그리기 전에 바뀐 것</a></li>
     <li><a href="#분석을-시작할-때-쓰는-메모">분석을 시작할 때 쓰는 메모</a></li>
+    <li><a href="#설문이-매일-들어오면-무엇이-달라질까">설문이 매일 들어오면 무엇이 달라질까</a></li>
     <li><a href="#다른-쪽에서-사라진-응답도-찾기">다른 쪽에서 사라진 응답도 찾기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

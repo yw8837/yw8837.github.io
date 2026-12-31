@@ -10,8 +10,19 @@
 
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+<link rel="stylesheet" href="/yd/further.css?v=2"><script defer src="/yd/further.js?v=1"></script>
+
+
+
+
+
+
+
+
 </head><body data-key="route-server">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,7 +41,7 @@
 
 <div class="reading"><article class="route-article"><div class="crumb"><span><a href="/#map">학습 순서</a> / 안내</span></div>
 <h1>요청을 받고 답을 돌려주는 서버</h1><p class="entry">혼자 만든 코드를 함께 고칠 때부터 출발합니다. 게시판과 챗봇을 예로 들어 서버가 하는 일, 모델을 붙이는 위치, 배포할 때 달라지는 주소를 살펴봅니다.</p>
-<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>20개 단원</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#5주차--협업과-게시판-서버">5주차 · 협업과 게시판 서버</a>
@@ -73,159 +84,1040 @@
 </nav></details>
 
 <div class="prose"><p><a href="/course/">주차별 목차</a> · <a href="/yd/review.html#section-13-0">연습 문제만 보기</a></p>
-<p>질문을 먼저 읽고 답을 예상해 보세요. 제목을 누르면 설명과 예제가 열립니다. 아래쪽 화살표를 누르면 풀이가 나옵니다.</p>
+<p>관심 있는 단원에서 연습을 펼쳐 보세요. 결과를 예상한 다음 예제와 비교해 보세요. 아래에 있는 글을 읽으면 풀이에 쓰인 개념을 더 살펴볼 수 있습니다.</p>
 <h2 id="5주차--협업과-게시판-서버">5주차 · 협업과 게시판 서버</h2>
 <h3 id="section-13-0">저장소와 브랜치의 차이</h3>
+<p>편집기에 저장한 파일에는 새 가격이 적혀 있습니다. 동료가 원격 저장소에서 본 파일에는 예전 가격이 남았습니다. 둘이 비교한 버전부터 찾아봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>저장한 뒤 동료가 볼 때까지 몇 단계일까</summary>
+<p>연습용 기록을 보고 3번 변경이 어느 위치까지 갔는지 짚어 보세요.</p>
+<ul>
+<li>내 컴퓨터의 <code>main</code> · 변경 1, 2</li>
+<li>내 컴퓨터의 <code>price</code> · 변경 1, 2, 3</li>
+<li>원격의 <code>price</code> · 변경 1, 2</li>
+<li>동료가 보는 원격의 <code>main</code> · 변경 1, 2</li>
+</ul>
+<p>3번은 내 작업 브랜치에만 커밋됐습니다. 원격에 같은 브랜치를 올려도 동료가 <code>main</code>만 읽는다면 여전히 안 보입니다. 검토를 부탁할 때 저장소 주소와 브랜치 이름, 최근 커밋을 같이 알리면 두 사람이 같은 변경을 보는지 확인할 수 있습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-git-github-%EC%B2%AB-%EC%8B%A4%EC%8A%B5/">Git 커밋부터 GitHub에 올리기까지</a></li>
 <li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+<li><a href="/lab/reducer/">하나 더하기 버튼에 24개 제한을 넣는 곳</a></li>
+<li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
 </ul>
 <details><summary>커밋까지 마쳤는데 동료가 변경을 볼 수 없습니다. 어떤 단계를 확인할까요?</summary>로컬에만 남았는지 보고, 원격에 올린 브랜치가 동료가 보고 있는 브랜치와 같은지도 확인합니다.<p><a href="/yd/review.html#section-13-0">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>1개</span></summary>
+  <ol><li id="try-13-0-1" tabindex="-1">
+      <p class="rehearse-title"><strong>새 폴더에서 원본을 찾는 법</strong></p>
+      <p>팀 저장소를 복제했습니다. 다른 사람이 올린 안내문은 보이는데 내 이름으로 커밋하면 저장소에도 바로 올릴 수 있을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 새 폴더에서 원본을 찾는 법</span></summary>
+        <p><code>git remote -v</code>로 연결한 곳과 주소 형식부터 봅니다. 커밋 작성자 이름과 서버에 접속한 계정은 별개입니다. 공개 저장소는 읽을 수 있어도 쓰기 권한이 없을 수 있습니다. 주소를 공유할 때 비밀값이 섞이지 않았는지도 확인하세요.</p>
+        <p><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-13-1">두 사람이 같은 줄을 고쳤을 때</h3>
+<p>한 사람은 할인율을 10%에서 20%로, 다른 사람은 원 미만을 버리던 규칙을 반올림으로 바꿨습니다. 두 수정이 모두 남았는지 1,000원짜리로 시험하면 충분할까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>할인율과 반올림을 둘 다 지키는 입력 고르기</summary>
+<p>20%를 깎고 나면 일의 자리 아래에 소수가 생기는 가격도 넣어 봅니다. 각 줄에서 앞은 할인만 바꾼 경우, 뒤는 두 변경을 모두 반영한 경우입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> price <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">1000</span>, <span style="color:#a5d6ff">1001</span>]) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> discounted <span style="color:#ff7b72;font-weight:bold">=</span> price <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">80</span> <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">100</span>;
+</span></span><span style="display:flex;"><span>  console.log(price, Math.floor(discounted), Math.round(discounted));
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>1,000원에서는 둘 다 800원입니다. 1,001원에서는 800원과 801원으로 갈립니다. 충돌한 줄을 고친 뒤 801원이 나오는지 확인하면 반올림이 남았는지 알 수 있습니다. 원래 10%만 할인했을 때와도 비교하세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/conflict/">두 사람이 고친 할인식에서 한쪽을 버리지 않으려면</a></li>
 <li><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></li>
+<li><a href="/lab/render/">보이는 버튼이 정말 눌리는지 확인하는 법</a></li>
 </ul>
 <details><summary>한쪽은 할인율을, 다른 쪽은 반올림 방식을 바꿨습니다. 파일 하나를 통째로 고르면 어떻게 되나요?</summary>한 동료의 의도가 사라질 수 있습니다. 두 조건을 분리해 계산하고 할인 전후의 경계값으로 확인합니다.<p><a href="/yd/review.html#section-13-1">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>4개</span></summary>
+  <ol><li id="try-13-1-1" tabindex="-1">
+      <p class="rehearse-title"><strong>분명히 고쳤는데 기본 화면에는 예전 글이 뜬다</strong></p>
+      <p>안내문의 오자를 고쳐 별도 브랜치에 올렸습니다. 동료는 저장소 첫 화면에서 예전 글을 봅니다. 변경 제안은 어느 방향으로 보낼까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 분명히 고쳤는데 기본 화면에는 예전 글이 뜬다</span></summary>
+        <p><code>git status -sb</code>와 <code>git log -1 --oneline</code>으로 작업한 브랜치와 커밋을 찾습니다. 원격에도 같은 커밋이 있다면 변경을 받을 쪽에 기본 브랜치, 보낼 쪽에 작업 브랜치를 골라 차이를 검토합니다. 합치기 전에는 첫 화면에 예전 글이 보일 수 있습니다.</p>
+        <p><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></p>
+      </details>
+    </li>
+  <li id="try-13-1-2" tabindex="-1">
+      <p class="rehearse-title"><strong>오타 수정 세 번을 하나로 남기기</strong></p>
+      <p>문장 하나를 세 번 고쳤습니다. 기본 브랜치에는 검토가 끝난 문장과 수정 이유 하나만 남기고 싶습니다. 합친 뒤 무엇으로 확인할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 오타 수정 세 번을 하나로 남기기</span></summary>
+        <p>Squash and merge로 합쳤다면 기본 브랜치에 세 변경을 모은 새 커밋이 생깁니다. <code>git log -1 --stat</code>으로 파일을 보고 실제 문장을 엽니다. 작업 브랜치의 마지막 커밋과 번호가 달라도 됩니다.</p>
+        <p><a href="/lab/git/">팀원의 작업을 지키는 GitHub 협업 순서</a></p>
+      </details>
+    </li>
+  <li id="try-13-1-3" tabindex="-1">
+      <p class="rehearse-title"><strong>글자 수와 빈칸을 함께 고치기</strong></p>
+      <p>두 사람이 같은 줄의 제목 검사 함수를 고쳤습니다. 한 명은 바깥 공백을 빼고, 한 명은 최대 길이를 5자로 낮췄습니다. <code>&quot;  기차표  &quot;</code>와 <code>&quot;가나다라마바&quot;</code>를 넣으면요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 글자 수와 빈칸을 함께 고치기</span></summary>
+        <p>공통 버전과 두 수정본을 놓고 의도를 하나씩 읽습니다. 양쪽 공백부터 없애고 길이를 재면 첫 제목은 세 글자라 통과하고 둘째는 여섯 글자라 거절됩니다. 두 버전 중 하나만 남기면 두 시험 중 하나를 놓칩니다.</p>
+        <p><a href="/lab/conflict/">두 사람이 고친 할인식에서 한쪽을 버리지 않으려면</a></p>
+      </details>
+    </li>
+  <li id="try-13-1-4" tabindex="-1">
+      <p class="rehearse-title"><strong>합치지 않았는데 브랜치 전환이 멈췄다</strong></p>
+      <p>저장만 한 글이 있는데 브랜치를 바꾸자 변경을 덮어쓸 수 있다는 안내가 나옵니다. 충돌 표시도 없습니다. 우선 무엇을 읽을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 합치지 않았는데 브랜치 전환이 멈췄다</span></summary>
+        <p><code>git status</code>로 수정된 파일을 보고 <code>git diff</code>와 <code>git diff --staged</code>로 변경을 확인합니다. 합칠 버전을 고르는 단계가 아닙니다. 지금 작업을 커밋하거나 따로 보관한 뒤에 전환하세요.</p>
+        <p><a href="/lab/conflict/">두 사람이 고친 할인식에서 한쪽을 버리지 않으려면</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-13-2">브라우저와 Node에서 나눠 쓸 코드</h3>
+<p>합계를 구하는 코드를 웹과 서버에서 함께 쓰려고 합니다. 물건 값만 알면 계산할 수 있는 줄을 먼저 분리해 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>터미널에는 가격표를 붙일 화면이 없다</summary>
+<p>함수 한 개가 숫자만 돌려주도록 합니다. 가격을 표시하는 방법은 이 함수를 부르는 곳에서 정합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> total(lines) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> lines.reduce((sum, item) =&gt; sum <span style="color:#ff7b72;font-weight:bold">+</span> item.price <span style="color:#ff7b72;font-weight:bold">*</span> item.qty, <span style="color:#a5d6ff">0</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> lines <span style="color:#ff7b72;font-weight:bold">=</span> [{price<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">900</span>, qty<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">2</span>}, {price<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">300</span>, qty<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">1</span>}];
+</span></span><span style="display:flex;"><span>console.log(total(lines));
+</span></span><span style="display:flex;"><span>console.log(total([]));
+</span></span></code></pre></div><p>상품이 있으면 2100, 빈 목록이면 0입니다. 덧셈을 시작할 값으로 0을 넣었기 때문에 빈 목록도 처리합니다. 웹에서는 이 수를 화면에 쓰고 터미널에서는 한 줄로 출력할 수 있습니다. 함수 안에 <code>document</code>가 필요 없는지 확인해 보세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/setupweb/">동료가 받은 폴더에는 무엇이 빠졌을까?</a></li>
 <li><a href="/lab/nodefiles/">화면에서만 되던 빵값 계산을 터미널로 옮기기</a></li>
 <li><a href="/lab/digits/">0012번 주문을 숫자 12와 구별하기</a></li>
 <li><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></li>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
 </ul>
 <details><summary>가격을 더하는 함수에 document가 들어 있습니다. 터미널에서도 쓸 수 있을까요?</summary>일반 Node 실행 환경에는 브라우저 문서가 없습니다. 숫자를 받아 합계를 돌려주는 부분과 화면에 표시하는 부분을 분리합니다.<p><a href="/yd/review.html#section-13-2">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>5개</span></summary>
+  <ol><li id="try-13-2-1" tabindex="-1">
+      <p class="rehearse-title"><strong>메뉴 이름에 오늘 가격 붙이기</strong></p>
+      <p>메뉴 이름은 고정이고 가격은 바뀝니다. 가격을 올린 다음에도 예전 가격이 뜹니다. 가격표 문자열을 언제 만들면 될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 메뉴 이름에 오늘 가격 붙이기</span></summary>
+        <p>값이 바뀐 뒤에 함수를 호출합니다. <code>const item = &quot;치아바타&quot;; let cost = 2200; const label = () =&gt; [item, cost + &quot;원&quot;].join(&quot; &quot;); cost += 100;</code>처럼 쓰고 <code>label()</code>을 호출하면 2300원이 나옵니다. 미리 호출해 둔 문자열은 바뀌지 않습니다.</p>
+        <p><a href="/lab/jsvalues/">입력이 비었는데 자바스크립트가 0이라고 했다</a></p>
+      </details>
+    </li>
+  <li id="try-13-2-2" tabindex="-1">
+      <p class="rehearse-title"><strong>같은 틀에서 만든 두 장의 표</strong></p>
+      <p>줄 번호와 좌석 번호가 담긴 배열 <code>[2, 7]</code>을 생성자에서 받아 객체에 담습니다. 객체에서 줄 번호만 다른 이름으로 꺼내려면 어떻게 할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 같은 틀에서 만든 두 장의 표</span></summary>
+        <p><code>class Seat { constructor([row, col]) { this.row = row; this.col = col; } }</code>로 받고 <code>const {row: line} = new Seat([2, 7])</code>로 읽으면 <code>line</code>은 2입니다. 배열은 위치로, 객체는 속성 이름으로 꺼냈습니다.</p>
+        <p><a href="/lab/optional/">배달비가 0원일 때만 3,000원으로 바뀐다</a></p>
+      </details>
+    </li>
+  <li id="try-13-2-3" tabindex="-1">
+      <p class="rehearse-title"><strong>기다린 뒤 한 번만 알리기</strong></p>
+      <p>알림 함수를 인수로 받던 타이머를 Promise로 바꾸려고 합니다. <code>setTimeout(done(), 50)</code>처럼 쓰면 왜 기다리기 전에 알림이 올까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 기다린 뒤 한 번만 알리기</span></summary>
+        <p>괄호가 지금 함수를 호출합니다. <code>const wait = ms =&gt; new Promise(done =&gt; setTimeout(done, ms))</code>로 함수를 넘기세요. 비동기 함수 안에서 <code>await wait(50)</code> 다음에 알림을 보냅니다. 50밀리초가 지나도 다른 작업이 실행 중이면 더 늦을 수 있습니다.</p>
+        <p><a href="/lab/async/">비동기 요청에서 늦게 도착한 응답 다루기</a></p>
+      </details>
+    </li>
+  <li id="try-13-2-4" tabindex="-1">
+      <p class="rehearse-title"><strong>직접 설치한 건 하나인데 폴더는 여럿</strong></p>
+      <p>빈 폴더에 패키지 정보를 만들고 도구 하나를 설치했습니다. 만든 적 없는 폴더가 여럿 생겼습니다. 직접 고른 도구는 어디서 볼까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 직접 설치한 건 하나인데 폴더는 여럿</span></summary>
+        <p><code>package.json</code>의 의존성 항목과 <code>npm ls --depth=0</code>의 결과를 봅니다. 그 도구에 필요한 다른 패키지도 함께 설치됩니다. 낯선 이름은 <code>npm explain 패키지이름</code>으로 어떤 경로로 들어왔는지 확인하세요.</p>
+        <p><a href="/lab/nodefiles/">화면에서만 되던 빵값 계산을 터미널로 옮기기</a></p>
+      </details>
+    </li>
+  <li id="try-13-2-5" tabindex="-1">
+      <p class="rehearse-title"><strong>다시 불러와도 주문 번호는 이어질까</strong></p>
+      <p>CommonJS 파일 하나에서 <code>let n = 0; module.exports = () =&gt; ++n;</code>을 내보냅니다. 같은 프로세스에서 같은 파일을 두 번 불러와 각각 한 번 호출합니다.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 다시 불러와도 주문 번호는 이어질까</span></summary>
+        <p>처음은 1, 다음은 2입니다. <code>require(&quot;./serial&quot;)</code>과 <code>require(&quot;./serial.js&quot;)</code>가 같은 파일을 가리키면 캐시한 모듈의 변수를 함께 씁니다. 프로세스가 끝나면 이 번호도 사라집니다.</p>
+        <p><a href="/lab/nodefiles/">화면에서만 되던 빵값 계산을 터미널로 옮기기</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-13-3">요청을 받아 응답을 보내는 순서</h3>
+<p>서버에서 주문 수량을 검사합니다. 0개를 주문한 경우 기록만 남기고 빠져나가면 손님은 언제까지 결제 화면을 보고 있어야 할까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>요청을 보냈는데 끝나지 않는다</summary>
+<p>먼저 네트워크 없이 세 경우의 응답을 정해 봅니다. <code>return</code>이 실행되면 그 아래의 계산은 건너뜁니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> order(qty) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (<span style="color:#ff7b72;font-weight:bold">!</span>Number.isInteger(qty) <span style="color:#ff7b72;font-weight:bold">||</span> qty <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">1</span>) <span style="color:#ff7b72">return</span> [<span style="color:#a5d6ff">400</span>, <span style="color:#a5d6ff">&#34;수량 확인&#34;</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (qty <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">5</span>) <span style="color:#ff7b72">return</span> [<span style="color:#a5d6ff">409</span>, <span style="color:#a5d6ff">&#34;재고 부족&#34;</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> [<span style="color:#a5d6ff">201</span>, <span style="color:#a5d6ff">&#34;주문 생성&#34;</span>];
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> qty <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">2</span>]) console.log(order(qty).join(<span style="color:#a5d6ff">&#34; &#34;</span>));
+</span></span></code></pre></div><p>400, 409, 201 순입니다. 이 함수는 상태와 내용을 고르기만 합니다. 실제 Express에서 손님에게 보내려면 <code>res.status(code).json(...)</code> 등으로 응답하거나 다음 처리 함수에 넘겨야 합니다. 어느 쪽도 하지 않고 돌아오는 경로가 있는지 살펴보세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
 <li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
 </ul>
 <details><summary>정상 요청은 200인데 잘못된 입력은 답이 오지 않습니다. 어느 분기를 살펴볼까요?</summary>잘못된 값을 발견한 분기에서 응답을 끝냈는지, 다음 처리 함수로 넘겼는지 확인합니다. 둘 다 빠지면 기다리게 됩니다.<p><a href="/yd/review.html#section-13-3">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>5개</span></summary>
+  <ol><li id="try-13-3-1" tabindex="-1">
+      <p class="rehearse-title"><strong>시작 파일과 경로 파일이 다르다</strong></p>
+      <p>서버를 띄우는 명령은 <code>npm start</code>입니다. 브라우저에서 여는 목록 주소만 고치려고 합니다. 어디부터 볼까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 시작 파일과 경로 파일이 다르다</span></summary>
+        <p><code>package.json</code>의 <code>scripts.start</code>에서 실행 파일을 찾습니다. 그 파일이 불러오는 앱에서 라우터를 연결한 줄을 찾고 라우터 안의 경로까지 읽으세요. <code>main</code>은 패키지를 불러올 때의 진입점이라 시작 명령과 다를 수 있습니다.</p>
+        <p><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></p>
+      </details>
+    </li>
+  <li id="try-13-3-2" tabindex="-1">
+      <p class="rehearse-title"><strong>도서관 3번의 책 8번 찾기</strong></p>
+      <p><code>/libraries/:branch/books</code>에 라우터를 연결하고 안쪽의 <code>/:book</code>으로 요청을 받습니다. 책 번호는 8인데 지점 번호가 보이지 않습니다.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 도서관 3번의 책 8번 찾기</span></summary>
+        <p>안쪽 라우터를 <code>express.Router({mergeParams: true})</code>로 만들고 <code>req.params.branch</code>와 <code>req.params.book</code>을 읽습니다. 주소에서 얻은 두 값은 각각 문자열 <code>&quot;3&quot;</code>과 <code>&quot;8&quot;</code>입니다. 두 자리에 같은 이름을 쓰면 안쪽 값이 우선합니다.</p>
+        <p><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></p>
+      </details>
+    </li>
+  <li id="try-13-3-3" tabindex="-1">
+      <p class="rehearse-title"><strong>검사를 통과한 요청과 멈춘 요청</strong></p>
+      <p>앞단에서 요청에 지점 정보를 붙입니다. 정상일 때는 응답이 오지 않고 실패할 때는 오류 처리 함수로 갑니다. 어느 줄부터 볼까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 검사를 통과한 요청과 멈춘 요청</span></summary>
+        <p>응답을 직접 보내지 않는 정상 경로에서 <code>next()</code>를 불렀는지 보세요. 실패는 <code>next(err)</code>로 넘깁니다. 뒤쪽에 둔 오류 처리 함수는 <code>(err, req, res, next)</code>처럼 네 인자를 받습니다.</p>
+        <p><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></p>
+      </details>
+    </li>
+  <li id="try-13-3-4" tabindex="-1">
+      <p class="rehearse-title"><strong>자기 글만 고칠 수 있는가</strong></p>
+      <p>작성자별로 메모를 보여 주는 앱입니다. 요청에 적힌 작성자 이름을 다른 사람 이름으로 바꾸면 그 사람의 글도 고칠 수 있습니다. 빠진 검사는 무엇일까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 자기 글만 고칠 수 있는가</span></summary>
+        <p>목록을 고르는 조건과 수정할 권한을 구분합니다. 서버가 확인한 로그인 계정의 식별자와 저장된 메모의 주인을 비교해야 합니다. 소유자가 다른 메모는 내용을 바꿀 수 없는지, 삭제도 거절되는지 확인합니다.</p>
+        <p><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></p>
+      </details>
+    </li>
+  <li id="try-13-3-5" tabindex="-1">
+      <p class="rehearse-title"><strong>상태는 200인데 다른 가게다</strong></p>
+      <p>Postman에 두 환경을 두고 같은 요청을 보냈더니 두 번 모두 성공했습니다. 의도한 연습용 매장을 조회했다는 것은 어떻게 증명할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 상태는 200인데 다른 가게다</span></summary>
+        <p>컬렉션 설명에 연습 환경을 고르는 법을 적고, 개별 요청에는 메서드와 경로를 적습니다. 변수가 실제로 가리킨 호스트를 먼저 보세요. 본문이 배열인지, 기대한 매장 번호가 있는지까지 검사해야 합니다.</p>
+        <p><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-13-4">게시글과 댓글을 저장하는 구조</h3>
+<p>게시글 본문은 짧지만 댓글이 계속 늘어납니다. 첫 화면에는 최신 두 개만 필요합니다. 댓글을 별도 목록에 놓고 글 번호로 연결해 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>글을 하나 열 때 댓글을 몇 개 읽을까</summary>
+<p>같은 글 안에서는 댓글 번호가 클수록 나중에 썼다고 가정합니다. 다른 글의 댓글부터 제외합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> comments <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>  {post<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">4</span>, id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">1</span>}, {post<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">8</span>, id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">2</span>}, {post<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">4</span>, id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">3</span>},
+</span></span><span style="display:flex;"><span>  {post<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">4</span>, id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">4</span>}, {post<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">8</span>, id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">5</span>}
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> rows <span style="color:#ff7b72;font-weight:bold">=</span> comments.filter(c =&gt; c.post <span style="color:#ff7b72;font-weight:bold">===</span> <span style="color:#a5d6ff">4</span>)
+</span></span><span style="display:flex;"><span>                     .sort((a, b) =&gt; b.id <span style="color:#ff7b72;font-weight:bold">-</span> a.id);
+</span></span><span style="display:flex;"><span>console.log(rows.slice(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">2</span>).map(c =&gt; c.id).join(<span style="color:#a5d6ff">&#34;, &#34;</span>));
+</span></span><span style="display:flex;"><span>console.log(rows.length);
+</span></span></code></pre></div><p>4번 글의 최신 댓글은 4번과 3번이고 모두 세 개입니다. 자르는 순서를 맨 앞으로 옮기면 다른 글의 댓글이 자리를 차지합니다. 실제 데이터베이스에서는 글 번호로 찾고 정렬한 뒤 필요한 개수만 요청하면 나머지 댓글까지 전송할 필요가 없습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
 <li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
 </ul>
 <details><summary>게시글에 붙는 댓글이 수만 개까지 늘어난다면 한 문서에 전부 넣어도 될까요?</summary>한 번에 읽는 범위와 증가량을 봅니다. 독립적으로 계속 늘어나는 댓글은 게시글 번호로 연결하고 페이지 단위로 읽는 방법을 검토합니다.<p><a href="/yd/review.html#section-13-4">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>6개</span></summary>
+  <ol><li id="try-13-4-1" tabindex="-1">
+      <p class="rehearse-title"><strong>화면만 켰는데 저장소가 비었다</strong></p>
+      <p>Windows와 macOS에서 같은 이름의 데이터베이스를 만들어 두었습니다. 한쪽 Compass에 추가한 문서가 다른 쪽에 없습니다.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 화면만 켰는데 저장소가 비었다</span></summary>
+        <p>양쪽이 자기 컴퓨터의 서버에 연결했다면 이름이 같아도 다른 저장소입니다. 서버가 실행 중인지, 연결 대상과 데이터베이스, 컬렉션이 같은지 차례로 봅니다. 클라우드의 별도 서버도 연결 대상을 바꿔야 볼 수 있습니다.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  <li id="try-13-4-2" tabindex="-1">
+      <p class="rehearse-title"><strong>분류 두 개에서 공개 글만 읽기</strong></p>
+      <p>글마다 <code>topic</code>에 한 가지 분류가 있고 <code>open</code>에 공개 여부가 있습니다. 책 또는 영화 중 공개 글만 찾으세요. 비공개 영화는 조회되면 안 됩니다.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 분류 두 개에서 공개 글만 읽기</span></summary>
+        <p>두 조건을 한 필터에 둡니다. <code>Post.find({open: true, topic: {$in: [&quot;책&quot;, &quot;영화&quot;]}})</code>에서 분류가 둘 중 하나이면서 공개된 문서를 찾습니다. 숫자와 글자를 혼동하지 않도록 정의한 필드 형식도 보세요.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  <li id="try-13-4-3" tabindex="-1">
+      <p class="rehearse-title"><strong>글은 있는데 작성자가 보이지 않는다</strong></p>
+      <p>작성자를 한 명만 참조하는 게시글을 조회했습니다. 참조한 회원이 사라진 뒤에도 목록을 보여 주려면 어떤 경우를 처리해야 할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 글은 있는데 작성자가 보이지 않는다</span></summary>
+        <p>모델에 연결한 참조 이름을 확인합니다. <code>populate(&quot;author&quot;)</code>로 채울 대상이 없으면 단일 참조에는 <code>null</code>이 올 수 있습니다. <code>post.author?.name ?? &quot;알 수 없음&quot;</code>으로 표시하고 글 자체가 없는 경우와 구분합니다.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  <li id="try-13-4-4" tabindex="-1">
+      <p class="rehearse-title"><strong>링크를 누르면 전부 같은 글이 뜬다</strong></p>
+      <p>목록에는 세 제목이 보이는데 링크 주소는 셋 다 <code>/posts/id</code>입니다. 템플릿과 라우터 사이에서 무엇을 맞춰야 할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 링크를 누르면 전부 같은 글이 뜬다</span></summary>
+        <p>Pug에서 문자열로 적은 id는 글마다 달라지지 않습니다. 예를 들어 <code>a(href=&quot;/posts/&quot; + post.shortId)= post.title</code>처럼 실제 공개 식별자를 붙입니다. 서버도 그 열에서 한 건을 찾아야 합니다. 수정 뒤 다시 열고 삭제 뒤에는 없는 글로 처리되는지 봅니다.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  <li id="try-13-4-5" tabindex="-1">
+      <p class="rehearse-title"><strong>비동기 조회가 실패하면 어디서 답할까</strong></p>
+      <p>조회 함수가 실패했을 때 빈 목록으로 보입니다. 결과가 진짜로 0건인 경우와 어떻게 구분할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 비동기 조회가 실패하면 어디서 답할까</span></summary>
+        <p>정상 조회로 얻은 빈 배열만 목록으로 돌려줍니다. Express 4에서는 실패를 직접 잡아 <code>next(err)</code>로 넘깁니다. Express 5에서는 경로 처리 함수가 반환한 Promise가 거절되면 자동으로 오류 처리로 이어집니다. 요청 안에서 시작만 하고 반환하지 않은 작업은 따로 살펴야 합니다.</p>
+        <p><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></p>
+      </details>
+    </li>
+  <li id="try-13-4-6" tabindex="-1">
+      <p class="rehearse-title"><strong>두 번째 쪽의 첫 글이 다시 보인다</strong></p>
+      <p>글 번호가 큰 순으로 8, 7, 6, 5번이 있습니다. 두 개씩 보다가 9번이 막 올라왔습니다. 건너뛸 개수를 2로 두면 어떤 글을 또 보게 될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 두 번째 쪽의 첫 글이 다시 보인다</span></summary>
+        <p>새 순서는 9, 8, 7, 6, 5입니다. 두 개를 건너뛰면 7번이 다시 보입니다. 번호가 유일하고 고정돼 있다면 마지막으로 읽은 7보다 작은 번호를 찾고 같은 순서로 두 개를 가져오면 6과 5가 나옵니다.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h2 id="6주차--로그인과-모델-선택">6주차 · 로그인과 모델 선택</h2>
 <h3 id="section-14-0">로그인 뒤에도 확인할 권한</h3>
+<p>학급 게시판에서 전원이 공지에 댓글을 달 수 있지만 글은 작성자만 고칠 수 있습니다. ‘읽을 수 있다’와 ‘수정할 수 있다’를 표의 다른 칸에 적어 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>글을 읽는 사람과 글을 고치는 사람</summary>
+<p>아래는 연습용 게시판이 정한 규칙입니다. 글 번호 8의 작성자는 회원 3입니다. <code>None</code>은 로그인하지 않은 상태입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>author <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">3</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> member <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>]:
+</span></span><span style="display:flex;"><span>    read <span style="color:#ff7b72;font-weight:bold">=</span> member <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#ff7b72;font-weight:bold">not</span> <span style="color:#79c0ff">None</span>
+</span></span><span style="display:flex;"><span>    edit <span style="color:#ff7b72;font-weight:bold">=</span> read <span style="color:#ff7b72;font-weight:bold">and</span> member <span style="color:#ff7b72;font-weight:bold">==</span> author
+</span></span><span style="display:flex;"><span>    print(member, read, edit)
+</span></span></code></pre></div><p>회원 3과 4는 모두 글을 읽습니다. 그중 수정까지 가능한 사람은 3뿐입니다. 댓글을 고칠 때는 누구와 비교해야 할까요? 같은 규칙이라면 게시글을 쓴 사람이 아니라 그 댓글을 쓴 사람의 번호를 비교합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></li>
 <li><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></li>
+<li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
+<li><a href="/lab/express/">주문 수량 8과 “8”에 다르게 답하는 서버</a></li>
 </ul>
 <details><summary>다른 사람의 글도 읽을 수 있는 게시판입니다. 로그인했다면 모든 글을 수정할 수 있을까요?</summary>읽기와 수정은 다른 권한입니다. 서버가 매번 글의 소유자나 허용된 역할인지 확인합니다.<p><a href="/yd/review.html#section-14-0">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>6개</span></summary>
+  <ol><li id="try-14-0-1" tabindex="-1">
+      <p class="rehearse-title"><strong>같은 글자를 썼는데 저장한 값은 다르다</strong></p>
+      <p>연습용 두 계정에 같은 비밀번호를 넣었습니다. 두 계정의 저장값이 다르면 로그인 검사가 잘못될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 같은 글자를 썼는데 저장한 값은 다르다</span></summary>
+        <p>비밀번호를 저장할 때마다 서로 다른 임의의 값인 솔트를 쓸 수 있습니다. 로그인할 때는 해당 계정의 저장값을 찾아 비밀번호용 라이브러리의 검증 함수에 맡깁니다. 새로 만든 해시 문자열 두 개가 같은지 비교하면 올바른 입력도 거절할 수 있습니다.</p>
+        <p><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-0-2" tabindex="-1">
+      <p class="rehearse-title"><strong>주문 화면에서만 로그인이 풀린다</strong></p>
+      <p>첫 요청은 서버 A, 다음 요청은 B가 받았습니다. 브라우저가 보낸 세션 식별자는 그대로인데 B에서만 로그인 화면을 보여 줍니다. 무엇을 확인할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 주문 화면에서만 로그인이 풀린다</span></summary>
+        <p>두 서버가 같은 저장소에서 같은 세션을 찾고 만료 시점도 똑같이 해석하는지 봅니다. A의 메모리에만 기록이 남았다면 B는 그 번호로 찾을 수 없습니다. 같은 서버가 연속해서 받았을 때도 비교하세요.</p>
+        <p><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-0-3" tabindex="-1">
+      <p class="rehearse-title"><strong>글 세 편에 댓글이 두 개뿐이라면</strong></p>
+      <p>세 글 중 첫 글에만 댓글이 두 개입니다. 목록에 댓글 수를 붙여도 글은 세 줄이어야 합니다. 글과 댓글 중 어디에서 출발할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 글 세 편에 댓글이 두 개뿐이라면</span></summary>
+        <p>글에서 시작해 글 번호로 댓글을 찾습니다. <code>$lookup</code>으로 붙인 배열의 길이는 순서대로 2, 0, 0입니다. 작성자 이름은 서버에서 확인한 계정에 연결합니다. 댓글 전송이 성공한 뒤에만 첫 행의 수를 3으로 바꾸세요.</p>
+        <p><a href="/lab/documents/">게시글 하나에 댓글 만 개를 같이 보관할까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-0-4" tabindex="-1">
+      <p class="rehearse-title"><strong>토큰에 적힌 이름만으로 허용해도 될까</strong></p>
+      <p>앱에서 토큰 내용을 읽을 수 있습니다. 화면에 표시한 회원 번호가 글쓴이 번호와 같으면 삭제 버튼만으로 권한 검사를 끝내도 될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 토큰에 적힌 이름만으로 허용해도 될까</span></summary>
+        <p>서버는 검증 라이브러리로 토큰의 서명과 발급자, 대상, 만료 등 필요한 조건을 먼저 확인합니다. 그 결과로 확인한 계정이 이 글을 지울 수 있는지 별도로 판단합니다. 화면에서 버튼을 숨겨도 서버의 검사는 필요합니다.</p>
+        <p><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-0-5" tabindex="-1">
+      <p class="rehearse-title"><strong>메일을 한 통도 보내지 않고 재설정 확인하기</strong></p>
+      <p>비밀번호 재설정 안내를 보내는 기능입니다. 연습 중 실제 계정이나 발송용 비밀번호를 쓰지 않고 어떻게 시험할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 메일을 한 통도 보내지 않고 재설정 확인하기</span></summary>
+        <p>실제 발송 함수 대신 가짜 우편함 배열에 담는 함수를 넣습니다. 등록된 연습용 계정에만 안내가 한 통 쌓이는지 보고, 외부 표시 문구는 같게 둡니다. 재설정 링크가 한 번만 작동하고 기한 뒤에는 거절되는지도 검사합니다.</p>
+        <p><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-0-6" tabindex="-1">
+      <p class="rehearse-title"><strong>로그인에 받은편지함까지 필요할까</strong></p>
+      <p>도서 모임 앱이 구글 계정으로 로그인한 사람에게 자신의 대출 목록만 보여 줍니다. 이메일 본문을 읽을 권한까지 요청해야 할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 로그인에 받은편지함까지 필요할까</span></summary>
+        <p>신원을 확인할 정보만 요청합니다. 로그인 후 돌아온 앱에서는 검증한 신원을 내부 회원과 연결합니다. 목록 API는 그 회원의 대출만 고릅니다. 메일 내용을 읽는 기능이 없으니 해당 권한은 요청할 이유가 없습니다.</p>
+        <p><a href="/lab/session/">로그인한 사람이면 댓글을 지워도 될까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-14-1">내 자료에 맞는 모델 찾기</h3>
+<p>영어 후기에서 평가한 모델과 한국어 후기에서 평가한 모델이 있습니다. 별점 숫자부터 비교하면 짧은 한국어 문장을 제대로 읽는지 놓칠 수 있습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>사용 후기 두 줄로 모델 후보 고르기</summary>
+<p>실제 호출 없이 다음 두 문장에 사람이 먼저 표시를 붙입니다. 기준은 상품 자체에 대한 만족입니다.</p>
+<ul>
+<li>‘배송은 늦었지만 빵은 맛있어요.’</li>
+<li>‘포장은 괜찮은데 다시 먹고 싶지는 않아요.’</li>
+</ul>
+<p>첫 문장은 긍정, 둘째는 부정으로 볼 수 있습니다. 배송에 대한 평가가 목적이었다면 첫 문장의 답이 달라집니다. 모델 카드에서 지원 언어, 평가에 쓰인 문장 종류, 분류 이름의 뜻과 이용 조건을 찾으세요. 같은 기준을 충족하는 후보끼리 두 예를 포함한 별도 자료로 비교합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
+<li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
 </ul>
 <details><summary>영어 상품평 점수가 높은 모델을 한국어 채팅에 바로 붙여도 될까요?</summary>지원 언어와 평가 분야, 사용 조건을 먼저 확인합니다. 한국어의 줄임말과 반어가 든 작은 확인 목록으로 다시 비교합니다.<p><a href="/yd/review.html#section-14-1">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>1개</span></summary>
+  <ol><li id="try-14-1-1" tabindex="-1">
+      <p class="rehearse-title"><strong>문의 분류기를 고르기 전 찾아볼 문장</strong></p>
+      <p>별점이 좋은 영어 상품 후기 분류기가 있습니다. 한국어 배송 문의를 맡겨도 좋을지 모델 카드에서 확인할 항목을 고르세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 문의 분류기를 고르기 전 찾아볼 문장</span></summary>
+        <p>입력 예시의 언어, 출력할 수 있는 분류 이름, 평가 자료와 한계를 봅니다. 긍정과 부정 두 가지만 내놓는 모델이라면 배송과 환불을 구분하기 어렵습니다. 시험할 한국어 문장은 따로 준비하고 사용 조건도 확인합니다.</p>
+        <p><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-14-2">글을 토큰으로 자르고 길이 맞추기</h3>
+<p>‘상자가 찌그러졌지만 제품에 문제는 없다’에서 마지막 말이 잘렸습니다. 문장이 들어갈 공간을 정할 때 원래 뜻을 바꾸는 칸이 어디인지 확인합니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>뒤에서 한 칸 자르자 반대로 읽혔다</summary>
+<p>실제 모델 대신 띄어쓰기로 조각을 나눈 모형입니다. 0은 눈금 안에 실제 글이 없는 칸을 뜻하도록 표시합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>parts <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;상자가 찌그러졌지만 제품에 문제는 없다&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>split()
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> size <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>]:
+</span></span><span style="display:flex;"><span>    kept <span style="color:#ff7b72;font-weight:bold">=</span> parts[:size]
+</span></span><span style="display:flex;"><span>    mask <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72;font-weight:bold">*</span> len(kept) <span style="color:#ff7b72;font-weight:bold">+</span> [<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72;font-weight:bold">*</span> (size <span style="color:#ff7b72;font-weight:bold">-</span> len(kept))
+</span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34; &#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(kept), mask)
+</span></span></code></pre></div><p>네 칸이면 ‘없다’가 사라집니다. 여섯 칸이면 다섯 조각을 보존하고 마지막 한 칸만 비웁니다. 실제 토크나이저는 단어 하나를 여러 조각으로 나누기도 합니다. 글자 수만 세지 말고 변환 뒤 남은 조각과 마스크를 함께 확인합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
 <li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
 <li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+<li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
 </ul>
 <details><summary>최대 길이를 넘겨 문장 끝의 ‘아니다’가 잘렸습니다. 결과를 믿어도 될까요?</summary>부정 표현이 사라지면 뜻이 뒤집힙니다. 실제로 모델에 들어간 토큰을 보고 자르는 방향이나 분할 방식을 바꿉니다.<p><a href="/yd/review.html#section-14-2">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>2개</span></summary>
+  <ol><li id="try-14-2-1" tabindex="-1">
+      <p class="rehearse-title"><strong>두 파일에 담긴 숫자는 전부 몇 개일까</strong></p>
+      <p>색인에 서로 다른 가중치 두 개가 있습니다. 하나는 3행 4열, 나머지는 길이 4인 벡터입니다. 저장한 파일 수도 곱할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 두 파일에 담긴 숫자는 전부 몇 개일까</span></summary>
+        <p>첫 배열에 12개, 두 번째에 4개라서 총 16개입니다. 조각 파일 개수는 계산에 넣지 않습니다. 색인에서 두 이름이 어느 파일을 가리키는지 따로 적어 보세요.</p>
+        <p><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></p>
+      </details>
+    </li>
+  <li id="try-14-2-2" tabindex="-1">
+      <p class="rehearse-title"><strong>주문을 바꾼 마지막 한마디</strong></p>
+      <p>토큰을 <code>[시작, 빵, 두, 개, 주문, 취소, 끝]</code>으로 나눴다고 합시다. 양끝 표시를 지키면서 본문을 앞에서 네 조각만 남겼습니다. 모델에 실제로 들어간 요청을 읽어 보세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 주문을 바꾼 마지막 한마디</span></summary>
+        <p>‘빵 두 개 주문’만 남아 뜻이 바뀝니다. 대화 역할을 나타내는 표지도 입력 길이를 차지할 수 있습니다. 템플릿을 적용한 최종 입력에서 취소에 해당하는 원문 범위와 토큰이 남았는지 보세요. 패딩용 마스크가 잘린 말을 복원할 수는 없습니다.</p>
+        <p><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-14-3">모델이 내놓은 점수 해석하기</h3>
+<p>두 분류 모델이 각각 두 후보의 로짓을 냈습니다. 로짓은 확률로 바꾸기 전의 점수입니다. 점수에 10을 더하면 확률도 그만큼 올라갈까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>점수가 큰 두 모델 중 더 확신하는 쪽</summary>
+<p>후보 둘을 같은 양만큼 옮겼습니다. 지수 계산 전에 가장 큰 값을 빼서 두 점수의 차이를 봅니다. 여기서 2.718281828은 자연로그의 밑 e에 가까운 수입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> scores <span style="color:#ff7b72;font-weight:bold">in</span> [[<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>], [<span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">11</span>]]:
+</span></span><span style="display:flex;"><span>    top <span style="color:#ff7b72;font-weight:bold">=</span> max(scores)
+</span></span><span style="display:flex;"><span>    weights <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2.718281828</span> <span style="color:#ff7b72;font-weight:bold">**</span> (s <span style="color:#ff7b72;font-weight:bold">-</span> top) <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> scores]
+</span></span><span style="display:flex;"><span>    print([round(w <span style="color:#ff7b72;font-weight:bold">/</span> sum(weights), <span style="color:#a5d6ff">3</span>) <span style="color:#ff7b72">for</span> w <span style="color:#ff7b72;font-weight:bold">in</span> weights])
+</span></span></code></pre></div><p>둘 다 약 0.731과 0.269입니다. 가장 큰 값을 빼고 남은 차이는 0과 -1로 같기 때문입니다. 이런 변환을 소프트맥스라고 부릅니다. 첫 칸을 긍정으로 읽으려면 모델이 정한 이름표도 확인해야 합니다. 이 수치 하나로 실제 정답률까지 알 수는 없습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
 <li><a href="/lab/tokenizer/">문장 끝의 ‘취소’가 사라진 까닭</a></li>
 <li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+<li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
+<li><a href="/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li>
 </ul>
 <details><summary>출력값에 2.7이 있습니다. 이 숫자를 270%라고 읽어도 될까요?</summary>로짓은 확률로 정규화하기 전의 점수입니다. 한 범주만 고르는 문제라면 전체 후보를 함께 보고 소프트맥스를 적용합니다.<p><a href="/yd/review.html#section-14-3">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>2개</span></summary>
+  <ol><li id="try-14-3-1" tabindex="-1">
+      <p class="rehearse-title"><strong>질문 여섯 칸에 답 두 칸</strong></p>
+      <p>입력과 새 토큰을 이어서 반환하는 생성 모델이 있습니다. 입력 배열의 너비가 6이고 결과의 너비가 8입니다. 질문을 빼고 답만 읽는 시작 위치는 어디일까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 질문 여섯 칸에 답 두 칸</span></summary>
+        <p>0부터 세면 6입니다. 결과의 6번과 7번을 읽습니다. 자동 처리 도구가 이미 질문을 뺐다면 다시 자르지 마세요. 직접 추론할 때 기본 모델의 은닉 상태와 단어별 점수를 내는 출력 층도 구별합니다.</p>
+        <p><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></p>
+      </details>
+    </li>
+  <li id="try-14-3-2" tabindex="-1">
+      <p class="rehearse-title"><strong>이미 계산한 앞부분은 어디에 둘까</strong></p>
+      <p>길이가 다른 질문 두 개를 한 묶음으로 생성합니다. 짧은 질문의 빈칸을 구별하는 일과 이전 토큰의 계산을 다시 쓰는 일에 각각 무엇을 쓸까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 이미 계산한 앞부분은 어디에 둘까</span></summary>
+        <p>패딩을 구별하는 정보는 attention mask에 담습니다. 앞선 토큰에서 계산한 키와 값은 KV 캐시에 둡니다. 캐시를 켰을 때 속도와 메모리 사용량을 따로 재세요. 둘 다 같은 답을 내는지 비교하려면 무작위 추출을 먼저 통제합니다.</p>
+        <p><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-14-4">훈련용 데이터와 평가용 데이터</h3>
+<p>한 후기를 원문과 교정본으로 보관했습니다. 둘을 무작위로 나누면 처음 보는 문장을 얼마나 잘 읽는지 과대평가할 수 있습니다. 원본 번호가 없어도 검토 후보를 좁혀 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>띄어쓰기만 다른 후기가 시험지에 남았다</summary>
+<p>공백과 느낌표만 걷어 낸 비교용 값을 만듭니다. 원문은 그대로 보관합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">key</span>(text):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(text<span style="color:#ff7b72;font-weight:bold">.</span>split())<span style="color:#ff7b72;font-weight:bold">.</span>replace(<span style="color:#a5d6ff">&#34;!&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>train <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;다시 살래요!&#34;</span>, <span style="color:#a5d6ff">&#34;너무 커요&#34;</span>]
+</span></span><span style="display:flex;"><span>test <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;다시살래요&#34;</span>, <span style="color:#a5d6ff">&#34;편해요&#34;</span>]
+</span></span><span style="display:flex;"><span>seen <span style="color:#ff7b72;font-weight:bold">=</span> {key(s) <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> train}
+</span></span><span style="display:flex;"><span>print([s <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> test <span style="color:#ff7b72">if</span> key(s) <span style="color:#ff7b72;font-weight:bold">in</span> seen])
+</span></span></code></pre></div><p>‘다시살래요’가 검토 대상으로 남습니다. 이렇게 같은 모양이 돼도 서로 다른 고객이 쓴 후기일 수 있습니다. 원본 번호와 작성 이력을 확인해 같은 자료에서 나온 문장끼리 묶은 뒤 학습과 평가를 나눕니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li>
 <li><a href="/lab/finetune/">영업시간이 바뀔 때마다 다시 학습해야 할까?</a></li>
 <li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+<li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
 </ul>
 <details><summary>같은 후기의 문장 부호만 고친 버전이 두 묶음에 나뉘어 들어갔습니다. 어떤 문제가 생기나요?</summary>본 문장을 기억한 결과가 새 문장에 대한 실력처럼 보일 수 있습니다. 같은 원본에서 나온 예시를 묶고 나눕니다.<p><a href="/yd/review.html#section-14-4">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>3개</span></summary>
+  <ol><li id="try-14-4-1" tabindex="-1">
+      <p class="rehearse-title"><strong>두 표를 얻고도 평균에 지는 경우</strong></p>
+      <p>같은 문의를 환불로 볼 확률이 세 모델에서 0.51, 0.51, 0.03입니다. 기준을 0.5로 잡고 투표할 때와 확률 평균을 쓸 때 결과가 같을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 두 표를 얻고도 평균에 지는 경우</span></summary>
+        <p>두 모델이 환불에 표를 줍니다. 하지만 평균은 1.05를 3으로 나눈 0.35라서 환불을 고르지 않습니다. 출력 열의 분류 순서와 확률의 의미가 세 모델에서 같은지부터 확인하세요.</p>
+        <p><a href="/lab/finetune/">영업시간이 바뀔 때마다 다시 학습해야 할까?</a></p>
+      </details>
+    </li>
+  <li id="try-14-4-2" tabindex="-1">
+      <p class="rehearse-title"><strong>두 줄을 뽑은 뒤 빈 줄을 지우면</strong></p>
+      <p>입력은 순서대로 공백, 사과, 배입니다. 공백을 정리하고 내용 있는 앞 두 행을 얻으려면 언제 select를 쓸까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 두 줄을 뽑은 뒤 빈 줄을 지우면</span></summary>
+        <p><code>map</code>으로 앞뒤 공백을 지우고 <code>filter</code>로 빈 문자열을 거른 다음 <code>select([0, 1])</code>을 씁니다. 먼저 두 줄을 뽑으면 공백과 사과만 들어와 마지막에는 사과만 남습니다.</p>
+        <p><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></p>
+      </details>
+    </li>
+  <li id="try-14-4-3" tabindex="-1">
+      <p class="rehearse-title"><strong>어느 시점의 모델을 보관할까</strong></p>
+      <p>같은 검증 자료에서 첫 모델은 실제 양성 4건 중 3건을 찾았고 오탐은 1건입니다. 둘째는 4건을 다 찾았고 오탐은 4건입니다. F1이 큰 모델을 골라 보세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 어느 시점의 모델을 보관할까</span></summary>
+        <p>첫 모델의 F1은 <code>6 / (6 + 1 + 1) = 0.75</code>이고 둘째는 <code>8 / (8 + 4 + 0)</code>으로 약 0.67입니다. 첫 모델을 고릅니다. 재현율을 기준으로 삼았다면 둘째입니다. 평가한 시점의 저장본이 남아 있어야 선택한 모델을 불러올 수 있습니다.</p>
+        <p><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h2 id="7주차--모델을-연결하고-응답-나누기">7주차 · 모델을 연결하고 응답 나누기</h2>
 <h3 id="section-15-0">모델을 가볍게 만들고 확인하기</h3>
+<p>어제 8GB인 모델 파일을 오늘 4GB로 줄였습니다. 사용자가 질문을 보낸 뒤 첫 글자를 보는 시간도 절반이 됐을까요? 아래는 같은 장비로 쟀다고 가정한 가상 기록입니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>파일은 작아졌는데 첫 글자는 늦다</summary>
+<p>크기와 세 번의 응답 시간을 함께 읽습니다. 한 번 유난히 느린 기록이 있어 가운데 값부터 비교합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>runs <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">8</span>, [<span style="color:#a5d6ff">90</span>, <span style="color:#a5d6ff">95</span>, <span style="color:#a5d6ff">110</span>]), (<span style="color:#a5d6ff">4</span>, [<span style="color:#a5d6ff">150</span>, <span style="color:#a5d6ff">110</span>, <span style="color:#a5d6ff">112</span>])]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> gb, times <span style="color:#ff7b72;font-weight:bold">in</span> runs:
+</span></span><span style="display:flex;"><span>    print(gb, sorted(times)[<span style="color:#a5d6ff">1</span>])
+</span></span></code></pre></div><p>파일은 절반이지만 첫 글자까지 걸린 시간의 중앙값은 95ms에서 112ms로 늘었습니다. 왜 늘었는지는 이 표에 없습니다. 같은 길이의 질문을 같은 횟수로 주고, 처음 모델을 올리는 시간과 이미 올라간 뒤의 속도를 따로 재 보세요. 답의 품질도 같은 질문으로 확인합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li>
 <li><a href="/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></li>
 <li><a href="/lab/mask/">두 문장의 길이를 맞춘 뒤, 빈칸은 어떻게 가릴까</a></li>
+<li><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></li>
+<li><a href="/lab/logits/">배송 문의에 1002점이 나왔다</a></li>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+<li><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></li>
 </ul>
 <details><summary>파일 크기가 줄었습니다. 응답도 빨라졌다고 말할 수 있을까요?</summary>같은 기기에서 같은 입력과 출력 길이로 시간을 재야 합니다. 큰 모델을 작게 바꾸는 과정에서 생기는 변환 비용도 있습니다.<p><a href="/yd/review.html#section-15-0">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>4개</span></summary>
+  <ol><li id="try-15-0-1" tabindex="-1">
+      <p class="rehearse-title"><strong>손실이 튄 직전으로 돌아가려면</strong></p>
+      <p>40번째 갱신 뒤부터 손실이 급격히 커졌습니다. 39번째에 저장한 가중치만 불러오면 같은 상태로 이어서 학습할 수 있을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 손실이 튄 직전으로 돌아가려면</span></summary>
+        <p>옵티마이저가 쌓은 값과 학습률 일정, 몇 번째 묶음인지도 필요합니다. 같은 순서로 재현하려면 난수와 자료를 뽑는 상태도 복구합니다. 39번째와 40번째의 입력, 학습률, 기울기의 크기를 나란히 보세요. 기울기를 제한했다면 제한하기 전 크기도 기록합니다.</p>
+        <p><a href="/lab/trainer/">연습 때 본 문의가 시험에 또 나왔다</a></p>
+      </details>
+    </li>
+  <li id="try-15-0-2" tabindex="-1">
+      <p class="rehearse-title"><strong>바뀐 숫자가 어느 쪽에 있나</strong></p>
+      <p>기본 행렬이 6행 8열이고 여기에 6행 2열과 2행 8열인 두 행렬의 곱을 더합니다. 기본값을 고정하면 조정할 숫자는 몇 개일까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 바뀐 숫자가 어느 쪽에 있나</span></summary>
+        <p><code>6*2 + 2*8</code>로 28개입니다. 둘을 곱한 결과는 기본 행렬과 같은 6행 8열입니다. 한 번 갱신한 뒤 기본 행렬이 그대로이고 학습 대상 중 적어도 한 곳이 바뀌었는지 저장해 둔 값과 비교하세요.</p>
+        <p><a href="/lab/lora/">LoRA와 QLoRA가 줄이는 비용 구분하기</a></p>
+      </details>
+    </li>
+  <li id="try-15-0-3" tabindex="-1">
+      <p class="rehearse-title"><strong>작은 모델에 답의 순서를 가르치기</strong></p>
+      <p>교사가 세 종류에 0.6, 0.3, 0.1의 확률을 줍니다. 1등만 알려 줄 때 무엇을 잃을까요? 학생 모델을 정수로 저장한 뒤에는 무엇을 다시 잴까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 작은 모델에 답의 순서를 가르치기</span></summary>
+        <p>둘째 후보가 셋째보다 얼마나 유력했는지 사라집니다. 증류에서는 이런 분포도 학습에 씁니다. 양자화 전후에는 같은 입력에 대한 출력 차이와 정답률, 파일 크기, 같은 기기에서의 지연을 각각 비교합니다.</p>
+        <p><a href="/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></p>
+      </details>
+    </li>
+  <li id="try-15-0-4" tabindex="-1">
+      <p class="rehearse-title"><strong>다른 컴퓨터에서만 열리지 않는 모델</strong></p>
+      <p>내 컴퓨터에서 쓰던 토크나이저가 사라져도 배포 묶음만으로 같은 문장을 읽을 수 있는지 확인하세요. 비공개 원본이 있다면 어떤 조건도 살필까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 다른 컴퓨터에서만 열리지 않는 모델</span></summary>
+        <p>빈 작업 폴더에서 저장한 설정과 가중치, 토크나이저를 로컬 경로로 다시 읽습니다. 같은 입력의 토큰 번호와 추론 결과를 대조합니다. 모델 카드의 조건과 원본 접근 승인, 재배포 허용 범위는 따로 확인합니다. 접근 키는 묶음에서 뺍니다.</p>
+        <p><a href="/lab/modelcard/">모델을 내려받기 전에 읽을 다섯 줄</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-15-1">누가 어떤 요청을 보냈나</h3>
+<p>서버 기록 두 줄에 똑같이 <code>/notes</code>가 찍혀 있습니다. 글을 보러 온 요청과 새 글을 저장하려는 요청을 구분하고 싶습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>주소가 같은 두 줄 나눠 읽기</summary>
+<p>이 노트 서비스에서는 목록을 읽을 때 GET을, 글을 추가할 때 POST를 쓰기로 했습니다. 어떤 요청이 목록 길이를 바꿀까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>notes <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;우산&#34;</span>]
+</span></span><span style="display:flex;"><span>requests <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;GET&#34;</span>, <span style="color:#79c0ff">None</span>), (<span style="color:#a5d6ff">&#34;POST&#34;</span>, <span style="color:#a5d6ff">&#34;장갑&#34;</span>), (<span style="color:#a5d6ff">&#34;GET&#34;</span>, <span style="color:#79c0ff">None</span>)]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> method, body <span style="color:#ff7b72;font-weight:bold">in</span> requests:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> method <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;POST&#34;</span>:
+</span></span><span style="display:flex;"><span>        notes<span style="color:#ff7b72;font-weight:bold">.</span>append(body)
+</span></span><span style="display:flex;"><span>    print(method, len(notes))
+</span></span></code></pre></div><p>1, 2, 2 순서입니다. 새 글을 저장할 때만 제목을 보냈습니다. 실제 요청을 정리할 때도 메서드, 경로, 보낼 본문과 돌려받을 내용을 나눠 적습니다. 이 모형에서는 주소를 하나로 고정해 놓았습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
 <li><a href="/lab/api/">Express와 MongoDB 사이에서 응답 모양 정하기</a></li>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
 </ul>
 <details><summary>주소는 같지만 하나는 글 보기, 하나는 새 글 쓰기입니다. 무엇부터 구분할까요?</summary>메서드를 봅니다. 예를 들어 GET으로 목록을 읽고 POST로 글 추가를 요청할 수 있습니다. 주소와 메서드를 한 쌍으로 적습니다.<p><a href="/yd/review.html#section-15-1">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>1개</span></summary>
+  <ol><li id="try-15-1-1" tabindex="-1">
+      <p class="rehearse-title"><strong>응답은 왔는데 상품명이 없다</strong></p>
+      <p><code>GET /breads/7</code>에 상태 404와 <code>{&quot;detail&quot;:&quot;없음&quot;}</code>이 돌아옵니다. 화면 코드가 <code>name</code>을 읽다 멈췄습니다. 서버와 화면에서 각각 확인할 곳을 짚어 보세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 응답은 왔는데 상품명이 없다</span></summary>
+        <p>서버에선 7번을 찾는 함수가 빈 결과를 냈을 때 404를 보내는지 봅니다. 화면은 상태를 먼저 읽고 오류 안내를 표시합니다. 성공이면 그때 응답 형식과 이름 필드를 확인합니다. 연결 자체가 끊어졌을 때는 상태 번호가 없을 수 있습니다.</p>
+        <p><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-15-2">서버가 기대하는 입력 정하기</h3>
+<p>계산대 한 번에 빵을 1개부터 6개까지 살 수 있습니다. 서버에서 ‘정수가 왔다’만 확인하면 어떤 주문을 잘못 받을까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>숫자 0도 주문 수량일까</summary>
+<p>여기서는 문자열 숫자를 자동으로 바꾸지 않기로 했습니다. <code>type(n) is int</code>는 참과 거짓도 수량에서 제외합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> n <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;2&#34;</span>, <span style="color:#79c0ff">True</span>]:
+</span></span><span style="display:flex;"><span>    ok <span style="color:#ff7b72;font-weight:bold">=</span> type(n) <span style="color:#ff7b72;font-weight:bold">is</span> int <span style="color:#ff7b72;font-weight:bold">and</span> <span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">&lt;=</span> n <span style="color:#ff7b72;font-weight:bold">&lt;=</span> <span style="color:#a5d6ff">6</span>
+</span></span><span style="display:flex;"><span>    print(repr(n), ok)
+</span></span></code></pre></div><p>앞의 1과 6만 통과합니다. 7과 0은 경계 바로 밖의 정수입니다. 양끝에서 하나씩 더하거나 뺀 값을 시험하면 작은 부등호 하나가 바뀌어도 잡아낼 수 있습니다. 수량을 받는 화면과 서버에서 어떤 형식을 약속했는지 적어 두세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
 <li><a href="/lab/http/">주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</a></li>
 </ul>
 <details><summary>수량이 음수인데 정수이기는 합니다. 자료형을 맞추면 통과시켜도 될까요?</summary>자료형과 허용 범위는 다른 조건입니다. 수량은 1 이상이라는 규칙을 선언하고 0, 1, 빈 값으로 구분합니다.<p><a href="/yd/review.html#section-15-2">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>1개</span></summary>
+  <ol><li id="try-15-2-1" tabindex="-1">
+      <p class="rehearse-title"><strong>입력창에는 여백만 남았다</strong></p>
+      <p>API의 요청 규칙에 <code>text</code>는 필수 문자열이라고 적혀 있습니다. <code>{}</code>와 <code>{&quot;text&quot;:&quot;   &quot;}</code>를 각각 보내면 둘 다 거절될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 입력창에는 여백만 남았다</span></summary>
+        <p>필수 조건만 두면 첫 요청은 검증에서 걸려도 두 번째는 통과합니다. 앞뒤 여백을 없앤 뒤 한 글자 이상 남도록 정하고 문서 화면에서 빈 객체, 공백, 정상 문장의 상태와 응답을 기록합니다.</p>
+        <p><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-15-3">AI 응답을 서비스 형식으로 바꾸기</h3>
+<p>공지 안내 앱은 모델이 보낸 여러 모양의 결과를 화면 한 곳에서 처리합니다. 정상 답변, 근거 부족, 답변 누락을 모두 빈칸으로 보여 주면 어디를 고칠지 알기 어렵습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>모델이 말없이 끝났을 때</summary>
+<p>실제 모델에 접속하지 않고 응답 모양만 흉내 냅니다. 근거를 찾지 못했다는 신호는 본문과 별개로 받습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">adapt</span>(reply):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> reply<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">&#34;missing_source&#34;</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;근거 확인 필요&#34;</span>
+</span></span><span style="display:flex;"><span>    text <span style="color:#ff7b72;font-weight:bold">=</span> reply<span style="color:#ff7b72;font-weight:bold">.</span>get(<span style="color:#a5d6ff">&#34;text&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> isinstance(text, str) <span style="color:#ff7b72;font-weight:bold">or</span> <span style="color:#ff7b72;font-weight:bold">not</span> text<span style="color:#ff7b72;font-weight:bold">.</span>strip():
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;응답 다시 확인&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> text<span style="color:#ff7b72;font-weight:bold">.</span>strip()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> r <span style="color:#ff7b72;font-weight:bold">in</span> [{<span style="color:#a5d6ff">&#34;text&#34;</span>: <span style="color:#a5d6ff">&#34; 10시 &#34;</span>}, {<span style="color:#a5d6ff">&#34;missing_source&#34;</span>: <span style="color:#79c0ff">True</span>}, {<span style="color:#a5d6ff">&#34;text&#34;</span>: <span style="color:#a5d6ff">&#34;  &#34;</span>}]:
+</span></span><span style="display:flex;"><span>    print(adapt(r))
+</span></span></code></pre></div><p>10시, 근거 확인 필요, 응답 다시 확인이 나옵니다. 둘째는 공지나 검색 결과를 더 보고, 셋째는 응답을 읽는 코드와 원래 형식을 대조합니다. 화면에 보여 줄 문구가 같아도 원인을 구별할 수 있게 기록을 남기세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li>
 <li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+<li><a href="/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li>
 </ul>
 <details><summary>모델이 답하지 못했는데 빈 문자열을 성공으로 넘기면 화면에서는 무엇을 알 수 없나요?</summary>검색된 내용이 없는지, 시간이 초과됐는지 알 수 없습니다. 재시도할 오류와 정상적인 답변 보류를 구분합니다.<p><a href="/yd/review.html#section-15-3">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>2개</span></summary>
+  <ol><li id="try-15-3-1" tabindex="-1">
+      <p class="rehearse-title"><strong>같은 답이 딕셔너리와 객체에 담기면</strong></p>
+      <p>모의 채팅 응답이 <code>{&quot;choices&quot;:[{&quot;message&quot;:{&quot;content&quot;:&quot;마감&quot;}}]}</code>입니다. 딕셔너리로 읽다가 같은 구조의 SDK 객체로 바꾸면 어떤 줄이 달라질까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 같은 답이 딕셔너리와 객체에 담기면</span></summary>
+        <p>딕셔너리에서는 <code>r[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]</code>, 속성을 제공하는 객체에서는 <code>r.choices[0].message.content</code>입니다. 결과 목록이 비어 있을 때도 시험하세요. 이 비교에는 계정이나 키가 필요 없습니다.</p>
+        <p><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></p>
+      </details>
+    </li>
+  <li id="try-15-3-2" tabindex="-1">
+      <p class="rehearse-title"><strong>뒤쪽 모델을 바꿔도 유지할 약속</strong></p>
+      <p>화면은 <code>{&quot;answer&quot;:&quot;마감&quot;}</code>을 기대합니다. 모델이 문장과 함께 사용량, 내부 식별자까지 돌려주면 누가 무엇을 골라 보내야 할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 뒤쪽 모델을 바꿔도 유지할 약속</span></summary>
+        <p>서버가 모델 응답에서 문장을 꺼내 <code>answer</code>에 담습니다. 모의 응답을 두 종류 준비하고 화면으로 나가는 필드가 둘 다 같은지 테스트합니다. 시간이 초과되면 정상 답과 구분해 오류를 보내고 인증 정보는 서버에 둡니다.</p>
+        <p><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-15-4">조각으로 온 답변 다시 잇기</h3>
+<p>서버가 가게 이름을 한 줄씩 보냅니다. 첫 조각이 ‘빵’에서 끝났다면 이름이 ‘빵’일까요, 다음에 ‘집’이 더 올까요? 줄을 끝내는 표시를 기다려 봅니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>첫 조각을 보자마자 한 줄로 읽어도 될까</summary>
+<p>여기서는 이미 글자로 바꾼 조각을 받습니다. 줄바꿈 앞까지만 꺼내고 뒤에 남은 글자는 버퍼에 보관합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>buffer <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> piece <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;빵&#34;</span>, <span style="color:#a5d6ff">&#34;집</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">꽃&#34;</span>, <span style="color:#a5d6ff">&#34;집</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">서점&#34;</span>]:
+</span></span><span style="display:flex;"><span>    buffer <span style="color:#ff7b72;font-weight:bold">+=</span> piece
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">while</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> buffer:
+</span></span><span style="display:flex;"><span>        line, buffer <span style="color:#ff7b72;font-weight:bold">=</span> buffer<span style="color:#ff7b72;font-weight:bold">.</span>split(<span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;완성&#34;</span>, line)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;남음&#34;</span>, buffer)
+</span></span></code></pre></div><p>빵집과 꽃집은 줄바꿈이 와서 확정했습니다. 서점은 아직 줄바꿈이 없습니다. 연결이 끝났을 때 마지막 줄을 받아들일지, 덜 온 기록으로 볼지는 양쪽의 약속에 달려 있습니다. 바이트로 받는다면 한글 한 글자 도중에도 조각이 갈릴 수 있습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/utf8/">한글 한 글자가 두 번에 나뉘어 도착하면</a></li>
 <li><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li>
+<li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
 </ul>
 <details><summary>처음 받은 조각이 줄바꿈 없이 끝났습니다. 지금 한 줄로 저장해도 될까요?</summary>다음 조각에 같은 줄의 뒷부분이 올 수 있습니다. 합의한 구분자를 만날 때까지 미완성 조각을 보관합니다.<p><a href="/yd/review.html#section-15-4">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>3개</span></summary>
+  <ol><li id="try-15-4-1" tabindex="-1">
+      <p class="rehearse-title"><strong>빈 조각도 문장의 끝일까</strong></p>
+      <p>비동기 생성기가 <code>[None, &quot;내일&quot;, &quot;&quot;, &quot; 휴무&quot;]</code>에 해당하는 내용을 차례로 건넵니다. 비어 있는 조각에서 반복을 끝내면 화면은 어떻게 될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 빈 조각도 문장의 끝일까</span></summary>
+        <p>처음부터 끝내면 아무 글자도 보이지 않습니다. 글자 없는 조각은 건너뛰고 <code>async for</code>로 끝까지 읽으면 ‘내일 휴무’가 됩니다. 조각마다 공백을 지우면 두 단어가 붙습니다. 완료 표시는 따로 확인합니다.</p>
+        <p><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></p>
+      </details>
+    </li>
+  <li id="try-15-4-2" tabindex="-1">
+      <p class="rehearse-title"><strong>한 글자씩 보낼 때 처음 찍힌 시간</strong></p>
+      <p>서버는 0초, 1초, 2초에 조각을 보냈는데 브라우저에는 2초에 한꺼번에 떴습니다. 어디서 모였는지 찾으려면 시간을 어디에 찍을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 한 글자씩 보낼 때 처음 찍힌 시간</span></summary>
+        <p>생성기가 내보낼 때, 클라이언트가 묶음을 읽을 때, 화면에 그릴 때를 각각 잽니다. 서버로 바로 연결한 경우와 중계 서버를 거친 경우를 비교하세요. 화면 코드에서 응답 전체를 기다리고 있는지도 살핍니다.</p>
+        <p><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></p>
+      </details>
+    </li>
+  <li id="try-15-4-3" tabindex="-1">
+      <p class="rehearse-title"><strong>‘오늘 영업’까지만 쓰인 안내문</strong></p>
+      <p>원래 문장은 ‘오늘 영업 안 합니다’입니다. 앞부분을 보낸 뒤 연결이 끊겼습니다. 이미 성공 상태를 보냈다면 어떤 표시가 필요할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · ‘오늘 영업’까지만 쓰인 안내문</span></summary>
+        <p>끝났다는 신호가 없으면 ‘응답 중단’으로 표시하고 완성된 안내에 쓰지 않습니다. 서버는 남은 작업을 정리합니다. 다시 시도할 때는 앞부분에 새 답을 덧붙이지 않도록 요청별로 표시할 자리를 나눕니다.</p>
+        <p><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h2 id="8주차--서버-배포와-저장소">8주차 · 서버 배포와 저장소</h2>
 <h3 id="section-16-0">작은 질의응답 서버 조립하기</h3>
+<p>학교 도서관 챗봇을 만드는 중입니다. 질문 입력칸은 완성했지만 답을 만드는 모델은 아직 연결하지 못했습니다. 그래도 빈 질문, 정상 답변, 응답 지연을 각각 시험해 볼 수 있습니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>답변이 안 왔을 때도 화면을 시험할 수 있을까</summary>
+<p>모델 자리에 함수를 하나 둡니다. 질문을 받아 답을 돌려주는 방식은 같고, 이번에는 반환할 문장을 미리 정해 둡니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">ask</span>(question, model):
+</span></span><span style="display:flex;"><span>    text <span style="color:#ff7b72;font-weight:bold">=</span> question<span style="color:#ff7b72;font-weight:bold">.</span>strip()
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> text:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> {<span style="color:#a5d6ff">&#34;status&#34;</span>: <span style="color:#a5d6ff">400</span>, <span style="color:#a5d6ff">&#34;error&#34;</span>: <span style="color:#a5d6ff">&#34;질문을 적어 주세요&#34;</span>}
+</span></span><span style="display:flex;"><span>    reply <span style="color:#ff7b72;font-weight:bold">=</span> model(text)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> reply <span style="color:#ff7b72;font-weight:bold">is</span> <span style="color:#79c0ff">None</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> {<span style="color:#a5d6ff">&#34;status&#34;</span>: <span style="color:#a5d6ff">504</span>, <span style="color:#a5d6ff">&#34;error&#34;</span>: <span style="color:#a5d6ff">&#34;답변을 기다리다 시간이 지났습니다&#34;</span>}
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> {<span style="color:#a5d6ff">&#34;status&#34;</span>: <span style="color:#a5d6ff">200</span>, <span style="color:#a5d6ff">&#34;answer&#34;</span>: reply}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">demo</span>(text):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> {<span style="color:#a5d6ff">&#34;휴관일&#34;</span>: <span style="color:#a5d6ff">&#34;월요일입니다.&#34;</span>}<span style="color:#ff7b72;font-weight:bold">.</span>get(text, <span style="color:#a5d6ff">&#34;자료를 찾지 못했습니다.&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> q <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">&#34;   &#34;</span>, <span style="color:#a5d6ff">&#34; 휴관일 &#34;</span>, <span style="color:#a5d6ff">&#34;주차&#34;</span>]:
+</span></span><span style="display:flex;"><span>    print(ask(q, demo))
+</span></span><span style="display:flex;"><span>print(ask(<span style="color:#a5d6ff">&#34;휴관일&#34;</span>, <span style="color:#ff7b72">lambda</span> text: <span style="color:#79c0ff">None</span>))
+</span></span></code></pre></div><p>첫 요청은 모델에 전달되기 전에 끝납니다. 세 번째는 자료가 없다는 답이라도 받았습니다. 마지막 줄의 <code>None</code>은 외부 서비스가 제때 응답하지 않는 상황을 흉내 냅니다. 두 경우를 같은 화면으로 보여 주면 독자는 검색어를 고쳐야 할지 잠시 뒤에 다시 물어야 할지 모릅니다.</p>
+<p>이 코드는 서버 안에서 일어나는 일만 재현합니다. 실제 연결 전에는 화면 쪽과 <code>answer</code>, <code>error</code> 중 어느 칸을 읽을지 합의하세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></li>
 <li><a href="/lab/stream/">답변이 끝나기 전에 첫 낱말 읽기</a></li>
 <li><a href="/lab/fastapi/">공백만 보낸 질문은 어디서 멈출까?</a></li>
+<li><a href="/lab/graph/">LangGraph로 재검색에 끝을 정하기</a></li>
+<li><a href="/lab/paths/">마감은 아는데 마감일은 모르는 챗봇</a></li>
+<li><a href="/lab/cache/">메뉴 사진을 교체했는데 예전 가격이 보인다</a></li>
 </ul>
 <details><summary>외부 모델 없이 화면과 서버를 먼저 연결하려면 무엇만 대신 만들면 될까요?</summary>질문을 받으면 정해 둔 답을 반환하는 함수를 같은 자리에 끼웁니다. 성공과 실패, 중단을 모두 재현합니다.<p><a href="/yd/review.html#section-16-0">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>1개</span></summary>
+  <ol><li id="try-16-0-1" tabindex="-1">
+      <p class="rehearse-title"><strong>가격표를 한 번만 고치려면</strong></p>
+      <p>빵 한 개가 800원에서 900원이 됐습니다. 한꺼번에 받는 답과 조금씩 받는 답이 모두 바뀌어야 합니다. 예제 폴더 <code>04-chat</code>의 어느 함수를 찾아갈까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 가격표를 한 번만 고치려면</span></summary>
+        <p><code>main.py</code>에서 두 경로가 함께 부르는 <code>answer</code>를 찾습니다. 가격을 묻는 같은 문장을 양쪽에 보내고 줄바꿈을 공백으로 바꿔 비교합니다. 나중에 외부에서 가격을 읽게 되면 조회 함수만 바꿔 끼울 수 있게 분리하세요.</p>
+        <p><a href="/lab/adapter/">손님이 가격과 할인을 한꺼번에 물었다</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-16-1">서버를 빌렸을 때 누가 무엇을 관리하나</h3>
+<p>동아리에서 가상 머신을 한 대 빌렸습니다. 서버가 살아 있는데도 신청 버튼만 누르면 오류가 납니다. 업체에 문의하기 전에 팀원끼리 무엇을 확인할 수 있을까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>요금에 들어 있는 일과 우리 팀이 맡은 일</summary>
+<p>이번 계약서에는 물리 장비와 가상화 계층은 업체가, 운영체제부터는 동아리가 관리한다고 적혀 있습니다. 아래 세 건의 담당자를 정해 봅니다.</p>
+<ol>
+<li>데이터센터의 장비가 고장 났다.</li>
+<li>운영체제에 보안 업데이트가 나왔다.</li>
+<li>신청서에 ‘학년’ 칸을 추가한 뒤부터 저장이 안 된다.</li>
+</ol>
+<p>첫 건은 업체에 장애 내용을 전달합니다. 나머지 두 건은 동아리 담당자가 살핍니다. 셋째는 변경 전후에 보낸 신청서와 저장 규칙을 대조하면 장비 상태만 볼 때보다 범위를 좁힐 수 있습니다.</p>
+<p>관리형 데이터베이스로 옮긴다면 어느 업데이트를 업체가 맡을까요? <a href="https://aws.amazon.com/ko/compliance/shared-responsibility-model/">공동 책임 모델</a>에서 서비스를 구분해 읽고, 우리 팀이 직접 결정할 데이터 접근 범위를 적어 보세요.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
+<li><a href="/lab/graph/">LangGraph로 재검색에 끝을 정하기</a></li>
 </ul>
 <details><summary>가상 머신을 빌렸습니다. 내 프로그램이 중지돼도 공급자가 자동으로 고쳐 줄까요?</summary>계약한 서비스의 책임 범위를 봅니다. 보통 가상 머신 안의 앱과 그 설정은 사용하는 쪽에서 점검해야 합니다.<p><a href="/yd/review.html#section-16-1">복습장에 내 답 적기</a></p></details>
 
 <h3 id="section-16-2">서버 여러 대에 같은 버전 놓기</h3>
+<p>행사 안내 서버 한 대에 신청서를 올렸습니다. 접속자가 늘어 두 대를 더 붙이자 어떤 사람에게는 파일이 없다고 나옵니다. 서버 세 대에 같은 프로그램을 설치했는데 왜 그럴까요?</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>공지 파일을 올렸는데 가끔 사라진다</summary>
+<p>사용자가 어느 서버로 연결될지 차례대로 적은 연습 기록입니다. 세 서버의 프로그램은 같은 버전입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>servers <span style="color:#ff7b72;font-weight:bold">=</span> {<span style="color:#a5d6ff">&#34;가&#34;</span>: [<span style="color:#a5d6ff">&#34;신청서&#34;</span>], <span style="color:#a5d6ff">&#34;나&#34;</span>: [], <span style="color:#a5d6ff">&#34;다&#34;</span>: []}
+</span></span><span style="display:flex;"><span>visits <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;다&#34;</span>, <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;나&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name <span style="color:#ff7b72;font-weight:bold">in</span> visits:
+</span></span><span style="display:flex;"><span>    print(name, <span style="color:#a5d6ff">&#34;신청서&#34;</span> <span style="color:#ff7b72;font-weight:bold">in</span> servers[name])
+</span></span></code></pre></div><p>같은 주소로 네 번 요청했는데 두 번만 성공합니다. 이번에는 <code>shared = [&quot;신청서&quot;]</code>를 첫 줄에 적고, 마지막 줄의 <code>servers[name]</code>을 <code>shared</code>로 바꿔 보세요. 모든 서버가 같은 파일을 읽는 상황입니다.</p>
+<p>실제 서비스에서는 공용 저장소에 원본을 두고 프로그램과 분리할 수 있습니다. 세 대에서 그 저장소를 읽을 권한이 있는지, 배포된 프로그램의 버전은 같은지도 따로 기록해 둡니다. 프로그램만 다시 배포한다고 업로드 파일이 복사되지는 않습니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
 <li><a href="/lab/docker/">Docker에서 내 컴퓨터와 서버의 차이 찾기</a></li>
+<li><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li>
+<li><a href="/lab/compact/">4비트 모델은 메모리를 얼마나 쓸까?</a></li>
 </ul>
 <details><summary>서버가 한 대에서 세 대로 늘었습니다. 업로드 파일은 어디에 둘까요?</summary>다른 서버도 요청을 받을 수 있습니다. 각 서버의 임시 디스크에만 두면 찾지 못할 수 있어 공유 저장소를 검토합니다.<p><a href="/yd/review.html#section-16-2">복습장에 내 답 적기</a></p></details>
 
 <h3 id="section-16-3">가상 서버의 권한과 수명</h3>
+<p>수강생에게 지난달 시간표를 보여 주는 서버를 한 달만 운영합니다. 일정 편집은 다른 도구에서 합니다. 화면을 띄우는 데 필요한 권한과 한 달 뒤 남겨야 할 파일을 골라 보세요.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>서버를 반납한 뒤에도 남겨야 할 것</summary>
+<ul>
+<li>시간표 공개본 한 개를 읽는다.</li>
+<li>원본 명단을 받는다.</li>
+<li>시간표를 덮어쓰거나 저장소를 지운다.</li>
+</ul>
+<p>첫 항목만 있으면 됩니다. 서버가 맡은 일에 딱 맞게 읽기 권한을 주고, 공개본을 갱신할 사람의 권한은 따로 관리합니다. AWS에서는 프로그램에 긴 수명의 키를 넣지 않고 <a href="https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/best-practices.html">IAM 역할과 임시 자격 증명</a>을 쓸 수 있습니다.</p>
+<p>종이에 서버와 디스크를 따로 그립니다. 서버를 지웠을 때 남아야 하는 파일에 동그라미를 치세요. EC2에 연결한 EBS 디스크는 <a href="https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html">종료 시 삭제 설정</a>에 따라 함께 없어질 수 있습니다. 반납 전에 다른 보관본으로 열리는지 확인하고, 반납 뒤에는 남겨 둔 저장소의 비용도 살핍니다. 이번 연습은 그림으로만 진행합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li>
 <li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
+<li><a href="/lab/filters/">조건 세 개로 오늘 구울 빵 고르기</a></li>
+<li><a href="/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li>
 </ul>
 <details><summary>읽기만 하는 서버에 전체 관리자 권한이 필요할까요?</summary>읽어야 할 저장소와 동작을 먼저 적고 필요한 권한만 연결합니다. 실습을 마치면 남아 있는 디스크와 유료 자원도 확인합니다.<p><a href="/yd/review.html#section-16-3">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>4개</span></summary>
+  <ol><li id="try-16-3-1" tabindex="-1">
+      <p class="rehearse-title"><strong>콘솔에는 서버가 있고 명령창에는 없다</strong></p>
+      <p>두 화면에서 보고 있는 서버 수가 2대와 0대입니다. 새 서버를 만들기 전 비교할 항목과 권한이 없다는 메시지가 뜰 때 확인할 항목을 나눠 보세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 콘솔에는 서버가 있고 명령창에는 없다</span></summary>
+        <p>계정과 리전, 걸어 둔 필터가 같은지 봅니다. 명령창에서 선택한 프로필도 확인합니다. 권한 오류라면 현재 사용 중인 역할에 조회가 허용되는지 확인합니다. 비밀 키를 사진에 담거나 관리자 권한부터 추가할 이유는 없습니다.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  <li id="try-16-3-2" tabindex="-1">
+      <p class="rehearse-title"><strong>접속 설명서를 다른 컴퓨터에서 따라 할 때</strong></p>
+      <p>설명서에는 준비용 셸 파일과 접속용 키 파일이 나옵니다. Windows에서 도구가 키 형식을 읽지 못한다고 할 때 준비용 파일을 먼저 실행하면 해결될까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 접속 설명서를 다른 컴퓨터에서 따라 할 때</span></summary>
+        <p>준비용 파일은 작업 환경을 만드는 데 쓰입니다. 출처와 내용을 검토하고 어느 컴퓨터에서 실행할지 확인합니다. 접속 단계에서는 사용하는 프로그램이 지원하는 키 형식, 대상 서버와 사용자를 대조합니다. 키 내용을 문의 글에 붙이지 마세요.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  <li id="try-16-3-3" tabindex="-1">
+      <p class="rehearse-title"><strong>서버 두 대에서 사진을 함께 편집한다면</strong></p>
+      <p>서버 한 대가 혼자 쓰는 작업 디스크와 리눅스 서버 두 대에서 같은 경로로 여는 공용 폴더가 필요합니다. EBS와 EFS를 배치해 보세요.</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 서버 두 대에서 사진을 함께 편집한다면</span></summary>
+        <p>한 서버의 블록 저장소에는 EBS, 네트워크로 나눠 쓰는 폴더에는 EFS를 놓을 수 있습니다. 두 서버에서 같은 파일을 동시에 수정할 때 어느 쪽 변경을 남길지는 프로그램에서도 정해야 합니다.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  <li id="try-16-3-4" tabindex="-1">
+      <p class="rehearse-title"><strong>서버를 더 띄웠는데 주문이 한 곳에만 간다</strong></p>
+      <p>서버가 한 대에서 세 대로 늘었습니다. 새 서버 두 대의 요청 수가 계속 0입니다. 서버 수 외에 무엇을 보겠어요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 서버를 더 띄웠는데 주문이 한 곳에만 간다</span></summary>
+        <p>부하 분산 장치의 대상 목록에 세 대가 있는지, 새 두 대가 상태 검사를 통과했는지 봅니다. 서버 수를 늘리는 규칙과 요청을 보낼 대상을 고르는 규칙을 구분하면 원인을 좁힐 수 있습니다.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <h3 id="section-16-4">사용자가 보는 파일이 예전 것일 때</h3>
+<p>안내 포스터를 오후 2시 3분에 바꿨습니다. 두 지역의 중간 서버가 각각 오후 2시와 2시 2분에 옛 파일을 받았고, 5분 동안 보관한 사본을 그대로 보여 줍니다.</p>
+<details class="workshop" data-standalone="true" data-sql-lab="true">
+<summary><span>연습</span>같은 파일을 두 지역이 다른 시각에 받아 갔다</summary>
+<p>2시 6분에 두 지역에서 동시에 접속합니다. 아래 숫자는 오후 2시부터 흐른 분입니다. 사본을 받은 뒤 5분이 지났으면 원본에 다시 물어봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>now <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">6</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> region, stored <span style="color:#ff7b72;font-weight:bold">in</span> [(<span style="color:#a5d6ff">&#34;동쪽&#34;</span>, <span style="color:#a5d6ff">0</span>), (<span style="color:#a5d6ff">&#34;서쪽&#34;</span>, <span style="color:#a5d6ff">2</span>)]:
+</span></span><span style="display:flex;"><span>    age <span style="color:#ff7b72;font-weight:bold">=</span> now <span style="color:#ff7b72;font-weight:bold">-</span> stored
+</span></span><span style="display:flex;"><span>    print(region, age, <span style="color:#a5d6ff">&#34;다시 확인&#34;</span> <span style="color:#ff7b72">if</span> age <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">5</span> <span style="color:#ff7b72">else</span> <span style="color:#a5d6ff">&#34;사본 사용&#34;</span>)
+</span></span></code></pre></div><p>동쪽에서는 6분이 지났고 서쪽에서는 4분이 지났습니다. 같은 시계로 계산해도 사본을 처음 받은 때가 달라서 생긴 차이입니다. <code>now</code>를 7로 바꾸되 이번에도 처음 주어진 두 사본에서 시작한다고 가정하세요.</p>
+<p>실제 서비스에서는 <a href="https://docs.aws.amazon.com/ko_kr/AmazonCloudFront/latest/DeveloperGuide/Expiration.html">캐시 유효 시간</a>과 브라우저에 남은 사본을 구분합니다. 새 포스터의 파일 이름을 바꿨다면 안내 페이지가 가리키는 주소도 함께 고쳐야 합니다.</p>
+
+</details>
+
 <ul>
 <li><a href="/lab/cache/">메뉴 사진을 교체했는데 예전 가격이 보인다</a></li>
 <li><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></li>
+<li><a href="/lab/keys/">강좌 번호가 같은데 두 수업을 열어도 될까</a></li>
+<li><a href="/lab/sqlsafe/">UPDATE를 실행하기 전, 몇 줄이 바뀔까?</a></li>
+<li><a href="/lab/joins/">배송비 3천 원이 6천 원이 된 JOIN</a></li>
+<li><a href="/lab/cloud/">노트북을 닫아도 주문 페이지를 열어 두려면</a></li>
 </ul>
 <details><summary>원본 이미지는 바뀌었는데 일부 지역에서만 옛 그림이 보입니다. 어디를 확인할까요?</summary>주소와 캐시의 유효 기간을 확인합니다. 배포한 파일에 새 이름을 쓰거나 필요한 캐시만 갱신합니다.<p><a href="/yd/review.html#section-16-4">복습장에 내 답 적기</a></p></details>
 
+<details class="rehearse">
+  <summary>응용 문제 <span>4개</span></summary>
+  <ol><li id="try-16-4-1" tabindex="-1">
+      <p class="rehearse-title"><strong>사진을 바꿨는데 상세 화면만 그대로다</strong></p>
+      <p>첫 화면은 <code>roll-v2.png</code>를, 상세 화면은 <code>roll.png</code>를 요청합니다. 파일을 다시 올리기 전에 무엇을 비교할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 사진을 바꿨는데 상세 화면만 그대로다</span></summary>
+        <p>화면 두 곳의 실제 요청 주소와 원본 파일을 먼저 대조합니다. 상세 화면의 HTML이 이전 이름을 가리키거나 그 문서 자체가 캐시에 남아 있을 수도 있습니다. 브라우저와 CDN이 각각 어떤 주소의 사본을 보관했는지 살펴봅니다.</p>
+        <p><a href="/lab/cache/">메뉴 사진을 교체했는데 예전 가격이 보인다</a></p>
+      </details>
+    </li>
+  <li id="try-16-4-2" tabindex="-1">
+      <p class="rehearse-title"><strong>주문 장부로 직접 가는 화살표</strong></p>
+      <p>브라우저, 주문 API, 관리형 데이터베이스를 종이에 그렸습니다. 주문 내역을 보여 주려면 어디와 어디 사이에 연결이 필요할까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 주문 장부로 직접 가는 화살표</span></summary>
+        <p>브라우저는 API에 주문을 묻고 API가 데이터베이스에서 읽습니다. 데이터베이스 쪽 접근 규칙은 API가 있는 곳에서 필요한 연결을 받도록 살핍니다. 브라우저에 데이터베이스 접속 정보를 내려보내지 않습니다.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  <li id="try-16-4-3" tabindex="-1">
+      <p class="rehearse-title"><strong>이미 갖고 있는 도메인에 이름 하나 더 붙이기</strong></p>
+      <p><code>shop.example</code> 아래 <code>menu.shop.example</code>을 쓰려고 합니다. 주소가 <code>192.0.2.20</code>인 경우와 <code>2001:db8::20</code>인 경우 어떤 DNS 레코드를 찾을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 이미 갖고 있는 도메인에 이름 하나 더 붙이기</span></summary>
+        <p>앞은 IPv4를 가리키는 A, 뒤는 IPv6를 가리키는 AAAA입니다. 이 예시는 문서용 주소입니다. 이미 관리하는 영역에서 하위 이름과 레코드를 정하는 일과 새 도메인을 등록하는 일은 구별하세요.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  <li id="try-16-4-4" tabindex="-1">
+      <p class="rehearse-title"><strong>둘째 구역의 주소가 첫째에 들어갈까</strong></p>
+      <p>A 구역은 <code>10.2.0.0/24</code>, B 구역은 <code>10.2.1.0/24</code>입니다. <code>10.2.1.7</code>은 어느 쪽일까요? 인터넷으로 요청을 보낼 경로까지 알 수 있을까요?</p>
+      <details>
+        <summary>풀이 보기<span class="sr-only"> · 둘째 구역의 주소가 첫째에 들어갈까</span></summary>
+        <p>앞 24비트, 즉 점으로 나눈 앞 세 숫자가 같은 B입니다. 주소만으로는 밖으로 나갈 경로를 모릅니다. B와 연결된 라우팅 표를 따로 보세요. 사설 구역에서 공용 NAT 게이트웨이를 거친다면 그다음 구간도 확인합니다.</p>
+        <p><a href="/lab/aws/">서버를 바꿔도 주문 장부가 남으려면</a></p>
+      </details>
+    </li>
+  </ol>
+</details>
 <hr>
 <p><a href="/course/">주차별 목차</a> · <a href="/course/evaluation/">검색과 모델을 고친 뒤 확인할 것</a></p>
 </div>
+
 
 
 

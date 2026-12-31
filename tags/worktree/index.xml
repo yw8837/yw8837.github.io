@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Worktree on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/worktree/</link>
+		<description>Recent content in Worktree on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/worktree/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>한쪽은 문구를, 다른 쪽은 테스트를 고친다면</title>
+				<link>https://yw8837.github.io/use/worktree/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/worktree/</guid>
+				<description>&lt;h2 id=&#34;새-연습-저장소를-하나-준비합니다&#34;&gt;새 연습 저장소를 하나 준비합니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/question-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;04-release&lt;/code&gt;를 &lt;code&gt;one-line&lt;/code&gt;으로 복사합니다. 다른 과제의 Git 저장소 안쪽은 피하세요. &lt;a href=&#34;https://yw8837.github.io/use/baseline/&#34;&gt;첫 커밋을 만드는 순서&lt;/a&gt;를 따라 &lt;code&gt;git init -b main&lt;/code&gt;과 작성자 설정을 합니다. 이번엔 &lt;code&gt;core.js&lt;/code&gt;와 검사 파일까지 있으므로 추가할 목록을 다음과 같이 바꿉니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git add -- AGENTS.md CLAUDE.md package.json serve.cjs docs/index.html docs/style.css docs/app.js docs/core.js test/core.test.cjs&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached --stat&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git commit -m &amp;#34;질문장 배포 전 상태&amp;#34;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;node --test&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git status --short --branch&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;기준은 &lt;code&gt;main&lt;/code&gt;, 파일 아홉 개, 검사 열네 개 통과입니다. 이미 이 상태라면 다음으로 갑니다. 이번 실습은 인터넷에 올릴 필요가 없습니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

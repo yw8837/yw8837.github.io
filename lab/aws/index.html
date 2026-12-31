@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/zones.css?v=1"><script defer src="/yd/zones.js?v=2"></script>
+
+
+
+
 </head><body data-key="aws">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,15 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-cloud">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>서버를 바꿔도 주문 장부가 남으려면</h1><p class="entry">빵 사진, 주문 한 건, 작업 중인 파일을 각각 어디에 둘지 정합니다. 계정을 만들거나 서버를 빌리지 않고 구조만 그리는 연습입니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</a></li>
     <li><a href="#주문-한-건이-지나는-길">주문 한 건이 지나는 길</a></li>
+    <li><a href="#서버-두-대를-어디에-둘까">서버 두 대를 어디에 둘까?</a></li>
+    <li><a href="#1초에-천-번이면-몇-mib일까">1초에 천 번이면 몇 MiB일까?</a></li>
+    <li><a href="#주소-끝-숫자만-보면-왜-다른-구역으로-갈까">주소 끝 숫자만 보면 왜 다른 구역으로 갈까?</a></li>
+    <li><a href="#같은-주문이-어제와-오늘에-한-번씩-보인다면">같은 주문이 어제와 오늘에 한 번씩 보인다면</a></li>
     <li><a href="#계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</a></li>
     <li><a href="#내려받은-실습-파일부터-확인하기">내려받은 실습 파일부터 확인하기</a></li>
   </ul>
@@ -42,7 +57,7 @@
 
 <div class="prose"><h2 id="매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</h2>
 <p>점심 주문이 몰려 서버를 한 대 더 늘리기로 했습니다. 추가한 서버에서도 같은 사진을 보여 주고 같은 주문을 찾을 수 있어야 합니다. 무엇을 어디에 둘지 자료의 용도부터 적어 봅니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>자료</th>
@@ -72,7 +87,7 @@
 					<td>관계형 데이터베이스를 관리형으로 운영</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>이 표는 한 가지 설계 예입니다. 실제 소규모 가게가 네 서비스를 전부 써야 한다는 뜻은 아닙니다. 선택한 저장소가 서버 종료 후 남는 조건과 백업에서 되살리는 순서도 따로 확인합니다.</p>
 <h2 id="주문-한-건이-지나는-길">주문 한 건이 지나는 길</h2>
 <ol>
@@ -80,6 +95,93 @@
 <li>요청이 앞단의 분배 장치를 거쳐 <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html">EC2</a> 가상 서버 중 하나에 도착합니다. 부하에 따라 서버 수를 조정하는 일을 <a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html">오토 스케일링</a>에 맡길 수 있습니다.</li>
 <li>서버는 내부 네트워크인 VPC 안에서 장부를 찾습니다. 외부에서 직접 접속을 받지 않는 서버가 외부로 요청을 보낼 때는 구성에 따라 <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html">NAT 게이트웨이</a>를 이용할 수 있습니다.</li>
 </ol>
+<h2 id="서버-두-대를-어디에-둘까">서버 두 대를 어디에 둘까?</h2>
+<p>주문 페이지를 운영할 지역을 <strong class="compact">리전</strong>이라고 부릅니다. 한 리전 안에는 서로 나누어 운영하는 구역인 <strong class="compact">가용 영역</strong>이 여럿 있습니다. 서울 리전을 골랐다는 말만으로는 두 서버가 같은 구역에 있는지 알 수 없습니다.</p>
+<p>아래에서 먼저 <strong class="compact">A 중단</strong>을 선택합니다. 주문 여섯 건 중 몇 건이 밀렸나요? 중단 상태를 그대로 두고 두 번째 서버만 B로 옮겨 보세요.</p>
+<figure class="zone-demo" id="zones">
+  <figcaption>주문 여섯 건이 한꺼번에 들어왔다</figcaption>
+  <div data-paper>서버 한 대가 1초에 네 건을 처리합니다. 두 대가 A에 있으면 A가 멈췄을 때 여섯 건이 모두 기다립니다. A와 B에 나누면 B가 네 건을 처리하고 두 건이 기다립니다.</div>
+  <div data-active hidden>
+    <div class="zone-controls">
+      <label for="zone-layout">서버 두 대를 둘 곳</label>
+      <select id="zone-layout">
+        <option value="same">둘 다 A에 두기</option>
+        <option value="split">A와 B에 한 대씩 두기</option>
+      </select>
+      <fieldset>
+        <legend>멈춘 구역</legend>
+        <label><input type="checkbox" value="A" name="outage">A 중단</label>
+        <label><input type="checkbox" value="B" name="outage">B 중단</label>
+      </fieldset>
+    </div>
+    <div class="zones-map" aria-hidden="true">
+      <div class="zones-source">주문 분배</div>
+      <div class="zones-pair">
+        <div class="zones-node" data-name="A"><b>가용 영역 A</b><span></span><div class="zones-tally"></div></div>
+        <div class="zones-node" data-name="B"><b>가용 영역 B</b><span></span><div class="zones-tally"></div></div>
+      </div>
+      <div class="zones-queue"><b>다음 차례</b><div class="zones-tally"></div></div>
+    </div>
+    <div class="zones-report" role="status" aria-atomic="true"></div>
+    <div class="zones-key">숫자는 주문 번호입니다. 한 대당 1초에 최대 네 건씩 처리합니다.</div>
+  </div>
+</figure>
+
+<p>A가 멈춰도 B 한 대가 네 건을 받습니다. 두 건은 기다려야 합니다. <strong>장애가 나도 일부 요청을 받을 수 있는가</strong>와 <strong>밀린 주문 없이 받을 수 있는가</strong>는 다른 질문입니다.</p>
+<p>이 계산은 분배 장치와 주문 장부가 정상이고, 멈춘 서버를 바로 알아내며, 나머지 서버에 차례로 한 건씩 보낸다고 가정합니다. 실제 서비스에서는 상태를 검사하는 시간도 걸립니다. 장부까지 A에서만 읽을 수 있다면 B로 요청을 보내도 주문을 끝내지 못할 수 있습니다.</p>
+<p><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">가용 영역과 부하 분산</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html">서브넷을 가용 영역에 나누는 예</a></p>
+<h2 id="1초에-천-번이면-몇-mib일까">1초에 천 번이면 몇 MiB일까?</h2>
+<p>저장 장치의 설명에 <code>100 GiB</code>, <code>1,000 IOPS</code>, <code>125 MiB/s</code>가 적혀 있습니다. 가상으로 만든 사양입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>단위</th>
+					<th>묻는 말</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>GiB</td>
+					<td>얼마만큼 담을 수 있나요?</td>
+			</tr>
+			<tr>
+					<td>IOPS</td>
+					<td>1초에 읽기와 쓰기를 몇 번 처리할 수 있나요?</td>
+			</tr>
+			<tr>
+					<td>MiB/s</td>
+					<td>1초에 몇 MiB를 옮길 수 있나요?</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>한 번에 4 KiB씩 1,000번 읽으면 4,000 KiB입니다. 1,024 KiB를 1 MiB로 바꾸면 1초에 약 3.91 MiB를 읽습니다. 이번에는 한 번에 읽을 양을 바꿔 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ops <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1000</span>
+</span></span><span style="display:flex;"><span>limit <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">125</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> size_kib <span style="color:#ff7b72;font-weight:bold">in</span> (<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">64</span>, <span style="color:#a5d6ff">128</span>, <span style="color:#a5d6ff">256</span>):
+</span></span><span style="display:flex;"><span>    wanted <span style="color:#ff7b72;font-weight:bold">=</span> ops <span style="color:#ff7b72;font-weight:bold">*</span> size_kib <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">1024</span>
+</span></span><span style="display:flex;"><span>    print(size_kib, round(wanted, <span style="color:#a5d6ff">2</span>), min(wanted, limit))
+</span></span></code></pre></div><p>각 줄은 한 번에 읽을 KiB, 천 번을 다 처리할 때 필요한 MiB/s, 전송량 제한을 적용한 뒤의 상한입니다. 256 KiB씩이면 250 MiB/s가 필요해서 한도 125 MiB/s에 걸립니다. 이 조건에서 초당 500번을 넘기기는 어렵습니다.</p>
+<p>저장 장치가 각 작업을 그대로 한 번씩 센다는 단순한 계산입니다. 실제 장치는 이웃한 요청을 합치거나 큰 요청을 나누기도 합니다. <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html">EBS에서 입출력을 세는 방법</a></p>
+<h2 id="주소-끝-숫자만-보면-왜-다른-구역으로-갈까">주소 끝 숫자만 보면 왜 다른 구역으로 갈까?</h2>
+<p>주문 서버의 사설 주소가 <code>10.2.1.7</code>입니다. 네트워크를 작은 범위로 나눈 것을 <strong class="compact">서브넷</strong>이라고 부릅니다. A에는 <code>10.2.0.0/24</code>, B에는 <code>10.2.1.0/24</code>를 쓰기로 했습니다. <code>/24</code>는 앞에서 24비트를 고정한다는 뜻입니다. IPv4 주소에서 점으로 나눈 숫자는 하나에 8비트라서 여기서는 앞의 세 숫자를 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">ipaddress</span> <span style="color:#ff7b72">import</span> ip_address, ip_network
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>server <span style="color:#ff7b72;font-weight:bold">=</span> ip_address(<span style="color:#a5d6ff">&#34;10.2.1.7&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> block <span style="color:#ff7b72;font-weight:bold">in</span> (<span style="color:#a5d6ff">&#34;10.2.0.0/24&#34;</span>, <span style="color:#a5d6ff">&#34;10.2.1.0/24&#34;</span>, <span style="color:#a5d6ff">&#34;10.2.0.0/23&#34;</span>):
+</span></span><span style="display:flex;"><span>    net <span style="color:#ff7b72;font-weight:bold">=</span> ip_network(block)
+</span></span><span style="display:flex;"><span>    print(block, server <span style="color:#ff7b72;font-weight:bold">in</span> net, net<span style="color:#ff7b72;font-weight:bold">.</span>num_addresses)
+</span></span></code></pre></div><p>첫 줄은 <code>False 256</code>, 둘째 줄은 <code>True 256</code>입니다. 세 번째 줄은 두 구역을 한데 묶어 볼 때입니다. <code>True 512</code>가 나옵니다. 512는 전체 주소 수입니다. 예약된 주소도 포함하므로 서버 512대를 배치할 수 있다는 뜻은 아닙니다.</p>
+<p>주소가 어느 범위에 든다는 사실만 확인했습니다. 서버가 밖으로 요청을 보낼 수 있는지 알아보려면 어느 길로 보낼지 정하는 라우팅 표와 접근 규칙을 별도로 봅니다. <a href="https://docs.python.org/3/library/ipaddress.html">파이썬에서 IP 주소 다루기</a></p>
+<h2 id="같은-주문이-어제와-오늘에-한-번씩-보인다면">같은 주문이 어제와 오늘에 한 번씩 보인다면</h2>
+<p>가게 화면에는 9월 18일 오전 8시 5분, 서버 로그에는 9월 17일 밤 11시 5분이 찍혔습니다. 주문 번호는 둘 다 37입니다. 실제로 두 번 결제됐다고 결론 내리기 전에 시각 옆의 단위를 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">datetime</span> <span style="color:#ff7b72">import</span> datetime
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>server <span style="color:#ff7b72;font-weight:bold">=</span> datetime<span style="color:#ff7b72;font-weight:bold">.</span>fromisoformat(<span style="color:#a5d6ff">&#34;2026-09-17T23:05:00+00:00&#34;</span>)
+</span></span><span style="display:flex;"><span>shop <span style="color:#ff7b72;font-weight:bold">=</span> datetime<span style="color:#ff7b72;font-weight:bold">.</span>fromisoformat(<span style="color:#a5d6ff">&#34;2026-09-18T08:05:00+09:00&#34;</span>)
+</span></span><span style="display:flex;"><span>print(server <span style="color:#ff7b72;font-weight:bold">==</span> shop)
+</span></span><span style="display:flex;"><span>print(server<span style="color:#ff7b72;font-weight:bold">.</span>date(), shop<span style="color:#ff7b72;font-weight:bold">.</span>date())
+</span></span></code></pre></div><p>첫 결과는 <code>True</code>입니다. UTC를 기준으로 한국 시각은 아홉 시간 빠르므로 두 기록이 가리키는 순간은 같습니다. 반면 시각을 빼고 날짜만 읽으면 하루 차이가 납니다. 이 결과로 주문이 한 건이라고 확정할 수도 없습니다. 결제 기록의 고유 번호와 실제 처리 결과를 확인해야 합니다.</p>
+<p>클라우드에서는 <strong class="compact">서버를 둔 지역</strong>과 <strong>시각을 표시하는 기준</strong>도 구분합니다. <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">리전</a>은 자원을 둘 지역입니다. <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html">AMI</a>는 운영체제와 필요한 소프트웨어 등을 담아 가상 서버를 시작할 때 쓰는 이미지입니다. 서울 리전에 서버를 만들었다는 사실만으로 로그가 한국 시각이라고 단정할 수 없습니다. 위 코드는 계정이나 가상 서버 없이 실행할 수 있습니다.</p>
 <h2 id="계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</h2>
 <p>콘솔은 웹 관리 화면이고 CLI는 명령으로 같은 자원을 다루는 도구입니다. 둘 다 사용할 계정과 리전, 허용된 동작을 확인합니다. 주문을 조회하는 프로그램에 장부를 통째로 지울 권한까지 줄 필요는 없습니다. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">IAM 권한 관리 원칙</a></p>
 <details><summary>실습을 마치고 가상 서버만 중지했습니다. 정리가 끝났을까요?</summary>남겨 둔 디스크와 백업, 데이터베이스, 네트워크 장치 등이 있습니다. 만든 자원과 리전을 적어 두고 관리 화면에서 상태와 비용을 확인합니다. 다른 사람이 쓰는 자원과 보존할 자료는 먼저 구분합니다.</details>
@@ -92,11 +194,16 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/cloud/">← 이전 글<strong>노트북을 닫아도 주문 페이지를 열어 두려면</strong></a><a href="/lab/cache/">다음 글 →<strong>메뉴 사진을 교체했는데 예전 가격이 보인다</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#매장에-있는-네-가지-자료">매장에 있는 네 가지 자료</a></li>
     <li><a href="#주문-한-건이-지나는-길">주문 한 건이 지나는 길</a></li>
+    <li><a href="#서버-두-대를-어디에-둘까">서버 두 대를 어디에 둘까?</a></li>
+    <li><a href="#1초에-천-번이면-몇-mib일까">1초에 천 번이면 몇 MiB일까?</a></li>
+    <li><a href="#주소-끝-숫자만-보면-왜-다른-구역으로-갈까">주소 끝 숫자만 보면 왜 다른 구역으로 갈까?</a></li>
+    <li><a href="#같은-주문이-어제와-오늘에-한-번씩-보인다면">같은 주문이 어제와 오늘에 한 번씩 보인다면</a></li>
     <li><a href="#계정이-생기면-가장-먼저-살필-것">계정이 생기면 가장 먼저 살필 것</a></li>
     <li><a href="#내려받은-실습-파일부터-확인하기">내려받은 실습 파일부터 확인하기</a></li>
   </ul>

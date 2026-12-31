@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="container">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,12 +46,13 @@
   <ul>
     <li><a href="#빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</a></li>
     <li><a href="#직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</a></li>
+    <li><a href="#끈-컨테이너가-목록에-없는-이유">끈 컨테이너가 목록에 없는 이유</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</h2>
 <p><a href="/yd/bakery-kit.zip">빵집 실습 파일</a>의 <code>04-chat</code>에서 <code>Dockerfile</code>을 여세요. 이미지를 만드는 과정을 <strong class="compact">빌드</strong>라고 합니다. 만든 이미지로 프로그램을 켜야 실행 중인 컨테이너가 생깁니다. Docker가 없어도 어느 시점에 무슨 일이 일어날지 표시해 볼 수 있습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>지시어</th>
@@ -77,7 +89,7 @@
 					<td>컨테이너를 켰을 때 실행할 기본 명령 지정</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>처음에는 패키지 목록만 복사하고 설치를 마친 뒤에 소스 코드를 복사합니다. 코드만 바뀌었다면 설치 단계를 다시 쓰기 위해서입니다. <code>.dockerignore</code>는 작업에 쓰는 파일의 범위를 좁힙니다. <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile 설명서</a> · <a href="https://docs.docker.com/build/building/context/">빌드에 포함할 파일</a></p>
 <h2 id="직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</h2>
 <p>Docker 엔진이 켜진 컴퓨터에서 <code>04-chat</code> 폴더로 들어갑니다. 처음에는 Docker Hub에서 기본 이미지를 받고 패키지도 설치해야 합니다. 디스크 공간과 네트워크가 필요합니다.</p>
@@ -88,15 +100,20 @@
 <details><summary>main.py에서 가격만 바꾼 뒤 기존 이미지를 다시 실행하면 새 가격이 보일까요?</summary>이 예제는 빌드할 때 파일을 복사합니다. 소스와 테스트의 기대값을 함께 바꾸고 이미지를 다시 만든 뒤 새 컨테이너로 확인합니다.</details>
 
 <p><a href="https://fastapi.tiangolo.com/deployment/docker/">FastAPI 컨테이너 문서</a> · <a href="/lab/docker/">컨테이너를 지워도 남길 것</a></p>
+<h2 id="끈-컨테이너가-목록에-없는-이유">끈 컨테이너가 목록에 없는 이유</h2>
+<p>컨테이너가 하나만 있다고 합시다. 켜 둔 동안 다른 터미널에서 <code>docker ps</code>를 실행하면 한 줄이 나옵니다. <code>docker ps -a</code>는 여기에 중지된 컨테이너까지 더해 보여 줍니다.</p>
+<p><strong class="compact">이 실습에서</strong> 서버를 종료하면 두 목록 모두 비어 있을 수 있습니다. 실행 명령에 <code>--rm</code>을 붙여서 끝나는 순간 컨테이너를 자동으로 지우게 했습니다. 빌드 때 만든 이미지는 남습니다. 전날 중지한 작업을 다시 찾을 때는 실행 명령과 <a href="https://docs.docker.com/reference/cli/docker/container/ls/">목록의 범위</a>, <a href="https://docs.docker.com/reference/cli/docker/container/run/#rm">종료 시 정리되는 항목</a>을 함께 확인하세요.</p>
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/docker/">← 이전 글<strong>Docker에서 내 컴퓨터와 서버의 차이 찾기</strong></a><a href="/lab/chain/">다음 글 →<strong>반납일을 물었는데 휴관일을 알려 줬다</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#빌드와-실행을-따로-읽기">빌드와 실행을 따로 읽기</a></li>
     <li><a href="#직접-실행할-환경이-있다면">직접 실행할 환경이 있다면</a></li>
+    <li><a href="#끈-컨테이너가-목록에-없는-이유">끈 컨테이너가 목록에 없는 이유</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

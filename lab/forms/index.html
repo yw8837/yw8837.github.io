@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="forms">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,9 +41,10 @@
 
 <div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-build">SQL과 데이터베이스</a> / 심화</span><time datetime="2026-12-30"><span class="sr-only">기록일 </span>2026. 12. 30.</time></div>
 <h1>표를 셋으로 나눴더니 없는 예약이 생겼다</h1><p class="entry">시간과 방, 운영진의 관계를 둘씩 적었다가 다시 합쳤습니다. 원래 세 건이던 예약에 네 번째 행이 끼어듭니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#학생-두-명이-과목-두-개를-나눠-들었다">학생 두 명이 과목 두 개를 나눠 들었다</a></li>
     <li><a href="#예약장을-세-장으로-나눈-실험">예약장을 세 장으로 나눈 실험</a></li>
     <li><a href="#언제-두-가지-사실을-나눠도-될까">언제 두 가지 사실을 나눠도 될까</a></li>
     <li><a href="#정규형-이름을-만났을-때">정규형 이름을 만났을 때</a></li>
@@ -40,8 +52,22 @@
 </nav></details>
 
 <div class="prose"><p><a href="/posts/%EA%B0%95%EC%9D%98/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84/">주문과 판매 가격을 나누는 예</a>에서 한 행을 구별할 열을 먼저 정했습니다. 이번에는 표를 나눈 뒤에도 <strong>원래 기록으로 돌아올 수 있는지</strong> 확인합니다.</p>
+<h2 id="학생-두-명이-과목-두-개를-나눠-들었다">학생 두 명이 과목 두 개를 나눠 들었다</h2>
+<p>한 학기 동안 가람은 SQL과 파이썬을 듣고 나리는 SQL만 듣습니다. 학생 두 명과 과목 두 개를 그대로 조합하면 네 줄이 됩니다. 나리의 파이썬 수강 기록이 끼어듭니다.</p>
+<p>학생 번호와 과목 번호를 한 쌍으로 적는 <strong class="compact">수강 표</strong>를 한 장 더 둡니다. 아래에서 <code>enrolment</code>의 세 줄이 그 표입니다. 이 예에서는 같은 학생이 같은 수업에 중복 신청할 수 없다고 정했습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>student(id,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;가람&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;나리&#39;</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>course(id,<span style="color:#6e7681"> </span>name)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;SQL&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">20</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;파이썬&#39;</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>enrolment(student_id,<span style="color:#6e7681"> </span>course_id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">20</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>))<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>s.name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>student_name,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.name<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>course_name<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>enrolment<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>e<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>student<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>s<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>s.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>e.student_id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>course<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.id<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>e.course_id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>s.id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">c</span>.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>(2, 10)</code>을 <code>(2, 20)</code>으로 바꿔 보세요. 줄 수는 여전히 셋이지만 나리가 듣는 과목이 바뀝니다. 잘못 연결된 표를 찾을 때는 합계만 맞춰 보지 말고, 아는 사람 한 명의 신청 내역을 실제로 따라가 보세요.</p>
+<details><summary>한 손님이 같은 식빵을 월요일과 금요일에 사서 금요일 주문에만 후기를 남겼습니다. 어느 번호가 필요할까요?</summary>손님과 상품은 월요일에도 같았습니다. 이번에는 구매한 건을 구별할 번호가 필요합니다. 한 주문이 여러 품목을 담는다면 주문 안의 몇 번째 품목인지까지 정해 둡니다.</details>
+
 <h2 id="예약장을-세-장으로-나눈-실험">예약장을 세 장으로 나눈 실험</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>운영진</th>
@@ -66,7 +92,7 @@
 					<td style="text-align: right">10</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>운영진과 방, 운영진과 시간, 방과 시간만 적은 종이를 한 장씩 만들었습니다. ‘솔, A, 10시’가 가능한지 세 종이에 물어봅니다. 솔은 A방을 썼고 10시에도 있었고, A방도 10시에 열렸습니다. 세 종이가 모두 그렇다고 답합니다. 원본에는 그 예약이 없습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>booking(person,<span style="color:#6e7681"> </span>room,<span style="color:#6e7681"> </span>hour)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;솔&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;A&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">9</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;솔&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;B&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;해&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;A&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">10</span>)<span style="color:#6e7681">
@@ -100,9 +126,11 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-16-%EC%A0%95%EA%B7%9C%ED%99%94%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%ED%98%84-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>정규화한 표 구현하기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-17-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C%EC%99%80-numpy-%EA%B8%B0%EC%B4%88/">다음 글 →<strong>NumPy 배열의 모양과 축</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#학생-두-명이-과목-두-개를-나눠-들었다">학생 두 명이 과목 두 개를 나눠 들었다</a></li>
     <li><a href="#예약장을-세-장으로-나눈-실험">예약장을 세 장으로 나눈 실험</a></li>
     <li><a href="#언제-두-가지-사실을-나눠도-될까">언제 두 가지 사실을 나눠도 될까</a></li>
     <li><a href="#정규형-이름을-만났을-때">정규형 이름을 만났을 때</a></li>

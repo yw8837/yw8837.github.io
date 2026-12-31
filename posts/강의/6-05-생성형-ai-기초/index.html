@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-05T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T00:30:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note10">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,13 +41,15 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-ai">파이썬</a> / 강의</span><time datetime="2026-06-05"><span class="sr-only">기록일 </span>2026. 6. 5.</time></div>
 <h1>생성형 AI의 답을 검증하는 법</h1><p class="entry">공지 한 줄에서 마감일은 맞고 발표일은 틀렸습니다. AI가 쓴 요약을 원문과 나란히 놓고 근거를 확인해 봅니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#4월-3일에-발표한다는-말은-어디에-있었을까">“4월 3일에 발표한다”는 말은 어디에 있었을까</a></li>
     <li><a href="#그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</a></li>
+    <li><a href="#틀린-답에-표시하면-다음-합계가-맞을까">틀린 답에 표시하면 다음 합계가 맞을까?</a></li>
     <li><a href="#요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</a></li>
     <li><a href="#어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</a></li>
+    <li><a href="#내-컴퓨터에서-창을-열면-내-컴퓨터에서-답할까">내 컴퓨터에서 창을 열면 내 컴퓨터에서 답할까</a></li>
     <li><a href="#사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</a></li>
   </ul>
 </nav></details>
@@ -47,7 +60,7 @@
 <p>4월 3일 정오까지 신청서를 받습니다. 결과 발표일은 장소가 정해진 뒤 알립니다.</p>
 </blockquote>
 <p>AI에게 요약을 부탁했더니 ‘4월 3일 신청 마감 및 결과 발표’라고 썼습니다. 문장은 자연스럽고 날짜도 원문에 있습니다. 원문에서 <strong>날짜와 사건이 함께 있는 부분</strong>에 밑줄을 그으면 잘못된 곳이 보입니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>옮겨 적은 주장</th>
@@ -67,12 +80,20 @@
 					<td>미정</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <h2 id="그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</h2>
 <p>생성형 언어 모델은 입력과 앞의 문맥을 이용해 다음에 올 글 조각의 점수를 계산합니다. 이 조각을 <a href="/lab/tokenizer/">토큰</a>이라고 합니다. 이어질 법한 문장을 만드는 과정만으로 날짜와 사건이 원문에 함께 있었는지 확인할 수는 없습니다. 근거가 없는데 그럴듯하게 쓴 내용을 흔히 <strong class="compact">환각</strong>이라고 부릅니다.</p>
 <p>웹 검색 기능이 붙은 도구도 찾은 자료가 이번 공지인지 지난 공지인지 잘못 고를 수 있습니다. 답변에서 인용을 눌러 해당 문장이 실제로 같은 대상과 날짜를 다루는지 확인합니다.</p>
 <details><summary>모델이 출처 주소를 적으면 검증이 끝날까요?</summary>링크를 열어 날짜와 본문이 주장을 뒷받침하는지 확인해야 합니다.</details>
 
+<h2 id="틀린-답에-표시하면-다음-합계가-맞을까">틀린 답에 표시하면 다음 합계가 맞을까?</h2>
+<p>주문 두 건이 800원과 1,600원인데 답에는 합계가 1,600원이라고 쓰여 있습니다. 서비스에 낮은 평가를 남긴 뒤 기다려도, 지금 화면의 잘못된 숫자를 어떻게 고칠지는 여전히 남습니다.</p>
+<blockquote>
+<p>첫 번째 영수증은 800원, 두 번째는 1,600원입니다. 방금 적은 합계에 어떤 영수증을 넣었는지 확인하고 덧셈식과 합계를 한 줄씩 보여 주세요.</p>
+</blockquote>
+<p><strong class="compact">검산</strong>　종이에 두 금액을 더하면 2,400원입니다. 답이 맞아도 첫 금액을 세 번 더했다고 쓰여 있다면 주문이 바뀌었을 때 다시 틀릴 수 있습니다. 첫 금액을 900원으로 바꿔서 2,500원이 나오는지도 봅니다.</p>
+<p>모델을 훈련할 때는 여러 답 중 사람이 선호한 쪽을 학습에 쓰기도 합니다. 이를 이용한 방법 중 하나가 <strong>사람의 피드백을 이용한 강화학습</strong>(RLHF)입니다. 앱에서 평가를 보내는 일과 이번 주문을 다시 계산하는 일은 별개입니다. 평가가 어떻게 쓰이는지는 서비스의 안내와 계정 설정을 확인하세요.</p>
+<p><a href="https://arxiv.org/abs/2203.02155">선호 순위를 이용한 연구</a> · <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">ChatGPT의 피드백 안내</a></p>
 <h2 id="요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</h2>
 <p>아래는 위 공지에 바로 붙일 수 있는 요청문입니다. 내용과 지시를 따로 두고, 확인할 수 없는 날짜를 어떻게 표시할지 적었습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>아래 공지에서 신청 마감과 결과 발표를 각각 한 줄로 적어 줘.
@@ -85,6 +106,9 @@
 </span></span></code></pre></div><p>이제 공지 마지막에 ‘발표는 4월 8일입니다’를 넣습니다. 답변에서 <strong class="compact">발표일만</strong> 바뀌었는지 봅니다. 바뀐 줄과 바뀌면 안 되는 줄을 함께 보는 방식은 <a href="/lab/helper/">코드의 오류를 찾을 때</a>도 쓸 수 있습니다.</p>
 <h2 id="어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</h2>
 <p>웹 대화창에 쓰거나 프로그램이 외부 API로 보내거나, 내 기기에 모델을 내려받아 실행할 수 있습니다. 입력이 처리되는 곳과 기록이 남는 곳을 알아본 뒤 허용된 자료만 씁니다. 가중치가 공개된 모델도 이용 조건과 필요한 메모리가 제각각입니다. 작은 모델은 CPU에서 돌아가기도 합니다. <a href="/lab/modelcard/">모델 카드 읽기</a>와 <a href="/lab/compact/">용량 계산</a>에서 확인할 수 있습니다.</p>
+<h2 id="내-컴퓨터에서-창을-열면-내-컴퓨터에서-답할까">내 컴퓨터에서 창을 열면 내 컴퓨터에서 답할까</h2>
+<p>모델을 내려받아 실행하는 Ollama에도 <a href="https://docs.ollama.com/cloud">클라우드에서 답을 계산하는 모델</a>이 있습니다. 프로그램 이름만 보면 어느 컴퓨터가 일을 하는지 알기 어렵습니다. 선택한 모델이 어디에서 실행되는지, 문장을 받는 곳이 어디인지 따로 확인해 보세요.</p>
+<p>아직 구분이 어렵다면 가상의 메뉴 두 줄만 준비합니다. ‘식빵 2개, 단가 3천 원’과 ‘단팥빵 1개, 단가 미정’입니다. 먼저 종이에 계산할 수 있는 금액과 아직 모르는 금액을 적으세요. 답변에 총액이 하나만 적혀 있다면 단팥빵에 어떤 가격을 붙였는지 물어볼 차례입니다. 확인한 내용을 다른 사람에게 전할 때는 <a href="/lab/present/">상황과 질문을 나눠 쓰는 방법</a>을 참고하세요.</p>
 <h2 id="사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</h2>
 <p>메뉴판을 찍어서 ‘지난주보다 오른 항목을 정리해 줘’라고 요청했다고 해 봅시다. <strong class="compact">멀티모달</strong> 모델은 사진과 문장을 함께 입력으로 받을 수 있습니다. 하지만 지난주 메뉴판이 없다면 가격이 오른 항목을 확인할 수 없습니다. 사진을 읽었다는 사실과 과거 가격을 안다는 사실은 따로 살펴야 합니다.</p>
 <p>규칙을 직접 적어 두고 적용하는 <strong class="compact">기호 기반 AI</strong>(심볼릭 AI)라면 ‘두 가격이 모두 있고 새 가격이 더 높으면 인상으로 표시한다’는 조건을 쓸 수 있습니다. 이미지 생성에서 만나는 확산 모델(diffusion)은 노이즈를 단계적으로 줄이며 그림을 만드는 방식이 대표적입니다. 로봇처럼 실제 공간에서 보고 행동하는 분야는 피지컬 AI(physical AI)라는 이름으로도 불립니다. 세 용어는 각각 문제를 푸는 방식, 생성 과정, 쓰이는 환경을 가리킵니다.</p>
@@ -103,13 +127,16 @@
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/streamlit/">← 이전 글<strong>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#4월-3일에-발표한다는-말은-어디에-있었을까">“4월 3일에 발표한다”는 말은 어디에 있었을까</a></li>
     <li><a href="#그럴듯한-문장에-없는-정보가-섞이는-이유">그럴듯한 문장에 없는 정보가 섞이는 이유</a></li>
+    <li><a href="#틀린-답에-표시하면-다음-합계가-맞을까">틀린 답에 표시하면 다음 합계가 맞을까?</a></li>
     <li><a href="#요청문에-모름을-쓸-자리-두기">요청문에 ‘모름’을 쓸 자리 두기</a></li>
     <li><a href="#어디로-입력을-보내고-있나">어디로 입력을 보내고 있나</a></li>
+    <li><a href="#내-컴퓨터에서-창을-열면-내-컴퓨터에서-답할까">내 컴퓨터에서 창을 열면 내 컴퓨터에서 답할까</a></li>
     <li><a href="#사진을-읽고-메일을-보내는-일은-한-가지-기능일까">사진을 읽고 메일을 보내는 일은 한 가지 기능일까?</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

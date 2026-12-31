@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:48:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="cluster">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-many">머신러닝</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>라벨 없이 역을 두 무리로 묶기</h1><p class="entry">정답을 주지 않고 출근 승차 비율이 비슷한 역끼리 모아 봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#가장-가까운-중심을-고르고-다시-평균-내기">가장 가까운 중심을 고르고 다시 평균 내기</a></li>
     <li><a href="#중심-두-개를-한-번만-옮겨-보기">중심 두 개를 한 번만 옮겨 보기</a></li>
+    <li><a href="#역마다-한-무리씩-만들면-오차는-0이다">역마다 한 무리씩 만들면 오차는 0이다</a></li>
     <li><a href="#모은-다음에-이름-붙이기">모은 다음에 이름 붙이기</a></li>
   </ul>
 </nav></details>
@@ -54,6 +66,18 @@
 </span></span></code></pre></div><p>두 무리는 업무지와 주거지일 수도 있지만 비율만 보고 이름을 확정할 수 없습니다. 실제 주변 시설과 대조해야 합니다.</p>
 <details><summary>여기에 하루 이용 건수를 그대로 넣으면요?</summary>범위가 큰 건수 차이가 거리를 지배할 수 있습니다. 두 변수의 단위와 표준화 여부를 검토하세요.</details>
 
+<h2 id="역마다-한-무리씩-만들면-오차는-0이다">역마다 한 무리씩 만들면 오차는 0이다</h2>
+<p>네 역을 네 무리로 나누면 각 역은 자기 무리의 중심이 됩니다. 중심까지의 거리는 0입니다. 그런데 새 역을 비교하려고 모아 둔 표에 혼자만 남은 무리가 네 개라면, 함께 묶을 때 어떤 특징이 비슷했는지 이야기하기가 어렵습니다.</p>
+<p>한 무리에서 두 무리로 바꿀 때 거리가 얼마나 줄어드는지부터 봅시다. 각 역에서 자기 중심까지의 거리를 제곱한 뒤 모두 더합니다. 이 값을 K-means에서는 <strong class="compact">관성</strong>(inertia)이라고 부릅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rates <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">75</span>, <span style="color:#a5d6ff">85</span>]
+</span></span><span style="display:flex;"><span>plans <span style="color:#ff7b72;font-weight:bold">=</span> [[<span style="color:#a5d6ff">47.5</span>], [<span style="color:#a5d6ff">15</span>, <span style="color:#a5d6ff">80</span>], [<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">80</span>], rates]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> centers <span style="color:#ff7b72;font-weight:bold">in</span> plans:
+</span></span><span style="display:flex;"><span>    cost <span style="color:#ff7b72;font-weight:bold">=</span> sum(min((r<span style="color:#ff7b72;font-weight:bold">-</span>c)<span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">2</span> <span style="color:#ff7b72">for</span> c <span style="color:#ff7b72;font-weight:bold">in</span> centers) <span style="color:#ff7b72">for</span> r <span style="color:#ff7b72;font-weight:bold">in</span> rates)
+</span></span><span style="display:flex;"><span>    print(len(centers), cost)
+</span></span></code></pre></div><p>중심을 위처럼 잡으면 비용은 <code>4325 → 100 → 50 → 0</code> 순서로 줄어듭니다. 중심을 하나 더 둘 때 얻는 이득은 첫 번째가 4225이고 그다음부터는 50씩입니다. 그래프로 그렸을 때 선이 팔꿈치처럼 크게 꺾이는 자리, 여기서는 <strong class="compact">두 무리</strong>를 후보로 삼습니다. 이 방법을 엘보 방법이라고 합니다. 모든 표에 뚜렷한 꺾임이 나타나지는 않습니다.</p>
+<details><summary>비율이 10%인 역은 자기 무리에 더 가까울까요?</summary>두 무리로 나눴을 때 같은 편인 20까지의 거리는 10입니다. 다른 편인 75와 85까지의 평균 거리는 70입니다. 두 거리의 차이 60을 더 큰 거리 70으로 나누면 약 0.86입니다. 이 역의 <strong class="compact">실루엣 계수</strong>입니다. 1에 가까울수록 자기 편의 다른 점과 더 가깝습니다. 0 근처이면 두 편 사이에서 구분이 모호합니다.</details>
+
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html">실루엣 계수를 계산하는 기준</a></p>
 <h2 id="모은-다음에-이름-붙이기">모은 다음에 이름 붙이기</h2>
 <p>아침 승차 비율이 높은 역을 미리 표시하지 않고 비슷한 값끼리 묶었습니다. 이렇게 정답 이름을 주지 않고 자료에서 구조를 찾는 방식을 <strong class="compact">비지도학습</strong>이라고 합니다. 비슷한 대상을 모으는 <strong class="compact">군집화</strong>를 영어로 클러스터링이라고도 합니다.</p>
 <p>이제 역 이름을 가린 채 두 묶음에 이름을 붙여 보세요. ‘아침 승차 비율이 높은 쪽’은 표에서 바로 읽힙니다. ‘주거 지역’이라고 부르려면 주변 건물이나 다른 시간대의 이용 기록을 더 봐야 합니다.</p>
@@ -63,11 +87,13 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/ensemble/">← 이전 글<strong>랜덤 포레스트와 부스팅을 비교하는 순서</strong></a><a href="/lab/softcluster/">다음 글 →<strong>두 무리의 한가운데 놓인 점은 누구 편일까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#가장-가까운-중심을-고르고-다시-평균-내기">가장 가까운 중심을 고르고 다시 평균 내기</a></li>
     <li><a href="#중심-두-개를-한-번만-옮겨-보기">중심 두 개를 한 번만 옮겨 보기</a></li>
+    <li><a href="#역마다-한-무리씩-만들면-오차는-0이다">역마다 한 무리씩 만들면 오차는 0이다</a></li>
     <li><a href="#모은-다음에-이름-붙이기">모은 다음에 이름 붙이기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

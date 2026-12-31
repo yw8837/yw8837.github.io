@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="targets">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-plan">머신러닝</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>여행비를 예측할까, 예산을 넘길지 맞힐까?</h1><p class="entry">첫 모델은 1만 원을 빗나갔고 둘째 모델은 2천 원을 빗나갔습니다. 그런데 예산 초과 알림은 첫 모델이 맞혔습니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#같은-여행에-질문-두-개">같은 여행에 질문 두 개</a></li>
     <li><a href="#알림을-언제-보내는지도-적기">알림을 언제 보내는지도 적기</a></li>
+    <li><a href="#여행-한-번에-버스-두-번-식사-세-번">여행 한 번에 버스 두 번, 식사 세 번</a></li>
+    <li><a href="#여행별-기준과-사람별-기준이-엇갈릴-때">여행별 기준과 사람별 기준이 엇갈릴 때</a></li>
     <li><a href="#질문을-세로로-적어-두기">질문을 세로로 적어 두기</a></li>
   </ul>
 </nav></details>
@@ -53,8 +66,34 @@
 <p>출발 전에 예측한다면 여행 날짜와 인원, 예약 금액은 알 수 있습니다. 귀국 뒤 정리한 영수증의 합계는 아직 없습니다. 영수증을 미리 입력에 넣으면 연습 때는 잘 맞아도 출발 전에는 계산할 수 없습니다.</p>
 <details><summary>정확히 10만 원을 쓴 사람에게도 보내기로 했다면?</summary>‘초과’를 ‘이상’으로 바꾼 셈입니다. 예측과 정답의 비교식 두 곳을 모두 <code>&gt;=</code>로 고치고 실제값과 예측값이 각각 10만 원일 때도 확인하세요.</details>
 
+<h2 id="여행-한-번에-버스-두-번-식사-세-번">여행 한 번에 버스 두 번, 식사 세 번</h2>
+<p>버스비는 2천 원씩 두 번, 식비는 1만 원씩 세 번입니다. 합계는 3만 4천 원입니다. 그런데 영수증 파일 두 개를 여행 번호로 바로 붙이면 줄이 여섯 개 생깁니다. 버스 한 번에 식사 세 줄이 짝을 이뤄서 교통비는 세 번씩, 식비는 두 번씩 들어갑니다. 합계는 7만 2천 원이 됩니다.</p>
+<p>금액을 더하기 전에 <strong>한 줄이 여행 한 번인지, 결제 한 번인지</strong> 확인합니다. 아래에서는 같은 단위로 기록한 교통비와 식비를 아래로 붙인 뒤 여행별로 한 줄을 만듭니다. 표를 연결하는 코드에는 pandas가 필요합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>trips <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;여행&#34;</span>: [<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;나&#34;</span>, <span style="color:#a5d6ff">&#34;다&#34;</span>, <span style="color:#a5d6ff">&#34;라&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;사람&#34;</span>: [<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;C&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;인원&#34;</span>: [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">3</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>rides <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;여행&#34;</span>: [<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;나&#34;</span>, <span style="color:#a5d6ff">&#34;다&#34;</span>],
+</span></span><span style="display:flex;"><span>                      <span style="color:#a5d6ff">&#34;원&#34;</span>: [<span style="color:#a5d6ff">2000</span>, <span style="color:#a5d6ff">2000</span>, <span style="color:#a5d6ff">12000</span>, <span style="color:#a5d6ff">8000</span>]})
+</span></span><span style="display:flex;"><span>meals <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;여행&#34;</span>: [<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">&#34;나&#34;</span>, <span style="color:#a5d6ff">&#34;다&#34;</span>],
+</span></span><span style="display:flex;"><span>                      <span style="color:#a5d6ff">&#34;원&#34;</span>: [<span style="color:#a5d6ff">10000</span>, <span style="color:#a5d6ff">10000</span>, <span style="color:#a5d6ff">10000</span>, <span style="color:#a5d6ff">33000</span>, <span style="color:#a5d6ff">18000</span>]})
+</span></span><span style="display:flex;"><span>bills <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>concat([rides, meals], ignore_index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)
+</span></span><span style="display:flex;"><span>spent <span style="color:#ff7b72;font-weight:bold">=</span> bills<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;여행&#34;</span>, as_index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)[<span style="color:#a5d6ff">&#34;원&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum(min_count<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>table <span style="color:#ff7b72;font-weight:bold">=</span> trips<span style="color:#ff7b72;font-weight:bold">.</span>merge(spent, on<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;여행&#34;</span>, how<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;left&#34;</span>, validate<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;one_to_one&#34;</span>)
+</span></span><span style="display:flex;"><span>print(table<span style="color:#ff7b72;font-weight:bold">.</span>to_string(index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>))
+</span></span><span style="display:flex;"><span>print(table<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;사람&#34;</span>)[<span style="color:#a5d6ff">&#34;원&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum(min_count<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>)<span style="color:#ff7b72;font-weight:bold">.</span>to_dict())
+</span></span></code></pre></div><p>가·나·다의 합계는 각각 34,000원, 45,000원, 26,000원입니다. A는 여행을 두 번 해서 60,000원을 썼습니다. ‘라’는 결제 내역을 받지 못했습니다. 무료 여행이었다고 확인하기 전까지 금액을 비워 둡니다. <code>min_count=1</code>은 유효한 값이 하나도 없을 때 합계를 빈칸으로 남깁니다.</p>
+<h2 id="여행별-기준과-사람별-기준이-엇갈릴-때">여행별 기준과 사람별 기준이 엇갈릴 때</h2>
+<p>수업에서 만난 다른 질문은 ‘지출이 중간보다 큰 사람을 찾을 수 있나’였습니다. 여기서는 얼마를 중간으로 볼지 <strong>학습용 기록으로 먼저 정했다</strong>고 합시다. 사람별 총액이 45,000원과 60,000원이면 중앙값은 52,500원입니다. 그보다 많이 쓴 사람은 A 한 명입니다.</p>
+<p>반면 결제 내역이 있는 여행 세 건의 중앙값은 34,000원입니다. 이 기준을 넘긴 여행은 B의 ‘나’ 한 건입니다. 같은 표에서 나온 결과라도 <strong>누구에게 알림을 보낼지</strong>가 바뀝니다.</p>
+<details><summary>처음 보는 여행객에게도 맞히는지 보려면 ‘가’와 ‘다’를 어떻게 나눌까요?</summary>두 기록을 같은 쪽에 둡니다. 둘 다 A의 여행입니다. 한 건을 학습에, 한 건을 검증에 쓰면 이미 만난 사람을 다시 본 셈입니다. 이렇게 작은 표는 질문을 점검하는 용도입니다. 실제 예측 성능은 더 많은 사람과 별도 검증 기록으로 확인해야 합니다.</details>
+
+<p>여행 기간도 출발 전에는 예정일, 돌아온 뒤에는 실제 날짜입니다. 당일치기를 하루로 세는 규칙이라면 <code>(종료일 - 시작일).days + 1</code>입니다. 여러 목적을 동시에 고를 수 있을 때는 ‘휴식’과 ‘관광’을 따로 표시해야 두 가지를 함께 고른 사람을 놓치지 않습니다.</p>
 <h2 id="질문을-세로로-적어-두기">질문을 세로로 적어 두기</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>자료</th>
@@ -79,17 +118,20 @@
 					<td>놓친 누수와 헛걸음한 조사</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>문제의 형태에 따라 <a href="/lab/regression/">회귀 오차</a>, <a href="/lab/bayes/">민원의 단어</a>, <a href="/lab/imbalance/">누수 탐지의 재현율</a> 중 먼저 들여다볼 숫자가 달라집니다.</p>
 </div>
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/mlplan/">← 이전 글<strong>머신러닝을 시작하기 전에 질문 세 개</strong></a><a href="/lab/explore/">다음 글 →<strong>표를 합치고 나서 줄 수부터 세는 이유</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#같은-여행에-질문-두-개">같은 여행에 질문 두 개</a></li>
     <li><a href="#알림을-언제-보내는지도-적기">알림을 언제 보내는지도 적기</a></li>
+    <li><a href="#여행-한-번에-버스-두-번-식사-세-번">여행 한 번에 버스 두 번, 식사 세 번</a></li>
+    <li><a href="#여행별-기준과-사람별-기준이-엇갈릴-때">여행별 기준과 사람별 기준이 엇갈릴 때</a></li>
     <li><a href="#질문을-세로로-적어-두기">질문을 세로로 적어 두기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

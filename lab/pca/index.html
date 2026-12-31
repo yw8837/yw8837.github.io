@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="pca">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-math">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>PCA로 두 열을 한 축에 비춰 보기</h1><p class="entry">거의 같은 방향으로 움직이는 두 지표를 간단히 요약해 봅니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#일단-평균을-빼기">일단 평균을 빼기</a></li>
     <li><a href="#대각선에-새-자를-놓고-좌표-읽기">대각선에 새 자를 놓고 좌표 읽기</a></li>
+    <li><a href="#왜-축을-이쪽으로-기울였을까">왜 축을 이쪽으로 기울였을까</a></li>
+    <li><a href="#대각선에서-벗어난-점이-도착하면">대각선에서 벗어난 점이 도착하면</a></li>
+    <li><a href="#축을-몇-개-남기면-될까">축을 몇 개 남기면 될까</a></li>
   </ul>
 </nav></details>
 
@@ -49,6 +63,86 @@
 </span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[-1.41, 0.0, 1.41]
 </span></span></code></pre></div><p>원래 두 열이 일치하므로 대각선에서 벗어난 정보는 없습니다. 일반 데이터에서는 버린 축에 정보가 남을 수 있습니다.</p>
+<h2 id="왜-축을-이쪽으로-기울였을까">왜 축을 이쪽으로 기울였을까</h2>
+<p>두 열에서 평균을 빼면 각각 <code>[-1, 0, 1]</code>입니다. 같은 길이의 자 두 개를 직각으로 놓아 봅시다. 하나는 오른쪽 위를, 하나는 오른쪽 아래를 향합니다. 두 자로 잰 값이 각각 얼마나 퍼지는지 비교합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">math</span> <span style="color:#ff7b72">import</span> sqrt
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> variance
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>u <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>v <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> sign <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]:
+</span></span><span style="display:flex;"><span>    scores <span style="color:#ff7b72;font-weight:bold">=</span> [(a <span style="color:#ff7b72;font-weight:bold">+</span> sign<span style="color:#ff7b72;font-weight:bold">*</span>b) <span style="color:#ff7b72;font-weight:bold">/</span> sqrt(<span style="color:#a5d6ff">2</span>) <span style="color:#ff7b72">for</span> a, b <span style="color:#ff7b72;font-weight:bold">in</span> zip(u, v)]
+</span></span><span style="display:flex;"><span>    print(round(variance(scores), <span style="color:#a5d6ff">3</span>))
+</span></span></code></pre></div><p>첫 방향의 표본분산은 2이고 둘째 방향은 0입니다. 이 두 열은 항상 같이 움직입니다. 더하면 차이가 또렷해지고, 빼면 세 점이 한곳에 모입니다. 방향 벡터를 두 배로 늘리면 내적도 두 배가 됩니다. 그래서 두 방향 벡터의 길이를 모두 1로 맞췄습니다.</p>
+<p><strong>식을 한 줄 더 읽는다면</strong> <code>aX + bY</code>의 분산에는 <code>a²Var(X)</code>와 <code>b²Var(Y)</code> 외에 <code>2ab Cov(X,Y)</code>가 들어갑니다. <code>Var</code>는 분산, <code>Cov</code>는 <a href="/lab/points/">공분산</a>입니다. 이 예에서 두 열의 표본분산과 표본공분산은 모두 1입니다. 두 가중치의 부호가 같으면 마지막 항이 1, 반대면 −1이 됩니다.</p>
+<h2 id="대각선에서-벗어난-점이-도착하면">대각선에서 벗어난 점이 도착하면</h2>
+<p>(3, 1)을 새로 받았습니다. 두 열의 평균을 빼면 (1, −1)이 됩니다. 위의 식에 넣으면 두 수가 서로 지워져 0이 나옵니다. 원래 가운데 있던 (2, 2)도 0이었지요. 두 점을 구분하려면 대각선을 가로지르는 축도 남겨야 합니다.</p>
+<p>아래 코드는 세 점으로 축을 구합니다. 평균을 뺀 표로 <strong class="compact">공분산 행렬</strong>을 만들면 대각선에는 각 열의 표본분산이, 나머지 칸에는 두 열이 함께 변하는 정도가 남습니다. <code>eigh</code>의 고유값은 작은 것부터 나오고, 옆의 행렬에는 각 방향이 열로 들어 있습니다. 가장 큰 값에 해당하는 마지막 열을 꺼내세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>train <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([[<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">1</span>], [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">2</span>], [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">3</span>]], dtype<span style="color:#ff7b72;font-weight:bold">=</span>float)
+</span></span><span style="display:flex;"><span>center <span style="color:#ff7b72;font-weight:bold">=</span> train<span style="color:#ff7b72;font-weight:bold">.</span>mean(axis<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span>)
+</span></span><span style="display:flex;"><span>x <span style="color:#ff7b72;font-weight:bold">=</span> train <span style="color:#ff7b72;font-weight:bold">-</span> center
+</span></span><span style="display:flex;"><span>cov <span style="color:#ff7b72;font-weight:bold">=</span> x<span style="color:#ff7b72;font-weight:bold">.</span>T <span style="color:#ff7b72;font-weight:bold">@</span> x <span style="color:#ff7b72;font-weight:bold">/</span> (len(x) <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">1</span>)
+</span></span><span style="display:flex;"><span>values, axes <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>linalg<span style="color:#ff7b72;font-weight:bold">.</span>eigh(cov)
+</span></span><span style="display:flex;"><span>print(values<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span><span style="display:flex;"><span>print(np<span style="color:#ff7b72;font-weight:bold">.</span>allclose(axes<span style="color:#ff7b72;font-weight:bold">.</span>T <span style="color:#ff7b72;font-weight:bold">@</span> axes, np<span style="color:#ff7b72;font-weight:bold">.</span>eye(<span style="color:#a5d6ff">2</span>)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>axis <span style="color:#ff7b72;font-weight:bold">=</span> axes[:, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>new <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>array([<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>])
+</span></span><span style="display:flex;"><span>coord <span style="color:#ff7b72;font-weight:bold">=</span> (new <span style="color:#ff7b72;font-weight:bold">-</span> center) <span style="color:#ff7b72;font-weight:bold">@</span> axis
+</span></span><span style="display:flex;"><span>restored <span style="color:#ff7b72;font-weight:bold">=</span> center <span style="color:#ff7b72;font-weight:bold">+</span> coord <span style="color:#ff7b72;font-weight:bold">*</span> axis
+</span></span><span style="display:flex;"><span>print(restored<span style="color:#ff7b72;font-weight:bold">.</span>round(<span style="color:#a5d6ff">2</span>)<span style="color:#ff7b72;font-weight:bold">.</span>tolist(), new<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p>두 축의 분산은 0과 2입니다. 두 번째 출력 <code>True</code>는 축이 서로 직각이고 각각 길이가 1이라는 뜻입니다. 한 축으로 복원한 값은 <code>[2.0, 2.0]</code>입니다. 훈련 자료의 분산을 100% 보존했는데도 새로운 점에서 차이가 났습니다.</p>
+<p><strong class="compact">다시 해 보기</strong>  새 점을 (4, 4)로 바꾸세요. 훈련 때 본 범위를 벗어나지만 같은 직선 위에 있어서 원래대로 돌아옵니다. 고유벡터의 부호가 반대여도 같은 직선을 가리킵니다.</p>
+<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html">NumPy의 대칭행렬 고유값 계산</a> · <a href="/lab/rank/">두 열의 관계를 찾는 랭크</a></p>
+<h2 id="축을-몇-개-남기면-될까">축을 몇 개 남기면 될까</h2>
+<p>이번에는 열이 네 개인 가상 표를 생각해 보세요. 단위를 맞춘 뒤 각 주성분이 설명하는 분산을 큰 순서대로 적었더니 60%, 24%, 10%, 6%였습니다. <strong class="compact">막대</strong>는 그 축 하나의 몫입니다. <strong class="compact">점</strong>은 왼쪽부터 그 축까지 더한 값입니다. 이 비율은 훈련 자료에서 나왔습니다.</p>
+<section class="pca-plot" aria-label="보존할 분산의 비율에 따라 축 고르기">
+  <div class="pca-control" hidden>
+    <strong>분산을 얼마나 남길까요?</strong>
+    <div role="group" aria-label="훈련 자료에서 남길 분산의 최소 비율">
+      <button type="button" data-goal="60" aria-pressed="false">60%</button><button type="button" data-goal="80" aria-pressed="false">80%</button><button type="button" data-goal="90" aria-pressed="true">90%</button><button type="button" data-goal="95" aria-pressed="false">95%</button>
+    </div>
+  </div>
+  <div class="pca-legend" aria-hidden="true"><span>각 축의 몫</span><span>누적 비율</span></div>
+  <svg viewBox="0 0 328 190" role="img" aria-label="첫째부터 넷째 축이 설명하는 분산은 각각 60, 24, 10, 6퍼센트입니다. 누계는 차례로 60, 84, 94, 100퍼센트입니다.">
+    <path d="M46 32H319 M46 92H319 M46 152H319" stroke="#d1dde5" fill="none"/>
+    <g text-anchor="end"><text x="40" y="37">100%</text><text x="40" y="97">50%</text><text x="40" y="157">0%</text></g>
+    <g class="pca-bars">
+      <rect x="61" y="80" width="36" height="72" data-share="60"/>
+      <rect x="129" y="123.2" width="36" height="28.8" data-share="24"/>
+      <rect x="197" y="140" width="36" height="12" data-share="10"/>
+      <rect class="unused" x="265" y="144.8" width="36" height="7.2" data-share="6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="79" y="175">1축</text><text x="147" y="175">2축</text>
+      <text x="215" y="175">3축</text><text x="283" y="175">4축</text>
+    </g>
+    <path d="M79 80L147 51.2L215 39.2L283 32" stroke="#94431d" stroke-width="2" fill="none"/>
+    <g class="pca-dots">
+      <circle cx="79" cy="80" r="4"/><circle cx="147" cy="51.2" r="4"/>
+      <circle cx="215" cy="39.2" r="4"/><circle cx="283" cy="32" r="4"/>
+    </g>
+    <circle class="pca-hit" cx="215" cy="39.2" r="8" stroke="#94431d" stroke-width="1.7" fill="none"/>
+    <g class="pca-nums" text-anchor="middle">
+      <text x="79" y="65">60%</text><text x="147" y="36">84%</text>
+      <text x="215" y="24">94%</text><text x="283" y="17">100%</text>
+    </g>
+  </svg>
+  <output aria-live="polite" aria-atomic="true">90%를 남기려면 축이 3개 필요합니다. 첫 두 축의 84%에 10%를 더하면 94%가 됩니다.</output>
+</section>
+
+<p>목표를 90%에서 95%로 올려 보세요. 세 축을 남기면 94%입니다. 딱 1%포인트가 모자라서 결국 네 축을 모두 써야 합니다. ‘95%’라는 기준을 무심코 쓰면 이 예에서는 열 수를 줄이지 못합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>shares <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">60</span>, <span style="color:#a5d6ff">24</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">6</span>]
+</span></span><span style="display:flex;"><span>goal <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">90</span>
+</span></span><span style="display:flex;"><span>total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> count, share <span style="color:#ff7b72;font-weight:bold">in</span> enumerate(shares, start<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>):
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">+=</span> share
+</span></span><span style="display:flex;"><span>    print(count, total)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> total <span style="color:#ff7b72;font-weight:bold">&gt;=</span> goal:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
+</span></span></code></pre></div><p>숫자를 94로 바꾸면 몇 번째에 멈출까요? <code>&gt;=</code>는 두 값이 같을 때도 참이라서 세 번째에 멈춥니다. 분산의 94%를 남겨도 분류 문제를 94% 맞힌다는 보장은 없습니다. 정답을 얼마나 잘 구분하는지는 같은 검증 표에서 축의 개수를 바꿔 가며 확인하세요.</p>
 <details><summary>정답을 잘 구분하는 방향과 분산이 큰 방향은 같을까요?</summary>항상 같지 않습니다. PCA는 정답 라벨을 보지 않습니다. 검증 데이터에 적용할 때는 학습 자료에서 구한 축을 그대로 사용합니다.</details>
 
 <hr>
@@ -57,11 +151,15 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/curve/">← 이전 글<strong>직선을 그었더니 양 끝에서 크게 틀렸다</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">다음 글 →<strong>로지스틱 회귀로 타이타닉 생존 분류하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#일단-평균을-빼기">일단 평균을 빼기</a></li>
     <li><a href="#대각선에-새-자를-놓고-좌표-읽기">대각선에 새 자를 놓고 좌표 읽기</a></li>
+    <li><a href="#왜-축을-이쪽으로-기울였을까">왜 축을 이쪽으로 기울였을까</a></li>
+    <li><a href="#대각선에서-벗어난-점이-도착하면">대각선에서 벗어난 점이 도착하면</a></li>
+    <li><a href="#축을-몇-개-남기면-될까">축을 몇 개 남기면 될까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

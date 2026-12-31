@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="rank">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +41,19 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-math">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>열이 두 개인데 숫자 한 줄만 보관해도 될까</h1><p class="entry">모든 손님이 빵 한 개에 쿠폰 두 장을 받았습니다. 쿠폰 수까지 표에 적으면 새로운 정보가 늘어날까요?</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#어느-방향의-차이가-사라지는가">어느 방향의 차이가 사라지는가</a></li>
     <li><a href="#특이값-분해로-확인한-두-번째-크기">특이값 분해로 확인한 두 번째 크기</a></li>
     <li><a href="#두-열만-있다고-모두-대각화할-수-있을까">두 열만 있다고 모두 대각화할 수 있을까</a></li>
+    <li><a href="#하루-매출만-남기면-사라지는-것">하루 매출만 남기면 사라지는 것</a></li>
+    <li><a href="#빠진-방향을-하나-더-고르면">빠진 방향을 하나 더 고르면</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><p>주문 세 건을 두 열에 나눠 기록했습니다. 첫 열에 빵 개수, 둘째 열에 쿠폰 장수를 씁니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>빵</th>
@@ -61,7 +74,7 @@
 					<td>6</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>둘째 열은 첫 열을 두 배 하면 됩니다. 첫 열과 이 규칙만 있어도 모든 숫자를 되찾을 수 있습니다. <strong class="compact">랭크</strong>는 이처럼 서로 독립인 열이 최대 몇 개인지를 셉니다. 여기서는 1입니다.</p>
 <h2 id="어느-방향의-차이가-사라지는가">어느 방향의 차이가 사라지는가</h2>
 <p>이 표에 열별 가중치 두 개를 곱합니다. 가중치를 <code>[2, -1]</code>로 정해 보세요. 빵 개수의 두 배에서 쿠폰 장수를 빼게 됩니다.</p>
@@ -97,9 +110,28 @@
 <p>위 표는 입력값 두 개를 받아 출력값 세 개를 만드는 선형 변환으로 읽을 수 있습니다. 하지만 행과 열의 수가 달라서 이 표 자체에 고유벡터를 이용하는 일반적인 대각화를 할 수는 없습니다.</p>
 <p>특이값 분해는 직사각형 표에도 쓸 수 있는 행렬 분해입니다. 여기서 두 번째 특이값이 거의 0인 까닭은 둘째 열이 첫째 열의 정확히 두 배라서입니다. 주문 한 건의 쿠폰 개수만 바꿔 같은 계산을 해 보세요.</p>
 <p><a href="/lab/algebra/">행렬이 바꾸는 방향과 길이</a> · <a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html">NumPy의 SVD 반환값</a></p>
+<h2 id="하루-매출만-남기면-사라지는-것">하루 매출만 남기면 사라지는 것</h2>
+<p>오전과 오후 매출을 합쳐 한 칸에 적었습니다. 다음 달에 근무표를 짜려니 어느 시간대가 바빴는지 알아야 합니다. 합계만 가지고 알아낼 수 있을까요?</p>
+<p>같은 금액이 나오는 다른 영업일을 만들어 보세요. 단위는 만 원입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>days <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">2</span>), (<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">8</span>), (<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">5</span>)]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> morning, afternoon <span style="color:#ff7b72;font-weight:bold">in</span> days:
+</span></span><span style="display:flex;"><span>    print(morning <span style="color:#ff7b72;font-weight:bold">+</span> afternoon, morning <span style="color:#ff7b72;font-weight:bold">-</span> afternoon)
+</span></span></code></pre></div><p>첫 숫자는 셋 다 10이지만 두 번째는 6, -6, 0입니다. 합계만 남기면 시간대별 차이를 잃습니다. 합계와 차이를 모두 보관했다면 두 값을 더해 2로 나누어 오전 매출을 복원할 수 있습니다. 열을 줄이기 전에 나중에 대답할 질문을 적어 두세요.</p>
+<h2 id="빠진-방향을-하나-더-고르면">빠진 방향을 하나 더 고르면</h2>
+<p>합계만 볼 때 오전 매출 1만 원이 늘고 오후 매출 1만 원이 줄면 달라진 게 보이지 않습니다. 변화량 <code>(1, −1)</code>을 합계로 바꾸면 0입니다. 이처럼 변환한 뒤 0이 되는 입력의 모임을 <strong class="compact">영공간</strong>이라고 합니다.</p>
+<p>합계 방향 <code>(1, 1)</code>과 변화 방향 <code>(1, −1)</code>의 내적은 1 − 1 = 0입니다. 두 방향이 직각이라서 한쪽에 숫자를 더해도 다른 쪽에서 잰 길이에 영향이 없습니다.</p>
+<ul>
+<li>합계 방향의 배수만 모으면 대각선 하나가 됩니다. 이처럼 벡터를 몇 배씩 해서 더해 만들 수 있는 범위를 <strong class="compact">생성 공간</strong>이라고 합니다.</li>
+<li>그 대각선과 수직인 방향을 모두 모으면 반대편 대각선입니다. 이 공간을 처음 대각선의 <strong class="compact">직교여공간</strong>이라고 합니다.</li>
+<li>처음 대각선 밖에서 벡터를 하나 더 고르면 두 방향으로 평면 전체를 표현할 수 있습니다. 이렇게 서로 독립이고 필요한 공간을 모두 만드는 벡터들을 <strong class="compact">기저</strong>라고 부릅니다.</li>
+</ul>
+<details><summary>오전과 오후가 (8, 2)인 날을 두 대각선으로 나타내 볼까요?</summary><code>5 × (1, 1) + 3 × (1, −1) = (8, 2)</code>입니다. 한 방향의 두 배인 <code>(2, 2)</code>를 두 번째로 골랐다면 어느 쪽 성분을 더해도 오전과 오후가 같아져서 이 날을 표현할 수 없습니다.</details>
+
+<p>일반적인 행렬 A에서도 열마다 수직인 벡터 y를 모으면 열공간의 직교여공간이 됩니다. <code>Aᵀy</code>의 각 칸은 A의 열 하나와 y의 내적입니다. 그러니 <code>Aᵀy = 0</code>인 벡터를 모아도 정확히 같은 공간이 됩니다.</p>
 </div>
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/algebra/">← 이전 글<strong>행렬이 화살표의 길이만 바꾸는 방향</strong></a><a href="/lab/vector/">다음 글 →<strong>벡터와 행렬로 두 역의 이동량 계산하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
@@ -107,6 +139,8 @@
     <li><a href="#어느-방향의-차이가-사라지는가">어느 방향의 차이가 사라지는가</a></li>
     <li><a href="#특이값-분해로-확인한-두-번째-크기">특이값 분해로 확인한 두 번째 크기</a></li>
     <li><a href="#두-열만-있다고-모두-대각화할-수-있을까">두 열만 있다고 모두 대각화할 수 있을까</a></li>
+    <li><a href="#하루-매출만-남기면-사라지는-것">하루 매출만 남기면 사라지는 것</a></li>
+    <li><a href="#빠진-방향을-하나-더-고르면">빠진 방향을 하나 더 고르면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

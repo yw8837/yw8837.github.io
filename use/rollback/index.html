@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>되돌리기 전에 파일과 커밋부터 구분하기 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/rollback/">
+<meta name="description" content="아직 커밋하지 않은 파일을 잘못 골랐을 때와 공개한 버전을 취소해야 할 때의 순서가 다릅니다. 수정한 내용을 잃지 않고 연습해 봅니다.">
+<meta property="og:title" content="되돌리기 전에 파일과 커밋부터 구분하기 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/rollback/">
+<meta property="og:description" content="아직 커밋하지 않은 파일을 잘못 골랐을 때와 공개한 버전을 취소해야 할 때의 순서가 다릅니다. 수정한 내용을 잃지 않고 연습해 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-rollback.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-rollback.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="되돌리기 전에 파일과 커밋부터 구분하기 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-rollback.jpg"><meta name="twitter:image:alt" content="되돌리기 전에 파일과 커밋부터 구분하기 · 이어드림 노트"><meta name="twitter:title" content="되돌리기 전에 파일과 커밋부터 구분하기 · 이어드림 노트"><meta name="twitter:description" content="아직 커밋하지 않은 파일을 잘못 골랐을 때와 공개한 버전을 취소해야 할 때의 순서가 다릅니다. 수정한 내용을 잃지 않고 연습해 봅니다.">
+<meta property="article:published_time" content="2026-12-31T15:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T16:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pad.css?v=1">
+
+</head><body data-key="use-rollback">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/ai/">AI 활용 연습장</a> / 앱 만들기 / 고급</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
+<h1>되돌리기 전에 파일과 커밋부터 구분하기</h1><p class="entry">아직 커밋하지 않은 파일을 잘못 골랐을 때와 공개한 버전을 취소해야 할 때의 순서가 다릅니다. 수정한 내용을 잃지 않고 연습해 봅니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#버튼을-고치다-안내-문구가-사라졌습니다">버튼을 고치다 안내 문구가 사라졌습니다</a></li>
+    <li><a href="#첫-번째-연습은-파일을-그대로-두는-겁니다">첫 번째 연습은 파일을 그대로 두는 겁니다</a></li>
+    <li><a href="#두-번째-연습은-이미-남긴-기록을-취소하는-겁니다">두 번째 연습은 이미 남긴 기록을 취소하는 겁니다</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="버튼을-고치다-안내-문구가-사라졌습니다">버튼을 고치다 안내 문구가 사라졌습니다</h2>
+<p><a href="/use/publish/">질문장</a>의 ‘백업과 복원’ 버튼에서 ‘복원’이라는 말이 빠졌다고 합시다. 하루 전으로 돌아가면 오늘 쓴 다른 기능도 없어질 수 있습니다. 우선 내 작업 폴더에서 어느 단계까지 갔는지 봅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git status --short
+</span></span><span style="display:flex;"><span>git diff
+</span></span><span style="display:flex;"><span>git diff --cached
+</span></span><span style="display:flex;"><span>git log --oneline -5
+</span></span></code></pre></div><p>같은 파일에 내 변경과 AI의 변경이 섞여 있다면 복사본을 저장소 밖에 따로 보관합니다. 새로 만든 파일도 포함하세요. 브라우저의 메모는 Git에 들어 있지 않으니 <a href="/use/restore/">백업 파일도 별도로 받습니다</a>.</p>
+<h2 id="첫-번째-연습은-파일을-그대로-두는-겁니다">첫 번째 연습은 파일을 그대로 두는 겁니다</h2>
+<p>이전 커밋이 있는 <strong class="compact">연습용 사본</strong>에서 <code>docs/index.html</code>의 버튼 문구를 잠깐 ‘백업’으로 줄입니다. 파일을 저장한 뒤 아래 두 줄을 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git add -- docs/index.html
+</span></span><span style="display:flex;"><span>git diff --cached -- docs/index.html
+</span></span></code></pre></div><p>이제 커밋할 목록에 들어갔지만 조금 더 고치고 싶습니다. 다음 순서로 <a href="https://git-scm.com/docs/git-restore">스테이지에서만 뺍니다</a>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git restore --staged -- docs/index.html
+</span></span><span style="display:flex;"><span>git diff --cached -- docs/index.html
+</span></span><span style="display:flex;"><span>git diff -- docs/index.html
+</span></span></code></pre></div><p>첫 비교에는 차이가 없고 둘째 비교에 문구 변경이 남아야 합니다. <code>--staged</code>를 빼면 작업 중인 파일 내용이 바뀔 수 있습니다. 이 연습은 편집기에서 버튼 문구를 직접 원래대로 고치고 저장합니다. 다른 수정이 남아 있다면 같이 지우지 마세요.</p>
+<h2 id="두-번째-연습은-이미-남긴-기록을-취소하는-겁니다">두 번째 연습은 이미 남긴 기록을 취소하는 겁니다</h2>
+<p>다른 사람과 공유한 저장소라면 먼저 최신 커밋과 작업 중인 브랜치를 확인합니다. 아래는 <strong>마지막 커밋 하나가 문구만 잘못 바꿨고 그 뒤로 새 변경이 없는 경우</strong>에만 적용합니다. <code>HEAD</code>는 지금 보고 있는 최신 커밋을 가리킵니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git status --short --branch
+</span></span><span style="display:flex;"><span>git show --stat HEAD
+</span></span><span style="display:flex;"><span>git show HEAD -- docs/index.html
+</span></span></code></pre></div><p>아직 푸시하지 않은 연습용 사본이라면 문구 변경 한 건만 커밋해 위 상태를 만들어도 됩니다. 마지막 커밋에 보존할 다른 작업이 섞였다면 문구만 다시 고쳐 새 커밋으로 남기세요. 취소할 대상이 한 건으로 확인됐고 다른 변경이 없을 때 다음을 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git revert --no-edit HEAD
+</span></span><span style="display:flex;"><span>git log --oneline -3
+</span></span><span style="display:flex;"><span>git status --short
+</span></span></code></pre></div><p><a href="https://git-scm.com/docs/git-revert">git revert</a>는 변경을 거꾸로 적용한 커밋을 하나 더 만듭니다. 충돌이 나면 <code>git status</code>로 대상부터 봅니다. 해결 방식을 아직 모르겠다면 진행 중인 되돌리기를 <code>git revert --abort</code>로 중단하고 원래 상태를 확인합니다.</p>
+<p>공개용 폴더에는 네 파일만 있습니다. 그 폴더에서 검사를 하려면 검사용 <code>04-release</code>의 <strong class="compact">새 사본</strong>에 고친 네 파일을 복사해 <code>node --test</code>를 실행하고 버튼도 직접 눌러 봅니다. 통과한 내용이 공개할 네 파일과 같은지 확인합니다. 연결해 둔 내 저장소의 <code>main</code>에 반영할 때만 <code>git push origin main</code>으로 올리고 <a href="/use/publish/">배포 기록과 실제 화면</a>을 봅니다.</p>
+<details><summary>개인 키가 올라간 커밋도 revert로 해결할 수 있을까요?</summary>과거 기록에는 값이 남습니다. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub의 민감 정보 대응 안내</a>에 따라 노출된 키부터 폐기하거나 교체하고, 공유된 사본과 이력을 따로 정리해야 합니다. 키 자체를 AI에게 보내지는 마세요.</details>
+
+</div>
+
+
+
+<div class="pad-return"><a href="/ai/">AI 활용 목차</a><a href="/yd/again/">질문장 열기</a><a href="/yd/question-kit.zip" download>실습 파일 받기</a></div>
+
+  
+  
+  <nav class="next" aria-label="앞뒤 글">
+    <a href="/use/publish/">← 이전 글<strong>내 질문장을 GitHub Pages에 올리기</strong></a>
+    <a href="/use/context/">다음 글 →<strong>어제 하던 작업을 오늘 다시 잇는 법</strong></a>
+    
+  </nav>
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#버튼을-고치다-안내-문구가-사라졌습니다">버튼을 고치다 안내 문구가 사라졌습니다</a></li>
+    <li><a href="#첫-번째-연습은-파일을-그대로-두는-겁니다">첫 번째 연습은 파일을 그대로 두는 겁니다</a></li>
+    <li><a href="#두-번째-연습은-이미-남긴-기록을-취소하는-겁니다">두 번째 연습은 이미 남긴 기록을 취소하는 겁니다</a></li>
+  </ul>
+</nav><a class="back" href="/ai/">← AI 활용 목차</a><a class="pad-link" href="/yd/question-kit.zip" download>앱 실습 파일 받기</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

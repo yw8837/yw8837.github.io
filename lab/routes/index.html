@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="routes">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,13 +41,15 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>클릭하면 보이는데 새로 고치면 404가 뜬다</h1><p class="entry">목록에서 상품을 눌렀을 때와 주소를 복사해 새 탭에 붙여 넣었을 때는 첫 요청부터 다릅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#주소를-적어-놓고-두-번-열기">주소를 적어 놓고 두 번 열기</a></li>
     <li><a href="#작은-경로-해석기">작은 경로 해석기</a></li>
     <li><a href="#경로와-배포를-함께-정하기">경로와 배포를 함께 정하기</a></li>
+    <li><a href="#같은-주소인데-강의와-내-코드가-다르다면">같은 주소인데 강의와 내 코드가 다르다면</a></li>
     <li><a href="#페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</a></li>
+    <li><a href="#nextjs에서-주소의-조각을-찾으려면">Next.js에서 주소의 조각을 찾으려면</a></li>
     <li><a href="#폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</a></li>
   </ul>
 </nav></details>
@@ -59,8 +72,60 @@
 <p>정적 문서를 경로별로 미리 만들거나, 서버가 앱용 경로에 같은 시작 문서를 주도록 설정할 수 있습니다. 경로 대신 <code>#/items/7</code>처럼 해시 뒤의 값을 읽는 방식도 있습니다. 해시 뒤 부분은 서버로 보내지 않습니다. 어느 쪽이든 없는 이미지나 API 요청까지 전부 시작 문서로 돌리지 않도록 범위를 정해야 합니다.</p>
 <details><summary>링크를 공유하기 전에 무엇을 확인할까요?</summary>목록에서 들어가기, 바로 주소 열기, 새로 고침, 뒤로 가기를 순서대로 해 봅니다. 없는 번호로 들어왔을 때에는 어디로 돌아갈지도 보여 줍니다.</details>
 
+<h2 id="같은-주소인데-강의와-내-코드가-다르다면">같은 주소인데 강의와 내 코드가 다르다면</h2>
+<p><code>package.json</code>에서 <code>react-router-dom</code>을 찾아 버전을 읽습니다. 아래 두 줄은 모두 <code>/items/7</code>에서 상세 화면을 고르려는 코드입니다. 각 줄을 감싸는 태그와 상세 화면을 건네는 방법이 다릅니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>React Router 버전</th>
+					<th>경로를 등록한 부분</th>
+					<th>저장 성공 후 목록으로 가는 코드</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>5</td>
+					<td><code>&lt;Switch&gt;</code> 안에 <code>&lt;Route path=&quot;/items/:id&quot; component={Item} /&gt;</code></td>
+					<td><code>useHistory()</code>로 받은 <code>history.push(&quot;/items&quot;)</code></td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td><code>&lt;Routes&gt;</code> 안에 <code>&lt;Route path=&quot;/items/:id&quot; element={&lt;Item /&gt;} /&gt;</code></td>
+					<td><code>useNavigate()</code>로 받은 <code>navigate(&quot;/items&quot;)</code></td>
+			</tr>
+	</tbody>
+</table></div>
+<p>목록에서 상세로 가는 링크에는 목적지가 미리 정해져 있습니다. 반면에 주문을 저장하는 버튼은 결과가 올 때까지 기다려야 합니다. 실패해도 목록으로 돌아가 버리면 사용자가 작성한 내용을 잃을 수 있습니다.</p>
+<details><summary>저장 중에 인터넷 연결을 끊어 보면 어떤 화면이 남아야 할까요?</summary>입력한 수량과 오류 안내, 다시 시도할 버튼이 남아야 합니다. 서버에서 이미 저장했을 수도 있으니 주문 목록에서 접수 여부를 확인할 길도 필요합니다.</details>
+
+<p><a href="https://reactrouter.com/6.30.1/upgrading/v5">React Router 5에서 6으로 옮길 때 바뀌는 부분</a></p>
 <h2 id="페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</h2>
 <p>목록과 상세의 <code>.title</code>이 같은 CSS 파일을 쓰면 마지막 규칙이 양쪽에 적용될 수 있습니다. <code>.list .title</code>처럼 범위를 정하거나 CSS Modules가 만드는 지역 이름을 씁니다. 컴포넌트 안에서 스타일을 정하는 방식도 있습니다. 두 화면을 어느 순서로 열어도 모양이 같은지 확인하세요.</p>
+<h2 id="nextjs에서-주소의-조각을-찾으려면">Next.js에서 주소의 조각을 찾으려면</h2>
+<p>위에서는 React Router로 경로와 화면을 이었습니다. Next.js의 App Router를 쓰는 프로젝트를 받았다면 먼저 <code>app</code> 폴더를 봅니다. 아래는 서로 다른 두 설계입니다. 어떤 주소까지 받아야 하는지에 따라 하나를 고릅니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>필요한 주소</th>
+					<th>만들 파일</th>
+					<th>경로에서 받은 값</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>/items/7</code></td>
+					<td><code>app/items/[id]/page.jsx</code></td>
+					<td><code>id</code>에 문자열 <code>&quot;7&quot;</code></td>
+			</tr>
+			<tr>
+					<td><code>/items/bread/7</code></td>
+					<td><code>app/items/[...parts]/page.jsx</code></td>
+					<td><code>parts</code>에 <code>[&quot;bread&quot;, &quot;7&quot;]</code></td>
+			</tr>
+	</tbody>
+</table></div>
+<p>대괄호 안 이름 앞에 점 세 개를 쓰면 한 조각 이상을 배열에 담습니다. <code>/items/7</code>처럼 하나만 받아도 배열 <code>[&quot;7&quot;]</code>입니다. 첫 설계의 <code>[id]</code>가 두 조각을 한꺼번에 받지는 못합니다.</p>
+<p><code>/items</code>도 열어 보세요. 두 설계 모두 이 주소를 열려면 별도의 목록 화면을 두거나 뒷부분을 생략해도 되는 경로를 지정해야 합니다. <a href="https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes">Next.js 동적 경로 안내</a>에서 필수 경로와 선택 경로를 비교할 수 있습니다.</p>
 <h2 id="폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</h2>
 <details><summary>목록, 상세, 없는 주소를 맡을 화면을 어떻게 나눌까요?</summary>종이에 <code>/items</code>, <code>/items/7</code>, <code>/items/x</code>를 적고 옆에 목록, 7번 상세, 찾지 못함을 씁니다. 세 화면은 <code>pages</code> 폴더에, 어디서나 보이는 메뉴는 <code>components</code> 폴더에 둔다고 정해 봅시다. 이제 메뉴 문구를 바꿀 파일과 주소를 구분하는 <code>screen</code> 함수를 고칠 파일을 각각 하나씩 짚을 수 있으면 됩니다.</details>
 
@@ -69,13 +134,16 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/hooks/">← 이전 글<strong>수량을 바꾸면 브라우저 탭 제목도 바뀐다</strong></a><a href="/lab/reducer/">다음 글 →<strong>하나 더하기 버튼에 24개 제한을 넣는 곳</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#주소를-적어-놓고-두-번-열기">주소를 적어 놓고 두 번 열기</a></li>
     <li><a href="#작은-경로-해석기">작은 경로 해석기</a></li>
     <li><a href="#경로와-배포를-함께-정하기">경로와 배포를 함께 정하기</a></li>
+    <li><a href="#같은-주소인데-강의와-내-코드가-다르다면">같은 주소인데 강의와 내 코드가 다르다면</a></li>
     <li><a href="#페이지가-바뀌어도-남는-스타일">페이지가 바뀌어도 남는 스타일</a></li>
+    <li><a href="#nextjs에서-주소의-조각을-찾으려면">Next.js에서 주소의 조각을 찾으려면</a></li>
     <li><a href="#폴더를-나누기-전에-적어-둘-주소-세-개">폴더를 나누기 전에 적어 둘 주소 세 개</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

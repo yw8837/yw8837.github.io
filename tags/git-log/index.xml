@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Git Log on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/git-log/</link>
+		<description>Recent content in Git Log on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/git-log/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>되돌리기 전에 파일과 커밋부터 구분하기</title>
+				<link>https://yw8837.github.io/use/rollback/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/rollback/</guid>
+				<description>&lt;h2 id=&#34;버튼을-고치다-안내-문구가-사라졌습니다&#34;&gt;버튼을 고치다 안내 문구가 사라졌습니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/use/publish/&#34;&gt;질문장&lt;/a&gt;의 ‘백업과 복원’ 버튼에서 ‘복원’이라는 말이 빠졌다고 합시다. 하루 전으로 돌아가면 오늘 쓴 다른 기능도 없어질 수 있습니다. 우선 내 작업 폴더에서 어느 단계까지 갔는지 봅니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git status --short&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --cached&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git log --oneline -5&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;같은 파일에 내 변경과 AI의 변경이 섞여 있다면 복사본을 저장소 밖에 따로 보관합니다. 새로 만든 파일도 포함하세요. 브라우저의 메모는 Git에 들어 있지 않으니 &lt;a href=&#34;https://yw8837.github.io/use/restore/&#34;&gt;백업 파일도 별도로 받습니다&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;첫-번째-연습은-파일을-그대로-두는-겁니다&#34;&gt;첫 번째 연습은 파일을 그대로 두는 겁니다&lt;/h2&gt;&#xA;&lt;p&gt;이전 커밋이 있는 &lt;strong&gt;연습용 사본&lt;/strong&gt;에서 &lt;code&gt;docs/index.html&lt;/code&gt;의 버튼 문구를 잠깐 ‘백업’으로 줄입니다. 파일을 저장한 뒤 아래 두 줄을 실행합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

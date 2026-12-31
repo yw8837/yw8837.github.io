@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="wifi">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +46,7 @@
   <ul>
     <li><a href="#이-의자는-12일에-끝날까-14일에-끝날까">이 의자는 12일에 끝날까, 14일에 끝날까</a></li>
     <li><a href="#의자-한-종류와-서로-다른-두-판매-건">의자 한 종류와 서로 다른 두 판매 건</a></li>
+    <li><a href="#다음-팀이-같은-상태를-만들어-보는-순서">다음 팀이 같은 상태를 만들어 보는 순서</a></li>
     <li><a href="#구현-뒤에-남은-질문">구현 뒤에 남은 질문</a></li>
   </ul>
 </nav></details>
@@ -55,6 +67,35 @@
 </span></span></code></pre></div><p>상품은 한 건, 판매 조건은 두 건입니다. 실제 서비스에서는 상품 ID와 판매 건 ID를 분리하고 가격, 옵션, 마감일을 같은 판매 건 안에서 읽어야 합니다.</p>
 <details><summary>한쪽 의자만 마감되면 화면에는 몇 건이 남아야 할까요?</summary>판매 중인 것만 보여 주는 목록이라면 한 건입니다. 다른 판매 건이 사라지지 않는지, 선택한 색상에 맞는 가격과 링크가 남는지 확인합니다. 상품 상세 화면에서 본 마감일과 검색용으로 만든 데이터의 마감일도 대조해 보세요.</details>
 
+<h2 id="다음-팀이-같은-상태를-만들어-보는-순서">다음 팀이 같은 상태를 만들어 보는 순서</h2>
+<p>표에 나온 두 날짜가 갈리는 순간을 고릅니다. 아래는 위 예시의 조건을 시험해 볼 수 있게 다시 쓴 확인표입니다. 하루의 끝에 판매가 마감된다고 가정합니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>화면을 보는 날</th>
+					<th>판매 중인 목록에 남을 색</th>
+					<th>추가로 볼 곳</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>11일</td>
+					<td>흰색, 갈색</td>
+					<td>어느 쪽을 눌러도 선택한 색과 날짜가 함께 보이는가?</td>
+			</tr>
+			<tr>
+					<td>13일</td>
+					<td>갈색</td>
+					<td>흰색의 사진이나 가격이 섞여 있지 않은가?</td>
+			</tr>
+			<tr>
+					<td>15일</td>
+					<td>없음</td>
+					<td>판매를 마친 상품을 구매할 수 있는 것처럼 보여 주지 않는가?</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>첫 줄만 시험하면 날짜가 바뀌어도 두 건을 계속 보여 주는 오류를 놓칩니다. 실제 팀에서 이 표를 쓴다면 확인한 화면 옆에 시험 일시와 결과를 적고 확인하지 않은 칸은 비워 두세요.</p>
 <h2 id="구현-뒤에-남은-질문">구현 뒤에 남은 질문</h2>
 <p>판매 조건을 저장하고 다시 읽을 수 있는지와, 검색 결과에 실제로 더 자주 나왔는지는 따로 확인해야 합니다. 전자는 상품을 하나 등록해 응답을 비교하면 됩니다. 후자를 보려면 같은 검색어와 관측 기간을 정해 노출 횟수를 기록해야 합니다. 이 글에서 다룬 범위는 첫 번째까지입니다.</p>
 <hr>
@@ -63,11 +104,13 @@
 
 <div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/topic/">← 이전 글<strong>마지막 질문에 답했더니 엉뚱한 서식이 떴다</strong></a><a href="/lab/clear/">다음 글 →<strong>클리어루트에서 ‘확인되지 않음’을 표시하는 법</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#이-의자는-12일에-끝날까-14일에-끝날까">이 의자는 12일에 끝날까, 14일에 끝날까</a></li>
     <li><a href="#의자-한-종류와-서로-다른-두-판매-건">의자 한 종류와 서로 다른 두 판매 건</a></li>
+    <li><a href="#다음-팀이-같은-상태를-만들어-보는-순서">다음 팀이 같은 상태를 만들어 보는 순서</a></li>
     <li><a href="#구현-뒤에-남은-질문">구현 뒤에 남은 질문</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

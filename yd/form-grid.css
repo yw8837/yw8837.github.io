@@ -1,0 +1,22 @@
+.form-grid{max-width:100%;margin:1.5em 0 2em;padding-block:1.35em;border-block:1px solid #bfcbda;color:#112d4a;font-size:1rem;line-height:1.6;font-variant-numeric:tabular-nums;scroll-margin-top:7rem}
+.form-grid [hidden]{display:none}
+.form-grid figcaption{margin:0 0 .9rem;padding:0;text-align:left;color:inherit;font-size:1.12rem;font-weight:750}
+.form-grid [data-controls]>label{font-size:.96rem;font-weight:650;margin-right:.6rem}
+.form-grid select{font:inherit;max-width:100%;min-height:44px;padding:.35rem .5rem;border:1px solid #6c87a1;background:white;color:#182e4c;border-radius:4px}
+.form-grid #fg-guide{margin:.8rem 0;color:#415879;font-size:.92rem}
+.form-grid .fg-board{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);gap:1.05rem}
+.form-grid .fg-cells{display:grid;gap:3px;width:100%;max-width:350px;min-width:0}
+.form-grid [role=row]{display:grid;grid-template-columns:2rem repeat(5,minmax(0,1fr));gap:3px}
+.form-grid [role=rowheader],.form-grid [role=columnheader]{display:flex;align-items:center;justify-content:center;min-height:28px;font-size:.91rem;color:#3b536f;white-space:nowrap}
+.form-grid [role=gridcell]{min-width:0}
+.form-grid button{display:block;width:100%;min-height:46px;background:#dceaf9;border:2px solid transparent;border-radius:3px;font:inherit;font-weight:650;color:#123f79;padding:0;cursor:pointer;text-align:center;white-space:nowrap}
+.form-grid button[data-sign="0"]{background:#fff;border:1px dashed #71849b;color:#223a59}
+.form-grid button[data-sign="-1"]{background:#fbe6d7;color:#802c01}
+.form-grid [aria-selected="true"] button{background:#123f79;color:white;border:2px solid #123f79}
+.form-grid :is(button,select):focus-visible{outline:3px solid #10213b;outline-offset:2px;position:relative;z-index:1}
+.form-grid [aria-selected="true"] button:focus-visible{box-shadow:inset 0 0 0 2px white}
+.form-grid .fg-readout{display:grid;gap:.32rem;border-top:1px dashed #b9c8d8;padding-top:.8rem;font-size:.97rem;align-content:start;text-align:left;min-width:0}
+.form-grid strong[data-formula]{font-size:1.4rem;color:#133e79}
+.form-grid [data-count]{margin-top:.5rem;color:#405a78;font-size:.91rem}
+@media(min-width:720px){.form-grid .fg-board{grid-template-columns:minmax(274px,1fr) minmax(0,.92fr);gap:1.4rem}.form-grid .fg-readout{border:0;border-left:1px solid #bfcbda;padding:0 0 0 1.35rem}}
+@media(forced-colors:active){.form-grid [aria-selected="true"] button{border:4px solid Highlight}}

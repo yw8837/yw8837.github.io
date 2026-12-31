@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>버그 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B2%84%EA%B7%B8/</link>
+		<description>Recent content in 버그 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B2%84%EA%B7%B8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI가 고친 한 줄을 검토하는 법</title>
+				<link>https://yw8837.github.io/use/changes/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/changes/</guid>
+				<description>&lt;h2 id=&#34;무엇과-무엇을-비교할까&#34;&gt;무엇과 무엇을 비교할까&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/use/testing/&#34;&gt;검색 오류 실습&lt;/a&gt;에서 &lt;code&gt;02-fault&lt;/code&gt;와 &lt;code&gt;03-safe&lt;/code&gt;를 그대로 두었다면 두 폴더를 나란히 놓고 그 위에서 다음을 실행합니다. Git 저장소가 없어도 두 파일의 차이를 볼 수 있습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git diff --no-index -- 02-fault/docs/core.js 03-safe/docs/core.js&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;차이가 있으면 이 명령의 종료 코드는 1입니다. 정상적으로 비교했고 달라진 줄이 있다는 뜻입니다. 첫 인수는 원본, 둘째는 수정본입니다. 두 폴더 모두 처음 받은 상태라면 한 줄만 바뀝니다.&lt;/p&gt;&#xA;&lt;p&gt;이제 내 작업 폴더에 &lt;a href=&#34;https://yw8837.github.io/use/baseline/&#34;&gt;이전 커밋&lt;/a&gt;이 있는 경우를 봅시다. 다음 세 줄을 그 안에서 실행합니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

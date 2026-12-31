@@ -1,0 +1,29 @@
+.prose figure.choice {
+  margin:1.7rem 0; text-align:left; padding:clamp(14px,3vw,26px); line-height:1.5;
+  color:#102239; background:white; border:1px solid #b7c6d9; border-radius:6px;
+  font-size:1rem; word-break:keep-all; font-variant-numeric:tabular-nums
+}
+.choice [hidden], .choice-live .choice-print {display:none!important}
+.prose .choice figcaption {margin:0 0 .9rem;text-align:left;font-size:1.16em;font-weight:740;color:inherit}
+.choice label {display:block;font-size:.92em;font-weight:630;margin-bottom:.27rem}
+.choice button,.choice input {font:inherit;line-height:1.45;letter-spacing:inherit;min-height:46px;color:inherit;background:#fff;border:1px solid #8297b1;border-radius:5px;padding:.5rem .72rem}
+.choice button {cursor:pointer;touch-action:manipulation}
+.choice button:focus-visible,.choice input:focus-visible {outline:3px solid #bb4408;outline-offset:2px;z-index:2}
+.choice-query {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}
+.choice-query input {min-width:0;appearance:auto;width:100%}
+.choice-query button {font-weight:640;background:#edf2f8}
+.choice-matches button {display:flex;width:100%;align-items:center;gap:8px;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #d0dbe7;border-radius:0;position:relative}
+.choice-matches button:first-child {border-top:1px solid #d0dbe7}
+.choice-matches b {font-weight:670;color:#164bb1;white-space:nowrap}
+.choice-matches button:hover,.choice-matches button[aria-pressed="true"] {background:#edf4ff}
+.choice-matches button[aria-pressed="true"] {box-shadow:inset 3px 0 #1953b1}
+.choice-status {color:#3d526b;padding-top:1rem;font-size:.94em}
+.choice-compare {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:12px;margin-top:1rem}
+.choice-compare div {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;background:#f7f4f1;padding:12px;border-top:2px solid #913f18}
+.choice-compare div+div {background:#eef5ff;border-color:#1c54ae}
+.choice-compare span {grid-column:1/-1;font-size:.86em;color:#3f5067}
+.choice-compare div b {font-weight:760;font-size:1.05em}
+.prose .choice-compare code {padding:0;background:transparent;color:#28344a;font-size:.94em;word-break:normal}
+@media(max-width:390px){.choice-matches button {padding:.5rem .38rem}.choice-compare div {padding:9px}}
+@media print {.choice-ui {display:none!important}.choice-live .choice-print {display:block!important}}
+

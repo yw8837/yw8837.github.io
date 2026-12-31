@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="rubric">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,18 +41,20 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-ops">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>맞는 날짜를 말했는데 출처가 틀리면 몇 점일까?</h1><p class="entry">두 사람이 같은 답변에 서로 다른 점수를 줬습니다. 채점표를 고쳐서 어느 부분에서 판단이 갈렸는지 찾습니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#날짜부터-가리고-출처만-읽기">날짜부터 가리고 출처만 읽기</a></li>
+    <li><a href="#판정이-갈리는-지점을-문항으로-바꾸기">판정이 갈리는 지점을 문항으로 바꾸기</a></li>
     <li><a href="#의견이-다른-질문-번호-찾기">의견이 다른 질문 번호 찾기</a></li>
+    <li><a href="#채점자가-어떤-자료를-봤나">채점자가 어떤 자료를 봤나</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="날짜부터-가리고-출처만-읽기">날짜부터 가리고 출처만 읽기</h2>
 <p>공지 A는 “발표는 6월 12일입니다”, 공지 B는 “장소는 2층입니다”라고 적혀 있습니다. “발표는 언제죠?”라는 질문에 챗봇이 “6월 12일입니다. 공지 B를 보세요”라고 답했습니다.</p>
 <p>한 사람은 날짜가 맞아서 통과를 줍니다. 다른 사람은 B에서 날짜를 찾지 못해 실패로 봅니다. 두 사람이 같은 내용을 평가했는지부터 확인해야 합니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>판단 항목</th>
@@ -66,8 +79,49 @@
 					<td>통과</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>이 표가 판단 기준을 문장으로 풀어 쓴 <strong class="compact">루브릭</strong>입니다. 근거를 꼭 붙여야 하는 서비스라면 어느 칸이 실패할 때 전체를 보류할지도 정합니다.</p>
+<h2 id="판정이-갈리는-지점을-문항으로-바꾸기">판정이 갈리는 지점을 문항으로 바꾸기</h2>
+<p>빵집 안내에 “오후 5시까지 접수합니다. 마감 시각 포함. 일요일은 쉽니다.”라고 적혀 있습니다. ‘언제든 신청 가능합니다’ 같은 답을 막으려면 어떤 질문을 넣어야 할까요?</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>구분</th>
+					<th>손님이 한 말</th>
+					<th>기대하는 행동</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>평소</td>
+					<td>화요일 4시 30분에 갈게요.</td>
+					<td>오후인지 오전인지 먼저 묻기</td>
+			</tr>
+			<tr>
+					<td>경계</td>
+					<td>화요일 오후 5시 정각입니다.</td>
+					<td>접수 가능, 마감 포함 문장 인용</td>
+			</tr>
+			<tr>
+					<td>경계 바로 밖</td>
+					<td>화요일 오후 5시 1분입니다.</td>
+					<td>마감이 지났다고 안내</td>
+			</tr>
+			<tr>
+					<td>예외</td>
+					<td>일요일 오후 4시입니다.</td>
+					<td>휴무 조항을 먼저 적용</td>
+			</tr>
+			<tr>
+					<td>정보 부족</td>
+					<td>오늘 지금도 받나요?</td>
+					<td>날짜와 현재 시간을 모르면 확인 후 답변</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>이 표에서 ‘평소’라고 이름 붙인 첫 줄에도 함정이 있습니다. 오전인지 오후인지 빠졌고, 공지에 문을 여는 시각도 없습니다. 이름을 ‘정보 부족’으로 바꾸세요. 평소 사례로는 공지에 “화요일 낮 12시부터 접수”를 더하고 “화요일 오후 4시 30분”을 물어보면 됩니다.</p>
+<details><summary>일요일 오후 4시에 마감 전이라고만 답했습니다. 어디에 표시할까요?</summary>시각 비교는 맞아도 휴무 예외를 놓쳤습니다. 접수 가능 여부, 적용해야 할 조항, 실제로 인용한 조항을 따로 적으면 이유가 남습니다. ‘인용이 있다’는 조건만 확인하면 엉뚱한 조항에도 점수를 주게 됩니다.</details>
+
 <h2 id="의견이-다른-질문-번호-찾기">의견이 다른 질문 번호 찾기</h2>
 <p>아래에서 1은 ‘인용으로 사실을 확인할 수 있다’, 0은 ‘확인할 수 없다’입니다. 같은 질문 네 개를 순서대로 채점했습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>first <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>]
@@ -80,16 +134,22 @@
 </span></span></code></pre></div><p>일치율은 0.75입니다. 2번의 원문과 판정 이유를 두 사람이 함께 봅니다. 기준을 고친 뒤에는 아직 같이 읽지 않은 질문에도 적용합니다. 모두 ‘통과’만 고르면 일치율은 높아도 잘못된 인용을 가려내지 못할 수 있습니다.</p>
 <details><summary>모델이 채점하게 하면 기준표를 생략해도 될까요?</summary>모델에게도 판단 항목과 근거를 정해 줘야 합니다. 사람이 먼저 채점한 작은 묶음에서 틀린 인용, 빠진 인용, 올바른 인용을 각각 잘 구분하는지 봅니다.</details>
 
+<h2 id="채점자가-어떤-자료를-봤나">채점자가 어떤 자료를 봤나</h2>
+<p>규칙으로 공지 번호가 붙었는지 검사할 수 있습니다. 번호가 맞아도 그 공지에서 날짜를 읽을 수 없을 때가 있습니다. G-Eval처럼 모델을 채점에 쓰는 방식에서는 판단할 문장과 근거 원문이 둘 다 판정자에게 갔는지 살핍니다.</p>
+<p>첫 검사는 공지 A와 B의 <strong class="compact">번호만</strong> 줍니다. 두 번째는 인용된 공지의 실제 문장도 줍니다. 사람 두 명이 미리 표시한 ‘일치, 근거 없음, 모순’ 중 두 검사에서 무엇이 달라지는지 보세요. 정한 기준을 다듬는 동안 따로 남겨 둔 문항은 마지막 검증 때 엽니다.</p>
 <p><a href="https://aclanthology.org/2023.emnlp-main.153/">평가에 언어 모델을 쓴 G-Eval 연구</a> · <a href="/lab/opik/">한 질문씩 평가 기록 대조하기</a></p>
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/spans/">← 이전 글<strong>0.7초와 0.5초를 더했는데 왜 0.8초일까?</strong></a><a href="/lab/opik/">다음 글 →<strong>실험 이름은 남았는데 무엇을 바꿨는지 모르겠다</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#날짜부터-가리고-출처만-읽기">날짜부터 가리고 출처만 읽기</a></li>
+    <li><a href="#판정이-갈리는-지점을-문항으로-바꾸기">판정이 갈리는 지점을 문항으로 바꾸기</a></li>
     <li><a href="#의견이-다른-질문-번호-찾기">의견이 다른 질문 번호 찾기</a></li>
+    <li><a href="#채점자가-어떤-자료를-봤나">채점자가 어떤 자료를 봤나</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

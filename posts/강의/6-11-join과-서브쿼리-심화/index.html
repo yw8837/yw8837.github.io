@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-11T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note14">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,7 +41,7 @@
 
 <div class="reading"><article data-standalone="true" data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-relate">SQL과 데이터베이스</a> / 강의</span><time datetime="2026-06-11"><span class="sr-only">기록일 </span>2026. 6. 11.</time></div>
 <h1>JOIN으로 두 표 연결하기</h1><p class="entry">회원 표와 주문 표를 연결한 뒤 행 수가 늘어난 이유를 찾습니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#회원-3명과-주문-3건을-붙여-보기">회원 3명과 주문 3건을 붙여 보기</a></li>
@@ -38,6 +49,8 @@
     <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
     <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
     <li><a href="#매장-번호와-상품-번호를-따로-비교할-때">매장 번호와 상품 번호를 따로 비교할 때</a></li>
+    <li><a href="#가장-늦게-반납한-책이-지점마다-한-권일까">가장 늦게 반납한 책이 지점마다 한 권일까</a></li>
+    <li><a href="#비율이-맞는데-질문이-틀렸다">비율이 맞는데 질문이 틀렸다</a></li>
   </ul>
 </nav></details>
 
@@ -57,7 +70,7 @@
 
 <h2 id="소담이-목록에서-사라진-이유">소담이 목록에서 사라진 이유</h2>
 <p><code>INNER JOIN</code>은 짝이 맞는 경우만 남깁니다. <code>LEFT JOIN</code>으로 바꿔 실행하면 왼쪽 명단의 소담도 한 줄 나오고, 주문 번호와 금액은 <code>NULL</code>입니다. 근거 없이 금액 0을 입력하지는 않습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>필요한 결과</th>
@@ -82,7 +95,7 @@
 					<td>EXISTS로 주문 유무 확인</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>양쪽 연결 열의 이름까지 같다면 <code>USING(member_id)</code>처럼 짧게 쓸 수 있습니다. 이번 표의 회원 번호 열은 한쪽이 <code>id</code>이므로 그대로 적용할 수 없습니다. 같은 이름의 열 전부를 조건으로 삼는 <code>NATURAL JOIN</code>은 열이 늘었을 때 조건도 달라질 수 있습니다.</p>
 <h2 id="주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</h2>
 <p>각 주문에 상품 두 가지를 연결하면 같은 주문 금액이 두 줄에 나타날 수 있습니다. 합계가 커졌다고 매출이 늘어난 것은 아닙니다. 연결 전후에 주문 번호별 줄 수를 세고, 합계가 어느 단위로 기록됐는지 확인합니다. <a href="/lab/joins/">금액이 두 번 잡히는 장면</a>에서 직접 확인할 수 있습니다.</p>
@@ -92,6 +105,35 @@
 <p>할인 목록에 (서울점, 식빵)과 (부산점, 우유) 두 쌍만 있습니다. 매장 목록에 서울점이 있고 상품 목록에 우유가 있으니 서울점 우유도 할인하면 될까요?</p>
 <details><summary>한 번에 두 열을 비교하는 이유</summary>서울점의 우유는 할인 목록에 없습니다. 서브쿼리에서 매장과 상품을 한 쌍으로 꺼내거나, 조인할 때 매장과 상품이 모두 같은 행만 연결해야 합니다. 열마다 따로 확인하면 없던 조합을 만듭니다.</details>
 
+<h2 id="가장-늦게-반납한-책이-지점마다-한-권일까">가장 늦게 반납한 책이 지점마다 한 권일까</h2>
+<p>두 지점에서 반납 시각을 24시간제로 기록했습니다. 서울점은 17시가 마지막이고, 부산점은 17시에 한 권, 19시에 두 권이 돌아왔습니다. 시각만 비교하면 부산점의 17시 반납도 서울점의 마지막 시각과 같아서 잘못 뽑힐 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">returns</span>(branch,<span style="color:#6e7681"> </span>book,<span style="color:#6e7681"> </span>hour)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;서울&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">17</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;부산&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">17</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">&#39;부산&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;다&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">19</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;부산&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;라&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">19</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>branch,<span style="color:#6e7681"> </span>book,<span style="color:#6e7681"> </span>hour<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">returns</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>(branch,<span style="color:#6e7681"> </span>hour)<span style="color:#6e7681"> </span><span style="color:#ff7b72">IN</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>branch,<span style="color:#6e7681"> </span><span style="color:#ff7b72">MAX</span>(hour)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">returns</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>branch<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>book;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>IN</code> 오른쪽의 표에는 (서울, 17)과 (부산, 19)가 있습니다. 두 조건이 같은 행에서 맞아야 하므로 ‘나’는 빠집니다. ‘다’와 ‘라’는 둘 다 남습니다. 자료에 시각이 한 시간 단위로만 적혀 있다면 둘 중 누가 더 늦었는지는 알 수 없습니다.</p>
+<h2 id="비율이-맞는데-질문이-틀렸다">비율이 맞는데 질문이 틀렸다</h2>
+<p>도서관에 자원봉사자가 네 명 있습니다. 반납대에서 두 명이 일하고 그중 한 명은 처음 온 사람입니다. 다른 두 명은 서가 정리를 돕는 단골입니다. 전체 봉사자 중 오늘이 처음인 사람은 몇 퍼센트일까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>crew(desk,<span style="color:#6e7681"> </span>first_day)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;반납&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;반납&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;서가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;서가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#a5d6ff">100</span>.<span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>crew<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>desk<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;반납&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">          </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULLIF</span>(<span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>desk_pct,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#a5d6ff">100</span>.<span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">*</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>crew<span style="color:#6e7681"> </span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>first_day<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">          </span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">NULLIF</span>(<span style="color:#ff7b72">COUNT</span>(<span style="color:#ff7b72;font-weight:bold">*</span>),<span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>new_pct<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>crew;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>첫 칸의 50은 반납대에서 일한 비율입니다. 둘째 칸의 25가 처음 온 비율입니다. 둘 다 전체 인원을 분모로 쓰지만 분자에서 세는 사람이 다릅니다. 열 이름을 바꾸는 것만으로 숫자의 뜻은 바뀌지 않습니다.</p>
+<details><summary>반납대를 맡은 사람 중 처음 온 비율을 묻는다면</summary>이번에는 분모도 반납대의 두 명으로 좁혀야 합니다. 그중 처음인 사람이 한 명이므로 50%입니다. 결과가 우연히 첫 칸과 같습니다. 반납대에 신입이 한 명 더 왔다고 놓고 두 비율을 다시 계산하면 3/5와 2/3로 갈립니다.</details>
+
+<p><code>100.0</code>을 쓴 이유는 SQLite에서 정수끼리 나눌 때 소수점 아래가 잘리는 일을 피하기 위해서입니다. <code>NULLIF(COUNT(*), 0)</code>은 사람이 없을 때 분모를 NULL로 바꿉니다. 아무도 없는 날의 비율을 0%로 오해하지 않도록 결과도 비워 둡니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>회원 한 명과 주문 두 건을 연결합니다. 결과가 두 줄이면 회원도 두 명일까요?</p>
       <p>예시 데이터가 쿼리 안에 들어 있습니다. 실행하면 첫 줄에 열 이름이 나옵니다. 그 아래의 값과 풀이를 비교하세요.</p>
@@ -112,6 +154,7 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/recursive/">← 이전 글<strong>폴더 안의 폴더를 SQL로 끝까지 펼치기</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-11-join%EA%B3%BC-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%8B%AC%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>JOIN과 뷰를 파이썬에서 쓰기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
@@ -120,6 +163,8 @@
     <li><a href="#주문-금액을-또-더하지-않으려면">주문 금액을 또 더하지 않으려면</a></li>
     <li><a href="#같은-명단끼리-연결할-수도-있습니다">같은 명단끼리 연결할 수도 있습니다</a></li>
     <li><a href="#매장-번호와-상품-번호를-따로-비교할-때">매장 번호와 상품 번호를 따로 비교할 때</a></li>
+    <li><a href="#가장-늦게-반납한-책이-지점마다-한-권일까">가장 늦게 반납한 책이 지점마다 한 권일까</a></li>
+    <li><a href="#비율이-맞는데-질문이-틀렸다">비율이 맞는데 질문이 틀렸다</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

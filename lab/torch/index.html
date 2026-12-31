@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pixels.css?v=1"><script defer src="/yd/pixels.js?v=1"></script>
+
+
+
+
+
 </head><body data-key="torch">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,16 +41,49 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-tools">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>PyTorch 학습 루프를 손으로 한 번 돌리기</h1><p class="entry">예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#숫자를-전부-지워도-답이-나오는-이유">숫자를 전부 지워도 답이 나오는 이유</a></li>
     <li><a href="#가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</a></li>
     <li><a href="#연필로-한-번-바꿔-본-가중치">연필로 한 번 바꿔 본 가중치</a></li>
     <li><a href="#학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</a></li>
+    <li><a href="#실행-기록에서-갱신-전후-비교하기">실행 기록에서 갱신 전후 비교하기</a></li>
+    <li><a href="#그림-36장을-여덟-장씩-읽으면">그림 36장을 여덟 장씩 읽으면</a></li>
+    <li><a href="#손실을-구하는-곳과-결과를-보여-주는-곳">손실을 구하는 곳과 결과를 보여 주는 곳</a></li>
   </ul>
 </nav></details>
 
-<div class="prose"><h2 id="가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</h2>
+<div class="prose"><h2 id="숫자를-전부-지워도-답이-나오는-이유">숫자를 전부 지워도 답이 나오는 이유</h2>
+<p>여기서는 0과 1, 7만 배운 모델을 씁니다. 맨 위 두 모서리를 하나씩 지워 보세요. 다음에는 <strong class="compact">모두 지우기</strong>를 누르기 전에 모델이 무슨 답을 할지 예상해 보세요.</p>
+<figure id="reader" class="pixel-reader">
+  <figcaption>열다섯 칸에 숫자 그리기</figcaption>
+  <div data-static>왼쪽 위와 오른쪽 위 모서리를 지운 0도 이 모형은 0으로 읽었습니다. 아래 학습 파일을 실행하면 결과와 그림이 함께 나옵니다.</div>
+  <div data-live hidden>
+    <div class="pr-presets" role="group" aria-label="그림 불러오기">
+      <button type="button" data-preset="0" aria-label="숫자 0 불러오기">0</button>
+      <button type="button" data-preset="1" aria-label="숫자 1 불러오기">1</button>
+      <button type="button" data-preset="2" aria-label="숫자 7 불러오기">7</button>
+      <button type="button" data-preset="-1">모두 지우기</button>
+    </div>
+    <div class="pr-guide" id="pr-tip">칸을 눌러 켜고 끄세요. 키보드로는 방향키로 이동하고 스페이스바로 바꿀 수 있습니다.</div>
+    <div class="pr-stage">
+      <div class="pr-board" role="grid" aria-label="세로 다섯 줄, 가로 세 칸" aria-describedby="pr-tip"></div>
+      <div class="pr-values" aria-live="polite" aria-atomic="true">
+        <span>모델의 선택</span>
+        <strong data-choice></strong>
+        <div class="pr-bars"></div>
+      </div>
+    </div>
+    <div class="pr-detail"></div>
+  </div>
+</figure>
+
+<p>모델은 숫자를 그렸는지부터 확인할 줄 모릅니다. 빈 그림을 보여 줘도 세 칸에 점수를 매깁니다. 그중 가장 큰 점수 옆의 이름이 화면에 나옵니다. 이대로 우편번호를 읽게 하면 숫자가 빠진 자리마저 채워 버립니다.</p>
+<details><summary>4를 그리면 모델이 ‘모르겠다’고 할 수 있을까요?</summary>출력에 그런 선택지가 없습니다. 입력에 잉크가 하나도 없으면 예측을 보류하는 규칙부터 둘 수 있습니다. 4처럼 다른 숫자도 가려내려면 어떤 그림을 보류할지 정하고, 모델이 본 적 없는 숫자를 넣어 제대로 거르는지 시험해야 합니다. 가장 높은 확률만으로 결정하면 자신 있게 틀린 그림을 놓칩니다.</details>
+
+<p>화면에서는 아래 모델이 학습한 가중치로 답을 구합니다. 그린 그림은 브라우저 안에서 계산하고 서버로 보내지 않습니다. 이제 모델이 배운 <strong class="compact">가중치</strong>가 어떻게 바뀌었는지 한 개부터 따라갑니다.</p>
+<h2 id="가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</h2>
 <p>입력 x가 2, 정답이 6, 가중치 w가 1이라면 예측은 2입니다. 제곱 손실은 16이고 w에 대한 기울기는 2×(2−6)×2로 −16입니다.</p>
 <p>PyTorch의 backward는 기울기를 계산합니다. 보통 optimizer.step에서 파라미터를 갱신하고 다음 계산 전 zero_grad로 이전 기울기를 지웁니다. 아래는 순수 파이썬으로 같은 순서를 펼친 예제입니다.</p>
 <h2 id="연필로-한-번-바꿔-본-가중치">연필로 한 번 바꿔 본 가중치</h2>
@@ -56,6 +100,56 @@
 
 <h2 id="학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</h2>
 <p>손으로 썼던 입력과 가중치를 PyTorch에서는 텐서로 담습니다. 숫자 하나도, 여러 행이 있는 표도 텐서가 될 수 있습니다. 층을 정해진 순서로 통과시키기만 하면 <code>nn.Sequential</code>로 연결할 수 있습니다. 중간 결과를 뒤에서 다시 더하는 구조라면 <code>nn.Module</code>을 상속해 <code>forward</code> 안에 두 경로를 적는 편이 읽기 쉽습니다.</p>
+<h2 id="실행-기록에서-갱신-전후-비교하기">실행 기록에서 갱신 전후 비교하기</h2>
+<p><a href="/yd/experiments.zip">실험 파일</a>에서 <code>03-neural/switch.py</code>를 엽니다. 마지막 예는 위에서 손으로 계산한 입력 2, 정답 6을 그대로 씁니다. 가중치 하나만 움직이도록 편향을 꺼 두었습니다. ‘먼저 읽기’에서 PyTorch를 설치한 환경으로 실행하세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>손실 16.0 기울기 -16.0
+</span></span><span style="display:flex;"><span>갱신 직전 1.0
+</span></span><span style="display:flex;"><span>갱신 직후 2.6 예측 5.2
+</span></span></code></pre></div><p>마지막 두 줄만 보고도 한 걸음의 크기를 확인할 수 있습니다. 가중치가 1.6만큼 늘었고 입력이 2라서 예측은 3.2만큼 늘었습니다. 파일에서 <code>lr=0.1</code>을 <code>lr=0.05</code>로 바꿔 보세요. 바뀐 가중치는 1.8, 예측은 3.6이 됩니다.</p>
+<h2 id="그림-36장을-여덟-장씩-읽으면">그림 36장을 여덟 장씩 읽으면</h2>
+<p><code>03-neural</code> 폴더의 <code>pixels.py</code>는 위에서 칸을 누를 때 쓰는 작은 모델을 훈련합니다. 이 실험에서 0, 1, 7은 <strong>직접 만든 모양 세 개</strong>입니다. 손글씨를 모은 MNIST와 구분하세요. 숫자마다 가로 3칸, 세로 5칸입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>용도</th>
+					<th>원래 그림에서 바꾼 곳</th>
+					<th style="text-align: right">장수</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>학습</td>
+					<td>그대로 두거나 앞쪽 11칸 중 하나를 바꿈</td>
+					<td style="text-align: right">36</td>
+			</tr>
+			<tr>
+					<td>검증</td>
+					<td>뒤쪽 4칸 중 하나를 바꿈</td>
+					<td style="text-align: right">12</td>
+			</tr>
+			<tr>
+					<td>시험</td>
+					<td>미리 정한 두 칸을 함께 바꿈</td>
+					<td style="text-align: right">30</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>숫자마다 학습용으로 12장을 만들었으므로 모두 36장입니다. <code>TensorDataset</code>은 그림과 정답 번호를 짝지어 보관하고 <code>DataLoader</code>는 묶음으로 꺼내 줍니다. 정답 번호는 순서대로 0, 1, 2입니다. <strong>번호 2가 가리키는 그림은 7</strong>입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>sizes <span style="color:#ff7b72;font-weight:bold">=</span> []
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> start <span style="color:#ff7b72;font-weight:bold">in</span> range(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">36</span>, <span style="color:#a5d6ff">8</span>):
+</span></span><span style="display:flex;"><span>    sizes<span style="color:#ff7b72;font-weight:bold">.</span>append(min(<span style="color:#a5d6ff">8</span>, <span style="color:#a5d6ff">36</span> <span style="color:#ff7b72;font-weight:bold">-</span> start))
+</span></span><span style="display:flex;"><span>print(sizes)
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;가중치를 고치는 횟수&#34;</span>, len(sizes) <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">12</span>)
+</span></span></code></pre></div><p><code>[8, 8, 8, 8, 4]</code>가 나옵니다. 36장 전체를 한 번 읽는 동안 가중치를 다섯 번 고칩니다. 열두 바퀴면 예순 번입니다.</p>
+<h2 id="손실을-구하는-곳과-결과를-보여-주는-곳">손실을 구하는 곳과 결과를 보여 주는 곳</h2>
+<p><code>Reader</code> 안에서 <code>nn.Flatten()</code>은 한 장의 열다섯 칸을 한 줄로 폅니다. 첫 선형층은 15개를 받아 9개를 내보내고 <a href="/lab/relu/">ReLU</a>가 음수를 0으로 바꿉니다. 마지막 선형층이 9개를 받아 3개를 돌려줍니다. 네 장이 남은 마지막 묶음에서 출력 모양은 <code>(4, 3)</code>입니다.</p>
+<ul>
+<li><code>fit</code>에서 <code>CrossEntropyLoss</code>가 받는 값은 세 개의 <strong class="compact">원점수</strong>와 정답 번호입니다. 점수를 미리 확률로 바꾸지 않습니다.</li>
+<li><code>examine</code>에서 사람에게 결과를 보여 줄 때 <code>softmax(dim=1)</code>로 세 칸의 합을 1로 맞춥니다. <code>dim=1</code>은 한 그림에 속한 세 숫자를 가로로 읽는다는 뜻입니다.</li>
+</ul>
+<p>실제로 실행했을 때 첫 바퀴에서 검증 그림 12장 중 10장을, 네 바퀴째에는 12장을 맞혔습니다. 검증 손실은 네 바퀴째 0.323에서 열두 바퀴째 0.042로 더 내려갔습니다. 정답을 맞혀도 정답 칸에 준 확률에 따라 손실이 달라집니다.</p>
+<p>검증 손실이 가장 낮았던 12번째 상태로 두 칸을 바꾼 시험 그림 30장을 모두 맞혔습니다. 세 원본의 일부만 바꿔 만든 시험입니다. 지금 다른 모양으로 7을 그려 보세요. 다른 사람이 처음부터 쓴 숫자까지 잘 읽는지 알려면 그렇게 만든 별도 시험표가 필요합니다.</p>
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html">파이토치의 데이터 묶음</a> · <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">교차 엔트로피에 넣는 값</a> · <a href="/lab/mnist/">손글씨 한 장과 확률 열 칸</a></p>
 <details><summary>학습 루프에서 backward만 부르면 예측도 바뀔까요?</summary>이 예제의 학습 루프(training loop)에서 미분은 기울기를 계산해 둡니다. 가중치를 실제로 고치는 일은 최적화 도구의 <code>step()</code>이 맡습니다. 입력 2와 가중치 1을 그대로 두면 여전히 예측은 2입니다.</details>
 
 <hr>
@@ -64,12 +158,17 @@
 
 <div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/overfit/">← 이전 글<strong>학습 손실은 내려가는데 검증 손실은 오른다면</strong></a><a href="/lab/mnist/">다음 글 →<strong>MNIST 손글씨 분류에서 점수 10개 읽기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#숫자를-전부-지워도-답이-나오는-이유">숫자를 전부 지워도 답이 나오는 이유</a></li>
     <li><a href="#가중치가-바뀌는-줄-찾기">가중치가 바뀌는 줄 찾기</a></li>
     <li><a href="#연필로-한-번-바꿔-본-가중치">연필로 한 번 바꿔 본 가중치</a></li>
     <li><a href="#학습-코드에서-바뀌는-값-찾기">학습 코드에서 바뀌는 값 찾기</a></li>
+    <li><a href="#실행-기록에서-갱신-전후-비교하기">실행 기록에서 갱신 전후 비교하기</a></li>
+    <li><a href="#그림-36장을-여덟-장씩-읽으면">그림 36장을 여덟 장씩 읽으면</a></li>
+    <li><a href="#손실을-구하는-곳과-결과를-보여-주는-곳">손실을 구하는 곳과 결과를 보여 주는 곳</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

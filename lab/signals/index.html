@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="signals">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-tests">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-30"><span class="sr-only">기록일 </span>2026. 12. 30.</time></div>
 <h1>동전 여섯 번으로 정한 경보가 놓치는 것</h1><p class="entry">모두 앞면일 때만 경보를 울리면 멀쩡한 동전에 경보가 울릴 일은 줄어듭니다. 그 대신 앞면이 잘 나오는 동전도 자주 통과합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#동전을-던지기-전에-정할-일">동전을 던지기 전에 정할 일</a></li>
     <li><a href="#64가지-가운데-몇-가지인가">64가지 가운데 몇 가지인가</a></li>
     <li><a href="#5라는-약속">5%라는 약속</a></li>
+    <li><a href="#반대쪽도-살핀다면">반대쪽도 살핀다면</a></li>
     <li><a href="#경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</a></li>
   </ul>
 </nav></details>
@@ -60,7 +72,7 @@
 </span></span><span style="display:flex;"><span>    false_alarm <span style="color:#ff7b72;font-weight:bold">=</span> alarm(<span style="color:#a5d6ff">0.5</span>, minimum)
 </span></span><span style="display:flex;"><span>    miss <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1</span> <span style="color:#ff7b72;font-weight:bold">-</span> alarm(<span style="color:#a5d6ff">0.8</span>, minimum)
 </span></span><span style="display:flex;"><span>    print(minimum, round(<span style="color:#a5d6ff">100</span> <span style="color:#ff7b72;font-weight:bold">*</span> false_alarm, <span style="color:#a5d6ff">2</span>), round(<span style="color:#a5d6ff">100</span> <span style="color:#ff7b72;font-weight:bold">*</span> miss, <span style="color:#a5d6ff">2</span>))
-</span></span></code></pre></div><table>
+</span></span></code></pre></div><div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>경보 조건</th>
@@ -80,12 +92,26 @@
 					<td style="text-align: right">약 34.46%</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>가운데 열이 <strong class="compact">1종 오류</strong> 확률입니다. 귀무가설이 참인데 기각합니다. 오른쪽 열은 앞면 확률을 0.8로 정해 계산한 <strong class="compact">2종 오류</strong> 확률입니다. 그 동전에서 실제로 경보가 울릴 확률이 <strong class="compact">검정력</strong>입니다. 앞면 확률을 0.6으로 바꾸면 검정력도 바뀝니다.</p>
 <h2 id="5라는-약속">5%라는 약속</h2>
 <p>공정한 동전에서 잘못 울리는 확률을 5% 이하로 정했다면 그 5%가 <strong class="compact">유의수준</strong>입니다. 여섯 번 중 다섯 번 이상이라는 규칙은 그 약속을 넘습니다. 모두 앞면일 때만 울리면 약속을 지키지만 앞면 확률이 0.8인 동전도 열 번 중 일곱 번꼴로 놓칩니다.</p>
 <details><summary>앞면이 5번 나왔습니다. 시작할 때는 어느 쪽으로 치우쳤는지 몰랐다면?</summary>앞면이 많은 쪽만 검사하기로 했던 이유가 사라집니다. 양쪽 치우침을 모두 찾으려 했다면 뒷면이 많이 나온 결과도 극단에 넣고 확률을 다시 계산해야 합니다. 데이터를 본 뒤 유리한 방향을 고르면 처음 정한 오류율을 지키기 어렵습니다.</details>
 
+<h2 id="반대쪽도-살핀다면">반대쪽도 살핀다면</h2>
+<p>이번에는 동전을 던지기 전부터 앞면과 뒷면 어느 쪽으로든 치우쳤는지 보기로 했습니다. 여섯 번 중 다섯 번 앞면이 나왔다면 반대편에서는 앞면이 한 번 이하인 결과까지 셉니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">math</span> <span style="color:#ff7b72">import</span> comb
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>right <span style="color:#ff7b72;font-weight:bold">=</span> sum(comb(<span style="color:#a5d6ff">6</span>, k) <span style="color:#ff7b72">for</span> k <span style="color:#ff7b72;font-weight:bold">in</span> (<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>))
+</span></span><span style="display:flex;"><span>left <span style="color:#ff7b72;font-weight:bold">=</span> sum(comb(<span style="color:#a5d6ff">6</span>, k) <span style="color:#ff7b72">for</span> k <span style="color:#ff7b72;font-weight:bold">in</span> (<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>))
+</span></span><span style="display:flex;"><span>print(right, left, (right <span style="color:#ff7b72;font-weight:bold">+</span> left) <span style="color:#ff7b72;font-weight:bold">/</span> <span style="color:#a5d6ff">2</span><span style="color:#ff7b72;font-weight:bold">**</span><span style="color:#a5d6ff">6</span>)
+</span></span></code></pre></div><p>오른쪽 7가지, 왼쪽 7가지라서 양측 p값은 14/64, 즉 0.21875입니다. 공정한 동전에서는 왼쪽과 오른쪽이 대칭입니다. 양측 검정이면 무조건 작은 꼬리 확률을 두 배로 만들 수 있다고 외우면 다른 분포에서 틀릴 수 있습니다.</p>
+<p>컴퓨터에 SciPy가 있다면 <code>binomtest</code>에 같은 숫자를 넣어 보세요. <code>alternative</code>를 <code>&quot;greater&quot;</code>로 바꾸면 오른쪽 7가지에 해당하는 0.109375가 나옵니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">scipy.stats</span> <span style="color:#ff7b72">import</span> binomtest
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>test <span style="color:#ff7b72;font-weight:bold">=</span> binomtest(<span style="color:#a5d6ff">5</span>, n<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">6</span>, p<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0.5</span>, alternative<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;two-sided&#34;</span>)
+</span></span><span style="display:flex;"><span>print(test<span style="color:#ff7b72;font-weight:bold">.</span>pvalue)
+</span></span></code></pre></div><p>오래된 예제의 <code>binom_test</code>를 찾을 수 없다면 <a href="https://docs.scipy.org/doc/scipy-1.12.0/release/1.12.0-notes.html">SciPy 1.12의 변경 내역</a>을 보세요. 밑줄이 붙은 예전 함수가 사라졌습니다. 지금 쓰는 함수는 반환값에서 <code>.pvalue</code>를 따로 읽습니다.</p>
 <h2 id="경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</h2>
 <p>이 가설검정의 출발점은 ‘동전이 공정하다’입니다. 오류의 종류를 구별하려면 실제 동전과 우리가 내린 판단을 나눠 적어야 합니다.</p>
 <p>공정한 동전에 경보가 울리면 제1종 오류입니다. 앞면 쪽으로 기운 동전을 검사했는데 경보가 없으면 제2종 오류입니다. 기준을 여섯 번에서 다섯 번 이상으로 낮추면 첫 번째 실수는 늘고 두 번째는 줄어듭니다. 동전을 더 던지는 방법과 경보 기준을 바꾸는 방법은 서로 다른 실험입니다.</p>
@@ -94,12 +120,14 @@
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/interval/">← 이전 글<strong>평균 12분 뒤에 붙은 ±1.96은 어디서 왔을까</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>검정 방법을 고르고 결과 읽기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#동전을-던지기-전에-정할-일">동전을 던지기 전에 정할 일</a></li>
     <li><a href="#64가지-가운데-몇-가지인가">64가지 가운데 몇 가지인가</a></li>
     <li><a href="#5라는-약속">5%라는 약속</a></li>
+    <li><a href="#반대쪽도-살핀다면">반대쪽도 살핀다면</a></li>
     <li><a href="#경보를-두고-내릴-수-있는-틀린-판단">경보를 두고 내릴 수 있는 틀린 판단</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

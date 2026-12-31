@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="spans">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,13 +46,14 @@
   <ul>
     <li><a href="#스톱워치를-언제-눌렀나">스톱워치를 언제 눌렀나</a></li>
     <li><a href="#한-번의-요청을-끝까지-따라가기">한 번의 요청을 끝까지 따라가기</a></li>
+    <li><a href="#대화-한-번이-남긴-기록은-몇-건일까">대화 한 번이 남긴 기록은 몇 건일까</a></li>
     <li><a href="#기다린-시간을-다음-주와-비교하려면">기다린 시간을 다음 주와 비교하려면</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="스톱워치를-언제-눌렀나">스톱워치를 언제 눌렀나</h2>
 <p>안내문 검색은 0초에 시작해 0.7초에 끝납니다. 메뉴 조회는 0.3초에 시작해 0.8초에 끝납니다. 두 작업이 모두 끝나자 답변을 만들기 시작했습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>일</th>
@@ -70,7 +82,7 @@
 					<td>0.8초</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>작업 시간은 모두 2초지만 사용자가 기다린 시간은 이 표의 첫 시작부터 마지막 끝까지 1.6초입니다. 검색과 조회가 0.4초 동안 겹칩니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 단위는 밀리초입니다. 1000밀리초가 1초입니다.</span>
 </span></span><span style="display:flex;"><span>a, b <span style="color:#ff7b72;font-weight:bold">=</span> (<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">700</span>), (<span style="color:#a5d6ff">300</span>, <span style="color:#a5d6ff">800</span>)
@@ -83,6 +95,36 @@
 <p>LangGraph에서 한 질문이 검색과 계산으로 갈라진다면 갈라진 시각, 먼저 끝난 작업, 다시 합쳐진 시각을 남깁니다. LangSmith나 Opik에서 확인할 때에도 먼저 느린 요청 한 건을 고릅니다. 실습에는 가상의 요청 번호와 소요 시간만 넣습니다.</p>
 <details><summary>이 표에서 안내문 검색을 0.7초에서 0.4초로 줄이면 답도 0.3초 빨라질까요?</summary>메뉴 조회가 그대로라면 여전히 0.8초까지 기다립니다. 두 결과를 모두 써야 하는 조건에서는 끝나는 시각이 늦은 쪽을 먼저 살펴야 합니다.</details>
 
+<h2 id="대화-한-번이-남긴-기록은-몇-건일까">대화 한 번이 남긴 기록은 몇 건일까</h2>
+<p>‘이번 토요일은 몇 시까지 받나요?’와 ‘그럼 네 개면 얼마예요?’는 같은 대화에 속합니다. 첫 질문에서는 공지를 찾고, 두 번째에서는 수량 할인을 계산합니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>이름</th>
+					<th>예시</th>
+					<th>묶는 범위</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>스레드</td>
+					<td>대화 7</td>
+					<td>질문 두 번과 답변 두 번</td>
+			</tr>
+			<tr>
+					<td>트레이스</td>
+					<td>대화 7의 두 번째 요청</td>
+					<td>수량 확인에서 답변 표시까지</td>
+			</tr>
+			<tr>
+					<td>스팬</td>
+					<td>할인 계산</td>
+					<td>한 요청 안의 작업 한 번</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>‘네 개’를 ‘4원’으로 읽었다면 계산기에 들어간 수량부터 확인하세요. 계산기에 4가 들어가서 2,400이 나왔는데 화면이 3,200원이라면 그다음 단계에서 결과를 다시 썼는지 봐야 합니다.</p>
+<p>실습에 쓴 기록 세 건 중 두 건만 평가 화면에 도착했습니다. 도착한 두 건을 모두 맞히면 채점한 범위에서 정답률은 100%입니다. 평가 기록이 도착한 비율은 2/3입니다. 어떤 기록이 빠졌는지 확인하기 전에는 세 건 모두 맞았다고 적을 수 없습니다.</p>
 <h2 id="기다린-시간을-다음-주와-비교하려면">기다린 시간을 다음 주와 비교하려면</h2>
 <p>운영 중에 응답 속도를 계속 지켜보는 일을 모니터링이라고 합니다. ‘0.8초’를 적을 때는 어디서부터 어디까지 관측했는지 덧붙여 보세요. 검색부터 메뉴 조회가 끝날 때까지인지, 사용자가 답 전체를 볼 때까지인지 적어야 다음 버전과 비교할 수 있습니다.</p>
 <details><summary>검색은 빨라졌는데 끝나는 시각이 그대로라면</summary>검색이 0.7초에서 0.4초로 줄어도 메뉴 조회가 여전히 0.8초에 끝나면 두 자료를 기다리는 시간은 같습니다. 두 작업이 겹칠 때는 더 늦게 끝나는 쪽을 다시 확인하세요.</details>
@@ -92,11 +134,13 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/comparellm/">← 이전 글<strong>둘 다 네 문제 중 세 개를 맞혔다</strong></a><a href="/lab/rubric/">다음 글 →<strong>맞는 날짜를 말했는데 출처가 틀리면 몇 점일까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#스톱워치를-언제-눌렀나">스톱워치를 언제 눌렀나</a></li>
     <li><a href="#한-번의-요청을-끝까지-따라가기">한 번의 요청을 끝까지 따라가기</a></li>
+    <li><a href="#대화-한-번이-남긴-기록은-몇-건일까">대화 한 번이 남긴 기록은 몇 건일까</a></li>
     <li><a href="#기다린-시간을-다음-주와-비교하려면">기다린 시간을 다음 주와 비교하려면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

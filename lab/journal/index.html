@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="journal">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,10 +41,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step7-write">캐글과 프로젝트</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>다음 월요일의 나를 위한 작업 일지</h1><p class="entry">분석 결과가 5건에서 3건으로 줄었습니다. 파일 이름과 숫자만 남겨 둔 지난주 기록에서 빠진 조건을 찾아봅니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#지난주에-중복-제거-완료라고만-썼다">지난주에 ‘중복 제거 완료’라고만 썼다</a></li>
+    <li><a href="#어디까지-끝냈다고-써도-될까">어디까지 끝냈다고 써도 될까</a></li>
+    <li><a href="#한-가지-원인에-두-가지-대응-적기">한 가지 원인에 두 가지 대응 적기</a></li>
     <li><a href="#네-주-동안-한-줄씩-더한다면">네 주 동안 한 줄씩 더한다면</a></li>
   </ul>
 </nav></details>
@@ -53,8 +66,40 @@
 </span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;거래 번호&#34;</span>, len(latest))
 </span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;결제 상태&#34;</span>, sum(s <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;결제&#34;</span> <span style="color:#ff7b72">for</span> s <span style="color:#ff7b72;font-weight:bold">in</span> latest<span style="color:#ff7b72;font-weight:bold">.</span>values()))
 </span></span></code></pre></div><p>5건, 3건, 1건이 차례로 나옵니다. <strong class="compact">무엇을 세느냐</strong>에 따라 세 숫자 모두 맞습니다. 마지막 두 줄은 도착 순서가 거꾸로입니다. 정렬을 빼고 <code>for key, time, state in rows:</code>로 바꿔 결과를 비교해 보세요.</p>
+<h2 id="어디까지-끝냈다고-써도-될까">어디까지 끝냈다고 써도 될까</h2>
+<p>‘취소 처리를 고쳤습니다’라는 문장을 받은 동료가 같은 시각의 기록 두 건을 가져왔습니다. 두 행에 적힌 시각이 같다면 위 코드에서는 파일에 나중에 들어온 행이 마지막 상태로 남습니다. 이게 결제 서비스의 실제 처리 순서인지 아직 모릅니다.</p>
+<ul>
+<li><strong class="compact">확인한 일</strong> · 예시 다섯 줄의 순서를 뒤집어도 최종 결제는 한 건이다. 이 자료에는 같은 시각의 기록이 없다.</li>
+<li><strong class="compact">근거가 필요한 판단</strong> · 같은 시각에는 취소가 항상 나중일까? 전송이 늦어진 결제 기록일 수도 있다.</li>
+<li><strong class="compact">다음 할 일</strong> · 담당자에게 사건 순번이 있는지 묻는다. 확인하기 전에는 같은 거래 번호와 시각이 겹친 행을 별도 목록에 남긴다.</li>
+</ul>
+<p>각 문장을 누가 읽을지도 정합니다. 개발자가 이어서 고친다면 가장 짧은 실패 입력이 필요합니다. 발표를 듣는 사람은 아직 어떤 건수가 확정되지 않았는지를 먼저 알아야 합니다.</p>
+<h2 id="한-가지-원인에-두-가지-대응-적기">한 가지 원인에 두 가지 대응 적기</h2>
+<p>보고서를 열 때마다 거래 내역을 새로 읽느라 화면이 늦게 뜬다고 가정합니다. 던커 도표는 바라는 결과에 닿는 길을 서로 다른 가정에서 찾는 방법입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>출발할 질문</th>
+					<th>시도</th>
+					<th>실패를 알아볼 단서</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>읽는 시간을 줄일 수 있을까?</td>
+					<td>필요한 날짜와 열만 읽는다.</td>
+					<td>줄인 표에서 취소가 빠져 금액이 달라진다.</td>
+			</tr>
+			<tr>
+					<td>읽는 시간이 그대로여도 기다림을 줄일 수 있을까?</td>
+					<td>마지막 집계 시각과 지난 결과를 먼저 보여 준다.</td>
+					<td>지난 수치를 오늘의 확정값으로 오해한다.</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>둘 중 무엇을 만들지 고르기 전에 실제로 느린 구간을 재고, 사용자가 지난 값을 잠깐 봐도 되는 상황인지 확인합니다. ‘해 보기로 했다’는 문장은 측정 결과와 다른 칸에 남깁니다.</p>
 <h2 id="네-주-동안-한-줄씩-더한다면">네 주 동안 한 줄씩 더한다면</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>때</th>
@@ -79,7 +124,7 @@
 					<td>입력 다섯 줄과 출력 세 줄, 실행 명령, 동시각 사례의 미결 사항을 함께 남겼다.</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>핀테크 프로젝트의 일지를 쓸 때도 이런 형식이면 중간에 어떤 판단을 바꿨는지 되짚을 수 있습니다. 실제 거래처나 계좌를 공개할 필요가 없습니다. 이 글의 숫자는 기록법을 설명하기 위한 예입니다.</p>
 <details><summary>마지막 상태만 담은 표를 보관하면 그날 취소까지 몇 분 걸렸는지 알 수 있나요?</summary>결제와 취소 두 시각이 모두 있어야 합니다. 최종 상태를 뽑은 표와 상태가 바뀐 이력을 구분해 두세요.</details>
 
@@ -88,10 +133,13 @@
 
 <div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/media/">← 이전 글<strong>로봇이 컵을 놓았다는 걸 어떻게 확인할까?</strong></a><a href="/lab/present/">다음 글 →<strong>발표를 들은 사람이 같은 오류를 찾아낼 수 있을까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#지난주에-중복-제거-완료라고만-썼다">지난주에 ‘중복 제거 완료’라고만 썼다</a></li>
+    <li><a href="#어디까지-끝냈다고-써도-될까">어디까지 끝냈다고 써도 될까</a></li>
+    <li><a href="#한-가지-원인에-두-가지-대응-적기">한 가지 원인에 두 가지 대응 적기</a></li>
     <li><a href="#네-주-동안-한-줄씩-더한다면">네 주 동안 한 줄씩 더한다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

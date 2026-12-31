@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="scope">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -34,8 +45,10 @@
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#첫-번째-금액을-적어-두세요">첫 번째 금액을 적어 두세요</a></li>
+    <li><a href="#들여쓰기가-같으면-범위도-같을까">들여쓰기가 같으면 범위도 같을까?</a></li>
     <li><a href="#두-가격을-손으로-따라가면">두 가격을 손으로 따라가면</a></li>
     <li><a href="#계산한-값을-결제-화면에-넘기기">계산한 값을 결제 화면에 넘기기</a></li>
+    <li><a href="#두-번째-영수증에-첫-주문이-찍혔다">두 번째 영수증에 첫 주문이 찍혔다</a></li>
   </ul>
 </nav></details>
 
@@ -50,8 +63,15 @@
 </span></span><span style="display:flex;"><span>discount(price)
 </span></span><span style="display:flex;"><span>print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;결제 금액 </span><span style="color:#a5d6ff">{</span>price<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">,</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">원&#34;</span>)
 </span></span></code></pre></div><p>할인 안내에는 800원, 결제 금액에는 1,000원이 나옵니다. <code>f&quot;...&quot;</code> 표시가 있는 문자열을 <strong class="compact">f-string</strong>이라고 부릅니다. 중괄호 안의 값을 끼워 넣습니다. <code>:,</code> 부분은 천 단위 쉼표를 찍습니다. 계산 결과에는 영향을 주지 않습니다.</p>
+<h2 id="들여쓰기가-같으면-범위도-같을까">들여쓰기가 같으면 범위도 같을까?</h2>
+<p>쿠폰을 검사하는 <code>if</code> 아래에서 값을 바꾸면 어떻게 될까요? 함수로 감싸지 않은 아래 코드에서는 할인을 마친 뒤의 가격이 그대로 남습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>price <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">1000</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> price <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">1000</span>:
+</span></span><span style="display:flex;"><span>    price <span style="color:#ff7b72;font-weight:bold">=</span> price <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>print(price)
+</span></span></code></pre></div><p>800이 나옵니다. 파이썬에서 <code>if</code>는 어느 줄을 실행할지 고릅니다. 함수처럼 별도의 지역 범위를 만들지는 않습니다. 첫 예제의 <code>def discount(price)</code>에서 괄호 안에 적은 이름은 함수가 호출될 때마다 그 안에서 쓸 값을 받습니다.</p>
 <h2 id="두-가격을-손으로-따라가면">두 가격을 손으로 따라가면</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>어느 순간인가요?</th>
@@ -76,7 +96,7 @@
 					<td style="text-align: right">800</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>여기서 바깥의 <code>price</code>는 파일 전체에서 쓰는 <strong class="compact">전역변수</strong>입니다. 함수가 받은 값에 붙인 이름 <code>price</code>는 그 안의 <strong class="compact">지역변수</strong>입니다. 함수 안에서 새 숫자를 이 이름에 넣어도 바깥의 이름에는 여전히 1,000이 남아 있습니다.</p>
 <h2 id="계산한-값을-결제-화면에-넘기기">계산한 값을 결제 화면에 넘기기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">discount</span>(amount):
@@ -90,16 +110,29 @@
 <details><summary>return을 지우고 print(amount - 200)만 두면 pay는 얼마일까요?</summary>800이 화면에 한 번 찍히지만 pay에는 None이 들어갑니다. 쉼표를 넣는 출력 형식에 None을 넣으면 오류가 납니다. 마지막 두 줄 대신 print(pay)를 넣어 반환값부터 확인하세요.</details>
 
 <p>함수 안에서 입력 목록에 물건을 추가하면 밖에서도 바뀐 것처럼 보일 수 있습니다. 이름에 새 숫자를 넣을 때와 비교해 보세요. <a href="/posts/%EC%8B%A4%EC%8A%B5/6-02-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">두 사람의 장바구니가 같이 바뀌는 경우</a> · <a href="https://docs.python.org/ko/3/tutorial/classes.html#python-scopes-and-namespaces">파이썬의 이름과 범위</a></p>
+<h2 id="두-번째-영수증에-첫-주문이-찍혔다">두 번째 영수증에 첫 주문이 찍혔다</h2>
+<p>첫 주문은 커피 한 잔이고 두 번째는 차 한 잔입니다. 주문을 받을 때마다 새 영수증을 발급하는 함수에 손님 두 명의 주문을 차례로 넣어 봅니다.</p>
+<p>첫 줄의 빈 목록이 언제 만들어지는지 짚어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">receipt</span>(item, items<span style="color:#ff7b72;font-weight:bold">=</span>[]):
+</span></span><span style="display:flex;"><span>    items<span style="color:#ff7b72;font-weight:bold">.</span>append(item)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> items
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(receipt(<span style="color:#a5d6ff">&#34;커피&#34;</span>))
+</span></span><span style="display:flex;"><span>print(receipt(<span style="color:#a5d6ff">&#34;차&#34;</span>))
+</span></span></code></pre></div><p>두 번째에 <code>['커피', '차']</code>가 나옵니다. 기본값인 목록은 함수를 정의할 때 한 번 만들어져 다음 호출에도 남습니다. 주문마다 새로 시작하려면 첫 줄에서 <code>, items=[]</code>를 지우고, 함수 본문의 첫 줄에 <code>items = []</code>를 네 칸 들여써서 넣으세요.</p>
 </div>
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-01-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B82/">← 이전 글<strong>반복문과 함수로 목록 다루기</strong></a><a href="/lab/queue/">다음 글 →<strong>첫 손님이 마지막에 불려 나온 이유</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#첫-번째-금액을-적어-두세요">첫 번째 금액을 적어 두세요</a></li>
+    <li><a href="#들여쓰기가-같으면-범위도-같을까">들여쓰기가 같으면 범위도 같을까?</a></li>
     <li><a href="#두-가격을-손으로-따라가면">두 가격을 손으로 따라가면</a></li>
     <li><a href="#계산한-값을-결제-화면에-넘기기">계산한 값을 결제 화면에 넘기기</a></li>
+    <li><a href="#두-번째-영수증에-첫-주문이-찍혔다">두 번째 영수증에 첫 주문이 찍혔다</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

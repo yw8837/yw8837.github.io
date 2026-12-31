@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="crosstab">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -42,7 +53,7 @@
 <div class="prose"><p>주문 경로처럼 종류를 나타내는 값을 범주형 자료라고 합니다. 여기서는 앱 주문 8건과 매장 주문 4건이 있습니다. 양쪽에서 두 건씩 취소됐습니다. 어느 쪽에서 취소될 가능성이 더 컸을까요?</p>
 <h2 id="표의-한-칸을-직접-채우기">표의 한 칸을 직접 채우기</h2>
 <p>주문을 어디서 받았는지, 나중에 어떻게 됐는지에 따라 나눴습니다. 이렇게 두 가지 기준으로 건수를 센 표를 <strong class="compact">분할표</strong> 또는 교차표라고 부릅니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>접수 경로</th>
@@ -71,7 +82,7 @@
 					<td style="text-align: right">12</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>‘앱 주문 <strong class="compact">중</strong> 취소된 비율’을 물으면 앱 행을 손가락으로 짚습니다. 분모는 8이고 답은 25%입니다. 매장에서는 4건 중 2건이 취소돼 50%입니다. <strong class="compact">취소된 주문 중</strong> 앱에서 받은 비율을 물으면 취소 열을 따라 내려갑니다. 4건 중 2건, 50%입니다.</p>
 <h2 id="계산하기-전에-한-줄이-무엇인지-확인하기">계산하기 전에 한 줄이 무엇인지 확인하기</h2>
 <p>아래 두 목록에서 같은 자리가 한 주문입니다. 첫 주문은 앱으로 접수해 완료했습니다. <code>[&quot;앱&quot;] * 8</code>은 ‘앱’을 여덟 번 넣은 목록입니다.</p>
@@ -103,6 +114,7 @@
 </div>
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-19-%ED%86%B5%EA%B3%84-%EC%9E%90%EB%A3%8C%EC%9D%98-%EC%9A%94%EC%95%BD%EA%B3%BC-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>통계량과 분포 그리기</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0/">다음 글 →<strong>표본에서 모집단을 추론하는 법</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">

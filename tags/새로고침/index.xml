@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>새로고침 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EC%83%88%EB%A1%9C%EA%B3%A0%EC%B9%A8/</link>
+		<description>Recent content in 새로고침 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EC%83%88%EB%A1%9C%EA%B3%A0%EC%B9%A8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>새로고침해도 내 질문이 남게 만들기</title>
+				<link>https://yw8837.github.io/use/keep-notes/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/keep-notes/</guid>
+				<description>&lt;h2 id=&#34;주소창의-숫자-하나를-바꿔-봅니다&#34;&gt;주소창의 숫자 하나를 바꿔 봅니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/question-kit.zip&#34;&gt;실습 파일&lt;/a&gt;의 &lt;code&gt;04-release&lt;/code&gt;에서 &lt;code&gt;node serve.cjs&lt;/code&gt;로 앱을 엽니다. 첫 화면 상단에 ‘이 브라우저에 저장’이 보이면 ‘평균과 중앙값은 언제 다를까?’를 추가합니다. 같은 창에서 새로고침한 뒤에도 남아 있나요?&lt;/p&gt;&#xA;&lt;p&gt;같은 폴더에서 두 번째 터미널을 열고 &lt;code&gt;node serve.cjs 4174&lt;/code&gt;를 실행합니다. 같은 브라우저로 두 주소를 번갈아 엽니다. 다른 연습에 사용한 적이 없는 포트라고 가정합니다.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;열어 본 주소&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;예상하는 목록&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;code&gt;http://127.0.0.1:4173/&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;내가 방금 추가한 질문도 보임&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;code&gt;http://127.0.0.1:4174/&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;기본 질문 세 개만 보임&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;처음 주소로 돌아감&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;방금 추가한 질문이 다시 보임&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;브라우저의 &lt;a href=&#34;https://developer.mozilla.org/ko/docs/Web/API/Window/localStorage&#34;&gt;localStorage&lt;/a&gt;는 주소의 통신 방식, 호스트, 포트 조합에 따라 갈립니다. 이 조합을 &lt;strong&gt;출처&lt;/strong&gt;라고 합니다. 이 앱은 같은 출처 안에서도 페이지 경로를 저장 이름에 붙입니다. 경로를 나눠도 같은 출처의 다른 스크립트가 저장소를 읽을 수 있습니다. 실명이나 비밀번호, 수강생 정보는 쓰지 마세요.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

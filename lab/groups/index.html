@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="groups">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -37,6 +48,7 @@
     <li><a href="#검정-이름으로-가기-전에-질문을-골라-두세요">검정 이름으로 가기 전에 질문을 골라 두세요</a></li>
     <li><a href="#세-창구를-함께-볼-때-한-번-더-필요한-계산">세 창구를 함께 볼 때 한 번 더 필요한 계산</a></li>
     <li><a href="#표본이-적을-때-조심할-선택">표본이 적을 때 조심할 선택</a></li>
+    <li><a href="#같은-여섯-명이-다시-왔다면">같은 여섯 명이 다시 왔다면</a></li>
   </ul>
 </nav></details>
 
@@ -50,7 +62,7 @@
 </span></span><span style="display:flex;"><span>    print(len(group), sum(group) <span style="color:#ff7b72;font-weight:bold">/</span> len(group))
 </span></span></code></pre></div><p>평균은 8, 11, 8입니다. 여섯 명이 세 창구를 모두 돌아본 자료였다면 독립된 18명으로 분석할 수 없습니다. 먼저 사람을 구별할 번호가 있는지부터 살핍니다.</p>
 <h2 id="검정-이름으로-가기-전에-질문을-골라-두세요">검정 이름으로 가기 전에 질문을 골라 두세요</h2>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>질문</th>
@@ -80,7 +92,7 @@
 					<td><code>ttest_rel</code></td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>마지막 질문은 이 예제 자료로 답할 수 없습니다. <a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">사람별로 짝을 맞춰 둔 단축키 실험</a>에서 해 보세요.</p>
 <h2 id="세-창구를-함께-볼-때-한-번-더-필요한-계산">세 창구를 함께 볼 때 한 번 더 필요한 계산</h2>
 <p><a href="/yd/experiments.zip">데이터와 모델 실습 파일</a>의 <code>01-table/groups.py</code>를 실행합니다. 아래는 그중 세 집단을 함께 비교하는 부분입니다. 파일 앞부분에서 a, b, c 세 목록을 만들었습니다.</p>
@@ -92,7 +104,7 @@
 </span></span></code></pre></div><p><strong class="compact">일원분산분석</strong>(ANOVA)은 집단 안의 흔들림에 비해 집단 평균들이 얼마나 흩어졌는지 비교합니다. 여기서는 관측이 독립이고 각 집단이 정규분포를 따르며 모집단의 분산도 같다고 가정했습니다. 6개씩인 표만으로 그 가정들이 맞는지 확신할 수는 없습니다.</p>
 <p>전체 검정의 F값은 9.0이고 p값은 약 0.0027입니다. 미리 정한 유의수준이 5%라면 세 평균이 모두 같다는 가설을 기각합니다. 이것만으로 어느 두 창구가 다른지 알 수 없습니다.</p>
 <p>가와 나, 가와 다, 나와 다를 따로 검정할수록 우연히 한 쌍에서라도 차이가 잡힐 기회가 많아집니다. 모든 쌍을 비교하려 했다면 그 사실을 반영하는 방법을 씁니다. 여기서는 <strong class="compact">Tukey 사후검정</strong>을 썼습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>비교</th>
@@ -117,16 +129,60 @@
 					<td style="text-align: right">약 0.006</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <h2 id="표본이-적을-때-조심할-선택">표본이 적을 때 조심할 선택</h2>
 <p><strong class="compact">샤피로–윌크</strong>(<code>shapiro</code>)와 <strong class="compact">앤더슨–달링</strong>(<code>anderson</code>)은 자료와 지정한 분포가 얼마나 어긋나는지 살펴볼 때 만납니다. <strong class="compact">레빈 검정</strong>(<code>levene</code>)은 집단별 분산을 비교합니다. 작은 표에서 차이를 찾지 못했다고 해서 정규성이나 등분산이 확인된 것은 아닙니다. 값들을 직접 그리고 자료를 어떻게 뽑았는지 먼저 봅니다.</p>
 <p>두 독립 집단의 평균을 비교하면서 분산이 같다고 두지 않으려면 웰치 t검정을 검토합니다. 순위에 관심이 있다면 독립 표본의 <code>mannwhitneyu</code>, 짝이 있고 차이의 대칭성 등을 가정할 수 있다면 <code>wilcoxon</code>도 만날 수 있습니다. 이 둘을 평균 비교나 모든 상황의 중앙값 검정으로 바꿔 읽으면 안 됩니다.</p>
 <details><summary>가와 다의 평균이 같고 조정한 p값이 1이면 두 창구가 똑같이 빠르다는 증명일까요?</summary>관측한 여섯 명씩의 평균이 같은 겁니다. 실제 평균이 충분히 비슷하다는 근거가 필요하면 허용할 차이를 먼저 정하고, 그 차이를 구분할 만큼 자료를 모을 수 있는지 따로 계획하세요.</details>
 
+<h2 id="같은-여섯-명이-다시-왔다면">같은 여섯 명이 다시 왔다면</h2>
+<p>이번에는 새 자료입니다. 같은 여섯 사람이 안내판을 바꾸기 전과 후에 한 번씩 왔습니다. <strong>바꾼 뒤 대기 시간에서 바꾸기 전 시간을 뺀 값</strong>을 보겠습니다. 음수면 덜 기다렸습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>사람</th>
+					<th style="text-align: right">가</th>
+					<th style="text-align: right">나</th>
+					<th style="text-align: right">다</th>
+					<th style="text-align: right">라</th>
+					<th style="text-align: right">마</th>
+					<th style="text-align: right">바</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>차이(분)</td>
+					<td style="text-align: right">−2</td>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">−1</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">6</td>
+			</tr>
+			<tr>
+					<td>차이의 크기 순위</td>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">6</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>부호를 잠시 가리고 1분부터 6분까지 크기순으로 번호를 매깁니다. 다시 부호를 보면 음수 두 개의 순위 합은 2 + 1 = 3, 양수 네 개는 3 + 4 + 5 + 6 = 18입니다. <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html">윌콕슨 부호순위 검정</a>은 이렇게 <strong class="compact">방향과 크기 순위</strong>를 함께 이용합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">scipy.stats</span> <span style="color:#ff7b72">import</span> wilcoxon
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>change <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>]
+</span></span><span style="display:flex;"><span>result <span style="color:#ff7b72;font-weight:bold">=</span> wilcoxon(change, alternative<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;two-sided&#34;</span>, method<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;exact&#34;</span>)
+</span></span><span style="display:flex;"><span>print(result<span style="color:#ff7b72;font-weight:bold">.</span>statistic, result<span style="color:#ff7b72;font-weight:bold">.</span>pvalue)
+</span></span></code></pre></div><p>결과는 <code>3.0 0.15625</code>입니다. 양쪽 방향을 모두 보는 검정이라 두 순위 합 중 작은 쪽이 표시됩니다. 각 사람의 차이가 서로 독립이고 같은 분포에서 왔다고 가정합니다. 차이의 분포가 0을 중심으로 대칭이라는 가설을 세우고 유의수준을 미리 0.05로 정했다면, 여기서는 그 가설을 기각할 근거가 부족합니다. 대기 시간이 그대로였다고 결론 내리기도 어렵습니다.</p>
+<p>이 예제에는 차이가 0인 사람도, 차이의 크기가 같은 사람도 없습니다. 실제 자료라면 같은 사람끼리 정확히 짝지었는지부터 확인하고, 0이나 동점이 있을 때 순위와 확률 계산이 어떻게 달라지는지도 살펴보세요.</p>
 <p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html">SciPy의 평균 비교</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html">일원분산분석 가정</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.tukey_hsd.html">Tukey 사후검정</a></p>
 </div>
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-22-%ED%99%95%EB%A5%A0%EA%B3%BC-%ED%86%B5%EA%B3%84%EC%A0%81-%EC%B6%94%EB%A1%A0-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>검정 방법을 고르고 결과 읽기</strong></a><a href="/lab/counts/">다음 글 →<strong>참석자 42명을 두 신청 경로에 나눠 보면</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
@@ -135,6 +191,7 @@
     <li><a href="#검정-이름으로-가기-전에-질문을-골라-두세요">검정 이름으로 가기 전에 질문을 골라 두세요</a></li>
     <li><a href="#세-창구를-함께-볼-때-한-번-더-필요한-계산">세 창구를 함께 볼 때 한 번 더 필요한 계산</a></li>
     <li><a href="#표본이-적을-때-조심할-선택">표본이 적을 때 조심할 선택</a></li>
+    <li><a href="#같은-여섯-명이-다시-왔다면">같은 여섯 명이 다시 왔다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

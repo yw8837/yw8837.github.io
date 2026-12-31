@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="web">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-screen">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>반응형 웹에서 가로 스크롤 없애기</h1><p class="entry">폭이 320px인 화면에서 400px짜리 그림을 보면 오른쪽이 잘립니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#화면보다-큰-요소-찾기">화면보다 큰 요소 찾기</a></li>
     <li><a href="#그림에-실제로-남은-288픽셀">그림에 실제로 남은 288픽셀</a></li>
     <li><a href="#휴대폰을-눕혔을-때만-두-칸이-되려면">휴대폰을 눕혔을 때만 두 칸이 되려면</a></li>
+    <li><a href="#조건-안에서-무엇을-바꿀지-다시-적기">조건 안에서 무엇을 바꿀지 다시 적기</a></li>
   </ul>
 </nav></details>
 
@@ -57,6 +69,70 @@
 <p>화면 방향보다 카드 두 장이 들어갈 너비를 기준으로 잡아 봅시다. 280px짜리 두 장과 사이 간격 16px, 양쪽 바깥 여백 20px씩을 더하면 616px입니다. 다른 여백이 없을 때 <code>@media (min-width: 616px)</code> 안에 두 열 규칙을 넣을 수 있습니다. 이렇게 조건을 만족할 때만 적용하는 CSS 규칙이 미디어 쿼리입니다.</p>
 <details><summary>615px와 616px에서 무엇을 확인할까요?</summary>615px에서는 카드가 한 열, 616px에서는 두 열이어야 합니다. 휴대폰에서 너무 작게 축소된 두 열이 보인다면 페이지 머리의 <code>viewport</code> 설정이 화면 너비를 기기의 너비로 맞췄는지부터 확인하세요.</details>
 
+<h2 id="조건-안에서-무엇을-바꿀지-다시-적기">조건 안에서 무엇을 바꿀지 다시 적기</h2>
+<p>책방의 행사 두 개를 나란히 놓으려 합니다. 좁으면 한 줄에 하나씩, 616px부터 두 개씩 배치합니다. 616px에서 800px 사이에만 제목 아래에 선을 그어 보겠습니다. 선이 있으면 두 조건이 모두 맞았다는 뜻입니다.</p>
+<p>아래 코드를 <code>events.html</code>로 저장하고 브라우저로 여세요. 개발자 도구에서 화면 크기를 조절할 때는 기기 이름 옆에 표시되는 가로 폭을 봅니다. 아래 표는 CSS가 읽은 너비를 기준으로 합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">&lt;!doctype html&gt;</span>
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">html</span> lang<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;ko&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">meta</span> charset<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;utf-8&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">meta</span> name<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;viewport&#34;</span> content<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;width=device-width, initial-scale=1&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">title</span>&gt;책방 행사&lt;/<span style="color:#7ee787">title</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">style</span>&gt;
+</span></span><span style="display:flex;"><span>  <span style="color:#7ee787">body</span> { <span style="color:#ff7b72">margin</span>: <span style="color:#a5d6ff">0</span>; <span style="color:#ff7b72">padding</span>: <span style="color:#a5d6ff">20</span><span style="color:#ff7b72">px</span>; <span style="color:#ff7b72">color</span>: <span style="color:#a5d6ff">#173454</span>; }
+</span></span><span style="display:flex;"><span>  .<span style="color:#f0883e;font-weight:bold">events</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">display</span>: <span style="color:#ff7b72">grid</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">gap</span>: <span style="color:#a5d6ff">16</span><span style="color:#ff7b72">px</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">grid-template-columns</span>: <span style="color:#d2a8ff;font-weight:bold">minmax</span>(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>fr);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  @<span style="color:#ff7b72">media</span> <span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#7ee787">min-width</span><span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#7ee787">616px</span><span style="color:#ff7b72;font-weight:bold">)</span> {
+</span></span><span style="display:flex;"><span>    .<span style="color:#f0883e;font-weight:bold">events</span> { <span style="color:#ff7b72">grid-template-columns</span>: <span style="color:#d2a8ff;font-weight:bold">repeat</span>(<span style="color:#a5d6ff">2</span>, <span style="color:#d2a8ff;font-weight:bold">minmax</span>(<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">1</span>fr)); }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  @<span style="color:#ff7b72">media</span> <span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#7ee787">min-width</span><span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#7ee787">616px</span><span style="color:#ff7b72;font-weight:bold">)</span> <span style="color:#7ee787">and</span> <span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#7ee787">max-width</span><span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#7ee787">800px</span><span style="color:#ff7b72;font-weight:bold">)</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#7ee787">h1</span> { <span style="color:#ff7b72">border-bottom</span>: <span style="color:#a5d6ff">3</span><span style="color:#ff7b72">px</span> <span style="color:#79c0ff">solid</span>; }
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#7ee787">style</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">h1</span>&gt;책방 행사&lt;/<span style="color:#7ee787">h1</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">main</span> class<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;events&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#7ee787">article</span>&gt;토요일 오전에 여는 낭독회&lt;/<span style="color:#7ee787">article</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#7ee787">article</span>&gt;일요일 오후에 여는 제본 수업&lt;/<span style="color:#7ee787">article</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#7ee787">main</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#7ee787">html</span>&gt;
+</span></span></code></pre></div><p><code>.events</code>의 닫는 중괄호를 찾으세요. 거기까지가 기본 배치입니다. 그 아래 첫 번째 <code>@media</code>는 <strong class="compact">언제</strong> 바꿀지 정합니다. 안쪽의 <code>.events</code>는 <strong class="compact">무엇을</strong> 바꿀지 정합니다. 이 예제처럼 중괄호 바깥에서 새로 시작한 <code>@media</code> 안에 <code>grid-template-columns</code>만 덩그러니 쓰면 바꿀 대상이 없어 적용되지 않습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>화면 너비</th>
+					<th style="text-align: right">행사 열 수</th>
+					<th>제목 밑줄</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>615px</td>
+					<td style="text-align: right">1</td>
+					<td>없음</td>
+			</tr>
+			<tr>
+					<td>616px</td>
+					<td style="text-align: right">2</td>
+					<td>있음</td>
+			</tr>
+			<tr>
+					<td>800px</td>
+					<td style="text-align: right">2</td>
+					<td>있음</td>
+			</tr>
+			<tr>
+					<td>801px</td>
+					<td style="text-align: right">2</td>
+					<td>없음</td>
+			</tr>
+	</tbody>
+</table></div>
+<details><summary>801px에서 밑줄이 사라졌는데 왜 한 열로 돌아오지 않을까요?</summary>첫 번째 조건에는 상한이 없습니다. 두 번째 조건만 벗어났으므로 두 열은 그대로 남습니다. 두 조건에서 616과 800을 포함한다는 점도 눈여겨보세요.</details>
+
+<details><summary>폭이 616으로 보이는데도 한 줄에 하나씩 나온다면?</summary>개발자 도구 콘솔에서 <code>matchMedia(&quot;(min-width: 616px)&quot;).matches</code>를 확인합니다. <code>false</code>라면 1px 더 넓혀 보세요. 예제를 시험한 한 환경에서는 도구가 616으로 표시한 화면의 실제 폭이 약 615.6 CSS 픽셀이었습니다. <code>true</code>인데도 한 열이라면 <code>.events</code> 이름과 중괄호부터 확인하세요.</details>
+
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using">미디어 쿼리로 조건을 정하는 방법</a></p>
 <hr>
 <p><a href="https://developer.mozilla.org/ko/docs/Learn_web_development">MDN 웹 개발 학습</a> · <a href="/lab/layout/">320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</a></p>
@@ -64,12 +140,14 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/layout/">← 이전 글<strong>320픽셀 화면에서 오른쪽 32픽셀이 사라졌다</strong></a><a href="/lab/motion/">다음 글 →<strong>버튼이 움직여도 옆 글자는 제자리에 두기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#화면보다-큰-요소-찾기">화면보다 큰 요소 찾기</a></li>
     <li><a href="#그림에-실제로-남은-288픽셀">그림에 실제로 남은 288픽셀</a></li>
     <li><a href="#휴대폰을-눕혔을-때만-두-칸이-되려면">휴대폰을 눕혔을 때만 두 칸이 되려면</a></li>
+    <li><a href="#조건-안에서-무엇을-바꿀지-다시-적기">조건 안에서 무엇을 바꿀지 다시 적기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

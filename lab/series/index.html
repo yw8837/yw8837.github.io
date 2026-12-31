@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="series">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-plan">머신러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>시계열에서 미래를 가리는 방법</h1><p class="entry">내일을 예측할 때 이동평균에 오늘까지의 기록만 넣습니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#행을-한-칸-밀고-창을-씌우기">행을 한 칸 밀고 창을 씌우기</a></li>
     <li><a href="#목요일-값을-계산에-넣지-않으려면">목요일 값을 계산에 넣지 않으려면</a></li>
+    <li><a href="#매주-토요일에-주문이-늘어난다면">매주 토요일에 주문이 늘어난다면</a></li>
+    <li><a href="#주문-마감이-일요일-밤이라면">주문 마감이 일요일 밤이라면</a></li>
   </ul>
 </nav></details>
 
@@ -52,6 +65,24 @@
 </span></span></code></pre></div><p>예측은 12, 실제는 40입니다. 40이 튀었다고 바로 지우기 전에 휴일이나 행사가 있었는지 확인합니다.</p>
 <details><summary>월요일과 목요일을 무작위로 섞어 검증하면 어떤 문제가 생길까요?</summary>미래 정보를 바탕으로 과거를 평가할 수 있습니다. 날짜를 기준으로 학습 기간과 그 이후의 검증 기간을 나누세요.</details>
 
+<h2 id="매주-토요일에-주문이-늘어난다면">매주 토요일에 주문이 늘어난다면</h2>
+<p>한 주만 더 보겠습니다. 월요일부터 일요일까지 주문을 한 줄로 적었습니다. 토요일에 유난히 많이 팔리는 가게라면 지난 금요일과 지난주 토요일 중 어느 쪽이 더 나은 단서일까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>last_week <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">14</span>, <span style="color:#a5d6ff">40</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">36</span>, <span style="color:#a5d6ff">25</span>]
+</span></span><span style="display:flex;"><span>this_week <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">14</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">38</span>, <span style="color:#a5d6ff">24</span>]
+</span></span><span style="display:flex;"><span>yesterday <span style="color:#ff7b72;font-weight:bold">=</span> [last_week[<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]] <span style="color:#ff7b72;font-weight:bold">+</span> this_week[:<span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name, guess <span style="color:#ff7b72;font-weight:bold">in</span> [(<span style="color:#a5d6ff">&#34;전날&#34;</span>, yesterday), (<span style="color:#a5d6ff">&#34;지난주 같은 요일&#34;</span>, last_week)]:
+</span></span><span style="display:flex;"><span>    diff <span style="color:#ff7b72;font-weight:bold">=</span> [now <span style="color:#ff7b72;font-weight:bold">-</span> old <span style="color:#ff7b72">for</span> now, old <span style="color:#ff7b72;font-weight:bold">in</span> zip(this_week, guess)]
+</span></span><span style="display:flex;"><span>    mae <span style="color:#ff7b72;font-weight:bold">=</span> sum(abs(x) <span style="color:#ff7b72">for</span> x <span style="color:#ff7b72;font-weight:bold">in</span> diff) <span style="color:#ff7b72;font-weight:bold">/</span> len(diff)
+</span></span><span style="display:flex;"><span>    print(name, <span style="color:#a5d6ff">&#34;토요일 차이&#34;</span>, diff[<span style="color:#a5d6ff">5</span>], <span style="color:#a5d6ff">&#34;평균 절대 오차&#34;</span>, round(mae, <span style="color:#a5d6ff">2</span>))
+</span></span></code></pre></div><p>매일 아침 어제까지의 판매량을 알고 예측한다고 합시다. 토요일 38개를 전날의 10개로 예측하면 28개 모자랍니다. 지난주 토요일의 36개로 예측하면 2개 모자랍니다. 목요일에는 어떨까요? 지난주 행사 때문에 40개를 예상했다면 26개나 남습니다. 한 주 전체로는 전날을 쓴 쪽이 하루 평균 9개, 지난주 같은 요일을 쓴 쪽이 약 4.71개 빗나갔습니다.</p>
+<p>여기서 <code>diff</code>는 두 시점의 판매량을 뺀 값입니다. 하루 간격으로 빼면 <strong class="compact">1차 차분</strong>, 같은 요일끼리 빼면 <strong class="compact">7일 계절 차분</strong>을 볼 수 있습니다. 실제 판매량에서 예측을 뺀 값이라는 점에서는 두 기준선의 예측 오차이기도 합니다.</p>
+<p>몇 달치 기록을 그릴 때는 전체적으로 오르는지(<strong class="compact">추세</strong>), 매주 반복되는지(<strong class="compact">계절성</strong>), 둘을 감안하고도 크게 튀는 날이 있는지(<strong class="compact">잔차</strong>)를 따로 봅니다. 두 주만으로 매주 행사가 열린다고 판단하기는 어렵습니다.</p>
+<details><summary>문을 닫아 실제 판매가 0인 날에는 오차율을 어떻게 계산할까요?</summary>실제 값으로 오차를 나누는 MAPE는 0에서 정의되지 않습니다. 구현에 따라 아주 작은 수로 나눠 엄청나게 큰 값이 보일 수도 있습니다. 며칠에 몇 개씩 빗나갔는지 보려면 여기처럼 절대 오차의 평균(MAE)을 구합니다. 휴무일을 예측 대상에 포함할지도 적어 두세요.</details>
+
+<h2 id="주문-마감이-일요일-밤이라면">주문 마감이 일요일 밤이라면</h2>
+<p>위 코드에서 화요일을 채울 때는 월요일의 실적을 꺼냈습니다. 그런데 일요일 밤에 다음 주 주문서 일곱 줄을 전부 보내야 한다면, 월요일에 팔릴 양은 아직 모릅니다. 이때 전날 기준으로 가장 최근에 확인한 값은 지난 일요일의 25개입니다.</p>
+<p><a href="/lab/forecast/">주문 마감 시간을 바꿔 보기</a>에서 화요일과 토요일의 숫자를 비교해 보세요. 두 경우 모두 아는 정보만 사용했을 때 어느 방법으로 준비할지 정할 수 있습니다.</p>
 <div class="try-step" data-branch="split" role="group" aria-label="토요일 주문량을 금요일 밤에 예측하려고 합니다.">
 <p><b>토요일 주문량을 금요일 밤에 예측하려고 합니다.</b></p>
 <p>금요일에 알 수 있었던 값을 골라 보세요.</p>
@@ -67,11 +98,14 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
-<nav class="next" aria-label="앞뒤 글"><a href="/lab/outliers/">← 이전 글<strong>24분을 기다렸다는 기록을 지워도 될까</strong></a><a href="/lab/algebra/">다음 글 →<strong>행렬이 화살표의 길이만 바꾸는 방향</strong></a></nav>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/outliers/">← 이전 글<strong>24분을 기다렸다는 기록을 지워도 될까</strong></a><a href="/lab/forecast/">다음 글 →<strong>일요일 밤에 한 주 치 빵을 주문한다면</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#행을-한-칸-밀고-창을-씌우기">행을 한 칸 밀고 창을 씌우기</a></li>
     <li><a href="#목요일-값을-계산에-넣지-않으려면">목요일 값을 계산에 넣지 않으려면</a></li>
+    <li><a href="#매주-토요일에-주문이-늘어난다면">매주 토요일에 주문이 늘어난다면</a></li>
+    <li><a href="#주문-마감이-일요일-밤이라면">주문 마감이 일요일 밤이라면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

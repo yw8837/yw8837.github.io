@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="array">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,10 +41,11 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-js">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>품절된 빵을 빼고 합계 구하기</h1><p class="entry">같은 표에서 손님에게 보여 줄 메뉴와 주문에 쓸 합계를 뽑습니다. 각 줄이 끝났을 때 남은 값의 모양을 살펴보세요.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#목록의-어느-부분이-필요한가">목록의 어느 부분이 필요한가</a></li>
+    <li><a href="#담은-물건이-없을-때도-한-번-돌까">담은 물건이 없을 때도 한 번 돌까?</a></li>
     <li><a href="#map과-map의-차이">map과 Map의 차이</a></li>
     <li><a href="#걸러-내는-조건만-바꿔-보기">걸러 내는 조건만 바꿔 보기</a></li>
     <li><a href="#품절만-따로-모은-뒤-원래-목록을-고치면">품절만 따로 모은 뒤 원래 목록을 고치면</a></li>
@@ -60,6 +72,31 @@
 </ul>
 <details><summary>모든 수량을 0으로 바꾸면?</summary>표시할 글자는 비고 합계는 0입니다. 시작값 없이 빈 배열을 줄이려고 하면 오류가 납니다. 수량이 하나도 없는 주문도 테스트에 남기세요.</details>
 
+<h2 id="담은-물건이-없을-때도-한-번-돌까">담은 물건이 없을 때도 한 번 돌까?</h2>
+<p>봉지가 두 개라면 첫 봉지의 금액과 다음 봉지의 금액을 구해 더합니다. 맨 처음 봉지를 하나도 담지 않았을 때는 어떻게 될까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> bags <span style="color:#ff7b72;font-weight:bold">=</span> [{count<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">2</span>, price<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">800</span>}, {count<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">1</span>, price<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">1500</span>}];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> cart <span style="color:#ff7b72">of</span> [bags, []]) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">let</span> i <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">let</span> total <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">while</span> (i <span style="color:#ff7b72;font-weight:bold">&lt;</span> cart.length) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">const</span> bag <span style="color:#ff7b72;font-weight:bold">=</span> cart[i];
+</span></span><span style="display:flex;"><span>    total <span style="color:#ff7b72;font-weight:bold">+=</span> bag.count <span style="color:#ff7b72;font-weight:bold">*</span> bag.price;
+</span></span><span style="display:flex;"><span>    i <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  console.log(i, total);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>첫 줄은 <code>2 3100</code>입니다. 둘째 줄은 <code>0 0</code>입니다. <code>while</code>은 시작하기 전에 봉지 수를 물어보므로 빈 장바구니에서는 곱셈을 한 번도 하지 않습니다.</p>
+<p><code>do…while</code>은 본문을 한 번 실행한 뒤 조건을 봅니다. 첫 번째 물건이 없으면 곧바로 <code>bag.count</code>를 읽을 수 없으니 이 예제에서는 빈 장바구니부터 확인해야 합니다. 다음 코드는 물건을 읽지 않고 검사 순서만 비교합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">let</span> before <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">let</span> after <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">while</span> (before <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">0</span>) {
+</span></span><span style="display:flex;"><span>  before <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">do</span> {
+</span></span><span style="display:flex;"><span>  after <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>;
+</span></span><span style="display:flex;"><span>} <span style="color:#ff7b72">while</span> (after <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">0</span>);
+</span></span><span style="display:flex;"><span>console.log(before, after);
+</span></span></code></pre></div><p>결과는 <code>0 1</code>입니다. 두 조건을 모두 <code>&lt; 2</code>로 바꾸면 결과는 어떻게 달라질까요? <a href="https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Loops_and_iteration">MDN 반복문의 실행 순서</a></p>
 <h2 id="map과-map의-차이">map과 Map의 차이</h2>
 <p>소문자 메서드는 각 항목을 바꿔 배열을 만듭니다. 대문자 <code>Map</code>은 이름을 열쇠로 값을 다시 찾는 저장소입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> counts <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72">new</span> Map();
@@ -81,10 +118,12 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/dom/">← 이전 글<strong>클릭 한 번에 결과가 두 번 바뀌는 이유</strong></a><a href="/lab/board/">다음 글 →<strong>지하철 안내판 ② 자바스크립트로 시간대 바꾸기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#목록의-어느-부분이-필요한가">목록의 어느 부분이 필요한가</a></li>
+    <li><a href="#담은-물건이-없을-때도-한-번-돌까">담은 물건이 없을 때도 한 번 돌까?</a></li>
     <li><a href="#map과-map의-차이">map과 Map의 차이</a></li>
     <li><a href="#걸러-내는-조건만-바꿔-보기">걸러 내는 조건만 바꿔 보기</a></li>
     <li><a href="#품절만-따로-모은-뒤-원래-목록을-고치면">품절만 따로 모은 뒤 원래 목록을 고치면</a></li>

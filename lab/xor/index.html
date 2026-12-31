@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="xor">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -41,7 +52,7 @@
 
 <div class="prose"><h2 id="켜진-스위치를-세어-보기">켜진 스위치를 세어 보기</h2>
 <p>입력은 꺼짐 0과 켜짐 1뿐입니다. 스위치가 두 개이므로 합은 0, 1, 2 중 하나입니다. 둘 중 하나만 켠 경우에 출력 1을 내는 규칙을 XOR이라고 합니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th style="text-align: right">왼쪽</th>
@@ -76,7 +87,7 @@
 					<td style="text-align: right">0</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>합이 <strong class="compact">1 이상</strong>이면 켜면 어떨까요? 마지막 줄에서 틀립니다. <strong class="compact">2 미만</strong>이면 켜면 첫 줄에서 틀립니다. 그런데 두 조건을 각각 계산해 모두 만족해야 한다고 하면 네 줄이 다 맞습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">step</span>(x):
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> int(x <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">0</span>)
@@ -100,6 +111,7 @@
 </div>
 
 <div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/perceptron/">← 이전 글<strong>퍼셉트론으로 두 조건을 함께 판정하기</strong></a><a href="/lab/relu/">다음 글 →<strong>신경망에 비선형 함수가 필요한 이유</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">

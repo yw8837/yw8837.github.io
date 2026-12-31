@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-08T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note11">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -36,13 +47,18 @@
     <li><a href="#첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</a></li>
     <li><a href="#첫-줄의-with는-일단-접어-둬도-됩니다">첫 줄의 WITH는 일단 접어 둬도 됩니다</a></li>
     <li><a href="#값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</a></li>
+    <li><a href="#둘-중-하나라도-맞으면-남기려면">둘 중 하나라도 맞으면 남기려면</a>
+      <ul>
+        <li><a href="#왜-세로줄-두-개를-쓰면-다른-결과가-나오나요">왜 세로줄 두 개를 쓰면 다른 결과가 나오나요?</a></li>
+      </ul>
+    </li>
     <li><a href="#자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</h2>
 <p>빵집에 주문이 세 건 들어왔습니다. 가로 한 줄인 <strong class="compact">행</strong>은 주문 한 건입니다. 세로로 내려가는 <strong class="compact">열</strong> 하나에는 같은 종류의 값이 있습니다. 예를 들어 <code>qty</code>에는 모두 수량이 들어갑니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>id</th>
@@ -71,7 +87,7 @@
 					<td>접수</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>이제 접수한 상품 이름과 수량만 주방에 보내겠습니다. 위 표에서 둘째 줄을 가리고, 남은 줄에서 가운데 두 칸만 읽어 보세요. 그게 아래 질의의 결과입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>item,<span style="color:#6e7681"> </span>qty,<span style="color:#6e7681"> </span><span style="color:#ff7b72">state</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">10</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;접수&#39;</span>),<span style="color:#6e7681">
@@ -96,6 +112,21 @@
 <h2 id="값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</h2>
 <p><code>WHERE</code> 줄을 <code>WHERE state = '접수' AND qty &gt;= 2</code>로 바꿉니다. 두 조건이 모두 맞는 10번 한 줄만 나옵니다. <code>AND</code>를 <code>OR</code>로 바꾸면 취소됐어도 수량이 3인 주문이 포함됩니다. 이 가게에서 실제로 만들 빵을 세려는 조건으로는 맞지 않습니다.</p>
 <p>같은 이름이 두 줄이라도 주문은 두 건입니다. 상품 종류만 보려면 <code>SELECT DISTINCT item FROM orders WHERE state = '접수'</code>를 씁니다. 빵이 몇 개 필요한지는 <a href="/lab/joins/">수량 합계</a>를 별도로 봐야 합니다.</p>
+<h2 id="둘-중-하나라도-맞으면-남기려면">둘 중 하나라도 맞으면 남기려면</h2>
+<p>빵 두 가지 중 하나를 주문한 기록을 찾습니다. 품목이 ‘식빵’이거나 ‘밤빵’이면 남기고 싶습니다. 문장을 먼저 쓰고 기호를 고르면 덜 헷갈립니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span>item)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;차&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;밤빵&#39;</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681"> </span>item<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WHERE</span><span style="color:#6e7681"> </span>item<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식빵&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span>item<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;밤빵&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>1번과 3번이 남습니다. <code>OR</code>를 <code>AND</code>로 고치면 한 칸에 든 이름이 동시에 두 이름이어야 하므로 결과가 없습니다. 이번에는 한쪽만 <code>'식빵' = item</code>으로 뒤집어 보세요. 이 표에서는 등호 양쪽을 바꾸어도 같은 두 건이 나옵니다.</p>
+<h3 id="왜-세로줄-두-개를-쓰면-다른-결과가-나오나요">왜 세로줄 두 개를 쓰면 다른 결과가 나오나요?</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;식&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">||</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;빵&#39;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">합친말</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">OR</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">둘중하나</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#f85149">둘다</span>;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>이 사이트는 SQLite라서 차례로 ‘식빵’, 1, 0이 나옵니다. 여기서 <code>||</code>는 두 문자열을 붙입니다. SQLite에서 같은지 비교할 때는 <code>=</code>와 <code>==</code>를 모두 읽을 수 있습니다. 여러 데이터베이스에 가져갈 예제에서는 <code>=</code>를 쓰세요.</p>
+<p>MySQL 8.4의 기본 설정에서는 <code>||</code>가 논리 연산 <code>OR</code>입니다. <code>PIPES_AS_CONCAT</code> 설정을 켜면 뜻이 바뀝니다. MySQL 문서에서도 논리 연산에 쓰던 <code>||</code>와 <code>&amp;&amp;</code> 대신 <code>OR</code>와 <code>AND</code>를 사용하라고 안내합니다.</p>
+<p><a href="https://www.sqlite.org/lang_expr.html">SQLite의 비교와 문자열 연산</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/logical-operators.html">MySQL 8.4의 논리 연산</a></p>
 <h2 id="자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</h2>
 <p><code>INSERT</code>는 새 행을 넣고 <code>UPDATE</code>는 조건에 맞는 값을 바꾸고 <code>DELETE</code>는 행을 지웁니다. 처음엔 읽기만 하는 <code>SELECT</code>로 대상부터 찾습니다. 이 블로그의 SQL 실행 창은 조회용입니다. 수정은 <a href="/lab/sqlsafe/">작업이 끝나면 사라지는 연습용 표</a>에서 해 봅니다.</p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
@@ -117,12 +148,18 @@ B | 7</code></pre><p>먼저 건수가 큰 순서로 놓고, 같은 건수 안에
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-05-%EC%83%9D%EC%84%B1%ED%98%95-ai-%EA%B8%B0%EC%B4%88-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>생성형 AI에 보낼 텍스트 정리하기</strong></a><a href="/lab/filters/">다음 글 →<strong>조건 세 개로 오늘 구울 빵 고르기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#첫-표에서-행과-열-구별하기">첫 표에서 행과 열 구별하기</a></li>
     <li><a href="#첫-줄의-with는-일단-접어-둬도-됩니다">첫 줄의 WITH는 일단 접어 둬도 됩니다</a></li>
     <li><a href="#값-하나를-바꿔서-확인하기">값 하나를 바꿔서 확인하기</a></li>
+    <li><a href="#둘-중-하나라도-맞으면-남기려면">둘 중 하나라도 맞으면 남기려면</a>
+      <ul>
+        <li><a href="#왜-세로줄-두-개를-쓰면-다른-결과가-나오나요">왜 세로줄 두 개를 쓰면 다른 결과가 나오나요?</a></li>
+      </ul>
+    </li>
     <li><a href="#자료를-바꾸는-세-가지-명령">자료를 바꾸는 세 가지 명령</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

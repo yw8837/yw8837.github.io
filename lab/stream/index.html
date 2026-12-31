@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="stream">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,18 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-api">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>답변이 끝나기 전에 첫 낱말 읽기</h1><p class="entry">같은 질문을 두 군데에 보냅니다. 첫 글자가 보인 시각과 문장이 끝난 시각을 나눠 기록합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-번에-받은-문장과-나눠-받은-문장">한 번에 받은 문장과 나눠 받은 문장</a></li>
+    <li><a href="#두-시각을-따로-적어-보기">두 시각을 따로 적어 보기</a></li>
     <li><a href="#서버에서-잠시-멈추는-곳">서버에서 잠시 멈추는 곳</a></li>
+    <li><a href="#일곱-줄을-보낸다더니-여섯-줄만-왔다">일곱 줄을 보낸다더니 여섯 줄만 왔다</a>
+      <ul>
+        <li><a href="#답을-쓰는-중이라-줄-수를-모른다면">답을 쓰는 중이라 줄 수를 모른다면</a></li>
+      </ul>
+    </li>
+    <li><a href="#한꺼번에-보이는-문제와-아예-오지-않는-문제">한꺼번에 보이는 문제와 아예 오지 않는 문제</a></li>
     <li><a href="#도중에-창을-닫으면">도중에 창을 닫으면</a></li>
   </ul>
 </nav></details>
@@ -44,6 +62,33 @@
 <p>서버를 켜 둔 채 같은 <code>04-chat</code> 폴더에서 터미널을 하나 더 엽니다. Windows라면 다음 한 줄을, macOS와 Linux에서는 <code>.venv/bin/python test_stream.py</code>를 실행합니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>.\.venv\Scripts\python.<span style="color:#79c0ff">exe</span> test_stream.<span style="color:#79c0ff">py</span>
 </span></span></code></pre></div><p>화면에 ‘네’, ‘개마다’, ‘한’, ‘개’, ‘값을’, ‘빼’, ‘드립니다.’가 차례로 나타납니다. 첫 줄과 마지막 줄에 적힌 시각을 비교해 보세요. 마지막에 원래 문장도 한 번 나옵니다.</p>
+<h2 id="두-시각을-따로-적어-보기">두 시각을 따로 적어 보기</h2>
+<p><a href="/lab/fastapi/">빵집 개발 서버를 켜고</a> <code>http://127.0.0.1:8124/</code>를 엽니다. 기본 질문을 고치지 말고 ‘한 번에 받기’와 ‘나눠 받기’를 차례로 누르세요. 화면에는 각 방식에 마지막으로 보낸 질문과 답이 남습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>어디를 읽나요?</th>
+					<th>이 실습에서 보일 결과</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>한 번에 받기</td>
+					<td>답 한 문장이 보일 때 이미 전부 받았습니다.</td>
+			</tr>
+			<tr>
+					<td>나눠 받기</td>
+					<td>‘네’부터 ‘드립니다.’까지 일곱 줄을 모읍니다.</td>
+			</tr>
+			<tr>
+					<td>나눠 받다가 중단</td>
+					<td>화면에 몇 낱말이 남아도 끝난 답으로 표시하지 않습니다.</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>표시한 밀리초는 버튼을 누른 뒤 브라우저가 첫 내용을 처리한 때와 응답을 다 읽은 때입니다. 화면에 글자가 그려지는 시각과는 조금 다를 수 있습니다. <code>04-chat/view/chat.js</code>에서 <code>receiveLines</code>를 찾으면 한글을 복원하고 줄바꿈까지 기다리는 코드를 읽을 수 있습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read">데이터를 조각으로 읽기</a></p>
+<details><summary>나눠 받기가 더 오래 걸립니다. 어디부터 살펴볼까요?</summary>서버에서 일곱 낱말 사이에 일부러 넣은 대기부터 확인하세요. 이 숫자로 실제 언어 모델이나 네트워크 성능을 비교할 수는 없습니다.</details>
+
 <h2 id="서버에서-잠시-멈추는-곳">서버에서 잠시 멈추는 곳</h2>
 <p>아래는 <code>main.py</code>의 일부입니다. <code>yield</code>는 값을 하나 건넨 뒤 다음에 이어서 할 수 있게 위치를 남깁니다. <code>await asyncio.sleep(0.10)</code>이 걸린 동안에는 다른 작업에 차례가 돌아갈 수 있습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">async</span> <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">chunks</span>(text):
@@ -51,6 +96,65 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">yield</span> word <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">\n</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">await</span> asyncio<span style="color:#ff7b72;font-weight:bold">.</span>sleep(<span style="color:#a5d6ff">0.10</span>)
 </span></span></code></pre></div><p>이 예제는 미리 만든 문장을 천천히 보냅니다. 실제 모델이 단어마다 0.1초씩 걸린다는 뜻은 아닙니다. 중간에 데이터를 모았다가 표시하는 프로그램에서는 여러 줄이 한꺼번에 보일 수도 있습니다. <a href="https://fastapi.tiangolo.com/advanced/custom-response/">FastAPI의 StreamingResponse</a></p>
+<h2 id="일곱-줄을-보낸다더니-여섯-줄만-왔다">일곱 줄을 보낸다더니 여섯 줄만 왔다</h2>
+<p>마지막 한 줄이 통째로 빠진 경우를 생각해 봅시다. ‘빼’ 뒤에 줄바꿈까지 왔습니다. 글자가 깨지지도 않았고 다음 줄을 기다리던 중 연결이 끝났습니다. 여기서 ‘완료’를 띄우면 손님은 ‘네 개마다 한 개 값을 빼’까지만 읽습니다.</p>
+<p>빵집 예제는 문장을 미리 정합니다. <code>04-chat/main.py</code>는 답이 몇 줄일지 먼저 세어 응답 헤더 <code>X-Word-Count</code>에 적어 둡니다. ‘할인’을 물으면 7입니다. <code>view/chat.js</code>는 받은 줄이 일곱 개인지 확인한 뒤 완료를 표시합니다. 이 이름은 이 예제에서 정한 약속입니다.</p>
+<ol>
+<li>개발자 도구에서 네트워크 목록을 열고 ‘나눠 받기’를 누릅니다.</li>
+<li><code>stream</code> 요청의 <strong class="compact">응답 헤더</strong>에서 줄 수를 찾습니다. 응답 본문의 줄 수와 비교합니다.</li>
+<li>실습 사본의 <code>main.py</code>에서 <code>str(len(text.split(&quot; &quot;)))</code>을 <code>&quot;8&quot;</code>로 바꿔 저장합니다. 터미널에서 서버를 끄고 다시 켭니다.</li>
+<li>같은 질문을 보냅니다. 문장은 일곱 줄이 왔지만 예고한 줄 수와 다르므로 연결 오류로 표시됩니다. 끝나면 원래 코드로 돌리고 서버를 다시 켜세요.</li>
+</ol>
+<h3 id="답을-쓰는-중이라-줄-수를-모른다면">답을 쓰는 중이라 줄 수를 모른다면</h3>
+<p>실제로 글을 생성하는 서비스는 전체 길이를 모른 채 시작할 수 있습니다. 여기서는 OpenAI Responses API의 이벤트 이름을 빌려 연습합니다. 이벤트는 ‘글자가 도착했다’, ‘응답이 끝났다’처럼 진행 중에 오는 소식입니다. 아래는 <strong>한 답에 텍스트 한 덩어리</strong>만 있다고 가정한 모의 기록입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">collect</span>(events):
+</span></span><span style="display:flex;"><span>    parts <span style="color:#ff7b72;font-weight:bold">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">for</span> kind, value <span style="color:#ff7b72;font-weight:bold">in</span> events:
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> kind <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;response.output_text.delta&#34;</span>:
+</span></span><span style="display:flex;"><span>            parts<span style="color:#ff7b72;font-weight:bold">.</span>append(value)
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">elif</span> kind <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#34;response.completed&#34;</span>:
+</span></span><span style="display:flex;"><span>            text <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(parts)
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> (<span style="color:#a5d6ff">&#34;완료&#34;</span>, text) <span style="color:#ff7b72">if</span> text<span style="color:#ff7b72;font-weight:bold">.</span>strip() <span style="color:#ff7b72">else</span> (<span style="color:#a5d6ff">&#34;글 없음&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">elif</span> kind <span style="color:#ff7b72;font-weight:bold">in</span> (<span style="color:#a5d6ff">&#34;response.failed&#34;</span>, <span style="color:#a5d6ff">&#34;response.incomplete&#34;</span>, <span style="color:#a5d6ff">&#34;error&#34;</span>):
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;완성되지 않음&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(parts)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">&#34;연결 중단&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#ff7b72;font-weight:bold">.</span>join(parts)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>part <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;response.output_text.delta&#34;</span>, <span style="color:#a5d6ff">&#34;오늘은 영업&#34;</span>)]
+</span></span><span style="display:flex;"><span>end <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;response.output_text.delta&#34;</span>, <span style="color:#a5d6ff">&#34;하지 않습니다.&#34;</span>),
+</span></span><span style="display:flex;"><span>       (<span style="color:#a5d6ff">&#34;response.output_text.done&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>)]
+</span></span><span style="display:flex;"><span>print(collect(part))
+</span></span><span style="display:flex;"><span>print(collect(part <span style="color:#ff7b72;font-weight:bold">+</span> end))
+</span></span><span style="display:flex;"><span>print(collect(part <span style="color:#ff7b72;font-weight:bold">+</span> end <span style="color:#ff7b72;font-weight:bold">+</span> [(<span style="color:#a5d6ff">&#34;response.completed&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>)]))
+</span></span><span style="display:flex;"><span>print(collect(part <span style="color:#ff7b72;font-weight:bold">+</span> [(<span style="color:#a5d6ff">&#34;response.incomplete&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>)]))
+</span></span></code></pre></div><p>첫째와 둘째는 둘 다 ‘연결 중단’입니다. 둘째에는 마침표도 있고 글 한 부분이 끝났다는 소식도 있습니다. 전체 응답이 성공했다는 신호까지 받은 것은 셋째뿐입니다. 마지막처럼 서비스에서 중단을 알린 경우에는 그 상태를 남깁니다. <a href="https://developers.openai.com/api/docs/guides/streaming-responses">스트리밍 응답을 읽는 순서</a></p>
+<h2 id="한꺼번에-보이는-문제와-아예-오지-않는-문제">한꺼번에 보이는 문제와 아예 오지 않는 문제</h2>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>관찰한 장면</th>
+					<th>다음에 확인할 곳</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>test_stream.py</code>에서는 시간차가 나는데 API 문서 화면에는 한꺼번에 보입니다.</td>
+					<td>문서 화면이 전체 응답을 기다릴 수 있습니다. 예제 첫 화면의 ‘나눠 받기’와도 비교합니다.</td>
+			</tr>
+			<tr>
+					<td>서버에 직접 연결하면 나눠 보이고 중계 서버를 거치면 몰아서 보입니다.</td>
+					<td>중계 서버가 본문을 모았다 보내는지 확인합니다. 이 동작을 버퍼링이라고 합니다.</td>
+			</tr>
+			<tr>
+					<td>‘시간 초과’가 나타납니다.</td>
+					<td>화면에서 정한 대기 한도인 15초를 넘겨 읽기를 중단했습니다. <code>view/chat.js</code>에서 <code>15000</code>을 찾아봅니다.</td>
+			</tr>
+			<tr>
+					<td>‘응답 504’가 나타납니다.</td>
+					<td>중간 서버가 뒤쪽 서비스의 답을 제때 받지 못했다는 HTTP 응답이 왔습니다. 어느 서버까지 도착했는지 기록을 봅니다.</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>브라우저의 <code>AbortController</code>가 읽기를 멈추더라도 다른 서버에서 계산을 멈췄는지는 별도로 확인합니다. 유료 요청이라면 결과를 모른 채 다시 보내기 전에 직전 요청의 처리 상태부터 살피세요. <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort">브라우저의 요청 중단</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504">504 응답</a></p>
 <h2 id="도중에-창을-닫으면">도중에 창을 닫으면</h2>
 <p>‘네 개마다 한 개’까지만 받으면 할인인지 추가 구매인지 알 수 없습니다. 받는 쪽에선 완성된 답과 중단된 답을 구분하고, 보내는 쪽에서는 취소된 요청에 딸린 작업을 정리합니다.</p>
 <p>외부 서비스마다 한 조각의 규칙도 다릅니다. 예를 들어 <a href="https://platform.openai.com/docs/guides/streaming-responses">OpenAI의 스트리밍 응답</a>은 서버 전송 이벤트(SSE)를 사용합니다. 이벤트 종류와 완료 여부를 확인해야 합니다. 이 연습의 줄 단위 읽기 코드를 그대로 옮길 수는 없습니다.</p>
@@ -61,11 +165,19 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/adapter/">← 이전 글<strong>손님이 가격과 할인을 한꺼번에 물었다</strong></a><a href="/lab/utf8/">다음 글 →<strong>한글 한 글자가 두 번에 나뉘어 도착하면</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#한-번에-받은-문장과-나눠-받은-문장">한 번에 받은 문장과 나눠 받은 문장</a></li>
+    <li><a href="#두-시각을-따로-적어-보기">두 시각을 따로 적어 보기</a></li>
     <li><a href="#서버에서-잠시-멈추는-곳">서버에서 잠시 멈추는 곳</a></li>
+    <li><a href="#일곱-줄을-보낸다더니-여섯-줄만-왔다">일곱 줄을 보낸다더니 여섯 줄만 왔다</a>
+      <ul>
+        <li><a href="#답을-쓰는-중이라-줄-수를-모른다면">답을 쓰는 중이라 줄 수를 모른다면</a></li>
+      </ul>
+    </li>
+    <li><a href="#한꺼번에-보이는-문제와-아예-오지-않는-문제">한꺼번에 보이는 문제와 아예 오지 않는 문제</a></li>
     <li><a href="#도중에-창을-닫으면">도중에 창을 닫으면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

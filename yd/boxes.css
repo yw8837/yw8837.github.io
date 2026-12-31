@@ -1,0 +1,18 @@
+.bun-frame{margin:1.6em 0 2em;max-width:100%;color:#172e49;font-size:1rem;border-block:1px solid #c8d2db;padding:1.4em 0;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bun-frame svg{width:100%;height:auto;display:block;margin:0 auto;max-width:576px}
+.bun-frame [hidden]{display:none}
+.bun-frame .bun-options,.bun-frame .bun-tip,.bun-frame .bun-state{margin:1em auto 0;max-width:576px}
+.bun-frame .bun-level{display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap;font-weight:700}
+.bun-frame output{color:#143c9e}
+.bun-frame input{accent-color:#143c9e;cursor:pointer}
+.bun-frame input[type=range]{box-sizing:border-box;display:block;padding:0;margin:0 6px;width:calc(100% - 12px);height:44px}
+.bun-check{padding-left:6px;display:flex;align-items:center;gap:.65em}
+.bun-frame .bun-check input{margin:0;flex-shrink:0;width:21px;height:21px}
+.bun-frame .bun-check label{cursor:pointer;display:flex;align-items:center;min-height:44px;flex-grow:1;word-break:keep-all}
+.bun-state{border-top:1px dashed #a8b9c8;padding-top:.85em}
+.bun-state strong,.bun-state span{display:block}
+.bun-state span{margin-top:.15em}
+.bun-frame .bun-tip{color:#4d6175;font-size:.91em;word-break:keep-all}
+.bun-frame input:focus-visible{outline:3px solid #214fc6;outline-offset:3px}
+@media(max-width:480px){.bun-frame svg text{font-size:17px}}
+@media print{.bun-frame .bun-options{display:none}}

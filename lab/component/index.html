@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="component">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 강의</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>리액트 화면에서 숫자 3의 출처 찾기</h1><p class="entry">화면의 수량을 바꾸려면 어디를 고쳐야 할까요? 표시를 맡은 부분부터 거꾸로 따라가서 숫자를 보관하는 곳을 찾습니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
     <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
     <li><a href="#화면에-숫자가-사라지는-두-가지-실수">화면에 숫자가 사라지는 두 가지 실수</a></li>
+    <li><a href="#더하기-버튼에-기호-하나만-적혀-있다면">더하기 버튼에 기호 하나만 적혀 있다면</a></li>
     <li><a href="#주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</a></li>
   </ul>
 </nav></details>
@@ -64,6 +76,19 @@
 
 <details><summary>중괄호를 넣었더니 ‘개’만 남았습니다. 값을 보내는 쪽에서 무엇을 볼까요?</summary><code>&lt;Summary qty={3} /&gt;</code>로 보내고 <code>function Summary({count})</code>로 받으면 이름이 어긋납니다. <code>&lt;Summary count={3} /&gt;</code>로 맞추고 3을 0으로도 바꿔 보세요. 글자가 사라진 자리와 ‘0개’는 구분돼야 합니다.</details>
 
+<h2 id="더하기-버튼에-기호-하나만-적혀-있다면">더하기 버튼에 기호 하나만 적혀 있다면</h2>
+<p>수량 옆에 <code>+</code> 버튼이 두 개 있습니다. 식빵 줄에 하나, 소금빵 줄에 하나입니다. 화면을 보면서는 구분이 되지만 버튼 이름만 차례로 들으면 어느 빵이 늘어날지 알기 어렵습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> AddOne({ bread, onAdd }) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> (
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#7ee787">button</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;button&#34;</span> className<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;step&#34;</span>
+</span></span><span style="display:flex;"><span>            aria<span style="color:#f85149">-</span>label<span style="color:#ff7b72;font-weight:bold">=</span>{bread <span style="color:#ff7b72;font-weight:bold">+</span> <span style="color:#a5d6ff">&#34; 한 개 더하기&#34;</span>}
+</span></span><span style="display:flex;"><span>            onClick<span style="color:#ff7b72;font-weight:bold">=</span>{onAdd}&gt;
+</span></span><span style="display:flex;"><span>      <span style="color:#ff7b72;font-weight:bold">+</span>
+</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#7ee787">button</span>&gt;
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><code>&lt;AddOne bread=&quot;식빵&quot; onAdd={addLoaf} /&gt;</code>로 쓰면 버튼 이름은 ‘식빵 한 개 더하기’입니다. <code>addLoaf</code>는 상위 컴포넌트에서 준비한 함수입니다. <code>onClick={onAdd}</code>는 이 함수를 연결합니다. <code>onClick={onAdd()}</code>라고 쓰면 화면을 그리면서 그 자리에서 호출합니다.</p>
+<p>JSX에서 CSS 클래스는 <code>className</code>으로 적습니다. <code>aria-label</code>과 <code>data-*</code>는 HTML처럼 붙임표를 남깁니다. <a href="https://react.dev/learn/writing-markup-with-jsx">JSX 속성 표기</a> · <a href="/lab/render/">버튼을 이름으로 찾는 테스트</a></p>
 <h2 id="주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</h2>
 <p>상품 세 개를 목록으로 나열하고 둘째 상품에만 ‘품절’이라고 적는 부가 기능을 생각해 봅시다. jQuery로 화면을 직접 고친다면 바꿀 요소를 찾는 줄부터 읽게 됩니다. 리액트에서는 둘째 상품을 구별할 번호와 품절 상태가 어디에 있는지부터 찾습니다.</p>
 <p>리스트 표현에 상품 이름을 쓰더라도 항목을 구별할 <code>key</code>에는 상품 고유 번호가 낫습니다. 검색 폼(form)에서 ‘빵’을 골라 목록이 둘로 줄어도 번호는 그대로입니다. 글자를 회색으로 만드는 인라인 스타일만 바꿔서는 화면을 읽어 주는 도구에 품절 여부가 전달되지 않으니 글자로도 남겨 두세요.</p>
@@ -74,12 +99,14 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/async/">← 이전 글<strong>비동기 요청에서 늦게 도착한 응답 다루기</strong></a><a href="/lab/react/">다음 글 →<strong>React 상태를 교체할 때 원본이 변하지 않게 하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#한-화면에서-두-가지-역할-찾기">한 화면에서 두 가지 역할 찾기</a></li>
     <li><a href="#값을-전달하면-누구-것이-될까">값을 전달하면 누구 것이 될까?</a></li>
     <li><a href="#화면에-숫자가-사라지는-두-가지-실수">화면에 숫자가 사라지는 두 가지 실수</a></li>
+    <li><a href="#더하기-버튼에-기호-하나만-적혀-있다면">더하기 버튼에 기호 하나만 적혀 있다면</a></li>
     <li><a href="#주문-하나만-품절로-바꿔-보기">주문 하나만 품절로 바꿔 보기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

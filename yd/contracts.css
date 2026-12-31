@@ -1,0 +1,22 @@
+.article .contracts, figure.contracts {
+  margin: 1.75rem 0; padding: clamp(14px, 3.2vw, 26px);
+  border: 1px solid #c4d1df; background: #fff; color: #142741;
+  text-align: left; border-radius: 6px; font-variant-numeric: tabular-nums;
+}
+.contracts figcaption { font-size: 1.06rem; font-weight: 720; text-align: left; color: #142741; margin: 0 0 1rem; }
+.contracts .contract-controls:not([hidden]) { display: flex; gap: 10px 18px; flex-wrap: wrap; justify-content: space-between; }
+.contract-controls > div { display: flex; flex: 1 1 12rem; background: #eef3f7; padding: 3px; border-radius: 6px; }
+.contract-controls button { display: block; min-height: 44px; font: inherit; font-size: .95rem; color: #334967; border: 0; background: none; border-radius: 4px; padding: 6px 0; font-weight: 620; flex: 1; cursor: pointer; }
+.contract-controls button[aria-pressed=true] { color: #fff; background: #162b48; }
+.contract-controls button:focus-visible { outline: solid 3px #d45518; outline-offset: 2px; }
+.contract-data { margin: 26px 0 22px; }
+.contract-scale { margin: 0 4.1rem 12px 1.6rem; color: #425877; display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 3px; font-size: .875rem; line-height: 1.45; }
+.contract-scale b { font-weight: 550; }
+.contract-row { display: grid; grid-template-columns: 1.6rem minmax(0,1fr) 4.1rem; align-items: center; margin-top: 10px; font-weight: 660; font-size: 1rem; }
+.contract-row div { border-left: 1px solid #6f8194; background: #eef3f7; }
+.contract-row i { height: 23px; background: #215ba6; display: block; }
+.contract-row + .contract-row i { background:#2a756e; }
+.contract-row strong { text-align: right; }
+.contracts output { display: block; border-top: 1px solid #d7e1eb; padding-top: 14px; font-size: 1rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+@media print { .contracts .contract-controls { display: none !important; } }
+@media (forced-colors: active) { .contract-controls button[aria-pressed=true] { outline: 2px solid Highlight; } .contract-row i { border: 2px solid CanvasText; } }

@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 00:10:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/vs-code/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,13 @@
 				<pubDate>Wed, 30 Dec 2026 00:10:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/workspace/</guid>
 				<description>&lt;h2 id=&#34;가장-먼저-바꿀-건-가격표가-아닙니다&#34;&gt;가장 먼저 바꿀 건 가격표가 아닙니다&lt;/h2&gt;&#xA;&lt;p&gt;상품 가격을 800원에서 900원으로 고치고 저장했습니다. 그런데 영수증에는 여전히 800원이 나옵니다. 계산식을 살펴보기 전에 &lt;strong&gt;이번에 실행한 코드라는 표시&lt;/strong&gt;를 넣어 봅니다. 이 글에서는 첫 줄에 &lt;code&gt;수정 2&lt;/code&gt;를 적겠습니다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;수정 2&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;price &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;900&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(price)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;두 줄로 &lt;code&gt;수정 2&lt;/code&gt;, &lt;code&gt;900&lt;/code&gt;이 나오면 이 칸은 제대로 실행된 겁니다. 맨 위 줄의 숫자를 3으로 바꾸고 다시 실행하세요. 2가 그대로라면 어느 창에서 결과를 보고 있는지부터 살핍니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;어떤-창을-열었나요&#34;&gt;어떤 창을 열었나요?&lt;/h2&gt;&#xA;&lt;h3 id=&#34;화면-위에-파일-이름이-있는-경우&#34;&gt;화면 위에 파일 이름이 있는 경우&lt;/h3&gt;&#xA;&lt;p&gt;VS Code 같은 편집기에서는 같은 이름의 파일 두 개를 한꺼번에 열 수 있습니다. &lt;code&gt;다운로드&lt;/code&gt;에 있는 &lt;code&gt;price.py&lt;/code&gt;를 복사해 &lt;code&gt;연습&lt;/code&gt; 폴더에도 넣었다고 해 봅시다. 두 탭의 제목은 같아 보입니다. 파일 이름 위에 마우스를 두거나 탭 메뉴에서 경로를 확인해 보세요.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>앱에서 폴더를 열고 첫 질문 보내기</title>
+				<link>https://yw8837.github.io/use/desktop/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/desktop/</guid>
+				<description>&lt;h2 id=&#34;열어-둘-파일을-먼저-고릅니다&#34;&gt;열어 둘 파일을 먼저 고릅니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/question-kit.zip&#34;&gt;실습 파일&lt;/a&gt;을 풀고 &lt;code&gt;00-empty&lt;/code&gt;를 &lt;code&gt;one-line&lt;/code&gt;이라는 이름으로 복사합니다. 개인 문서가 섞이지 않게 빈 곳에 따로 두세요. 폴더 안에 &lt;code&gt;serve.cjs&lt;/code&gt;와 &lt;code&gt;docs&lt;/code&gt;가 나란히 있으면 맞습니다. 꼭 이 두 이름을 기억해 두세요. 앱에서 엉뚱한 폴더를 열었는지 금방 알아챌 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;아래 세 경로 중 &lt;strong&gt;지금 쓸 수 있는 한 곳&lt;/strong&gt;을 고르세요. 내 컴퓨터의 파일을 다루더라도 질문과 파일 내용이 서비스에 전송될 수 있습니다. 학교나 회사 파일은 공유해도 되는 범위를 먼저 확인합니다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

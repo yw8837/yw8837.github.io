@@ -162,6 +162,7 @@ async function copy(btn,value) {
 }
 one('#share')?.addEventListener('click',e=>copy(e.currentTarget,location.href));
 all('.prose pre, .prose table').forEach(node=>{
+  if (node.tagName==='TABLE' && node.parentElement.classList.contains('scrolltable')) return;
   const box=document.createElement('div');
   node.before(box);
   if (node.tagName==='PRE') {
@@ -431,7 +432,13 @@ for(const box of all('.histogram')){
   const times=[1,2,2,3,4,5,6,9,12,18];
   const graph=box.querySelector('.graph-area');
   const buttons=Array.from(box.querySelectorAll('button[data-width]'));
+  const showLine=box.querySelector('.connect-bins input');
+  const table=box.querySelector('.bin-counts');
+  const tbody=table.querySelector('tbody');
   function groupTimes(size){
+    tbody.replaceChildren();
+    table.querySelector('caption').textContent=size+'분씩 묶어 센 인원';
+    let total=0;
     const counts=[];
     graph.replaceChildren();
     for(let start=0;start<20;start+=size){
@@ -445,13 +452,34 @@ for(const box of all('.histogram')){
       bar.append(label);
       column.append(bar,text('small',String(start)));
       graph.append(column);
+      total+=count;
+      const row=text('tr','');
+      const interval=text('th',start+'~'+(start+size-1));
+      interval.scope='row';
+      row.append(interval,text('td',count+'명'),text('td',Math.round(100*count/times.length)+'%'),text('td',total+'명'));
+      tbody.append(row);
     }
     graph.append(text('small','20'));
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const line=document.createElementNS(svg.namespaceURI,'polyline');
+    svg.setAttribute('viewBox','0 0 100 100');
+    svg.setAttribute('preserveAspectRatio','none');
+    line.setAttribute('points',counts.map((count,i)=>((i+.5)*100/counts.length)+','+(100-count*10)).join(' '));
+    line.setAttribute('vector-effect','non-scaling-stroke');
+    svg.append(line);
+    graph.append(svg);
     for(const button of buttons)button.setAttribute('aria-pressed',String(+button.dataset.width===size));
     box.querySelector('output').textContent=size+'분씩 묶으면 0분부터 차례로 '+counts.join('명, ')+'명입니다. 모두 '+times.length+'명입니다.';
   }
   buttons.forEach(btn=>btn.addEventListener('click',()=>groupTimes(+btn.dataset.width)));
+  function toggleLine(){
+    graph.classList.toggle('joined',showLine.checked);
+  }
+  showLine.addEventListener('change',toggleLine);
+  showLine.closest('label').hidden=false;
+  table.hidden=false;
   groupTimes(5);
+  toggleLine();
   box.querySelector('.hist-top').hidden=false;
   box.querySelector('.hist-plot').hidden=false;
 }
@@ -533,4 +561,87 @@ for(const fig of all('.axis-demo')){
   }
   for(const btn of controls.querySelectorAll('button'))btn.addEventListener('click',()=>show(Number(btn.dataset.base)));
   controls.hidden=false;
+}
+
+
+// 누적 분산이 처음으로 목표에 닿는 축까지 남긴다.
+for (const plot of all('.pca-plot')) {
+  const bars = [...plot.querySelectorAll('[data-share]')];
+  const points = plot.querySelectorAll('.pca-dots circle');
+  const ring = plot.querySelector('.pca-hit');
+  const choices = [...plot.querySelectorAll('[data-goal]')];
+  function keep(goal) {
+    let sum = 0;
+    let count = 0;
+    for (const bar of bars) {
+      const enough = sum >= goal;
+      bar.classList.toggle('unused', enough);
+      if (enough) continue;
+      count++;
+      sum += Number(bar.dataset.share);
+    }
+    const last = points[count - 1];
+    ring.setAttribute('cx', last.getAttribute('cx'));
+    ring.setAttribute('cy', last.getAttribute('cy'));
+    const add = Number(bars[count - 1].dataset.share);
+    choices.forEach(el => el.setAttribute('aria-pressed', String(Number(el.dataset.goal) === goal)));
+    plot.querySelector('output').textContent = count === 1
+      ? '첫 축만 남겨도 목표인 '+sum+'%에 도달합니다. 나머지 세 방향의 차이는 잃습니다.'
+      : '목표가 '+goal+'%이면 축이 '+count+'개 필요합니다. 앞의 '+(count - 1)+'개로는 '+(sum-add)+'%이고, '+count+'번째 몫 '+add+'%를 더하면 '+sum+'%가 됩니다.';
+  }
+  choices.forEach(el => el.addEventListener('click', () => keep(Number(el.dataset.goal))));
+  keep(90);
+  plot.querySelector('.pca-control').hidden = false;
+}
+
+// 한 자리에서 후보를 고르는 실험. 확률은 큰 순서이며 온도는 양수다.
+for (const panel of all('.word-pick')) {
+  const items = [...panel.querySelectorAll('[data-base]')];
+  const rules = [...panel.querySelectorAll('[data-rule]')];
+  const heat = [...panel.querySelectorAll('[data-heat]')];
+  const draw = panel.querySelector('[data-draw]');
+  const line = panel.querySelector('output');
+  const lead = '오늘 아침에 구운 ';
+  const pct = v => (v * 100).toFixed(1).replace(/\.0$/, '')+'%';
+  const names = items.map(item => item.querySelector('b').textContent);
+  let method = 'p', temperature = 1, chances = [], turn = 0;
+  function show() {
+    const weights = items.map(el => Math.pow(Number(el.dataset.base) / 100, 1 / temperature));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let kept = 0, n = 0;
+    const goal = method === 'p' ? total * .8 : total;
+    const limit = method === 'k' ? 2 : weights.length;
+    for (const weight of weights) {
+      if (n >= limit || kept >= goal) break;
+      kept += weight;
+      n++;
+    }
+    chances = weights.slice(0, n).map(v => v / kept);
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      item.querySelector('span').textContent = pct(weights[i] / total);
+      item.querySelector('strong').textContent = i < n ? pct(chances[i]) : '제외';
+      item.querySelector('i i').style.width = ((chances[i] || 0)*100)+'%';
+      item.classList.toggle('word-out', i >= n);
+    }
+    rules.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.rule === method)));
+    heat.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.heat) === temperature)));
+    const reason = method === 'p' ? '누적 80%를 채우려면 '+names[n-1]+'까지 '+n+'개가 필요합니다.' :
+      method === 'k' ? '확률이 높은 두 개만 남깁니다.' : '모든 후보가 남습니다.';
+    panel.querySelector('.word-note').textContent = '온도 '+temperature+'에서 '+reason+' 걸러내기 전 이들의 몫은 '+pct(kept/total)+'입니다.';
+    turn = 0;
+    line.textContent = lead+'___';
+  }
+  for (const btn of rules) btn.addEventListener('click', () => { method = btn.dataset.rule; show(); });
+  for (const btn of heat) btn.addEventListener('click', () => { temperature = Number(btn.dataset.heat); show(); });
+  draw.addEventListener('click', () => {
+    let point = Math.random();
+    let i = 0;
+    while (i + 1 < chances.length && point >= chances[i]) point -= chances[i++];
+    turn++;
+    line.textContent = lead+names[i]+' · '+turn+'회째';
+  });
+  show();
+  panel.querySelector('.word-tools').hidden = false;
+  panel.querySelector('.word-try').hidden = false;
 }

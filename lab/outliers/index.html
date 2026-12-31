@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="outliers">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,15 +41,63 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-plan">머신러닝</a> / 실습</span><time datetime="2026-12-30"><span class="sr-only">기록일 </span>2026. 12. 30.</time></div>
 <h1>24분을 기다렸다는 기록을 지워도 될까</h1><p class="entry">평소보다 네 배 넘게 오래 기다린 손님이 있습니다. 입력 오류인지, 정말 일어난 일인지 확인하기 전까지 그 숫자에 표시만 해 둡니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#앞뒤가-안-맞는-한-줄부터-찾습니다">앞뒤가 안 맞는 한 줄부터 찾습니다</a></li>
     <li><a href="#한-명에게서만-나온-숫자">한 명에게서만 나온 숫자</a></li>
     <li><a href="#마지막-숫자는-왜-3보다-작을까">마지막 숫자는 왜 3보다 작을까</a></li>
+    <li><a href="#24분은-어느-막대에-들어갈까">24분은 어느 막대에 들어갈까</a></li>
   </ul>
 </nav></details>
 
-<div class="prose"><h2 id="한-명에게서만-나온-숫자">한 명에게서만 나온 숫자</h2>
+<div class="prose"><h2 id="앞뒤가-안-맞는-한-줄부터-찾습니다">앞뒤가 안 맞는 한 줄부터 찾습니다</h2>
+<p>카페 네 곳에서 어제 손님이 기다린 시간을 보내 왔습니다. 단위는 분입니다. 표에서 두 곳을 골라 어떤 내용을 다시 물어볼지 적어 보세요.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>지점</th>
+					<th style="text-align: right">최단</th>
+					<th style="text-align: right">평균</th>
+					<th style="text-align: right">최장</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>가</td>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">6</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">9</td>
+			</tr>
+			<tr>
+					<td>다</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">7</td>
+			</tr>
+			<tr>
+					<td>라</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">24</td>
+			</tr>
+	</tbody>
+</table></div>
+<details><summary>다 지점과 라 지점에 같은 질문을 해도 될까요?</summary>다 지점에는 세 수가 같은 날의 같은 손님을 대상으로 한 것인지 묻습니다. 아무도 5분보다 일찍 받지 못했는데 평균이 4분일 수는 없습니다. 라 지점의 24분은 드물어 보여도 가능한 값입니다. 그때 주문표와 시간을 대조해 봐야 합니다.</details>
+
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;가&#34;</span>, <span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">6</span>), (<span style="color:#a5d6ff">&#34;나&#34;</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">9</span>),
+</span></span><span style="display:flex;"><span>        (<span style="color:#a5d6ff">&#34;다&#34;</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">7</span>), (<span style="color:#a5d6ff">&#34;라&#34;</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">24</span>)]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> name, least, average, most <span style="color:#ff7b72;font-weight:bold">in</span> rows:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">not</span> least <span style="color:#ff7b72;font-weight:bold">&lt;=</span> average <span style="color:#ff7b72;font-weight:bold">&lt;=</span> most:
+</span></span><span style="display:flex;"><span>        print(name, <span style="color:#a5d6ff">&#34;평균을 다시 확인하세요&#34;</span>)
+</span></span></code></pre></div><p>한 줄 안에서 말이 되는지 검사하면 ‘다’만 표시됩니다. 이번에는 <strong>같은 열의 다른 값과 비교</strong>해 24분을 살펴봅시다.</p>
+<h2 id="한-명에게서만-나온-숫자">한 명에게서만 나온 숫자</h2>
 <p>대기 시간이 짧은 순으로 적힌 기록이 아홉 개 있습니다. 2, 3, 4, 4, 5, 5, 6, 7, 24분입니다. 다른 값과 한참 떨어진 24분을 이상치로 볼 수 있을까요? 가운데 절반이 어느 구간에 몰렸는지 먼저 봅니다. <a href="/lab/percentile/">선형 보간 방식</a>에서는 아래에서 25%인 지점이 세 번째 값 4, 75%인 지점이 일곱 번째 값 6입니다.</p>
 <p>두 값의 차이 <code>6 - 4 = 2</code>를 <strong class="compact">사분위 범위</strong>(IQR)라고 합니다. 여기서는 가운데 절반이 차지한 폭의 1.5배만큼 양쪽으로 더 나가면 검토 대상으로 표시하겠습니다. 아래쪽 경계는 1, 위쪽은 9입니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> mean, pstdev, quantiles
@@ -56,16 +115,41 @@
 <p>아홉 건뿐인 표에서 어느 쪽을 자동 삭제 기준으로 삼기 어렵습니다. 24분을 240분으로 고친 뒤 마지막 줄이 얼마나 달라지는지 보세요. 한 값이 커지면 비교할 기준도 함께 움직입니다.</p>
 <details><summary>그날 대형 주문이 실제로 들어왔다면 어떻게 기록하면 좋을까요?</summary>원본의 24분을 남기고 대형 주문 여부를 별도 열에 적습니다. 일반 주문 대기 시간을 설명한다면 어떤 주문을 뺐는지, 전체 주문을 기준으로 하면 얼마나 달라지는지 함께 적습니다. 주문표 옮기는 과정에서 2.4가 24로 바뀌었다면 근거를 남기고 고칩니다.</details>
 
+<h2 id="24분은-어느-막대에-들어갈까">24분은 어느 막대에 들어갈까</h2>
+<p>상자그림에서 떨어져 있던 점을 히스토그램에서도 찾아봅니다. 가로축을 5분씩 나누고 왼쪽 끝은 포함합니다. 예를 들어 5분은 두 번째 구간입니다. 컴퓨터에서 NumPy와 Matplotlib 3.10 이상을 써서 같은 값을 두 방식으로 그려 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">numpy</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">np</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">matplotlib.pyplot</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">plt</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>wait <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">7</span>, <span style="color:#a5d6ff">24</span>]
+</span></span><span style="display:flex;"><span>edges <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">15</span>, <span style="color:#a5d6ff">20</span>, <span style="color:#a5d6ff">25</span>]
+</span></span><span style="display:flex;"><span>freq, _ <span style="color:#ff7b72;font-weight:bold">=</span> np<span style="color:#ff7b72;font-weight:bold">.</span>histogram(wait, bins<span style="color:#ff7b72;font-weight:bold">=</span>edges)
+</span></span><span style="display:flex;"><span>print(freq<span style="color:#ff7b72;font-weight:bold">.</span>tolist(), int(freq<span style="color:#ff7b72;font-weight:bold">.</span>sum()))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>fig, (hist, box) <span style="color:#ff7b72;font-weight:bold">=</span> plt<span style="color:#ff7b72;font-weight:bold">.</span>subplots(<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>, figsize<span style="color:#ff7b72;font-weight:bold">=</span>(<span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">4</span>), sharex<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>,
+</span></span><span style="display:flex;"><span>                               gridspec_kw<span style="color:#ff7b72;font-weight:bold">=</span>{<span style="color:#a5d6ff">&#34;height_ratios&#34;</span>: [<span style="color:#a5d6ff">3</span>, <span style="color:#a5d6ff">1</span>]})
+</span></span><span style="display:flex;"><span>hist<span style="color:#ff7b72;font-weight:bold">.</span>hist(wait, bins<span style="color:#ff7b72;font-weight:bold">=</span>edges, color<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;#164d77&#34;</span>, edgecolor<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;white&#34;</span>)
+</span></span><span style="display:flex;"><span>hist<span style="color:#ff7b72;font-weight:bold">.</span>set_ylabel(<span style="color:#a5d6ff">&#34;Orders&#34;</span>)
+</span></span><span style="display:flex;"><span>box<span style="color:#ff7b72;font-weight:bold">.</span>boxplot(wait, orientation<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;horizontal&#34;</span>)
+</span></span><span style="display:flex;"><span>box<span style="color:#ff7b72;font-weight:bold">.</span>set_xticks(edges)
+</span></span><span style="display:flex;"><span>box<span style="color:#ff7b72;font-weight:bold">.</span>set_xlabel(<span style="color:#a5d6ff">&#34;Wait (minutes)&#34;</span>)
+</span></span><span style="display:flex;"><span>fig<span style="color:#ff7b72;font-weight:bold">.</span>tight_layout()
+</span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
+</span></span></code></pre></div><p>결과는 <code>[4, 4, 0, 0, 1]</code>입니다. 마지막 한 건이 24분입니다. 상자그림의 점은 정확한 위치를 알려 주고, 히스토그램에는 10분부터 20분 미만까지 주문이 하나도 없다는 사실이 드러납니다.</p>
+<details><summary>끝 눈금을 20으로 정하고 25를 빼면 무엇을 놓칠까요?</summary>막대 높이를 더하면 8입니다. 24분짜리 주문이 구간 밖이라 계산에서 빠졌습니다. 위쪽 그림과 아래쪽 그림이 사용하는 자료 수가 달라집니다. 직접 구간을 만들 때는 막대 높이의 합을 원래 건수와 맞춰 보세요. <a href="https://numpy.org/doc/stable/reference/generated/numpy.histogram.html">NumPy의 히스토그램</a>은 마지막 구간에서만 오른쪽 끝값까지 포함합니다.</details>
+
 <p><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">미국 국립표준기술연구소의 상자그림 설명</a> · <a href="/lab/clean/">검증 자료의 값을 먼저 보면 안 되는 이유</a></p>
 </div>
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/clean/">← 이전 글<strong>결측값을 채우기 전에 표부터 나누기</strong></a><a href="/lab/series/">다음 글 →<strong>시계열에서 미래를 가리는 방법</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#앞뒤가-안-맞는-한-줄부터-찾습니다">앞뒤가 안 맞는 한 줄부터 찾습니다</a></li>
     <li><a href="#한-명에게서만-나온-숫자">한 명에게서만 나온 숫자</a></li>
     <li><a href="#마지막-숫자는-왜-3보다-작을까">마지막 숫자는 왜 3보다 작을까</a></li>
+    <li><a href="#24분은-어느-막대에-들어갈까">24분은 어느 막대에 들어갈까</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

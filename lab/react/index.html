@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="react">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +41,62 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>React 상태를 교체할 때 원본이 변하지 않게 하기</h1><p class="entry">할 일 하나만 완료했는데 다른 목록도 같이 바뀌었다면 같은 객체를 공유하고 있는지 보세요.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#렌더링-시점의-값을-보존하기">렌더링 시점의 값을 보존하기</a></li>
+    <li><a href="#주문이-세-건인데-왜-두-줄만-바뀔까">주문이 세 건인데 왜 두 줄만 바뀔까?</a></li>
+    <li><a href="#주문-제목을-쓰면-요청-사항이-사라진다">주문 제목을 쓰면 요청 사항이 사라진다</a>
+      <ul>
+        <li><a href="#입력칸에-글자가-들어가지-않는다면">입력칸에 글자가 들어가지 않는다면</a></li>
+      </ul>
+    </li>
     <li><a href="#두-번째-할-일만-끝냈다고-표시하기">두 번째 할 일만 끝냈다고 표시하기</a></li>
+    <li><a href="#할-일-두-개의-이름이-같으면">할 일 두 개의 이름이 같으면</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><h2 id="렌더링-시점의-값을-보존하기">렌더링 시점의 값을 보존하기</h2>
 <p>컴포넌트는 전달받은 props와 현재 state로 화면을 계산합니다. 상태 배열을 직접 수정하면 이전 화면이 참조하는 값도 달라지고 새로 그릴 필요를 감지하지 못할 수 있습니다.</p>
 <p>React에서 setItems(prev =&gt; prev.map(&hellip;))처럼 새 배열을 반환해 보세요. 바꿀 항목만 새 객체로 만듭니다. 아래는 React를 설치하지 않고도 확인할 수 있는 JavaScript 부분입니다.</p>
+<h2 id="주문이-세-건인데-왜-두-줄만-바뀔까">주문이 세 건인데 왜 두 줄만 바뀔까?</h2>
+<p>진열대엔 빵이 두 종류, 주문서엔 수량이 세 줄 있습니다. 다음 날 같은 수량을 두 배씩 준비하려고 합니다. 첫 반복문에서 <strong class="compact">어디까지</strong> 도는지와 <strong class="compact">무엇을</strong> 꺼내는지 짝지어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> breads <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;식빵&#34;</span>, <span style="color:#a5d6ff">&#34;단팥빵&#34;</span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> counts <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">4</span>];
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> doubled <span style="color:#ff7b72;font-weight:bold">=</span> [];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">let</span> i <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>; i <span style="color:#ff7b72;font-weight:bold">&lt;</span> breads.length; i<span style="color:#ff7b72;font-weight:bold">++</span>) {
+</span></span><span style="display:flex;"><span>  doubled.push(counts[i] <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">2</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>console.log(doubled.join(<span style="color:#a5d6ff">&#34;, &#34;</span>));
+</span></span><span style="display:flex;"><span>console.log(counts.map(n =&gt; n <span style="color:#ff7b72;font-weight:bold">*</span> <span style="color:#a5d6ff">2</span>).join(<span style="color:#a5d6ff">&#34;, &#34;</span>));
+</span></span></code></pre></div><p>첫 줄은 <code>4, 2</code>에서 끝납니다. <code>breads.length</code>가 2여서 <code>i</code>가 2가 되자마자 반복이 끝났습니다. 셋째 주문이 빠졌는데도 오류는 뜨지 않습니다.</p>
+<p><code>breads.length</code>를 <code>counts.length</code>로 바꿔 보세요. 두 줄 모두 <code>4, 2, 8</code>이 나와야 합니다. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map">map</a>을 쓰면 값을 꺼낼 배열 이름을 한 번만 쓰면 됩니다. 아래에서는 이 방법으로 특정 주문 하나를 바꿉니다.</p>
+<details><summary>빵 종류가 네 개로 늘어나면 원래 반복문은 무엇을 출력할까요?</summary><code>4, 2, 8, NaN</code>입니다. 네 번째 수량을 읽으면 <code>undefined</code>이고, 여기에 2를 곱한 결과가 숫자로 나타낼 수 없다는 뜻의 <code>NaN</code>입니다. 빵 종류와 주문이 우연히 세 개씩일 때만 차이가 보이지 않습니다.</details>
+
+<h2 id="주문-제목을-쓰면-요청-사항이-사라진다">주문 제목을 쓰면 요청 사항이 사라진다</h2>
+<p><a href="/yd/bakery-kit.zip">빵집 예제 ZIP</a>을 풀고 <a href="/lab/setupweb/">리액트 화면을 여는 순서</a>에 따라 <code>03-react</code>를 실행합니다. 아래쪽의 <strong class="compact">주문 메모 미리보기</strong>를 열고 제목에는 ‘모둠 빵’, 요청 사항에는 ‘두 봉지로 나눠 주세요’를 씁니다. 제목만 ‘단팥빵’으로 바꿔 보세요. 아래 문장은 남아 있어야 합니다.</p>
+<p><code>card.jsx</code>에서 상태로 두 칸을 묶어 두었습니다. 지금 바꾼 칸이 어느 쪽인지는 요소의 <code>name</code>에 적혀 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> [fields, setFields] <span style="color:#ff7b72;font-weight:bold">=</span> useState({title<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#39;&#39;</span>, note<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#39;&#39;</span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">function</span> edit(event) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">const</span> {name, value} <span style="color:#ff7b72;font-weight:bold">=</span> event.target;
+</span></span><span style="display:flex;"><span>  setFields(old =&gt; ({...old, [name]<span style="color:#ff7b72;font-weight:bold">:</span> value}));
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>제목을 바꿀 때 <code>name</code>은 <code>&quot;title&quot;</code>입니다. <code>...old</code>가 두 칸의 이전 내용을 펼쳐 놓고, 바로 뒤의 <code>[name]</code>이 제목 한 칸을 덮어씁니다. 다음 실험은 브라우저에서도 단독으로 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> old <span style="color:#ff7b72;font-weight:bold">=</span> {title<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;모둠 빵&#34;</span>, note<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;두 봉지로 나눠 주세요&#34;</span>};
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> name <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;title&#34;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> value <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;단팥빵&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>console.log(({[name]<span style="color:#ff7b72;font-weight:bold">:</span> value}).note);
+</span></span><span style="display:flex;"><span>console.log(({...old, [name]<span style="color:#ff7b72;font-weight:bold">:</span> value}).note);
+</span></span><span style="display:flex;"><span>console.log(({[name]<span style="color:#ff7b72;font-weight:bold">:</span> value, ...old}).title);
+</span></span></code></pre></div><p>첫 줄은 요청 사항이 없어서 <code>undefined</code>입니다. 둘째 줄에는 ‘두 봉지로 나눠 주세요’가 남습니다. 셋째 줄에는 무엇이 나올까요? 옛 값을 뒤에서 펼쳤으니 다시 ‘모둠 빵’입니다.</p>
+<h3 id="입력칸에-글자가-들어가지-않는다면">입력칸에 글자가 들어가지 않는다면</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span>&lt;<span style="color:#7ee787">input</span> name<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;title&#34;</span> value<span style="color:#ff7b72;font-weight:bold">=</span>{fields.title} onChange<span style="color:#ff7b72;font-weight:bold">=</span>{edit} /&gt;
+</span></span></code></pre></div><p>리액트는 <code>value</code>에 적힌 값을 보여 줍니다. 한 글자를 칠 때 <code>onChange</code>가 <code>edit</code>을 불러 새 상태를 기록해야 그 글자가 남습니다. 예제 사본에서 제목 칸의 <code>onChange={edit}</code>만 잠시 빼고 개발자 도구의 콘솔을 열어 보세요. 입력해도 예전 글자가 다시 보입니다. 확인한 뒤에는 뺀 부분을 돌려놓으세요. <a href="https://react.dev/reference/react-dom/components/input">React의 입력 요소 설명</a></p>
+<details><summary>입력은 되는데 제목 대신 요청 사항만 바뀐다면 어디를 볼까요?</summary>두 요소의 <code>name</code>을 확인하세요. 제목 칸에 <code>name=&quot;note&quot;</code>를 붙이면 같은 함수가 요청 사항을 고칩니다. <code>name</code>은 이 예제에서 어느 칸을 바꿀지 정합니다. 그 자체가 글자를 저장해 주지는 않습니다.</details>
+
 <h2 id="두-번째-할-일만-끝냈다고-표시하기">두 번째 할 일만 끝냈다고 표시하기</h2>
 <p><code>items</code>는 누르기 전 화면에 있던 값입니다. 두 번째 항목을 바꾼 다음 원래 목록과 새 목록을 각각 읽습니다. 이 계산은 리액트를 설치하지 않고도 확인할 수 있습니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> items <span style="color:#ff7b72;font-weight:bold">=</span> [{id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">1</span>, done<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#79c0ff">false</span>}, {id<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#a5d6ff">2</span>, done<span style="color:#ff7b72;font-weight:bold">:</span><span style="color:#79c0ff">false</span>}];
@@ -49,6 +105,31 @@
 </span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>false true
 </span></span></code></pre></div><p>이전 배열의 둘째 항목은 그대로입니다. 바뀐 항목과 바뀌지 않은 항목의 참조도 각각 비교해 보세요.</p>
+<h2 id="할-일-두-개의-이름이-같으면">할 일 두 개의 이름이 같으면</h2>
+<p>세 사람이 한꺼번에 빵을 예약했습니다. 앞의 두 건은 이름까지 같은 ‘식빵’입니다. 12번 손님만 수령했는데 글자가 ‘식빵’인 줄을 모두 지우면 11번 손님의 주문도 사라집니다.</p>
+<p>아래에서 <code>map</code>은 각 예약을 바꿀지 결정합니다. <code>filter</code>는 그중 지금 보여 줄 예약을 고릅니다. 화면에서 안 보이는 12번도 원장에는 남습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">const</span> orders <span style="color:#ff7b72;font-weight:bold">=</span> [
+</span></span><span style="display:flex;"><span>  { id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">11</span>, bread<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;식빵&#34;</span>, picked<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#79c0ff">false</span> },
+</span></span><span style="display:flex;"><span>  { id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">12</span>, bread<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;식빵&#34;</span>, picked<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#79c0ff">false</span> },
+</span></span><span style="display:flex;"><span>  { id<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">13</span>, bread<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">&#34;바게트&#34;</span>, picked<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#79c0ff">false</span> }
+</span></span><span style="display:flex;"><span>];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">function</span> pickUp(list, id) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> list.map(order =&gt;
+</span></span><span style="display:flex;"><span>    order.id <span style="color:#ff7b72;font-weight:bold">===</span> id <span style="color:#ff7b72;font-weight:bold">?</span> { ...order, picked<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#79c0ff">true</span> } <span style="color:#ff7b72;font-weight:bold">:</span> order
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> updated <span style="color:#ff7b72;font-weight:bold">=</span> pickUp(orders, <span style="color:#a5d6ff">12</span>);
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> waiting <span style="color:#ff7b72;font-weight:bold">=</span> updated.filter(order =&gt; <span style="color:#ff7b72;font-weight:bold">!</span>order.picked);
+</span></span><span style="display:flex;"><span>console.log(waiting.map(order =&gt; order.id).join(<span style="color:#a5d6ff">&#34;, &#34;</span>));
+</span></span><span style="display:flex;"><span>console.log(orders[<span style="color:#a5d6ff">1</span>].picked, updated[<span style="color:#a5d6ff">1</span>].picked);
+</span></span></code></pre></div><p>첫 줄은 <code>11, 13</code>, 다음 줄은 <code>false true</code>입니다. <code>pickUp(orders, 12)</code>를 <code>pickUp(orders, 99)</code>로 바꾸면 몇 건이 남나요?</p>
+<p>React 화면에서는 <code>orders</code>를 <code>useState</code>로 보관하고, 위 함수를 다음처럼 연결합니다. <code>onClick</code>에 넣은 함수는 누르는 순간에만 실행됩니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-jsx" data-lang="jsx"><span style="display:flex;"><span>&lt;<span style="color:#7ee787">button</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;button&#34;</span> onClick<span style="color:#ff7b72;font-weight:bold">=</span>{() =&gt; setOrders(prev =&gt; pickUp(prev, order.id))}&gt;
+</span></span><span style="display:flex;"><span>  {order.id}번 수령 처리
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#7ee787">button</span>&gt;
+</span></span></code></pre></div><p>주문을 찾을 때 문서에서 몇 번째 버튼인지 셀 필요가 없습니다. <code>order.id</code>는 버튼을 그릴 때 이미 그 줄이 가진 값입니다. <a href="https://react.dev/learn/updating-arrays-in-state">배열을 바꾸는 예시 더 보기</a></p>
 <details><summary>배열을 복사한 뒤 안쪽 객체를 직접 수정하면요?</summary>얕은 복사는 안쪽 객체를 공유합니다. 변경할 깊이까지 새 객체를 만들어야 합니다.</details>
 
 <hr>
@@ -57,11 +138,19 @@
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/component/">← 이전 글<strong>리액트 화면에서 숫자 3의 출처 찾기</strong></a><a href="/lab/hooks/">다음 글 →<strong>수량을 바꾸면 브라우저 탭 제목도 바뀐다</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#렌더링-시점의-값을-보존하기">렌더링 시점의 값을 보존하기</a></li>
+    <li><a href="#주문이-세-건인데-왜-두-줄만-바뀔까">주문이 세 건인데 왜 두 줄만 바뀔까?</a></li>
+    <li><a href="#주문-제목을-쓰면-요청-사항이-사라진다">주문 제목을 쓰면 요청 사항이 사라진다</a>
+      <ul>
+        <li><a href="#입력칸에-글자가-들어가지-않는다면">입력칸에 글자가 들어가지 않는다면</a></li>
+      </ul>
+    </li>
     <li><a href="#두-번째-할-일만-끝냈다고-표시하기">두 번째 할 일만 끝냈다고 표시하기</a></li>
+    <li><a href="#할-일-두-개의-이름이-같으면">할 일 두 개의 이름이 같으면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

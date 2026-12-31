@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="playground">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step7-cases">캐글과 프로젝트</a> / 프로젝트</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>캐글 S6E7 예측 파일 두 개를 비교한 기록</h1><p class="entry">29만 5,753행을 출력한 두 후보가 정말 같은지, 클래스별 건수만 보고 판단해 봅니다.</p>
-<div class="tools"><span>약 1분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#파일-생성과-대회-제출을-구분하기">파일 생성과 대회 제출을 구분하기</a></li>
     <li><a href="#행이-몇-개-달라졌는지-어디까지-알-수-있을까">행이 몇 개 달라졌는지 어디까지 알 수 있을까?</a></li>
+    <li><a href="#합계가-같은-두-파일을-일부러-만들어-보기">합계가 같은 두 파일을 일부러 만들어 보기</a></li>
   </ul>
 </nav></details>
 
@@ -49,6 +61,18 @@
 </span></span></code></pre></div><p><strong class="compact">실행 결과</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>295753 295753 [-37, 37, 0]
 </span></span></code></pre></div><p>첫 클래스가 37개 줄고 두 번째가 37개 늘었습니다. 행 순서가 일치한다는 가정 아래 최소 37행이 바뀌었습니다. 양방향 변경은 합계에서 상쇄될 수 있습니다.</p>
+<h2 id="합계가-같은-두-파일을-일부러-만들어-보기">합계가 같은 두 파일을 일부러 만들어 보기</h2>
+<p>작은 예로 확인해 봅니다. 아래 글자는 가상 분류 결과이고, 숫자는 주문 번호입니다. 두 번째 파일에는 순서가 바뀐 채로 들어 있습니다. A와 B를 각각 두 번 예측한 점은 같습니다. 번호를 맞춰 놓고 두 예측이 다른 주문을 찾아보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>first <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>), (<span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>), (<span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>), (<span style="color:#a5d6ff">14</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>)]
+</span></span><span style="display:flex;"><span>second <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">14</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>), (<span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>), (<span style="color:#a5d6ff">11</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>), (<span style="color:#a5d6ff">13</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>)]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>a, b <span style="color:#ff7b72;font-weight:bold">=</span> dict(first), dict(second)
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">assert</span> len(first) <span style="color:#ff7b72;font-weight:bold">==</span> len(a) <span style="color:#ff7b72;font-weight:bold">and</span> len(second) <span style="color:#ff7b72;font-weight:bold">==</span> len(b)
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">assert</span> a<span style="color:#ff7b72;font-weight:bold">.</span>keys() <span style="color:#ff7b72;font-weight:bold">==</span> b<span style="color:#ff7b72;font-weight:bold">.</span>keys()
+</span></span><span style="display:flex;"><span>changed <span style="color:#ff7b72;font-weight:bold">=</span> [(i, a[i], b[i]) <span style="color:#ff7b72">for</span> i <span style="color:#ff7b72;font-weight:bold">in</span> sorted(a) <span style="color:#ff7b72">if</span> a[i] <span style="color:#ff7b72;font-weight:bold">!=</span> b[i]]
+</span></span><span style="display:flex;"><span>print(changed)
+</span></span></code></pre></div><p>12번은 A에서 B, 13번은 B에서 A로 옮겨 갔습니다. 두 건이 바뀌었는데 집계표만 보면 변화가 없습니다. 14번을 12번으로 바꾸면 첫 번째 <code>assert</code>에서 멈춥니다. 같은 주문이 두 번 들어올 때 딕셔너리는 뒷값만 남기기 때문입니다.</p>
+<p>두 보고서로 확인한 범위는 위의 총개수까지입니다. 이 네 줄은 합계에서 보이지 않는 변화를 설명하려고 만든 예입니다.</p>
 <details><summary>fit의 총개수가 같으면 해당 행도 전부 같을까요?</summary>아닙니다. 어떤 행은 들어오고 다른 행은 빠졌을 수 있습니다. ID로 정렬한 뒤 두 예측이 달라진 행을 직접 세어야 합니다.</details>
 
 <hr>
@@ -57,11 +81,13 @@
 
 <div class="step-guide"><span>기록을 어디까지 믿을지 고민된다면</span><a href="/read-data/">수치와 출처 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/blend/">← 이전 글<strong>앙상블을 하기 전에 두 모델의 오답 비교하기</strong></a><a href="/lab/farm/">다음 글 →<strong>Kaggriculture에서 같은 상대와 다시 겨룬 이유</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#파일-생성과-대회-제출을-구분하기">파일 생성과 대회 제출을 구분하기</a></li>
     <li><a href="#행이-몇-개-달라졌는지-어디까지-알-수-있을까">행이 몇 개 달라졌는지 어디까지 알 수 있을까?</a></li>
+    <li><a href="#합계가-같은-두-파일을-일부러-만들어-보기">합계가 같은 두 파일을 일부러 만들어 보기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

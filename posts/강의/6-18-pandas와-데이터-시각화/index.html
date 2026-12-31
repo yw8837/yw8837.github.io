@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-18T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="note19">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,15 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 강의</span><time datetime="2026-06-18"><span class="sr-only">기록일 </span>2026. 6. 18.</time></div>
 <h1>pandas로 표 고치고 그래프 그리기</h1><p class="entry">원본 행 수, 빠진 값, 중복 키부터 확인합니다. 그래프는 그다음입니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#가게별-막대-두-개를-그리기-전에">가게별 막대 두 개를 그리기 전에</a></li>
     <li><a href="#pandas로-빠진-값과-중복을-따로-세기">pandas로 빠진 값과 중복을 따로 세기</a></li>
+    <li><a href="#1200과--를-숫자로-읽을-때">‘1,200’과 ‘-’를 숫자로 읽을 때</a></li>
     <li><a href="#평균의-분모에는-몇-건을-넣을까">평균의 분모에는 몇 건을 넣을까</a></li>
+    <li><a href="#점검표는-다섯-장인데-왜-네-건이라고-나올까">점검표는 다섯 장인데 왜 네 건이라고 나올까</a></li>
+    <li><a href="#1월에-평균-1015번-버스가-왔다고요">1월에 평균 101.5번 버스가 왔다고요?</a></li>
     <li><a href="#먼저-표를-출력하고-그림을-고른다">먼저 표를 출력하고 그림을 고른다</a></li>
     <li><a href="#표의-값이-어떻게-그림이-되는지">표의 값이 어떻게 그림이 되는지</a></li>
     <li><a href="#중복을-지울지-결정하기-전에">중복을 지울지 결정하기 전에</a></li>
@@ -44,7 +58,7 @@
 
 <div class="prose"><h2 id="가게별-막대-두-개를-그리기-전에">가게별 막대 두 개를 그리기 전에</h2>
 <p>어제 팔린 빵이 가게별로 몇 개인지 알고 싶습니다. 파일 네 줄을 그대로 더하면 나중에 막대 높이를 고쳐야 할 수도 있습니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>주문</th>
@@ -74,7 +88,7 @@
 					<td style="text-align: right">미입력</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>자료를 보낸 사람이 10번의 두 번째 줄은 파일을 합치다가 생긴 복사본이라고 확인해 주었습니다. 12번은 아직 수량을 모릅니다. 행 두 개를 지워도 되는 상황일까요? 가게 ‘나’가 사라지면 안 됩니다.</p>
 <h2 id="pandas로-빠진-값과-중복을-따로-세기">pandas로 빠진 값과 중복을 따로 세기</h2>
 <p>pandas에서 행과 열이 있는 표를 <strong class="compact">데이터프레임</strong>이라고 부릅니다. 아래 코드는 pandas가 설치된 환경에서 실행합니다. <a href="/yd/first-steps.zip">연습 파일</a>의 <code>03-table</code> 폴더에 예제가 있습니다.</p>
@@ -92,8 +106,57 @@
 </span></span><span style="display:flex;"><span>print(clean<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;가게&#34;</span>)[<span style="color:#a5d6ff">&#34;수량&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum(min_count<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>))
 </span></span></code></pre></div><p>첫 출력은 <code>(4, 3)</code>입니다. 같은 주문 번호가 앞에 있던 줄은 한 건, 수량이 빈 줄도 한 건입니다. <code>drop_duplicates()</code>는 기본적으로 열 값이 전부 같은 행을 비교합니다. 주문 번호는 같아도 품목이 다르면 <a href="/lab/joins/">한 주문의 여러 줄</a>일 수 있습니다. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html">중복 제거 기준</a></p>
 <p>가게 ‘가’의 합은 5입니다. <code>min_count=1</code>로 정했기 때문에 수량을 하나도 모르는 가게 ‘나’는 값이 비어 있습니다. 빠진 값을 0으로 메웠다면 판매가 없다고 잘못 읽을 수 있습니다.</p>
+<h2 id="1200과--를-숫자로-읽을-때">‘1,200’과 ‘-’를 숫자로 읽을 때</h2>
+<p>표의 첫 줄에는 ‘1,200’, 마지막 줄에는 ‘-’가 적혀 있었습니다. 첫 줄만 보고 쉼표를 떼면 끝날 줄 알았는데, 계산하려고 보니 마지막 줄에서 멈췄습니다. 자료를 받으면 <code>head()</code>와 <code>tail()</code>로 양 끝을 보고 <code>info()</code>로 열의 자료형과 값이 들어 있는 행 수를 확인하세요.</p>
+<p>아래는 동네 도서관이 기록한 일별 대출 권수입니다. 이 도서관에서 ‘-’는 집계를 못 했다는 표시입니다. ‘0’은 집계한 결과가 0권이라는 뜻입니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>books <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;날짜&#34;</span>: [<span style="color:#a5d6ff">&#34;2026-04-03&#34;</span>, <span style="color:#a5d6ff">&#34;2026-04-04&#34;</span>, <span style="color:#a5d6ff">&#34;2026-04-05&#34;</span>, <span style="color:#a5d6ff">&#34;2026-04-06&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;기록&#34;</span>: [<span style="color:#a5d6ff">&#34; 1,200 &#34;</span>, <span style="color:#a5d6ff">&#34;0&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>, <span style="color:#a5d6ff">&#34;999&#34;</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>text <span style="color:#ff7b72;font-weight:bold">=</span> books[<span style="color:#a5d6ff">&#34;기록&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>str<span style="color:#ff7b72;font-weight:bold">.</span>strip()<span style="color:#ff7b72;font-weight:bold">.</span>str<span style="color:#ff7b72;font-weight:bold">.</span>replace(<span style="color:#a5d6ff">&#34;,&#34;</span>, <span style="color:#a5d6ff">&#34;&#34;</span>, regex<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>)
+</span></span><span style="display:flex;"><span>books[<span style="color:#a5d6ff">&#34;권수&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>to_numeric(text<span style="color:#ff7b72;font-weight:bold">.</span>replace(<span style="color:#a5d6ff">&#34;-&#34;</span>, pd<span style="color:#ff7b72;font-weight:bold">.</span>NA))<span style="color:#ff7b72;font-weight:bold">.</span>astype(<span style="color:#a5d6ff">&#34;Int64&#34;</span>)
+</span></span><span style="display:flex;"><span>books[<span style="color:#a5d6ff">&#34;날짜&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>to_datetime(books[<span style="color:#a5d6ff">&#34;날짜&#34;</span>], format<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;%Y-%m-</span><span style="color:#a5d6ff">%d</span><span style="color:#a5d6ff">&#34;</span>)
+</span></span><span style="display:flex;"><span>books[<span style="color:#a5d6ff">&#34;요일&#34;</span>] <span style="color:#ff7b72;font-weight:bold">=</span> books[<span style="color:#a5d6ff">&#34;날짜&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>dt<span style="color:#ff7b72;font-weight:bold">.</span>dayofweek<span style="color:#ff7b72;font-weight:bold">.</span>map(dict(enumerate(<span style="color:#a5d6ff">&#34;월화수목금토일&#34;</span>)))
+</span></span><span style="display:flex;"><span>print(books[<span style="color:#a5d6ff">&#34;요일&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span><span style="display:flex;"><span>print(books[<span style="color:#a5d6ff">&#34;권수&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>count(), books[<span style="color:#a5d6ff">&#34;권수&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum())
+</span></span></code></pre></div><p>금·토·일·월, 나흘 중 세 날의 합이 2,199권입니다. <code>Int64</code>의 첫 글자가 대문자입니다. pandas가 빈칸을 그대로 둘 수 있는 정수형입니다. 원래 적힌 값도 ‘기록’ 열에 남겨 뒀습니다. ‘-’의 뜻이 바뀌었다는 연락을 받아도 다시 계산할 수 있습니다.</p>
+<details><summary>하루 평균이 733권이라고 써도 될까요?</summary>‘집계한 사흘의 하루 평균’이라면 맞습니다. 일요일이 빠졌습니다. 나흘 전체 평균을 알려면 일요일 기록이 왜 비었는지부터 알아야 합니다. 보고서에는 집계한 날짜 수를 평균과 함께 적으세요.</details>
+
 <h2 id="평균의-분모에는-몇-건을-넣을까">평균의 분모에는 몇 건을 넣을까</h2>
 <details><summary>중복을 지운 뒤 수량이 2, 3, 빈칸이라면 평균은 얼마일까요?</summary>위 코드 끝에서 <code>print(clean[&quot;수량&quot;].count())</code>와 <code>print(clean[&quot;수량&quot;].mean())</code>을 실행하면 2와 2.5가 나옵니다. 기본 설정에서 빈칸은 계산에서 빠집니다. 빈칸이 ‘주문 없음’인지 ‘기록 누락’인지 먼저 확인하세요. 0으로 채우면 평균을 낼 때 세 건으로 나누게 됩니다.</details>
+
+<h2 id="점검표는-다섯-장인데-왜-네-건이라고-나올까">점검표는 다섯 장인데 왜 네 건이라고 나올까</h2>
+<p>점검한 컴퓨터 이름과 걸린 시간을 적었습니다. 시간을 적지 못한 날도 점검표는 남아 있습니다. 확인하려는 것이 ‘점검 횟수’인지 ‘시간을 알 수 있는 횟수’인지 구분해 봅시다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>log <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;컴퓨터&#34;</span>: [<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">&#34;A&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;분&#34;</span>: [<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#79c0ff">None</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">12</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>print(log<span style="color:#ff7b72;font-weight:bold">.</span>head(<span style="color:#a5d6ff">2</span>))
+</span></span><span style="display:flex;"><span>by_pc <span style="color:#ff7b72;font-weight:bold">=</span> log<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;컴퓨터&#34;</span>)[<span style="color:#a5d6ff">&#34;분&#34;</span>]
+</span></span><span style="display:flex;"><span>print(by_pc<span style="color:#ff7b72;font-weight:bold">.</span>size()<span style="color:#ff7b72;font-weight:bold">.</span>to_dict())
+</span></span><span style="display:flex;"><span>print(by_pc<span style="color:#ff7b72;font-weight:bold">.</span>count()<span style="color:#ff7b72;font-weight:bold">.</span>to_dict())
+</span></span><span style="display:flex;"><span>print(log<span style="color:#ff7b72;font-weight:bold">.</span>loc[log[<span style="color:#a5d6ff">&#34;분&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>between(<span style="color:#a5d6ff">5</span>, <span style="color:#a5d6ff">10</span>), <span style="color:#a5d6ff">&#34;컴퓨터&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>tolist())
+</span></span></code></pre></div><p><code>head(2)</code>로 맨 앞 두 줄만 보면 빠진 값이 안 보입니다. <code>size()</code>로 행을 세면 A는 세 건, B는 두 건입니다. <code>count()</code>로 시간 칸에 값이 있는 행만 세면 두 건씩입니다. 두 결과를 빼면 기록이 빠진 컴퓨터를 찾을 수 있습니다.</p>
+<p>마지막 줄의 <code>between(5, 10)</code>은 양쪽 끝을 포함합니다. 5분인 A도, 10분인 B도 잡힙니다. 10분 미만으로 바꾸려면 <code>between(5, 10, inclusive=&quot;left&quot;)</code>를 써 보세요. 이제 A 한 건과 B 한 건이 남습니다.</p>
+<p><a href="/lab/apartment/">연습용 계약 일곱 건에서 계산할 행을 고르고 그래프 바꾸기</a></p>
+<h2 id="1월에-평균-1015번-버스가-왔다고요">1월에 평균 101.5번 버스가 왔다고요?</h2>
+<p>1월에 버스 두 대가 정류장에 섰습니다. 101번에는 네 명, 102번에는 열 명이 탔습니다. 표에서 숫자로 된 열을 전부 골라 평균을 내면 엉뚱한 열도 따라옵니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>bus <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;날짜&#34;</span>: [<span style="color:#a5d6ff">&#34;2025-01-02&#34;</span>, <span style="color:#a5d6ff">&#34;2026-01-02&#34;</span>, <span style="color:#a5d6ff">&#34;2026-02-03&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;노선&#34;</span>: [<span style="color:#a5d6ff">101</span>, <span style="color:#a5d6ff">102</span>, <span style="color:#a5d6ff">102</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;승차&#34;</span>: [<span style="color:#a5d6ff">4</span>, <span style="color:#a5d6ff">10</span>, <span style="color:#a5d6ff">8</span>],
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>day <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>to_datetime(bus[<span style="color:#a5d6ff">&#34;날짜&#34;</span>])
+</span></span><span style="display:flex;"><span>print(bus<span style="color:#ff7b72;font-weight:bold">.</span>groupby(day<span style="color:#ff7b72;font-weight:bold">.</span>dt<span style="color:#ff7b72;font-weight:bold">.</span>month)<span style="color:#ff7b72;font-weight:bold">.</span>mean(numeric_only<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>))
+</span></span><span style="display:flex;"><span>print(bus<span style="color:#ff7b72;font-weight:bold">.</span>groupby(day<span style="color:#ff7b72;font-weight:bold">.</span>dt<span style="color:#ff7b72;font-weight:bold">.</span>to_period(<span style="color:#a5d6ff">&#34;M&#34;</span>))[<span style="color:#a5d6ff">&#34;승차&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>mean())
+</span></span></code></pre></div><p>첫 표의 1월에는 두 값이 나옵니다. 노선 번호는 101.5, 승차 인원은 7명입니다. 처음 보는 노선이 생겼다면 <strong class="compact">숫자로 쓴 이름</strong>까지 더한 겁니다. 두 번째 계산에서는 평균을 낼 열을 <code>[&quot;승차&quot;]</code>로 지정했습니다.</p>
+<details><summary>두 번째 표에는 왜 7명이 없을까요?</summary>1월 기록 두 줄의 연도가 다릅니다. <code>day.dt.month</code>는 두 줄에 똑같은 1을 붙입니다. <code>day.dt.to_period(&quot;M&quot;)</code>은 2025년 1월과 2026년 1월을 구분하므로 각각 4명과 10명입니다. 2026년 2월은 8명이고요. 이 표는 한 번 정차할 때 몇 명이 탔는지 보여 줍니다. 하루 전체 승차 인원은 알 수 없습니다.</details>
 
 <h2 id="먼저-표를-출력하고-그림을-고른다">먼저 표를 출력하고 그림을 고른다</h2>
 <ul>
@@ -128,12 +191,16 @@
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/masking/">← 이전 글<strong>재고표 두 줄에 가격표 한 줄을 어떻게 곱할까</strong></a><a href="/posts/%EC%8B%A4%EC%8A%B5/6-18-pandas%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8B%9C%EA%B0%81%ED%99%94-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">다음 글 →<strong>pandas로 표를 읽고 시각화하기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#가게별-막대-두-개를-그리기-전에">가게별 막대 두 개를 그리기 전에</a></li>
     <li><a href="#pandas로-빠진-값과-중복을-따로-세기">pandas로 빠진 값과 중복을 따로 세기</a></li>
+    <li><a href="#1200과--를-숫자로-읽을-때">‘1,200’과 ‘-’를 숫자로 읽을 때</a></li>
     <li><a href="#평균의-분모에는-몇-건을-넣을까">평균의 분모에는 몇 건을 넣을까</a></li>
+    <li><a href="#점검표는-다섯-장인데-왜-네-건이라고-나올까">점검표는 다섯 장인데 왜 네 건이라고 나올까</a></li>
+    <li><a href="#1월에-평균-1015번-버스가-왔다고요">1월에 평균 101.5번 버스가 왔다고요?</a></li>
     <li><a href="#먼저-표를-출력하고-그림을-고른다">먼저 표를 출력하고 그림을 고른다</a></li>
     <li><a href="#표의-값이-어떻게-그림이-되는지">표의 값이 어떻게 그림이 되는지</a></li>
     <li><a href="#중복을-지울지-결정하기-전에">중복을 지울지 결정하기 전에</a></li>

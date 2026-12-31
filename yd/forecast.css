@@ -1,0 +1,38 @@
+.article figure.week-order, figure.week-order {
+  border: 1px solid #becbdc; padding: clamp(.75rem, 3vw, 1.5rem);
+  margin: 1.75rem 0; background: #fff; color: #152c47;
+  border-radius: 6px; font-variant-numeric: tabular-nums;
+  text-align: left; line-height: 1.55; word-break: keep-all;
+}
+.week-order [hidden] {display:none!important}
+.week-order figcaption { margin: 0 0 .85rem; text-align: left; font-weight: 730; color: #142741; font-size: 1.075rem }
+.week-order button { font: inherit; cursor: pointer; margin: 0; text-align: center; color: inherit; min-height: 44px; border: 0; background: #fff }
+.week-order button:focus-visible { outline: 3px solid #be460d; outline-offset: 2px; position: relative; z-index: 1 }
+.week-controls { display: flex; flex-wrap: wrap; gap: 8px 16px }
+.week-controls > div { display: flex; flex: 1 1 14.5rem; background: #edf2f7; border-radius: 5px; padding: 3px }
+.week-controls button { border-radius: 4px; flex: 1 1 auto; background: transparent; padding: 4px 6px; font-size: .93rem; font-weight: 650; line-height: 1.35 }
+.week-controls button[aria-pressed=true] { background:#152e4a; color: white }
+.week-order .week-brief { font-size: .9rem; line-height: 1.55; color: #425674; margin: 1rem 0 .7rem }
+.week-grid { display: grid; align-items: center; column-gap: clamp(6px,1.5vw,16px);
+  grid-template-columns: 2.25rem minmax(0,1fr) 2.6rem 2.6rem; width:100%; padding: 4px 6px; }
+.week-order div.week-grid { color: #455c78; font-size:.84rem; border-bottom: 1px solid #9aabbe; text-align: center }
+.week-grid > span:nth-child(2) { display: flex; justify-content: space-between; text-align: left }
+.week-order button.week-grid { border-radius: 0; font-size: .96rem; font-weight: 620; border-bottom: 1px solid #e1e6ed }
+.week-rows .week-grid > span:nth-child(2) { flex-direction: column; gap: 3px;
+  background: repeating-linear-gradient(90deg, #d5dee9 0px 1px, transparent 1px 25%); box-shadow: 1px 0 #d5dee9 }
+.week-grid i { display: block; height: 7px; background-color: #334562; border-radius:0 2px 2px 0 }
+.week-grid i+i { background: #1954c2; height:9px }
+.week-grid > span:nth-child(4) { color: #134eaf; font-weight: 675 }
+.week-order button.week-grid[aria-pressed=true] { background-color: #edf4fd; box-shadow: inset 3px 0 #144bb3 }
+@media(hover:hover) { .week-order button.week-grid:hover {background-color:#f0f4f7} }
+.week-info { margin-top: .95rem; font-size: .95rem; display:grid; gap: 4px }
+.week-day { font-size: 1.07rem }
+.week-score { font-weight: 670; color:#134eaf }
+@media (max-width: 420px) {
+  .week-grid { grid-template-columns: 2rem minmax(0,1fr) 2rem 2rem; padding-inline: 2px }
+}
+@media (forced-colors: active) {
+  .week-grid i {border: 2px solid CanvasText}
+  .week-order button[aria-pressed=true] {outline: 2px solid Highlight; outline-offset: -3px}
+}
+

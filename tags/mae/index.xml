@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 02:40:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 10:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://yw8837.github.io/tags/mae/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,13 @@
 				<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
 				<guid>https://yw8837.github.io/lab/mlplan/</guid>
 				<description>&lt;h2 id=&#34;예측할-시각을-먼저-고정하기&#34;&gt;예측할 시각을 먼저 고정하기&lt;/h2&gt;&#xA;&lt;p&gt;월요일 저녁에 화요일 오전 8시의 하차 인원을 예상한다고 합시다. 한 행은 역 하나와 날짜 하나의 조합입니다. 정답 열은 다음 날 오전 8~9시 하차 건수입니다. 예측 시점에 얻을 수 있는 요일이나 지난주 같은 시간의 기록은 입력으로 쓸 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;화요일 오전에 실제로 내린 비의 양을 쓰면 월요일에는 만들 수 없던 예측이 됩니다. 날씨가 필요하면 월요일에 발표된 예보를 사용하세요. 가장 단순한 비교 대상은 지난주 값입니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;지난주-값을-그대로-썼을-때의-오차&#34;&gt;지난주 값을 그대로 썼을 때의 오차&lt;/h2&gt;&#xA;&lt;p&gt;세 역을 골라 지난주와 이번 주에 내린 건수를 같은 순서로 적었습니다. &lt;code&gt;zip&lt;/code&gt;은 두 목록에서 같은 자리에 있는 값을 하나씩 꺼냅니다. 한 역에서 2건을 크게 예상하고 다른 역에서 3건을 작게 예상했다고 해서 두 오차가 서로 없어지면 곤란합니다. 그래서 차이의 크기만 셉니다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>일요일 밤에 한 주 치 빵을 주문한다면</title>
+				<link>https://yw8837.github.io/lab/forecast/</link>
+				<pubDate>Thu, 31 Dec 2026 10:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/forecast/</guid>
+				<description>&lt;p&gt;빵집에서 금요일에 10개가 팔렸습니다. 토요일에 10개를 준비했다면 몇 개가 모자랐을까요? 토요일에 38개를 찾았으니 28개입니다.&lt;/p&gt;&#xA;&lt;p&gt;그런데 이 가게는 &lt;strong&gt;일요일 밤마다 다음 주 7일 치 주문서를 한 번에 보냅니다.&lt;/strong&gt; 주문서를 적던 날에 금요일의 10개를 알 수 있었을까요?&lt;/p&gt;&#xA;&lt;h2 id=&#34;같은-주문-기록-다른-마감-시간&#34;&gt;같은 주문 기록, 다른 마감 시간&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/lab/series/&#34;&gt;지난 실습&lt;/a&gt;에서 쓴 가상의 주문 기록입니다. 지난주 일요일에는 25개가 팔렸습니다. 이번 주에는 손님이 찾은 수량을 모두 기록해 뒀습니다. 재고가 모자라도 얼마나 더 찾았는지 알 수 있습니다.&lt;/p&gt;&#xA;&lt;p&gt;먼저 발주 시점을 &lt;strong&gt;매일 아침&lt;/strong&gt;으로 바꿔 보세요. 토요일 줄에서 25가 어떤 숫자로 바뀌나요? 그다음 &lt;strong&gt;지난주 같은 요일&lt;/strong&gt;을 선택하고 두 시점을 오가 보세요. 막대의 위쪽은 준비한 양, 아래쪽은 실제로 필요했던 양입니다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>회귀에서 큰 실수 한 번의 비용</title>

@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="anyall">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +41,18 @@
 
 <div class="reading"><article data-sql-lab="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step2-read">SQL과 데이터베이스</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>한 번이라도 늦은 팀과 매번 늦은 팀</h1><p class="entry">배송 기록이 비어 있는 팀을 포함해 세 팀을 비교합니다. 한 번이라도, 모두, 아무도 없다는 조건을 SQL로 옮깁니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#바깥에서-현재-팀을-고르고-안에서-찾기">바깥에서 현재 팀을 고르고 안에서 찾기</a></li>
     <li><a href="#다른-데이터베이스에서-any와-all을-만났다면">다른 데이터베이스에서 ANY와 ALL을 만났다면</a></li>
+    <li><a href="#빈-팀과-빈칸이-있는-팀은-다르다">빈 팀과 빈칸이 있는 팀은 다르다</a></li>
     <li><a href="#비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</a></li>
   </ul>
 </nav></details>
 
 <div class="prose"><p>약속한 시각에서 몇 분 벗어났는지 기록했습니다. 음수면 일찍 도착했다는 뜻입니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>팀</th>
@@ -69,7 +81,7 @@
 					<td>판단 보류</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <h2 id="바깥에서-현재-팀을-고르고-안에서-찾기">바깥에서 현재 팀을 고르고 안에서 찾기</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>teams(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>),(<span style="color:#a5d6ff">&#39;나&#39;</span>),(<span style="color:#a5d6ff">&#39;다&#39;</span>)),<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span>runs(team,<span style="color:#6e7681"> </span>gap)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
@@ -97,6 +109,28 @@
 <details><summary>나 팀의 두 번째 시간을 0으로 고치면 어느 열이 달라질까요?</summary>한 번은 여전히 늦었습니다. 두 번째는 약속한 시각에 도착했으므로 매번 늦음만 1에서 0으로 바뀝니다.</details>
 
 <p>위의 기록은 모두 숫자라고 가정했습니다. 지연 시간이 누락된 행이 있다면 지금 작성한 CASE는 원하는 답을 주지 못할 수 있습니다. <code>gap IS NULL</code>을 별도로 세고, 누락 한 건을 어떻게 다룰지 정한 뒤 조건을 고치세요.</p>
+<h2 id="빈-팀과-빈칸이-있는-팀은-다르다">빈 팀과 빈칸이 있는 팀은 다르다</h2>
+<p>라 팀에는 ‘3분 지각’이라는 기록과 시간을 빠뜨린 기록이 한 건씩 있습니다. 한 번 늦은 건 확실하지만 두 번 모두 늦었는지는 모릅니다. 다 팀은 도착 기록 자체가 없었습니다.</p>
+<p>아래 SQL은 ‘모두 늦었다’는 보고서를 만들 때 쓸 규칙입니다. 정시 또는 조기 도착이 있으면 ‘아니요’를 먼저 확정합니다. 반례가 없어도 기록이 없거나 시간을 모르는 건이 남으면 보류합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>teams(id)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;다&#39;</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;라&#39;</span>)),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>runs(team,<span style="color:#6e7681"> </span>gap)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">-</span><span style="color:#a5d6ff">2</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;가&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">3</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;나&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">6</span>),<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span>(<span style="color:#a5d6ff">&#39;라&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">3</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">&#39;라&#39;</span>,<span style="color:#6e7681"> </span><span style="color:#ff7b72">NULL</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>t.id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(r.team)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>records,<span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(r.gap)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>times,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">CASE</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">MIN</span>(r.gap)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&lt;=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;아니요&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(r.team)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">0</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;기록 없음&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">WHEN</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(r.team)<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">&gt;</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">COUNT</span>(r.gap)<span style="color:#6e7681"> </span><span style="color:#ff7b72">THEN</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;시간 누락&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ELSE</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;예&#39;</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">END</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>all_late<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>teams<span style="color:#6e7681"> </span>t<span style="color:#6e7681"> </span><span style="color:#ff7b72">LEFT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">JOIN</span><span style="color:#6e7681"> </span>runs<span style="color:#6e7681"> </span>r<span style="color:#6e7681"> </span><span style="color:#ff7b72">ON</span><span style="color:#6e7681"> </span>r.team<span style="color:#6e7681"> </span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#6e7681"> </span>t.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">GROUP</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>t.id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>t.id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p><code>COUNT(r.team)</code>은 연결된 기록 수, <code>COUNT(r.gap)</code>은 시간이 적힌 건수입니다. <code>COUNT(*)</code>로 바꾸면 다 팀에 기록이 없는데도 1이 나옵니다. 왼쪽 명단을 보존하려고 만든 한 줄까지 세기 때문입니다.</p>
+<details><summary>라 팀에서는 왜 MIN(gap)만 보고 판단하면 안 되나요?</summary><code>MIN</code>은 <code>NULL</code>을 건너뛰고 3을 돌려줍니다. 빠뜨린 시간이 −1이었을 수도 있습니다. 라 팀의 <code>NULL</code>을 −1과 5로 한 번씩 바꿔 ‘아니요’와 ‘예’가 갈리는지 확인하세요.</details>
+
+<p>비교할 숫자가 하나 이상 있고 빠진 값도 없을 때 <code>x &gt; ALL</code>은 최댓값과, <code>x &gt; ANY</code>는 최솟값과 비교해도 됩니다. <code>x &lt; ALL</code>은 최솟값, <code>x &lt; ANY</code>는 최댓값으로 방향이 바뀝니다. <a href="https://www.sqlite.org/lang_aggfunc.html">SQLite가 빈칸을 집계하는 규칙</a></p>
 <h2 id="비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</h2>
 <p>여러 행을 돌려주는 안쪽 질의를 다중행 서브쿼리라고 합니다. 비교할 지연 시간이 2분과 8분이면 5분은 둘 중 하나보다 길고, 둘 모두보다 길지는 않습니다. <code>5 &gt; ANY (...)</code>와 <code>5 &gt; ALL (...)</code>의 차이를 이렇게 읽을 수 있습니다.</p>
 <p><code>ANY</code>와 <code>ALL</code>을 지원하는 <a href="https://www.postgresql.org/docs/current/functions-subquery.html">PostgreSQL의 비교 규칙</a>도 읽어 보세요. 여기서 쓰는 SQLite에서는 위의 <code>EXISTS</code>와 <code>NOT EXISTS</code>로 조건에 걸리는 행이 있는지 확인합니다.</p>
@@ -104,11 +138,13 @@
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-09-sql-%ED%95%A8%EC%88%98%EC%99%80-%EC%84%9C%EB%B8%8C%EC%BF%BC%EB%A6%AC-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>집계와 서브쿼리 연습</strong></a><a href="/posts/%EA%B0%95%EC%9D%98/6-10-%EC%A7%91%ED%95%A9-%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%A7%88%EC%9D%98/">다음 글 →<strong>집합 연산과 계층형 질의</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#바깥에서-현재-팀을-고르고-안에서-찾기">바깥에서 현재 팀을 고르고 안에서 찾기</a></li>
     <li><a href="#다른-데이터베이스에서-any와-all을-만났다면">다른 데이터베이스에서 ANY와 ALL을 만났다면</a></li>
+    <li><a href="#빈-팀과-빈칸이-있는-팀은-다르다">빈 팀과 빈칸이 있는 팀은 다르다</a></li>
     <li><a href="#비교할-값이-둘-이상이라면">비교할 값이 둘 이상이라면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

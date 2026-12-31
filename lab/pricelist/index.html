@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="pricelist">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,12 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>가격표를 붙였더니 주문이 한 건 늘었다</h1><p class="entry">pandas로 표 두 개를 연결하기 전후에 주문 수, 총수량, 단가를 찾지 못한 번호까지 비교합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#작은-표에서-같은-번호를-두-번-찾아-보기">작은 표에서 같은 번호를 두 번 찾아 보기</a></li>
     <li><a href="#가격표가-한-상품에-한-줄인지-먼저-묻기">가격표가 한 상품에 한 줄인지 먼저 묻기</a></li>
+    <li><a href="#오전-주문-밑에-오후-주문을-붙이면">오전 주문 밑에 오후 주문을 붙이면</a></li>
   </ul>
 </nav></details>
 
@@ -73,16 +85,31 @@
 <details><summary>오늘과 어제의 단가가 따로 적혀 있으면 한쪽을 지워도 될까요?</summary>가격이 바뀐 시점과 주문한 시점을 먼저 맞춰야 합니다. 하루에 단가가 한 번 정해진다면 상품 번호와 날짜를 함께 써서 가격표 한 줄을 찾을 수 있습니다.</details>
 
 <p>직접 오류를 보고 싶다면 <code>StringIO</code>의 문자열 끝, 닫는 따옴표 앞에 <code>02,600\n</code>을 더하세요. <code>MergeError</code>가 뜨는지 확인합니다.</p>
+<h2 id="오전-주문-밑에-오후-주문을-붙이면">오전 주문 밑에 오후 주문을 붙이면</h2>
+<p>오전과 오후에 같은 상품 01이 또 팔렸습니다. 이번에는 두 파일에서 상품 번호가 일치해도 주문 두 건을 따로 세야 합니다. <code>concat</code>은 표를 차례로 놓습니다. 기본 방향은 아래로 이어 붙이기입니다. 각 열의 위치가 달라도 <strong class="compact">이름</strong>이 같은 값을 한 열에 모읍니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-py" data-lang="py"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pandas</span> <span style="color:#ff7b72">as</span> <span style="color:#ff7b72">pd</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>am <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;상품&#34;</span>: [<span style="color:#a5d6ff">&#34;01&#34;</span>, <span style="color:#a5d6ff">&#34;02&#34;</span>], <span style="color:#a5d6ff">&#34;개수&#34;</span>: [<span style="color:#a5d6ff">2</span>, <span style="color:#a5d6ff">1</span>]})
+</span></span><span style="display:flex;"><span>pm <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>DataFrame({<span style="color:#a5d6ff">&#34;개수&#34;</span>: [<span style="color:#a5d6ff">4</span>], <span style="color:#a5d6ff">&#34;상품&#34;</span>: [<span style="color:#a5d6ff">&#34;01&#34;</span>], <span style="color:#a5d6ff">&#34;메모&#34;</span>: [<span style="color:#a5d6ff">&#34;포장&#34;</span>]})
+</span></span><span style="display:flex;"><span>day <span style="color:#ff7b72;font-weight:bold">=</span> pd<span style="color:#ff7b72;font-weight:bold">.</span>concat([am<span style="color:#ff7b72;font-weight:bold">.</span>assign(때<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;오전&#34;</span>), pm<span style="color:#ff7b72;font-weight:bold">.</span>assign(때<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;오후&#34;</span>)],
+</span></span><span style="display:flex;"><span>                ignore_index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">True</span>)
+</span></span><span style="display:flex;"><span>print(day<span style="color:#ff7b72;font-weight:bold">.</span>to_string(index<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">False</span>))
+</span></span><span style="display:flex;"><span>print(day<span style="color:#ff7b72;font-weight:bold">.</span>groupby(<span style="color:#a5d6ff">&#34;상품&#34;</span>)[<span style="color:#a5d6ff">&#34;개수&#34;</span>]<span style="color:#ff7b72;font-weight:bold">.</span>sum()<span style="color:#ff7b72;font-weight:bold">.</span>to_dict())
+</span></span></code></pre></div><p>주문 세 줄에 상품 01은 6개, 02는 1개입니다. 오전 표에 없던 ‘메모’ 열도 살아 있습니다. <code>ignore_index=True</code>를 빼고 실행하면 첫 파일의 0번과 다음 파일의 0번이 같이 나옵니다. 번호를 다시 붙일 때도 출처인 ‘때’ 열은 그대로 둡니다.</p>
+<details><summary>오후 파일에만 있는 메모를 제외하고 싶으면요?</summary><code>pd.concat([am, pm], join=&quot;inner&quot;, ignore_index=True)</code>를 실행하세요. 두 표에 공통인 ‘상품’과 ‘개수’만 남고 행은 세 줄 그대로입니다. 오전 표에서 ‘개수’를 ‘수량’으로 바꾼 다음 같은 코드를 실행하면 상품 열 하나만 남습니다. 파일을 합치기 전에는 이름이 같은 열의 뜻과 단위까지 맞춰야 합니다.</details>
+
 <p><a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html">표 병합 옵션</a> · <a href="/lab/joins/">같은 상황을 SQL로 만나면</a></p>
 </div>
 
 <div class="step-guide"><span>평균을 구하기 전에 확인할 것</span><a href="/read-data/">단위와 빈칸 읽기</a></div>
 
-<nav class="next" aria-label="앞뒤 글"><a href="/lab/pivot/">← 이전 글<strong>첫날 B 매장은 한 개도 못 팔았을까</strong></a><a href="/lab/inventory/">다음 글 →<strong>어제의 최저가와 오늘의 품절을 한 표에 놓으면</strong></a></nav>
+
+<nav class="next" aria-label="앞뒤 글"><a href="/lab/apartment/">← 이전 글<strong>취소된 계약 한 건이 두 동네의 순서를 바꿨다</strong></a><a href="/lab/inventory/">다음 글 →<strong>어제의 최저가와 오늘의 품절을 한 표에 놓으면</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#작은-표에서-같은-번호를-두-번-찾아-보기">작은 표에서 같은 번호를 두 번 찾아 보기</a></li>
     <li><a href="#가격표가-한-상품에-한-줄인지-먼저-묻기">가격표가 한 상품에 한 줄인지 먼저 묻기</a></li>
+    <li><a href="#오전-주문-밑에-오후-주문을-붙이면">오전 주문 밑에 오후 주문을 붙이면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-06-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice21">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,12 +41,15 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step4-classify">머신러닝</a> / 실습</span><time datetime="2026-06-29"><span class="sr-only">기록일 </span>2026. 6. 29.</time></div>
 <h1>타이타닉 생존 분류 코드 따라가기</h1><p class="entry">가상 승객 16명의 표에서 나이와 요금을 채우고, 학습에서 빼 둔 네 명의 결과를 한 줄씩 확인합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#먼저-표를-나눕니다">먼저 표를 나눕니다</a></li>
     <li><a href="#어디서-틀렸는지-찾기">어디서 틀렸는지 찾기</a></li>
     <li><a href="#한-줄만-바꾸고-다시-확인하기">한 줄만 바꾸고 다시 확인하기</a></li>
+    <li><a href="#같은-질문을-공개-표-891행에-적용하기">같은 질문을 공개 표 891행에 적용하기</a></li>
+    <li><a href="#이름만-바꾼-정답을-찾는-법">이름만 바꾼 정답을 찾는 법</a></li>
+    <li><a href="#18명-더-맞혔는데-52명의-판정이-달라졌다">18명 더 맞혔는데 52명의 판정이 달라졌다</a></li>
   </ul>
 </nav></details>
 
@@ -77,7 +91,7 @@
 </span></span></code></pre></div><h2 id="어디서-틀렸는지-찾기">어디서 틀렸는지 찾기</h2>
 <p>첫 출력 <code>[31.0, 16.0]</code>은 두 열에서 따로 구한 중앙값입니다. 빈칸을 뺀 나이 열을 정렬하면 열한 개 중 여섯 번째가 31입니다. 요금은 같은 방식으로 16을 얻습니다. <code>StandardScaler</code>는 두 열의 단위를 맞추고, 마지막 단계가 0과 1을 구별하는 규칙을 배웁니다. 세 단계를 한데 묶은 덕에 <code>fit</code>을 학습 표에 한 번만 호출하면 됩니다.</p>
 <p>두 번째 출력 <code>[0, 1]</code>은 확률이 나오는 열의 순서입니다. <code>[:, 1]</code>은 모든 행에서 두 번째 열, 즉 1을 예측한 확률만 꺼냅니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>승객</th>
@@ -117,13 +131,109 @@
 					<td>0</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>마지막 줄은 <code>3 / 4</code>입니다. 세 번째 사람은 점수가 0.5에 못 미쳐서 0으로 분류됐습니다. 실제 요금을 모르므로 빈칸이 오답의 원인이라고 단정할 수는 없습니다.</p>
 <h2 id="한-줄만-바꾸고-다시-확인하기">한 줄만 바꾸고 다시 확인하기</h2>
 <p><code>valid</code>의 첫 요금 7을 700으로 바꿔 보세요. 그 사람의 확률은 바뀌어도 첫 출력의 16은 그대로여야 합니다. 검증 표를 보고 중앙값을 다시 정하는 식으로 정보가 섞이면, 처음 보는 표에서 얼마나 맞힐지 가늠하기가 어려워집니다. 이런 문제를 <strong class="compact">데이터 누수</strong>라고 부릅니다.</p>
 <details><summary>검증 표의 요금 한 건을 바꾸면 학습용 대치값도 달라질까요?</summary>달라지지 않아야 합니다. 이 예제에서는 model.fit에 train과 labels만 들어갑니다.</details>
 
+<h2 id="같은-질문을-공개-표-891행에-적용하기">같은 질문을 공개 표 891행에 적용하기</h2>
+<p>이제 <a href="https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv">Seaborn의 타이타닉 예제 표</a>로 바꿔 봅니다. 앞의 가상 표와는 행도 열도 다릅니다. 여기서는 <strong>동일한 확률표에서 판정 기준만 바꿔</strong> 놓친 수가 어떻게 달라지는지 보겠습니다.</p>
+<ol>
+<li><a href="/yd/experiments.zip">모델 실험 묶음</a>을 풀고 ‘먼저 읽기’의 <strong class="compact">표와 기본 모델</strong> 환경을 만듭니다. 묶음 안에서 <code>02-model/public_table.py</code>를 찾습니다.</li>
+<li>위 표의 GitHub 화면에서 원본 파일을 내려받아 같은 폴더에 <code>titanic.csv</code>라는 이름으로 둡니다. 첫 줄에서 <code>survived</code>, <code>pclass</code>처럼 소문자로 적힌 열 이름이 보여야 합니다.</li>
+<li>압축을 푼 폴더에서 <code>python 02-model/public_table.py</code>를 실행하세요. 가상 환경을 따로 활성화하지 않았다면 ‘먼저 읽기’의 마지막 명령에서 파일 이름을 바꿉니다.</li>
+</ol>
+<p>나이를 모르는 행은 177개입니다. 먼저 섞은 뒤 712행을 훈련에 쓰고 179행을 남겼습니다. 난수 시드는 612입니다. 빈 나이는 훈련 표의 중앙값 28로 채웁니다.</p>
+<p>입력은 객실 등급, 나이, 함께 탄 형제자매·배우자 수, 부모·자녀 수, 요금의 다섯 열입니다. 이번에는 등급을 1, 2, 3 그대로 넣었습니다. 이 모형에서는 1등급에서 2등급으로, 2등급에서 3등급으로 갈 때 로그오즈가 똑같은 폭으로 변한다고 가정합니다. <a href="/lab/clean/">범주마다 칸을 두는 방식</a>과 무엇이 다른지 생각해 보세요. <code>alive</code> 열에는 이미 결과가 적혀 있으므로 입력에서 제외했습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th style="text-align: right">판정 기준</th>
+					<th style="text-align: right">맞힌 수</th>
+					<th style="text-align: right">생존자를 놓친 수</th>
+					<th style="text-align: right">사망을 생존으로 잘못 예측한 수</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">0.5</td>
+					<td style="text-align: right">132</td>
+					<td style="text-align: right">35</td>
+					<td style="text-align: right">12</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">0.4</td>
+					<td style="text-align: right">129</td>
+					<td style="text-align: right">22</td>
+					<td style="text-align: right">28</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>0.4로 내리면 생존자 13명을 더 찾지만, 반대 방향으로 틀린 수는 16명 늘어납니다. 맞힌 수가 세 명 줄어든 이유입니다. 파일의 <code>counts</code>는 행에 실제 값, 열에 예측값을 놓습니다. 왼쪽 아래와 오른쪽 위 칸을 위 표와 대조해 보세요.</p>
+<p>모형이 추정한 나이 계수는 약 −0.0341입니다. <a href="/lab/odds/">오즈비</a>로 바꾸면 약 0.9664입니다. 다른 네 입력을 고정했을 때 한 살 차이에 해당하는 모형의 추정치입니다. 이 표로 나이가 생존에 끼친 원인과 결과를 가려낼 수는 없습니다.</p>
 <p>점수를 판정으로 바꾸는 과정을 다시 보려면 <a href="/posts/%EA%B0%95%EC%9D%98/6-29-%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1-%ED%9A%8C%EA%B7%80-%ED%83%80%EC%9D%B4%ED%83%80%EB%8B%89-%EC%83%9D%EC%A1%B4-%EC%98%88%EC%B8%A1/">로지스틱 회귀로 타이타닉 생존 분류하기</a>로 돌아가세요. 문자로 된 열도 함께 다룰 때는 <a href="https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html">열 종류에 따라 전처리를 나누는 예제</a>가 도움이 됩니다.</p>
+<h2 id="이름만-바꾼-정답을-찾는-법">이름만 바꾼 정답을 찾는 법</h2>
+<p>같은 폴더에 있는 <code>02-model/compare_inputs.py</code>를 실행합니다. 방금 받은 <code>titanic.csv</code>를 그대로 둡니다. 처음에는 파일 위쪽에서 나온 숫자 네 개만 읽어 보세요.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>확인할 값</th>
+					<th style="text-align: right">직접 센 수</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>표에 있는 전체 행</td>
+					<td style="text-align: right">891</td>
+			</tr>
+			<tr>
+					<td>나이(<code>age</code>)가 있는 행</td>
+					<td style="text-align: right">714</td>
+			</tr>
+			<tr>
+					<td>승선 항구(<code>embarked</code>)가 있는 행</td>
+					<td style="text-align: right">889</td>
+			</tr>
+			<tr>
+					<td><code>alive</code>를 숫자로 바꿨더니 <code>survived</code>와 같은 행</td>
+					<td style="text-align: right">891</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>나이가 빈 곳은 177칸이고 항구가 빈 곳은 두 칸입니다. 마지막 줄은 무슨 뜻일까요? <code>alive</code>의 ‘yes’를 1, ‘no’를 0으로 바꾸면 891개가 <strong class="compact">모두</strong> 예측해야 할 정답과 같습니다. 그래서 그 열을 입력 후보에서 뺐습니다. 실제 승선 당시에는 알 수 없는 값이기도 합니다.</p>
+<p>요금과 생존 여부의 상관계수는 약 0.257입니다. 이미 일어난 일을 설명하려면 두 열을 나란히 볼 수 있습니다. 앞으로 일어날 일을 예측하는 모델의 입력에 생존 여부를 넣으면 답을 보여 주고 맞혀 보라는 꼴입니다. 이것이 <a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">데이터 누수</a>입니다.</p>
+<h2 id="18명-더-맞혔는데-52명의-판정이-달라졌다">18명 더 맞혔는데 52명의 판정이 달라졌다</h2>
+<p>이번 파일에서는 입력 열의 차이를 비교합니다. 처음의 다섯 열에 공개 표의 <code>sex</code> 열을 더하면 결과가 얼마나 바뀔까요? 두 번 모두 같은 712명으로 모델을 학습시키고 같은 179명으로 검사합니다. 판정 기준은 0.5입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>입력</th>
+					<th style="text-align: right">맞힌 수</th>
+					<th style="text-align: right">생존자를 놓친 수</th>
+					<th style="text-align: right">사망을 생존으로 잘못 예측한 수</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>다섯 열</td>
+					<td style="text-align: right">121</td>
+					<td style="text-align: right">39</td>
+					<td style="text-align: right">19</td>
+			</tr>
+			<tr>
+					<td>여섯 열</td>
+					<td style="text-align: right">139</td>
+					<td style="text-align: right">19</td>
+					<td style="text-align: right">21</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>판정이 뒤바뀐 52명 중 35명은 틀렸다가 맞혔고 17명은 맞혔다가 틀렸습니다. 맞힌 수는 35에서 17을 뺀 18명만큼 늘었습니다.</p>
+<details><summary>위쪽 실험에서는 같은 다섯 열로 132명을 맞혔는데, 왜 이번에는 121명일까요?</summary>검사 대상이 달라졌습니다. 첫 파일은 <code>default_rng(612)</code>, 이번 파일은 예전 계산을 다시 해 보려고 <code>RandomState(42)</code>로 줄을 섞었습니다. 179명이라는 인원만 같을 뿐입니다. 입력 열이 달라진 영향은 이번 표 안에서만 비교합니다.</details>
+
+<p>여섯 열일 때 나이 계수는 약 −0.0446이고 오즈비는 약 0.9563입니다. 첫 실험과 달라진 조건에 주의하세요. 한 번 나눈 과거 기록에서 얻은 결과만으로 어떤 특성이 생존을 결정했다고 말할 수는 없습니다.</p>
+<p><a href="https://numpy.org/doc/stable/reference/random/legacy.html">NumPy에서 예전 난수 순서를 다시 얻기</a> · <a href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.Logit.html">statsmodels 로지스틱 회귀와 절편</a></p>
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>학습 표의 요금 세 건으로 빈칸을 채울 값을 정합니다. 검증 표에 아주 비싼 요금 한 건을 넣으면 그 값도 달라질까요?</p>
     <div data-tryout="python"><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">from</span> <span style="color:#ff7b72">statistics</span> <span style="color:#ff7b72">import</span> median
@@ -142,12 +252,16 @@
 
 <div class="step-guide"><span>입력값과 정답을 구분하는 연습</span><a href="/read-data/">시점과 근거 확인하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/odds/">← 이전 글<strong>신청 확률은 두 배인데 오즈는 왜 3.5배일까</strong></a><a href="/lab/threshold/">다음 글 →<strong>분류 기준선을 움직여 정밀도와 재현율 보기</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#먼저-표를-나눕니다">먼저 표를 나눕니다</a></li>
     <li><a href="#어디서-틀렸는지-찾기">어디서 틀렸는지 찾기</a></li>
     <li><a href="#한-줄만-바꾸고-다시-확인하기">한 줄만 바꾸고 다시 확인하기</a></li>
+    <li><a href="#같은-질문을-공개-표-891행에-적용하기">같은 질문을 공개 표 891행에 적용하기</a></li>
+    <li><a href="#이름만-바꾼-정답을-찾는-법">이름만 바꾼 정답을 찾는 법</a></li>
+    <li><a href="#18명-더-맞혔는데-52명의-판정이-달라졌다">18명 더 맞혔는데 52명의 판정이 달라졌다</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

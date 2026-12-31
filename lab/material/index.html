@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="material">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,17 +41,67 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-test">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>양극 소재 분류에서 같은 시료를 나누지 않는 법</h1><p class="entry">조성을 바탕으로 결정 구조를 분류할 때 반복 측정값이 어디에 들어가는지 확인합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
+    <li><a href="#화학식이-같은-두-줄을-합쳐도-될까">화학식이 같은 두 줄을 합쳐도 될까</a></li>
     <li><a href="#실험-단위를-먼저-정하기">실험 단위를 먼저 정하기</a></li>
     <li><a href="#훈련용-b와-c에서-a가-다시-나오는지-확인하기">훈련용 B와 C에서 A가 다시 나오는지 확인하기</a></li>
     <li><a href="#시료-분할은-같게-두고-모델만-바꾸기">시료 분할은 같게 두고 모델만 바꾸기</a></li>
+    <li><a href="#결정-구조에-0-1-2를-붙이면">결정 구조에 0, 1, 2를 붙이면</a></li>
+    <li><a href="#세-종류를-예측하는-신경망의-마지막-줄">세 종류를 예측하는 신경망의 마지막 줄</a></li>
     <li><a href="#같은-배터리-소재를-가리키는-두-이름">같은 배터리 소재를 가리키는 두 이름</a></li>
   </ul>
 </nav></details>
 
-<div class="prose"><h2 id="실험-단위를-먼저-정하기">실험 단위를 먼저 정하기</h2>
+<div class="prose"><h2 id="화학식이-같은-두-줄을-합쳐도-될까">화학식이 같은 두 줄을 합쳐도 될까</h2>
+<p>아래에서 X와 Y는 설명을 위해 붙인 가상의 원소 이름입니다. <strong class="compact">조성</strong>은 무엇이 어떤 비율로 들어 있는지를, <strong class="compact">결정 구조</strong>는 원자들이 어떤 모양으로 되풀이되어 놓이는지를 말합니다. 같은 비율이라도 놓인 모양은 다를 수 있습니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>구조 번호</th>
+					<th>조성</th>
+					<th style="text-align: right">원자 자리 수</th>
+					<th style="text-align: right">셀 부피(Å³)</th>
+					<th>공간군 표시</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A</td>
+					<td>XY₂</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">60</td>
+					<td>가</td>
+			</tr>
+			<tr>
+					<td>B</td>
+					<td>XY₂</td>
+					<td style="text-align: right">12</td>
+					<td style="text-align: right">132</td>
+					<td>나</td>
+			</tr>
+			<tr>
+					<td>C</td>
+					<td>X₂Y</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">72</td>
+					<td>다</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><strong class="compact">셀</strong>은 반복되는 구조를 표현하는 한 단위이고, Å³은 아주 작은 부피를 적는 단위입니다. <strong class="compact">공간군</strong>은 구조를 움직이거나 돌렸을 때 같은 모습이 나타나는 대칭을 구분합니다. 여기서는 실제 명칭 대신 가, 나, 다를 썼습니다.</p>
+<p>A와 B를 같은 줄로 합치면 서로 다른 구조 한 개가 사라집니다. 또 B의 부피가 A의 두 배가 넘는다고 해서 자리 하나가 차지하는 공간도 두 배일까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rows <span style="color:#ff7b72;font-weight:bold">=</span> [(<span style="color:#a5d6ff">&#34;A&#34;</span>, <span style="color:#a5d6ff">&#34;XY2&#34;</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">60</span>), (<span style="color:#a5d6ff">&#34;B&#34;</span>, <span style="color:#a5d6ff">&#34;XY2&#34;</span>, <span style="color:#a5d6ff">12</span>, <span style="color:#a5d6ff">132</span>), (<span style="color:#a5d6ff">&#34;C&#34;</span>, <span style="color:#a5d6ff">&#34;X2Y&#34;</span>, <span style="color:#a5d6ff">6</span>, <span style="color:#a5d6ff">72</span>)]
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;구조 수&#34;</span>, len({r[<span style="color:#a5d6ff">0</span>] <span style="color:#ff7b72">for</span> r <span style="color:#ff7b72;font-weight:bold">in</span> rows}))
+</span></span><span style="display:flex;"><span>print(<span style="color:#a5d6ff">&#34;조성 수&#34;</span>, len({r[<span style="color:#a5d6ff">1</span>] <span style="color:#ff7b72">for</span> r <span style="color:#ff7b72;font-weight:bold">in</span> rows}))
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> code, formula, count, volume <span style="color:#ff7b72;font-weight:bold">in</span> rows:
+</span></span><span style="display:flex;"><span>    print(code, volume <span style="color:#ff7b72;font-weight:bold">/</span> count)
+</span></span></code></pre></div><p>구조는 셋, 조성은 둘입니다. 셀 부피를 자리 수로 나눠 보면 A는 10, B는 11, C는 12입니다. B의 값은 A보다 10% 큽니다. 이 숫자는 비교에 쓸 평균입니다. 원자마다 그만큼의 부피를 정확히 차지한다는 뜻은 없습니다.</p>
+<details><summary>처음 보는 조성에 대한 성능을 확인한다면 A와 B를 어디에 둘까요?</summary>둘을 한쪽에 둡니다. A로 학습하고 B로 시험하면 XY₂라는 조합은 이미 봤습니다. 반면 알고 있는 조성의 다른 구조를 예측하는 실험이라면 구조별로 나누고 그 조건을 기록할 수 있습니다. 이 세 줄로 어느 모델이 낫다고 판단하기에는 표가 너무 작습니다.</details>
+
+<p><a href="https://docs.materialsproject.org/frequently-asked-questions">Materials Project의 물질 번호와 계산 번호</a> · <a href="https://docs.materialsproject.org/apps/explorer-apps/materials-explorer/tutorial">물질 검색 결과 읽기</a></p>
+<h2 id="실험-단위를-먼저-정하기">실험 단위를 먼저 정하기</h2>
 <p>시료 A를 두 번 재고 B와 C를 한 번씩 쟀다고 합시다. 처음 보는 시료를 분류하려는데 A의 첫 측정이 학습에, 두 번째가 검증에 있으면 새 시료에 대한 성능이 부풀 수 있습니다.</p>
 <p>시료 식별자를 묶음 키로 사용합니다. 비슷한 조성 계열로 일반화하는 것이 목적이라면 계열 전체를 같이 빼는 검증도 필요합니다. 이 예제의 문자는 분할을 설명하기 위한 가상 값입니다.</p>
 <h2 id="훈련용-b와-c에서-a가-다시-나오는지-확인하기">훈련용 B와 C에서 A가 다시 나오는지 확인하기</h2>
@@ -62,6 +123,47 @@
 <li>결과가 큰 폭으로 달라졌다면 입력에 쓴 열과 <a href="/lab/overfit/">학습을 멈춘 시점</a>을 함께 적습니다.</li>
 </ul>
 <p>여러 전처리 방법과 모델을 자동으로 시도하는 <strong class="compact">AutoML</strong>을 써도 같습니다. 검증표로 여러 후보를 고른 뒤에는 선택할 때 보지 않은 시험표가 있어야 마지막 판단을 할 수 있습니다. 시료가 셋뿐인 위 예제는 묶는 법을 익히기 위한 자료입니다.</p>
+<h2 id="결정-구조에-0-1-2를-붙이면">결정 구조에 0, 1, 2를 붙이면</h2>
+<p>수업에서 다룬 표의 결정계는 단사정계(monoclinic), 사방정계(orthorhombic), 삼사정계(triclinic) 세 종류였습니다. 분류할 때 편하게 0, 1, 2번을 붙일 수 있습니다. 2번이 1번의 두 배라는 뜻은 없습니다.</p>
+<p>그런데 번호를 연속된 수처럼 놓고 오차를 재면 어떨까요? 두 시료 모두 단사정계인데 모델은 한 번은 사방정계, 한 번은 삼사정계로 잘못 분류했습니다. 이름에 붙인 번호만 바꿔 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>actual <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;단사&#34;</span>, <span style="color:#a5d6ff">&#34;단사&#34;</span>]
+</span></span><span style="display:flex;"><span>guess <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;사방&#34;</span>, <span style="color:#a5d6ff">&#34;삼사&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> codes <span style="color:#ff7b72;font-weight:bold">in</span> [{<span style="color:#a5d6ff">&#34;단사&#34;</span>: <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">&#34;사방&#34;</span>: <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;삼사&#34;</span>: <span style="color:#a5d6ff">2</span>},
+</span></span><span style="display:flex;"><span>              {<span style="color:#a5d6ff">&#34;단사&#34;</span>: <span style="color:#a5d6ff">1</span>, <span style="color:#a5d6ff">&#34;사방&#34;</span>: <span style="color:#a5d6ff">0</span>, <span style="color:#a5d6ff">&#34;삼사&#34;</span>: <span style="color:#a5d6ff">2</span>}]:
+</span></span><span style="display:flex;"><span>    error <span style="color:#ff7b72;font-weight:bold">=</span> [abs(codes[a] <span style="color:#ff7b72;font-weight:bold">-</span> codes[b]) <span style="color:#ff7b72">for</span> a, b <span style="color:#ff7b72;font-weight:bold">in</span> zip(actual, guess)]
+</span></span><span style="display:flex;"><span>    print(sum(error) <span style="color:#ff7b72;font-weight:bold">/</span> len(error), sum(a <span style="color:#ff7b72;font-weight:bold">!=</span> b <span style="color:#ff7b72">for</span> a, b <span style="color:#ff7b72;font-weight:bold">in</span> zip(actual, guess)))
+</span></span></code></pre></div><p>틀린 횟수는 두 번 그대로인데 평균 절대 오차가 1.5에서 1로 줄었습니다. 예측을 바꾸지 않았으니 모델이 나아졌다고 쓰면 안 됩니다. 연속적인 성질을 맞히는 회귀와, 세 이름 중 하나를 고르는 분류를 구분하는 이유입니다.</p>
+<h2 id="세-종류를-예측하는-신경망의-마지막-줄">세 종류를 예측하는 신경망의 마지막 줄</h2>
+<p>입력 한 줄마다 세 점수를 출력하고, <code>softmax</code>로 세 값의 합이 1이 되도록 바꿉니다. 출력 순서를 단사·사방·삼사로 고정하면 <code>[0.1, 0.7, 0.2]</code>에서 선택할 이름은 사방정계입니다. 같은 순서로 실제 사방정계를 <code>[0, 1, 0]</code>으로 표시하는 방법이 원핫 인코딩입니다.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>비교할 실험</th>
+					<th>고정할 것</th>
+					<th>결과에서 볼 것</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>로지스틱 회귀와 다층 신경망</td>
+					<td>입력 열, 검증 시료, 라벨 순서</td>
+					<td>어떤 두 결정계를 자주 혼동했나</td>
+			</tr>
+			<tr>
+					<td>학습률만 낮춘 신경망</td>
+					<td>층 수, 초기화 방식, 한 번에 읽는 표본 수</td>
+					<td>손실이 튀는 구간이 줄었나</td>
+			</tr>
+			<tr>
+					<td>가중치에 벌점을 준 모델</td>
+					<td>학습률, 검증 시료, 학습을 멈추는 기준</td>
+					<td>학습 성능과 검증 성능의 간격이 줄었나</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>실습에서는 은닉층 다섯 개를 둔 모형도 살펴봤습니다. 층 수는 실험 조건입니다. <strong class="compact">출력 세 칸</strong>은 이 데이터의 분류 대상 수가 정합니다. 표가 결정계 순으로 정렬돼 있으면 끝부분만 떼어 검증하는 순간 한 종류만 남을 수 있습니다. 두 표의 종류별 개수부터 세고 비교를 시작하세요.</p>
+<details><summary>이름처럼 보이지 않는 열도 정답을 알려 줄 수 있을까요?</summary>결정 구조를 정한 뒤에야 나오는 분류 번호를 미리 입력에 넣으면 그럴 수 있습니다. 물질 ID나 공간군 같은 열은 예측하는 시점에도 알 수 있는지, 그 값만으로 결정계가 이미 정해지는지 먼저 확인합니다. 번호를 붙인 뒤 계산한 상관계수 하나로 열을 골라내기는 어렵습니다.</details>
+
 <h2 id="같은-배터리-소재를-가리키는-두-이름">같은 배터리 소재를 가리키는 두 이름</h2>
 <p>한 파일에는 ‘인산철리튬’, 다른 파일에는 그 조성을 나타내는 ‘LiFePO₄’가 적혀 있을 수 있습니다. 이름만 다르다고 별개의 양극재로 세면 종류 수가 부풀어 오릅니다. 반대로 조성이 같아도 결정 구조가 다를 수 있어, 조성 한 칸만 보고 같은 시료라고 합치는 것도 위험합니다.</p>
 <p><a href="https://docs.materialsproject.org/">Materials Project의 자료 설명</a>에서 물질 정보를 찾아볼 때도 물질을 구별하는 번호와 내 실험의 시료 번호를 따로 기록하세요. 계산으로 구한 물질 특성과 실제 배터리에서 측정한 성능은 값이 만들어진 조건부터 다릅니다.</p>
@@ -71,12 +173,16 @@
 
 <div class="step-guide"><span>모델이 뭘 배우는지 궁금하다면</span><a href="/lab/mlplan/">예측 문제부터 정하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/specimens/">← 이전 글<strong>시료 A를 세 번 재면 데이터가 세 배일까?</strong></a><a href="/lab/bakery/">다음 글 →<strong>빵집 계산대의 두 가지 오류를 찾아보세요</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
+    <li><a href="#화학식이-같은-두-줄을-합쳐도-될까">화학식이 같은 두 줄을 합쳐도 될까</a></li>
     <li><a href="#실험-단위를-먼저-정하기">실험 단위를 먼저 정하기</a></li>
     <li><a href="#훈련용-b와-c에서-a가-다시-나오는지-확인하기">훈련용 B와 C에서 A가 다시 나오는지 확인하기</a></li>
     <li><a href="#시료-분할은-같게-두고-모델만-바꾸기">시료 분할은 같게 두고 모델만 바꾸기</a></li>
+    <li><a href="#결정-구조에-0-1-2를-붙이면">결정 구조에 0, 1, 2를 붙이면</a></li>
+    <li><a href="#세-종류를-예측하는-신경망의-마지막-줄">세 종류를 예측하는 신경망의 마지막 줄</a></li>
     <li><a href="#같은-배터리-소재를-가리키는-두-이름">같은 배터리 소재를 가리키는 두 이름</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>

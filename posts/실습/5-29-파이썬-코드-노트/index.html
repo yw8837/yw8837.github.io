@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-05-29T10:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="practice3">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,11 +41,13 @@
 
 <div class="reading"><article data-standalone="true"><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-first">파이썬</a> / 실습</span><time datetime="2026-05-29"><span class="sr-only">기록일 </span>2026. 5. 29.</time></div>
 <h1>파이썬 첫 계산과 조건문</h1><p class="entry">두 자리 숫자에 따옴표를 붙여 보세요. 덧셈 결과부터 달라집니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#먼저-결과를-정하고-코드를-바꾼다">먼저 결과를 정하고 코드를 바꾼다</a></li>
+    <li><a href="#우물정자가-화면에-나온-까닭">우물정자가 화면에 나온 까닭</a></li>
     <li><a href="#정원에-딱-한-명-모자란-경우">정원에 딱 한 명 모자란 경우</a></li>
+    <li><a href="#15명-이상이라는-안내와-코드가-맞을까">‘15명 이상’이라는 안내와 코드가 맞을까</a></li>
     <li><a href="#조건이-자리를-바꾸면">조건이 자리를 바꾸면</a></li>
     <li><a href="#둘씩-짝을-지으면-누가-남을까">둘씩 짝을 지으면 누가 남을까</a></li>
     <li><a href="#신청자-번호에는-다른-규칙이-필요하다">신청자 번호에는 다른 규칙이 필요하다</a></li>
@@ -52,6 +65,16 @@
 <p>내 컴퓨터에서 <code>input()</code>으로 키보드의 값을 받으면 숫자를 입력해도 문자열입니다. 블로그에서는 입력을 다시 시험하기 쉽도록 문자열을 코드에 직접 적습니다.</p>
 <details><summary>input으로 받은 10에 정수 1을 더하면요?</summary>문자열과 정수를 더하려고 해 TypeError가 발생합니다. 먼저 int로 정수로 바꾸세요.</details>
 
+<h2 id="우물정자가-화면에-나온-까닭">우물정자가 화면에 나온 까닭</h2>
+<p><code>#</code> 뒤에 쓴 글은 화면에 안 나온다고 배웠는데, 아래 첫 줄에도 <code>#</code>가 있습니다. 어느 쪽이 남을까요?</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>room_name <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;교실 #3&#34;</span>  <span style="color:#8b949e;font-style:italic"># 문 옆에 붙은 이름</span>
+</span></span><span style="display:flex;"><span>memo <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;&#34;&#34;오전에는 수업
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">오후에는 자습&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>print(room_name)
+</span></span><span style="display:flex;"><span>print(memo)
+</span></span></code></pre></div><p>첫 줄에는 ‘교실 #3’이 찍힙니다. 따옴표 안의 우물정자는 교실 이름의 일부입니다. 따옴표 바깥의 두 번째 우물정자부터 줄 끝까지가 주석입니다.</p>
+<p><code>memo</code>에 쓴 따옴표 세 개는 줄이 바뀌는 문자열을 만듭니다. 실제로 출력해 보면 오전과 오후가 두 줄에 걸쳐 보입니다. 함수의 첫 문장으로 이런 문자열을 쓰면 그 함수를 설명하는 문서로도 읽을 수 있습니다. 코드를 잠깐 빼고 실행하려면 해당 줄마다 앞에 <code>#</code>를 붙이세요.</p>
+<p><a href="https://docs.python.org/ko/3/reference/lexical_analysis.html#comments">파이썬의 주석 규칙</a> · <a href="https://docs.python.org/ko/3/tutorial/introduction.html#text">여러 줄에 걸친 문자열</a> · <a href="https://docs.python.org/ko/3/tutorial/controlflow.html#documentation-strings">함수에 설명 남기기</a></p>
 <h2 id="정원에-딱-한-명-모자란-경우">정원에 딱 한 명 모자란 경우</h2>
 <p>수업을 열려면 15명 이상이어야 하고 한 반은 최대 20명입니다. 20명까지는 한 반, 21명부터는 추가 좌석을 알아봐야 합니다.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>raw <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;  015 &#34;</span>
@@ -67,7 +90,7 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>:
 </span></span><span style="display:flex;"><span>        print(<span style="color:#a5d6ff">&#34;추가 좌석&#34;</span>, people <span style="color:#ff7b72;font-weight:bold">-</span> <span style="color:#a5d6ff">20</span>)
 </span></span></code></pre></div><p><code>strip</code>으로 양끝 공백을 빼면 <code>&quot;015&quot;</code>가 남습니다. <code>isdecimal()</code>은 한 글자 이상이고 모두 십진 숫자인지 확인합니다. 이 예제에서는 <code>&quot;15명&quot;</code>, <code>&quot;-1&quot;</code>, 빈 글자는 다시 받습니다. 소수나 음수를 허용하는 곳에선 입력 규칙부터 달라집니다.</p>
-<table>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
 	<thead>
 			<tr>
 					<th>바꿔 볼 문자열</th>
@@ -92,8 +115,15 @@
 					<td>추가 1석</td>
 			</tr>
 	</tbody>
-</table>
+</table></div>
 <p>이렇게 경계값의 양쪽을 시험하면 <code>&lt;</code>와 <code>&lt;=</code>를 바꿔 쓴 줄을 찾기 쉽습니다.</p>
+<h2 id="15명-이상이라는-안내와-코드가-맞을까">‘15명 이상’이라는 안내와 코드가 맞을까</h2>
+<p>다음 코드는 일부러 한 군데 틀리게 썼습니다. 14명과 16명만 넣으면 오류를 놓칩니다. 안내문에 나온 숫자도 넣어 보세요.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">for</span> people <span style="color:#ff7b72;font-weight:bold">in</span> [<span style="color:#a5d6ff">14</span>, <span style="color:#a5d6ff">15</span>, <span style="color:#a5d6ff">16</span>]:
+</span></span><span style="display:flex;"><span>    opens <span style="color:#ff7b72;font-weight:bold">=</span> people <span style="color:#ff7b72;font-weight:bold">&gt;</span> <span style="color:#a5d6ff">15</span>
+</span></span><span style="display:flex;"><span>    print(people, opens)
+</span></span></code></pre></div><details><summary>15명일 때도 문을 열려면 어느 글자를 바꿔야 할까요?</summary><code>&gt;</code>는 ‘초과’라서 15에서 <code>False</code>가 나옵니다. <code>&gt;=</code>는 ‘이상’입니다. <code>people &gt;= 15</code>로 고치고 실행하면 14명일 때만 <code>False</code>입니다. 비교 연산자의 등호는 오른쪽에 씁니다.</details>
+
 <h2 id="조건이-자리를-바꾸면">조건이 자리를 바꾸면</h2>
 <p>신청자가 15명부터 20명까지일 때 한 반을 엽니다. 15명은 들어가고 14명은 빠져야 합니다. 인원수를 직접 넣어서 아래 세 가지를 확인해 보세요.</p>
 <details><summary>12명이 두 배로 늘면 자리가 몇 개 모자랄까요?</summary>위 조건문 예제에서 <code>raw</code>의 입력값을 <code>&quot;24&quot;</code>로 바꾸면 ‘추가 좌석 4’가 찍힙니다. 두 배로 만드는 식도 직접 넣어 보세요. <code>int(&quot;12&quot;) * 2</code>는 24지만 <code>&quot;12&quot; * 2</code>는 <code>&quot;1212&quot;</code>가 됩니다.</details>
@@ -129,11 +159,14 @@
 
 <div class="step-guide"><span>코드를 어디에 적을지 모르겠다면</span><a href="/first/">설치 없이 세 줄 실행하기</a></div>
 
+
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EA%B0%95%EC%9D%98/5-29-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EA%B8%B0%EC%B4%88/">← 이전 글<strong>문자열과 숫자, 조건문과 리스트</strong></a><a href="/lab/slices/">다음 글 →<strong>목록에서 세 번째 것부터 두 개만 꺼내려면</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#먼저-결과를-정하고-코드를-바꾼다">먼저 결과를 정하고 코드를 바꾼다</a></li>
+    <li><a href="#우물정자가-화면에-나온-까닭">우물정자가 화면에 나온 까닭</a></li>
     <li><a href="#정원에-딱-한-명-모자란-경우">정원에 딱 한 명 모자란 경우</a></li>
+    <li><a href="#15명-이상이라는-안내와-코드가-맞을까">‘15명 이상’이라는 안내와 코드가 맞을까</a></li>
     <li><a href="#조건이-자리를-바꾸면">조건이 자리를 바꾸면</a></li>
     <li><a href="#둘씩-짝을-지으면-누가-남을까">둘씩 짝을 지으면 누가 남을까</a></li>
     <li><a href="#신청자-번호에는-다른-규칙이-필요하다">신청자 번호에는 다른 규칙이 필요하다</a></li>

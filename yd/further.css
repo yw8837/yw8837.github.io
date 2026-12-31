@@ -1,0 +1,16 @@
+.route-article .prose details.rehearse{border:1px solid #c9d4e2;border-radius:6px;margin:1em 0 2em;padding:0;background:#fff;max-width:100%;min-width:0;line-height:1.75}
+.route-article .prose .rehearse summary{box-sizing:border-box;display:list-item;min-height:46px;padding:.65em 1em;color:#163965;line-height:1.6;overflow-wrap:anywhere}
+.rehearse>summary span{color:#41618a;margin-left:.28em;font-weight:550}
+.route-article .prose .rehearse>ol{margin:0;padding:0 1.2em 0 2.5em;list-style-type:decimal-leading-zero}
+.route-article .prose .rehearse>ol>li{padding:1.25em 0 1.35em .2em;margin:0;scroll-margin-top:104px;border-top:1px solid #dbe2ea}
+.route-article .prose .rehearse>ol>li::marker{color:#426284;font-weight:650;font-variant-numeric:tabular-nums}
+.route-article .prose .rehearse p{margin:.45em 0 .75em;word-break:keep-all;overflow-wrap:anywhere}
+.route-article .prose .rehearse p.rehearse-title{margin:0 0 .3em;font-size:1.06em}
+.route-article .prose .rehearse li details{padding:0;margin:.25em 0 0;border:0;border-radius:3px;background:#f3f6fa}
+.route-article .prose .rehearse li summary{font-size:.94em}
+.route-article .prose .rehearse li details p{padding-inline:1em;margin-top:0}
+.route-article .prose .rehearse li details p:last-child{padding-bottom:.9em;margin-bottom:0}
+.route-article .prose .rehearse li code{overflow-wrap:anywhere;white-space:pre-wrap;display:inline-block;box-sizing:border-box;max-width:100%;vertical-align:baseline}
+.rehearse li:target,.rehearse summary:focus-visible{outline:2px solid #2756ac;outline-offset:3px}
+@media(max-width:520px){.route-article .prose .rehearse>ol{padding:0 13px;list-style:none;counter-reset:question}.route-article .prose .rehearse>ol>li{counter-increment:question;padding-left:0;scroll-margin-top:86px}.route-article .prose .rehearse-title::before{content:counter(question,decimal-leading-zero);color:#3e6084;font-size:.92em;margin-right:.55em;font-weight:650}}
+@media print{.rehearse::details-content,.rehearse details::details-content{content-visibility:visible}.rehearse li{break-inside:avoid}}

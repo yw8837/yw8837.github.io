@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>물체 탐지 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%AC%BC%EC%B2%B4-%ED%83%90%EC%A7%80/</link>
+		<description>Recent content in 물체 탐지 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 06:55:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%AC%BC%EC%B2%B4-%ED%83%90%EC%A7%80/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>빵은 두 개인데 검출 상자는 세 개입니다</title>
+				<link>https://yw8837.github.io/lab/boxes/</link>
+				<pubDate>Thu, 31 Dec 2026 06:55:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/lab/boxes/</guid>
+				<description>&lt;p&gt;오븐 앞에서 사진을 찍었다고 해 보세요. 사진에 무엇이 있는지 묻자 모델이 ‘빵’이라고 답했습니다. 트레이에 놓인 빵을 하나씩 세려면 이 답에서 무엇이 더 필요할까요?&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/lab/mnist/&#34;&gt;손글씨 한 장을 분류할 때&lt;/a&gt;는 사진 전체에 이름 하나를 붙였습니다. 이번에는 빵이 &lt;strong&gt;어디에&lt;/strong&gt; 있는지도 표시해 보겠습니다. 모델이 찾은 물체마다 이름과 위치를 내놓는 작업을 &lt;strong&gt;객체 검출&lt;/strong&gt;이라고 합니다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;두-개를-맞혔는데-왜-틀렸을까&#34;&gt;두 개를 맞혔는데 왜 틀렸을까&lt;/h2&gt;&#xA;&lt;p&gt;아래 그림에서 A와 B는 같은 빵을 가리킵니다. C는 오른쪽 빵입니다. 상자마다 붙은 숫자는 모델이 매긴 점수입니다. 이 연습에서는 기준과 같거나 더 높은 점수만 남깁니다. 그림과 점수는 직접 만든 예입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI가 고친 한 줄을 검토하는 법 · 이어드림 노트</title><link rel="canonical" href="https://yw8837.github.io/use/changes/">
+<meta name="description" content="세 검사가 모두 통과했습니다. 그런데 검색한 한 줄만 남기고 나머지를 지웠을 수도 있습니다. 바뀐 코드와 검사에서 빠진 입력을 함께 읽습니다.">
+<meta property="og:title" content="AI가 고친 한 줄을 검토하는 법 · 이어드림 노트"><meta property="og:site_name" content="이어드림 노트"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yw8837.github.io/use/changes/">
+<meta property="og:description" content="세 검사가 모두 통과했습니다. 그런데 검색한 한 줄만 남기고 나머지를 지웠을 수도 있습니다. 바뀐 코드와 검사에서 빠진 입력을 함께 읽습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/use-changes.jpg">
+<meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/use-changes.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI가 고친 한 줄을 검토하는 법 · 이어드림 노트">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/use-changes.jpg"><meta name="twitter:image:alt" content="AI가 고친 한 줄을 검토하는 법 · 이어드림 노트"><meta name="twitter:title" content="AI가 고친 한 줄을 검토하는 법 · 이어드림 노트"><meta name="twitter:description" content="세 검사가 모두 통과했습니다. 그런데 검색한 한 줄만 남기고 나머지를 지웠을 수도 있습니다. 바뀐 코드와 검사에서 빠진 입력을 함께 읽습니다.">
+<meta property="article:published_time" content="2026-12-31T15:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T16:00:00&#43;09:00">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
+<link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/yd/pad.css?v=1">
+
+</head><body data-key="use-changes">
+<a href="#main" class="skip">본문 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><img width="35" height="35" src="/yd/book.svg" alt="">이어드림 노트</a>
+<nav aria-label="주 메뉴">
+<a href="/#map">학습 순서</a>
+<a href="/posts/">전체 글</a>
+<a href="/projects/">프로젝트</a>
+<a href="/ai/" aria-current="page">AI 활용</a>
+<a href="/terms/">용어집</a></nav>
+<button class="search" aria-label="본문까지 검색" aria-keyshortcuts="/" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><span>본문까지 검색</span><kbd aria-hidden="true">/</kbd></button></div></header>
+<form id="find-panel" role="search" aria-label="이 글에서 찾기" hidden>
+<input type="search" id="within" aria-label="이 글 검색어" placeholder="이 글에서 찾기" maxlength="80" autocomplete="off" spellcheck="false"><span id="match-number" role="status">0 / 0</span>
+<button type="button" data-move="-1" aria-label="이전 일치 항목"><span aria-hidden="true">↑</span></button><button type="button" data-move="1" aria-label="다음 일치 항목"><span aria-hidden="true">↓</span></button><button type="button" id="close-find">닫기</button></form>
+<main class="wrap" id="main">
+
+<div class="reading"><article><div class="crumb"><span><a href="/ai/">AI 활용 연습장</a> / 앱 만들기 / 중급</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
+<h1>AI가 고친 한 줄을 검토하는 법</h1><p class="entry">세 검사가 모두 통과했습니다. 그런데 검색한 한 줄만 남기고 나머지를 지웠을 수도 있습니다. 바뀐 코드와 검사에서 빠진 입력을 함께 읽습니다.</p>
+<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<details class="mobiletoc"><summary>이 글의 목차</summary><nav >
+  <ul>
+    <li><a href="#무엇과-무엇을-비교할까">무엇과 무엇을 비교할까</a></li>
+    <li><a href="#ai에게-두-번째로-맡길-일">AI에게 두 번째로 맡길 일</a></li>
+    <li><a href="#놓치기-쉬운-수정-두-가지">놓치기 쉬운 수정 두 가지</a></li>
+  </ul>
+</nav></details>
+
+<div class="prose"><h2 id="무엇과-무엇을-비교할까">무엇과 무엇을 비교할까</h2>
+<p><a href="/use/testing/">검색 오류 실습</a>에서 <code>02-fault</code>와 <code>03-safe</code>를 그대로 두었다면 두 폴더를 나란히 놓고 그 위에서 다음을 실행합니다. Git 저장소가 없어도 두 파일의 차이를 볼 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git diff --no-index -- 02-fault/docs/core.js 03-safe/docs/core.js
+</span></span></code></pre></div><p>차이가 있으면 이 명령의 종료 코드는 1입니다. 정상적으로 비교했고 달라진 줄이 있다는 뜻입니다. 첫 인수는 원본, 둘째는 수정본입니다. 두 폴더 모두 처음 받은 상태라면 한 줄만 바뀝니다.</p>
+<p>이제 내 작업 폴더에 <a href="/use/baseline/">이전 커밋</a>이 있는 경우를 봅시다. 다음 세 줄을 그 안에서 실행합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>git status --short
+</span></span><span style="display:flex;"><span>git diff -- docs/core.js test/core.test.cjs
+</span></span><span style="display:flex;"><span>git diff --cached
+</span></span></code></pre></div><ul>
+<li>첫 줄은 수정한 파일과 아직 추적하지 않는 파일을 찾습니다. <code>??</code> 옆의 파일도 검토 대상입니다.</li>
+<li>둘째는 두 경로에서 아직 스테이지에 넣지 않은 변경을 봅니다. 여기에서 새 파일의 내용이 다 보이지는 않습니다.</li>
+<li>셋째는 다음 커밋으로 묶으려고 골라 둔 줄을 이전 기록과 비교합니다. <a href="https://git-scm.com/docs/git-diff">Git 비교 범위</a>를 바꾸면 같은 폴더에서도 다른 결과가 나옵니다.</li>
+</ul>
+<h2 id="ai에게-두-번째로-맡길-일">AI에게 두 번째로 맡길 일</h2>
+<p>코덱스 CLI에서는 <code>/diff</code>로 차이를 보고 <a href="https://learn.chatgpt.com/docs/code-review?surface=cli"><code>/review</code></a>에서 아직 커밋하지 않은 변경을 고릅니다. 클로드 코드에서는 <code>/diff</code>로 확인한 뒤 <a href="https://code.claude.com/docs/ko/commands"><code>/code-review</code></a>를 쓸 수 있습니다. 직접 수정하는 옵션은 붙이지 않습니다. 버전이나 권한에 따라 메뉴가 다르면 다음 문장을 일반 질문으로 보냅니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>수정하지 말고 코드만 검토해 줘. 연습 데이터만 사용해.
+</span></span><span style="display:flex;"><span>검색 결과에서 한 줄을 눌렀을 때 숨었던 두 질문이 사라지는 경우가 있는지 확인해 줘.
+</span></span><span style="display:flex;"><span>고정된 번호를 정답으로 넣어도 검사를 통과할 수 있는지 봐 줘.
+</span></span><span style="display:flex;"><span>문제가 있으면 파일과 줄, 가장 짧은 재현 순서, 기대와 실제 결과를 적어 줘.
+</span></span><span style="display:flex;"><span>읽고 추정한 부분과 명령으로 확인한 부분을 분리해 줘.
+</span></span></code></pre></div><p>새 대화에서 같은 코드를 보게 할 때는 앞선 답을 가리고 동작 조건만 건네 보세요. 두 답이 같아도 그것만으로 검사가 끝나지는 않습니다.</p>
+<h2 id="놓치기-쉬운-수정-두-가지">놓치기 쉬운 수정 두 가지</h2>
+<div class="scrolltable" tabindex="0" role="region" aria-label="가로로 읽는 표"><table>
+	<thead>
+			<tr>
+					<th>제안</th>
+					<th>문제를 드러낼 행동</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>return toggle(shown, shown[position].id)</code></td>
+					<td>SQL을 누른 다음 검색을 비웁니다. 원래 세 줄도 남아 있나요?</td>
+			</tr>
+			<tr>
+					<td>검색 결과가 있으면 항상 24번을 고름</td>
+					<td>‘합치면’을 검색하고 누릅니다. 38번이 완료돼야 합니다.</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>둘째 경우에는 검색어가 없을 때 원래 코드를 쓰는 것으로 가정했습니다. 첫째 경우에는 검사에서 완료된 번호만 보면 맞은 것처럼 보입니다. 목록의 길이와 순서도 확인해야 하는 이유입니다.</p>
+<details><summary>git diff에는 아무것도 없는데 파일이 바뀌었다고 합니다. 어디를 볼까요?</summary>먼저 파일을 저장했는지와 터미널이 가리키는 폴더를 확인합니다. 이미 <code>git add</code>를 했다면 <code>git diff --cached</code>를, 새로 만든 파일이면 <code>git status --short</code>와 파일 원문을 봅니다. 커밋까지 했다면 <code>git show --stat HEAD</code>에서 마지막 기록을 확인합니다.</details>
+
+<p>반례가 실제로 나오면 <a href="/use/testing/">검사부터 추가</a>합니다. 실행하자마자 함수 이름을 못 찾는다면 <a href="/use/missing-api/">파이썬에서 이름을 확인하는 순서</a>를 따라가 보세요.</p>
+</div>
+
+
+
+<div class="pad-return"><a href="/ai/">AI 활용 목차</a><a href="/yd/again/">질문장 열기</a><a href="/yd/question-kit.zip" download>실습 파일 받기</a></div>
+
+  
+  
+  <nav class="next" aria-label="앞뒤 글">
+    <a href="/use/testing/">← 이전 글<strong>먼저 실패하는 검사를 하나 남겨 두기</strong></a>
+    <a href="/use/keep-notes/">다음 글 →<strong>새로고침해도 내 질문이 남게 만들기</strong></a>
+    
+  </nav>
+
+</article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
+  <ul>
+    <li><a href="#무엇과-무엇을-비교할까">무엇과 무엇을 비교할까</a></li>
+    <li><a href="#ai에게-두-번째로-맡길-일">AI에게 두 번째로 맡길 일</a></li>
+    <li><a href="#놓치기-쉬운-수정-두-가지">놓치기 쉬운 수정 두 가지</a></li>
+  </ul>
+</nav><a class="back" href="/ai/">← AI 활용 목차</a><a class="pad-link" href="/yd/question-kit.zip" download>앱 실습 파일 받기</a></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>이어드림 노트</strong><p>이어드림스쿨 6기에서 공부하며 쓴 최용우의 코딩 노트입니다.</p></div><a href="/begin/">코딩 첫걸음</a><a href="/course/">주차별 목차</a><a href="/guide/">이용 안내</a><a href="/index.xml">RSS</a><a href="#main">맨 위로 ↑</a></div></footer>
+<dialog aria-label="노트 검색">
+<form method="dialog"><input type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="본문, 코드, 용어 검색" aria-label="검색어" autofocus><button>닫기</button></form>
+<div class="scopes" role="group" aria-label="검색 범위"><button data-scope="all" aria-pressed="true">전체</button><button data-scope="title" aria-pressed="false">제목</button><button data-scope="body" aria-pressed="false">본문</button><button data-scope="code" aria-pressed="false">코드</button></div>
+<p class="status" role="status"></p><div id="hits"></div></dialog>
+</body></html>

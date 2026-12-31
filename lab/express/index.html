@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="express">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -30,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-server">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>주문 수량 8과 “8”에 다르게 답하는 서버</h1><p class="entry">화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
@@ -38,6 +49,10 @@
     <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
     <li><a href="#요청-본문에서-숫자-한-곳만-바꿔-보기">요청 본문에서 숫자 한 곳만 바꿔 보기</a></li>
     <li><a href="#계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</a></li>
+    <li><a href="#400을-보냈는데-계산도-실행된다면">400을 보냈는데 계산도 실행된다면</a></li>
+    <li><a href="#주문-번호에-글자가-섞였다">주문 번호에 글자가 섞였다</a></li>
+    <li><a href="#메뉴를-읽다가-실패하면-어디로-갈까">메뉴를 읽다가 실패하면 어디로 갈까?</a></li>
+    <li><a href="#같은-메뉴를-html로-보내려면">같은 메뉴를 HTML로 보내려면</a></li>
   </ul>
 </nav></details>
 
@@ -46,7 +61,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npm ci --ignore-scripts
 </span></span><span style="display:flex;"><span>npm test
 </span></span><span style="display:flex;"><span>npm start
-</span></span></code></pre></div><p>검사 두 개가 통과하고 서버가 켜지면 주소창에 <code>http://127.0.0.1:8123/menu</code>를 입력합니다. 빵값 800과 무료 기준 4가 보입니다. 이 주소의 127.0.0.1은 지금 쓰는 컴퓨터입니다. 실습은 컴퓨터 밖에서 받을 수 없게 이 주소에만 연결했습니다.</p>
+</span></span></code></pre></div><p>검사 네 개가 통과하고 서버가 켜지면 주소창에 <code>http://127.0.0.1:8123/menu</code>를 입력합니다. 빵값 800과 무료 기준 4가 보입니다. 이 주소의 127.0.0.1은 지금 쓰는 컴퓨터입니다. 실습은 컴퓨터 밖에서 받을 수 없게 이 주소에만 연결했습니다.</p>
 <h2 id="명령-창을-하나-더-열기">명령 창을 하나 더 열기</h2>
 <p>Windows PowerShell에서 이 명령을 실행합니다. 수량이 8이고 금액이 4800인지 대조해 보세요.</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>Invoke-RestMethod -Method Post -Uri http<span style="color:#f85149">:</span>//<span style="color:#a5d6ff">127.0</span>.<span style="color:#79c0ff">0</span>.<span style="color:#a5d6ff">1</span><span style="color:#f85149">:</span><span style="color:#a5d6ff">8123</span>/estimate -ContentType <span style="color:#a5d6ff">&#34;application/json&#34;</span> -Body <span style="color:#a5d6ff">&#39;{&#34;count&#34;:8}&#39;</span>
@@ -66,12 +81,53 @@
 <p>서버가 열린 터미널에서 Ctrl+C를 눌러 끝냅니다. 이 예제는 가격만 계산합니다. 다음에는 <a href="/lab/documents/">저장할 주문의 모양</a>을 다룹니다.</p>
 <h2 id="계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</h2>
 <p>웹 프레임워크인 Express에서 메서드와 경로(path)를 보고 담당 함수를 찾는 일을 라우팅이라고 합니다. 여러 경로를 묶을 때 <code>Router</code>를 쓸 수 있습니다. 그 앞에서 요청 본문을 읽거나 형식을 확인하는 중간 단계가 미들웨어(middleware)입니다.</p>
-<details><summary>수량을 검사하고 나서 응답도 없고 다음 함수도 실행되지 않는다면</summary>미들웨어가 직접 답을 보냈는지부터 확인합니다. 답을 보내지 않았다면 다음 단계로 넘기는 <code>next()</code>가 그 분기에서 호출됐는지 따라가 보세요. <a href="https://expressjs.com/en/guide/using-middleware.html">Express 미들웨어 실행 순서</a></details>
+<details><summary>수량을 검사하고 나서 응답도 없고 다음 함수도 실행되지 않는다면</summary>미들웨어가 직접 답을 보냈는지부터 확인합니다. 답을 보내지 않았다면 다음 단계로 넘기는 <code>next()</code>가 그 분기에서 호출됐는지 따라가 보세요.</details>
 
 <p><a href="https://expressjs.com/en/guide/using-middleware.html">Express의 미들웨어 실행 순서</a></p>
+<h2 id="400을-보냈는데-계산도-실행된다면">400을 보냈는데 계산도 실행된다면</h2>
+<p>실습 파일의 <code>02-server/app.mjs</code>를 엽니다. <code>POST /estimate</code>를 받는 함수에서 <code>return</code>이 두 번 보입니다. 25개를 주문했다고 생각하고 한 줄씩 읽어 보세요.</p>
+<ol>
+<li>허용한 최대 수량 24를 넘었으므로 오류를 보낼 분기로 들어갑니다.</li>
+<li><code>res.status(400).json(...)</code>이 오류를 보냅니다. 그 앞의 <code>return</code>은 지금 실행 중인 함수를 끝냅니다.</li>
+<li>그래서 아래의 <code>total(count)</code>는 실행되지 않습니다.</li>
+</ol>
+<p>오류를 보내는 줄에서 <code>return</code>만 빠지면 자바스크립트는 다음 줄로 내려갑니다. 이미 보낸 응답에 다시 성공 결과를 쓰려다 오류가 날 수 있습니다. 요청을 두 번 보냈다고 생각하기 쉽습니다. 먼저 요청 한 번에 응답을 보내는 줄이 몇 번 실행됐는지 확인하세요.</p>
+<details><summary>수량을 0으로 바꾸면 어디에서 함수가 끝나나요?</summary>이 서버는 견적을 내므로 0도 받습니다. 마지막에 수량 0과 합계 0을 보냅니다. 주문을 등록하는 05-status 실습에서는 최소 수량이 1입니다.</details>
+
+<h2 id="주문-번호에-글자가-섞였다">주문 번호에 글자가 섞였다</h2>
+<p>주문 담당자가 번호를 다시 받아야 할 때와 조회한 번호가 목록에 없을 때를 구분하려고 합니다. 예시 서비스에서는 주문 번호를 두 자리 숫자로 한정했습니다.</p>
+<p>목록에 07만 있습니다. 세 요청에 대한 짧은 답을 먼저 정한 뒤 아래 함수와 비교합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#ff7b72">function</span> lookup(id) {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (<span style="color:#ff7b72;font-weight:bold">!</span><span style="color:#79c0ff">/^[0-9]{2}$/</span>.test(id)) <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">400</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">if</span> (id <span style="color:#ff7b72;font-weight:bold">!==</span> <span style="color:#a5d6ff">&#34;07&#34;</span>) <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">404</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">200</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">for</span> (<span style="color:#ff7b72">const</span> id <span style="color:#ff7b72">of</span> [<span style="color:#a5d6ff">&#34;07&#34;</span>, <span style="color:#a5d6ff">&#34;08&#34;</span>, <span style="color:#a5d6ff">&#34;7번&#34;</span>]) console.log(id, lookup(id));
+</span></span></code></pre></div><p>07은 성공 200, 08은 일치하는 주문이 없어서 404, ‘7번’은 형식이 맞지 않아 400입니다. 여기서는 네트워크에 연결하지 않고 응답 규칙만 확인합니다. ‘7’을 자동으로 ‘07’로 바꾸는 정책을 추가하면 어느 검사를 먼저 바꿔야 할까요?</p>
+<h2 id="메뉴를-읽다가-실패하면-어디로-갈까">메뉴를 읽다가 실패하면 어디로 갈까?</h2>
+<p>빵값을 계산하기 전에 메뉴를 읽어 오는 작업이 생겼습니다. <code>await readMenu()</code>가 실패하면 아래의 <code>res.json(menu)</code>에는 도달하지 못합니다. 여기에서 Express의 버전이 중요합니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>app.get(<span style="color:#a5d6ff">&#34;/today&#34;</span>, <span style="color:#ff7b72">async</span> (req, res, next) =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#ff7b72">try</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">const</span> menu <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72">await</span> readMenu();
+</span></span><span style="display:flex;"><span>    res.json(menu);
+</span></span><span style="display:flex;"><span>  } <span style="color:#ff7b72">catch</span> (err) {
+</span></span><span style="display:flex;"><span>    next(err);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><p>이 조각은 <code>app</code>과 <code>readMenu</code>가 있는 서버에 들어갑니다. <code>next(err)</code>는 오류를 처리하는 다음 미들웨어에 넘깁니다. 그 함수는 보통 <code>(err, req, res, next)</code> 순으로 네 인수를 받습니다. 빵집 서버의 <code>app.mjs</code>에서 네 인수를 받는 마지막 함수를 찾아보세요.</p>
+<p>Express 4에서도 위처럼 실패를 잡아 넘길 수 있습니다. Express 5에서는 경로를 처리하는 함수가 <strong>반환한 Promise</strong>가 거부되면 오류 처리로 자동으로 이어집니다. 그 안에서 별도로 시작만 해 두고 반환하거나 기다리지 않은 작업까지 맡아 주지는 않습니다.</p>
+<p><a href="https://expressjs.com/en/guide/migrating-5.html">Express 5로 옮길 때의 변화</a> · <a href="https://expressjs.com/en/guide/error-handling.html">오류 처리 예시</a></p>
+<h2 id="같은-메뉴를-html로-보내려면">같은 메뉴를 HTML로 보내려면</h2>
+<p>위에서 메뉴를 JSON으로 보내면 화면에 어떻게 놓을지는 받은 쪽에서 정합니다. 서버가 HTML을 만들어 보낼 수도 있습니다. 이때 제목과 링크를 끼워 넣을 화면 틀을 <strong class="compact">템플릿</strong>이라고 부릅니다. 다음은 Pug로 쓴 예입니다. 빵집 서버 자체는 JSON으로 응답하므로 Pug가 없어도 됩니다.</p>
+<pre tabindex="0"><code class="language-pug" data-lang="pug">- const menuPath = &#39;/menu&#39;
+a(href=menuPath) 오늘의 메뉴
+a(href=&#39;menuPath&#39;) 글자로 쓴 주소
+</code></pre><p>첫 링크에는 변수의 값인 <code>/menu</code>가 들어갑니다. 둘째 링크에는 따옴표 안에 쓴 글자 <code>menuPath</code>가 들어갑니다. 링크를 눌렀는데 예상과 다른 길로 간다면 브라우저의 요소 탭에서 <code>href</code>부터 보세요.</p>
+<p><a href="https://pugjs.org/language/attributes.html">Pug의 속성 작성법</a></p>
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/lab/http/">← 이전 글<strong>주소는 같은데 왜 하나는 200이고 다른 하나는 404일까?</strong></a><a href="/lab/documents/">다음 글 →<strong>게시글 하나에 댓글 만 개를 같이 보관할까?</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
@@ -81,6 +137,10 @@
     <li><a href="#코드가-실행되는-순서">코드가 실행되는 순서</a></li>
     <li><a href="#요청-본문에서-숫자-한-곳만-바꿔-보기">요청 본문에서 숫자 한 곳만 바꿔 보기</a></li>
     <li><a href="#계산-함수까지-요청이-오지-않았다면">계산 함수까지 요청이 오지 않았다면</a></li>
+    <li><a href="#400을-보냈는데-계산도-실행된다면">400을 보냈는데 계산도 실행된다면</a></li>
+    <li><a href="#주문-번호에-글자가-섞였다">주문 번호에 글자가 섞였다</a></li>
+    <li><a href="#메뉴를-읽다가-실패하면-어디로-갈까">메뉴를 읽다가 실패하면 어디로 갈까?</a></li>
+    <li><a href="#같은-메뉴를-html로-보내려면">같은 메뉴를 HTML로 보내려면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

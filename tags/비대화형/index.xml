@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>비대화형 on 이어드림 노트</title>
+		<link>https://yw8837.github.io/tags/%EB%B9%84%EB%8C%80%ED%99%94%ED%98%95/</link>
+		<description>Recent content in 비대화형 on 이어드림 노트</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://yw8837.github.io/tags/%EB%B9%84%EB%8C%80%ED%99%94%ED%98%95/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>세 가지 수정안을 같은 입력으로 비교하기</title>
+				<link>https://yw8837.github.io/use/batch/</link>
+				<pubDate>Thu, 31 Dec 2026 15:00:00 +0900</pubDate>
+				<guid>https://yw8837.github.io/use/batch/</guid>
+				<description>&lt;h2 id=&#34;문장을-채점하기-전에-답안부터-적습니다&#34;&gt;문장을 채점하기 전에 답안부터 적습니다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yw8837.github.io/yd/question-kit.zip&#34;&gt;질문장 실습 파일&lt;/a&gt;의 &lt;code&gt;심화/수정안 비교&lt;/code&gt;를 엽니다. &lt;code&gt;compare.cjs&lt;/code&gt;는 미리 작성한 세 방법만 실행합니다. 인터넷이나 모델 계정이 필요 없습니다. 터미널에서 &lt;code&gt;node compare.cjs&lt;/code&gt;를 실행하기 전에 어느 경우에 각 방법이 실패할지 예상해 보세요.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;A는 누른 위치를 원래 목록에 대입해 그 줄의 번호를 꺼냅니다.&lt;/li&gt;&#xA;&lt;li&gt;B는 검색어가 있으면 24번이라고 대답합니다. 검색어가 비었을 때는 A처럼 찾습니다.&lt;/li&gt;&#xA;&lt;li&gt;C는 지금 보이는 목록에서 누른 위치의 질문 번호를 꺼냅니다.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;세 방법 모두 보이는 줄이 없을 때는 아무 번호도 고르지 않습니다. 빈칸은 번호를 고르지 않았다는 뜻입니다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

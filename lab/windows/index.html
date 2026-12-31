@@ -10,8 +10,19 @@
 <meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=12">
-<script defer src="/yd/study.js?v=22"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+<link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
+<script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
+
+
+
+
+
+
+
+
+
+
+
 </head><body data-key="windows">
 <a href="#main" class="skip">본문 바로가기</a>
 <header><div class="wrap top">
@@ -35,6 +46,7 @@
   <ul>
     <li><a href="#하나의-표에-순위를-세-번-적기">하나의 표에 순위를 세 번 적기</a></li>
     <li><a href="#한-사람의-점수를-여러-번-기록할-때">한 사람의 점수를 여러 번 기록할 때</a></li>
+    <li><a href="#마지막으로-들어온-값과-가장-큰-값">마지막으로 들어온 값과 가장 큰 값</a></li>
   </ul>
 </nav></details>
 
@@ -65,16 +77,36 @@
 </span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>two_rows<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>daily<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>;<span style="color:#6e7681">
 </span></span></span></code></pre></div><p>마지막 합은 15입니다. 5일의 직전 행은 2일입니다. <code>ROWS</code>는 달력 날짜를 보지 않습니다. 연속된 이틀의 합이 필요하다면 비어 있는 날의 의미부터 정하고 날짜 축을 채우세요.</p>
+<h2 id="마지막으로-들어온-값과-가장-큰-값">마지막으로 들어온 값과 가장 큰 값</h2>
+<p>첫날 8개, 둘째 날 5개와 2개를 주문했습니다. 가장 큰 주문은 8개지만 마지막 주문은 2개입니다. <code>LAST_VALUE</code>를 읽을 때는 먼저 어떤 순서의 어디까지를 보고 있는지 살핍니다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#ff7b72">WITH</span><span style="color:#6e7681"> </span>orders(id,<span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>,<span style="color:#6e7681"> </span>qty)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#ff7b72">VALUES</span><span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">8</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">5</span>),<span style="color:#6e7681"> </span>(<span style="color:#a5d6ff">3</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>,<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span>)<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">SELECT</span><span style="color:#6e7681"> </span>id,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(qty)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>through_day,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span><span style="color:#ff7b72">SUM</span>(qty)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>,<span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">CURRENT</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">ROW</span><span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>through_order,<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>LAST_VALUE(qty)<span style="color:#6e7681"> </span>OVER<span style="color:#6e7681"> </span>(<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">day</span>,<span style="color:#6e7681"> </span>id<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">         </span><span style="color:#ff7b72">ROWS</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BETWEEN</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>PRECEDING<span style="color:#6e7681"> </span><span style="color:#ff7b72">AND</span><span style="color:#6e7681"> </span>UNBOUNDED<span style="color:#6e7681"> </span>FOLLOWING<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">       </span>)<span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span>final_qty<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span>orders<span style="color:#6e7681"> </span><span style="color:#ff7b72">ORDER</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">BY</span><span style="color:#6e7681"> </span>id;<span style="color:#6e7681">
+</span></span></span></code></pre></div><p>둘째 주문 하나를 읽어 봅시다. 날짜로만 정렬한 첫 합계는 같은 날 주문까지 모두 넣어 15입니다. 주문 번호로 순서를 정해 한 행씩 더한 값은 13입니다. 마지막 열은 표 끝의 주문을 보므로 세 행 모두 2입니다.</p>
+<p><strong>마지막과 최대를 비교하려면</strong> 마지막 열의 <code>LAST_VALUE(qty)</code>만 <code>MAX(qty)</code>로 바꿔 보세요. 세 행 모두 8이 됩니다. SQLite에서 정렬 기준이 같은 행을 기본 범위에 함께 넣는 규칙은 아래 문서의 ‘Frame Specifications’에서 확인할 수 있습니다.</p>
 <p><a href="https://www.sqlite.org/windowfunctions.html">SQLite 윈도우 함수 설명</a></p>
 </div>
 
 <div class="step-guide"><span>행과 열의 차이가 헷갈린다면</span><a href="/read-data/">표 한 줄 읽어 보기</a></div>
+
 
 <nav class="next" aria-label="앞뒤 글"><a href="/posts/%EC%8B%A4%EC%8A%B5/6-12-%EA%B7%B8%EB%A3%B9-%ED%95%A8%EC%88%98%EC%99%80-%EC%9C%88%EB%8F%84%EC%9A%B0-%ED%95%A8%EC%88%98-%EC%BD%94%EB%93%9C-%EB%85%B8%ED%8A%B8/">← 이전 글<strong>그룹별 순위와 이동 합계 구하기</strong></a><a href="/lab/buckets/">다음 글 →<strong>다섯 주문을 세 묶음으로 나누는 SQL</strong></a></nav>
 </article><aside><strong>이 글의 목차</strong><nav id="TableOfContents">
   <ul>
     <li><a href="#하나의-표에-순위를-세-번-적기">하나의 표에 순위를 세 번 적기</a></li>
     <li><a href="#한-사람의-점수를-여러-번-기록할-때">한 사람의 점수를 여러 번 기록할 때</a></li>
+    <li><a href="#마지막으로-들어온-값과-가장-큰-값">마지막으로 들어온 값과 가장 큰 값</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>
