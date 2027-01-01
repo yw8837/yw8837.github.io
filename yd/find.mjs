@@ -219,7 +219,37 @@ window.addEventListener('pageshow',()=>{
 const findPanel=one('#find-panel');
 const localField=one('#within');
 let groups=[],current=-1;
+// Browser scroll anchoring varies when Korean text wraps after a rotation.
+// Keep the selected line only while the reader is looking at it.
+let readingMatch=null;
+function markInView(mark){
+  const r=mark.getBoundingClientRect();
+  return r.top>=findPanel.getBoundingClientRect().bottom+8 && r.bottom<=innerHeight-8;
+}
+function centerMatch(mark){
+  mark.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  readingMatch={mark,width:innerWidth};
+}
+function dropOffscreenMatch(){
+  if(readingMatch && readingMatch.width===innerWidth && !markInView(readingMatch.mark))
+    readingMatch=null;
+}
+function followColumnWidth(){
+  const previous=readingMatch;
+  if(!previous || previous.width===innerWidth)return;
+  requestAnimationFrame(()=>{
+    if(readingMatch!==previous || previous.width===innerWidth)return;
+    const {mark}=previous;
+    if(findPanel.hidden || modal?.open || !mark.isConnected || !mark.getClientRects().length){
+      readingMatch=null;
+      return;
+    }
+    if(markInView(mark))previous.width=innerWidth;
+    else centerMatch(mark);
+  });
+}
 function removeMarks(){
+  readingMatch=null;
   const touched=new Set();
   for(const mark of list('mark[data-match]',contentRoot)){
     touched.add(mark.parentNode);
@@ -315,7 +345,7 @@ function jump(n){
   const box=first.closest('.codebox.editing');
   if (box) one('.example-head button:last-child',box)?.click();
   groups[current].forEach(mark=>mark.classList.add('active-match'));
-  first.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  centerMatch(first);
   showNumber();
 }
 function closeFind(){
@@ -338,9 +368,11 @@ function followResult(){
   const mode=params.get('in');
   const render=()=>{if(!findPanel.hidden&&localField.value===query)paintFind(query,mode)};
   render();
-  document.fonts.ready.then(()=>{if(!findPanel.hidden&&current===0&&localField.value===query) jump(0)});
+  document.fonts.ready.then(()=>{if(readingMatch&&!findPanel.hidden&&current===0&&localField.value===query) jump(0)});
 }
 if(contentRoot && findPanel){
+  window.addEventListener('scroll',dropOffscreenMatch,{passive:true});
+  window.addEventListener('resize',followColumnWidth);
   let delayed;
   one('#within-button').addEventListener('click',()=>{
     findPanel.hidden=false;
@@ -366,6 +398,9 @@ if(contentRoot && findPanel){
     closeFind();
   }});
   window.addEventListener('hashchange',followResult);
-  followResult();
+  // Deferred exercises replace their sample <output> as they initialize.
+  // Highlight the rendered text after all of those scripts have run.
+  if(document.readyState==='complete')followResult();
+  else document.addEventListener('DOMContentLoaded',followResult,{once:true});
 }
 
