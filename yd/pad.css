@@ -74,3 +74,8 @@ aside .pad-link {margin-top:1rem;display:block;line-height:1.42;max-width:20em;t
 }
 
 .crumb a {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+
+@media(max-width:610px){
+ .prose .pad-resources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+ .prose .pad-resources a{justify-self:start}
+}
