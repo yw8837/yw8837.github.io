@@ -7,12 +7,12 @@
 <meta property="og:description" content="두 질문을 받았는데 할인 얘기만 돌아옵니다. 질문을 읽는 부분, 답을 만드는 부분, 화면에 돌려줄 부분을 나눠 고칩니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/adapter.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/adapter.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="손님이 가격과 할인을 한꺼번에 물었다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/adapter.jpg"><meta name="twitter:image:alt" content="손님이 가격과 할인을 한꺼번에 물었다 · 이어드림 노트"><meta name="twitter:title" content="손님이 가격과 할인을 한꺼번에 물었다 · 이어드림 노트"><meta name="twitter:description" content="두 질문을 받았는데 할인 얘기만 돌아옵니다. 질문을 읽는 부분, 답을 만드는 부분, 화면에 돌려줄 부분을 나눠 고칩니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-api">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>손님이 가격과 할인을 한꺼번에 물었다</h1><p class="entry">두 질문을 받았는데 할인 얘기만 돌아옵니다. 질문을 읽는 부분, 답을 만드는 부분, 화면에 돌려줄 부분을 나눠 고칩니다.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 6분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#답이-절반만-온-이유">답이 절반만 온 이유</a></li>
@@ -49,6 +49,7 @@
     <li><a href="#외부-모델을-쓰게-된다면">외부 모델을 쓰게 된다면</a></li>
     <li><a href="#검색-결과가-비었을-때의-답-정하기">검색 결과가 비었을 때의 답 정하기</a></li>
     <li><a href="#api-키-없이-실패한-상황을-연습하려면">API 키 없이 실패한 상황을 연습하려면</a></li>
+    <li><a href="#모델을-부르지-않고-먼저-확인할-것">모델을 부르지 않고 먼저 확인할 것</a></li>
   </ul>
 </nav></details>
 
@@ -139,6 +140,108 @@
 <p>대형 언어 모델(LLM)에 질문을 보낼 때는 프롬프트에 적힌 조건, 실제로 찾은 자료, 외부 서비스의 응답을 따로 확인합니다. 앞의 실습에서는 외부 모델을 부르지 않으므로 API 키(API key)가 없어도 됩니다. 나중에 연결할 때는 <a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety">키 관리 안내</a>를 읽고 브라우저나 공개 예제에 키를 넣지 마세요.</p>
 <details><summary>서버가 답을 기다리다가 시간을 넘겼다면</summary>‘자료 없음’으로 표시하면 찾지 못한 것인지 연결이 늦은 것인지 모릅니다. API 에러를 흉내 낼 때는 ‘응답 대기 시간 초과’라는 상태를 하나 만들어 보세요. 이때 화면이 예전 가격을 이번 답으로 보여 주지 않는지 확인합니다.</details>
 
+<h2 id="모델을-부르지-않고-먼저-확인할-것">모델을 부르지 않고 먼저 확인할 것</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-settings">
+  <summary><span>연습</span><strong>주소가 맞으면 요청을 보낼 수 있을까?</strong></summary>
+  <p>인증이 필요한 채팅 앱을 가정합니다. 주소를 고르는 설정과 인증 수단을 준비했는지 확인하는 설정을 나눴습니다. 실제 요청은 보내지 않습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 설정을 준비했다는 표시만 바꿔 보세요. 성공했다고 말할 수 있는 단계는 어디까지일까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">config = {&#34;target&#34;: &#34;연습 서버&#34;, &#34;has_auth&#34;: False}
+if not config[&#34;target&#34;]:
+    print(&#34;주소 확인&#34;)
+elif not config[&#34;has_auth&#34;]:
+    print(&#34;인증 설정 확인&#34;)
+else:
+    print(&#34;요청 준비&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 주소가 맞으면 요청을 보낼 수 있을까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>인증 설정 확인</samp>
+    <p>연습 서버를 선택했어도 인증 수단을 준비하지 않았습니다. 화면에는 어떤 설정을 확인할지만 남기고 인증 정보 자체는 표시하지 않습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;has_auth&#34;: False</code></dd><dt>수정</dt><dd><code class="after">&#34;has_auth&#34;: True</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>요청 준비</samp>
+    <p>보낼 준비를 했다는 뜻입니다. 서버가 요청을 받아들였는지, 원하는 답이 왔는지는 아직 알 수 없습니다.</p>
+  </details>
+  <a class="change-link" href="#change-settings">이 연습으로 바로 가기<span class="sr-only"> · 주소가 맞으면 요청을 보낼 수 있을까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-extract">
+  <summary><span>연습</span><strong>안내 문장과 실제 질문을 따로 읽기</strong></summary>
+  <p>채팅 요청을 보내기 전에 두 줄의 역할을 살펴봅니다. 아래는 요청 내용을 살피려고 만든 파이썬 목록입니다. 모델은 호출하지 않습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 마지막 항목을 꺼내면 화면에 무엇이 찍힐까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">messages = [
+    {&#34;role&#34;: &#34;system&#34;, &#34;content&#34;: &#34;가격은 원으로 표시해요.&#34;},
+    {&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;식빵은 얼마예요?&#34;},
+]
+line = messages[0]
+print(line[&#34;role&#34;], line[&#34;content&#34;])</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 안내 문장과 실제 질문을 따로 읽기</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>system 가격은 원으로 표시해요.</samp>
+    <p>첫 줄은 앱에서 정한 응답 지침입니다. 주문자가 묻는 내용은 다음 줄에 있습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">messages[0]</code></dd><dt>수정</dt><dd><code class="after">messages[-1]</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>user 식빵은 얼마예요?</samp>
+    <p>이 요청에서는 끝 줄이 질문입니다. 여러 번 대화한다면 끝 줄이 언제나 질문이라고 가정하지 말고 역할도 확인하세요.</p>
+  </details>
+  <a class="change-link" href="#change-extract">이 연습으로 바로 가기<span class="sr-only"> · 안내 문장과 실제 질문을 따로 읽기</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-adapter">
+  <summary><span>연습</span><strong>두 모델의 답을 화면에 같은 모양으로 넘기기</strong></summary>
+  <p>연습용 모델 두 개가 같은 질문에 서로 다른 이름으로 답을 줬습니다. 화면은 answer만 읽는다고 약속했습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 두 번째 응답의 필드 이름이 result로 바뀌면 어떻게 될까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">def normalize(raw):
+    value = raw.get(&#34;text&#34;) or raw.get(&#34;reply&#34;)
+    return {&#34;answer&#34;: value or &#34;재시도&#34;}
+
+print(normalize({&#34;text&#34;: &#34;800원&#34;}))
+print(normalize({&#34;reply&#34;: &#34;800원&#34;}))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 두 모델의 답을 화면에 같은 모양으로 넘기기</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>{&#39;answer&#39;: &#39;800원&#39;}
+{&#39;answer&#39;: &#39;800원&#39;}</samp>
+    <p>모델마다 결과를 꺼내는 일을 한 함수로 모았습니다. 화면은 원래 필드 이름을 알 필요가 없습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">{&#34;reply&#34;: &#34;800원&#34;}</code></dd><dt>수정</dt><dd><code class="after">{&#34;result&#34;: &#34;800원&#34;}</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>{&#39;answer&#39;: &#39;800원&#39;}
+{&#39;answer&#39;: &#39;재시도&#39;}</samp>
+    <p>두 번째 모양은 읽을 수 없습니다. 실제 연동에서는 값이 비었는지, 예상한 필드가 사라졌는지도 내부에서 구별해 두세요.</p>
+  </details>
+  <a class="change-link" href="#change-adapter">이 연습으로 바로 가기<span class="sr-only"> · 두 모델의 답을 화면에 같은 모양으로 넘기기</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-boundary">
+  <summary><span>연습</span><strong>배송 날짜까지 알고 있는 빵집 챗봇일까?</strong></summary>
+  <p>가격과 영업시간만 담은 작은 안내표입니다. 지원하는 질문은 항목 이름 하나뿐입니다. 답을 찾을 수 없을 때 임의의 날짜가 나오지 않게 해 보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 가게에서 배송일을 확정해 표에 기록했다고 가정합니다. 답변 함수를 고쳐야 할까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">facts = {&#34;가격&#34;: &#34;800원&#34;, &#34;영업시간&#34;: &#34;9시부터&#34;}
+def ask(topic):
+    return facts.get(topic, &#34;가게에 확인해 주세요.&#34;)
+
+for key in [&#34;가격&#34;, &#34;배송일&#34;]:
+    print(key, ask(key))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 배송 날짜까지 알고 있는 빵집 챗봇일까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>가격 800원
+배송일 가게에 확인해 주세요.</samp>
+    <p>표에 배송 정보가 없습니다. 질문을 이해했어도 근거가 없는 답을 내놓지 않도록 했습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;9시부터&#34;}</code></dd><dt>수정</dt><dd><code class="after">&#34;9시부터&#34;, &#34;배송일&#34;: &#34;목요일&#34;}</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>가격 800원
+배송일 목요일</samp>
+    <p>가격에 관한 답변은 그대로이고 배송일만 바뀌었습니다. 가게가 고칠 자료와 개발자가 고칠 처리 방식을 나누면 필요한 부분만 다시 시험할 수 있습니다.</p>
+  </details>
+  <a class="change-link" href="#change-boundary">이 연습으로 바로 가기<span class="sr-only"> · 배송 날짜까지 알고 있는 빵집 챗봇일까?</span></a>
+</details>
+
+</div>
+
 <p><a href="/yd/bakery/">8개 주문을 직접 검사하기</a> · <a href="/lab/chain/">답변에 근거 붙이기</a></p>
 </div>
 
@@ -153,6 +256,7 @@
     <li><a href="#외부-모델을-쓰게-된다면">외부 모델을 쓰게 된다면</a></li>
     <li><a href="#검색-결과가-비었을-때의-답-정하기">검색 결과가 비었을 때의 답 정하기</a></li>
     <li><a href="#api-키-없이-실패한-상황을-연습하려면">API 키 없이 실패한 상황을 연습하려면</a></li>
+    <li><a href="#모델을-부르지-않고-먼저-확인할-것">모델을 부르지 않고 먼저 확인할 것</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

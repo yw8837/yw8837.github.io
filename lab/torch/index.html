@@ -7,12 +7,12 @@
 <meta property="og:description" content="예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/torch.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/torch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/torch.jpg"><meta name="twitter:image:alt" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트"><meta name="twitter:title" content="PyTorch 학습 루프를 손으로 한 번 돌리기 · 이어드림 노트"><meta name="twitter:description" content="예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step5-tools">딥러닝</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>PyTorch 학습 루프를 손으로 한 번 돌리기</h1><p class="entry">예측, 오차, 미분, 업데이트 네 줄을 숫자 하나로 따라갑니다.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#숫자를-전부-지워도-답이-나오는-이유">숫자를 전부 지워도 답이 나오는 이유</a></li>
@@ -51,6 +51,7 @@
     <li><a href="#실행-기록에서-갱신-전후-비교하기">실행 기록에서 갱신 전후 비교하기</a></li>
     <li><a href="#그림-36장을-여덟-장씩-읽으면">그림 36장을 여덟 장씩 읽으면</a></li>
     <li><a href="#손실을-구하는-곳과-결과를-보여-주는-곳">손실을 구하는 곳과 결과를 보여 주는 곳</a></li>
+    <li><a href="#확률-하나를-바꿔-두-지표-비교하기">확률 하나를 바꿔 두 지표 비교하기</a></li>
   </ul>
 </nav></details>
 
@@ -152,6 +153,36 @@
 <p><a href="https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html">파이토치의 데이터 묶음</a> · <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">교차 엔트로피에 넣는 값</a> · <a href="/lab/mnist/">손글씨 한 장과 확률 열 칸</a></p>
 <details><summary>학습 루프에서 backward만 부르면 예측도 바뀔까요?</summary>이 예제의 학습 루프(training loop)에서 미분은 기울기를 계산해 둡니다. 가중치를 실제로 고치는 일은 최적화 도구의 <code>step()</code>이 맡습니다. 입력 2와 가중치 1을 그대로 두면 여전히 예측은 2입니다.</details>
 
+<h2 id="확률-하나를-바꿔-두-지표-비교하기">확률 하나를 바꿔 두 지표 비교하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-confidence">
+  <summary><span>연습</span><strong>정답 수는 같은데 손실이 커졌다</strong></summary>
+  <p>두 사진의 정답은 각각 1과 0입니다. 모델이 1일 확률을 출력했습니다. 0.5 이상이면 1로 고르고, 실제 정답에 준 확률로 손실을 구합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 첫 사진에 덜 확신하는 0.51을 넣으세요. 분류 결과는 그대로일까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">from math import log
+
+labels = [1, 0]
+probs = [0.9, 0.4]
+pairs = list(zip(labels, probs, strict=True))
+hits = sum((p &gt;= 0.5) == y for y, p in pairs)
+loss = [-log(p if y else 1-p) for y, p in pairs]
+print(hits, round(sum(loss) / len(loss), 3))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 정답 수는 같은데 손실이 커졌다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>2 0.308</samp>
+    <p>첫 사진에는 정답 확률 0.9, 둘째에는 0.6을 줬습니다. 여기서는 두 확률에 자연로그를 씌우고 부호를 바꾼 값의 평균이 손실입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">0.9, 0.4</code></dd><dt>수정</dt><dd><code class="after">0.51, 0.4</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>2 0.592</samp>
+    <p>두 장을 모두 맞혔지만 손실은 커졌습니다. 이 코드는 확률에서 출발합니다. PyTorch의 BCEWithLogitsLoss를 쓴다면 그 함수에는 시그모이드를 적용하기 전의 점수를 줍니다.</p>
+  </details>
+  <a class="change-link" href="#change-confidence">이 연습으로 바로 가기<span class="sr-only"> · 정답 수는 같은데 손실이 커졌다</span></a>
+</details>
+
+</div>
+
 <hr>
 <p><a href="https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch 학습 루프</a> · <a href="/lab/backward/">예측은 2인데 정답은 6, 어느 숫자를 고칠까?</a></p>
 </div>
@@ -169,6 +200,7 @@
     <li><a href="#실행-기록에서-갱신-전후-비교하기">실행 기록에서 갱신 전후 비교하기</a></li>
     <li><a href="#그림-36장을-여덟-장씩-읽으면">그림 36장을 여덟 장씩 읽으면</a></li>
     <li><a href="#손실을-구하는-곳과-결과를-보여-주는-곳">손실을 구하는 곳과 결과를 보여 주는 곳</a></li>
+    <li><a href="#확률-하나를-바꿔-두-지표-비교하기">확률 하나를 바꿔 두 지표 비교하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

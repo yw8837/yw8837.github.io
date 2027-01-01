@@ -7,12 +7,12 @@
 <meta property="og:description" content="먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/streamlit.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/streamlit.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/streamlit.jpg"><meta name="twitter:image:alt" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트"><meta name="twitter:title" content="빵 수량을 바꾸면 금액도 바뀌는 작은 앱 · 이어드림 노트"><meta name="twitter:description" content="먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step1-publish">파이썬</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>빵 수량을 바꾸면 금액도 바뀌는 작은 앱</h1><p class="entry">먼저 입력창 없이 계산만 확인합니다. 금액이 맞으면 같은 함수를 Streamlit 화면에 연결합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 8분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#계산만-먼저-실행하기">계산만 먼저 실행하기</a></li>
@@ -49,6 +49,7 @@
     <li><a href="#ai가-알려-준-함수가-없다고-나옵니다">AI가 알려 준 함수가 없다고 나옵니다</a></li>
     <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
     <li><a href="#선택을-바꾸면-표가-늘어날까">선택을 바꾸면 표가 늘어날까</a></li>
+    <li><a href="#새로-그린-화면에-남아야-할-것">새로 그린 화면에 남아야 할 것</a></li>
   </ul>
 </nav></details>
 
@@ -111,6 +112,174 @@
 </span></span></code></pre></div><p>작은 알림창은 곧 사라집니다. 표가 남았는지는 그 아래의 ‘확정한 메뉴’로 확인하세요. 식빵을 두 번 제출하고 단팥빵으로 바꾸면 같은 칸에 마지막 선택만 남습니다. 예제의 한 표는 이 창에만 있습니다. 새로 고침해서 연결이 바뀌면 사라질 수 있습니다.</p>
 <details><summary>이 창에서 한 표만 기록된다면 실제 투표에도 쓸 수 있을까요?</summary>브라우저 창을 하나 더 열면 또 고를 수 있습니다. 여러 사람의 표를 모을 저장소도 없습니다. 실제 투표에는 누가 투표할 수 있는지, 선택을 바꿔도 되는지, 한 사람이 여러 창에서 누르면 어떻게 셀지를 먼저 정해야 합니다.</details>
 
+<h2 id="새로-그린-화면에-남아야-할-것">새로 그린 화면에 남아야 할 것</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-public">
+  <summary><span>연습</span><strong>함수 이름이 보이면 바로 호출할 수 있을까?</strong></summary>
+  <p>파이썬에 들어 있는 수학 모듈에서 제곱근 함수와 원주율을 찾습니다. 둘 다 목록에 있는데 괄호를 붙여 부를 수 있는 것은 하나뿐입니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> pi 대신 반올림과 관련된 함수 ceil을 지정하면 두 번째 줄의 마지막 값이 어떻게 바뀔까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">import math
+
+for name in [&#34;sqrt&#34;, &#34;pi&#34;]:
+    print(name, name in dir(math), callable(getattr(math, name)))
+print(math.sqrt(81))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 함수 이름이 보이면 바로 호출할 수 있을까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>sqrt True True
+pi True False
+9.0</samp>
+    <p>dir은 모듈에 어떤 이름이 있는지 보여 줍니다. getattr으로 해당 값을 꺼내고 callable로 호출할 수 있는지 확인합니다. pi는 숫자입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;pi&#34;</code></dd><dt>수정</dt><dd><code class="after">&#34;ceil&#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>sqrt True True
+ceil True True
+9.0</samp>
+    <p>ceil도 함수이므로 마지막 값이 참입니다. 이름을 찾은 뒤 help(math.ceil)을 열어 어떤 숫자를 넣어야 하는지 읽어 보세요.</p>
+  </details>
+  <a class="change-link" href="#change-public">이 연습으로 바로 가기<span class="sr-only"> · 함수 이름이 보이면 바로 호출할 수 있을까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-timeslot">
+  <summary><span>연습</span><strong>지도에서 사라진 한 건은 어디로 갔을까?</strong></summary>
+  <p>승차가 세 건입니다. 첫 숫자는 시각이고 뒤의 두 숫자는 지도의 가상 좌표입니다. 시각을 고른 뒤 지도에 점을 찍을 수 있는 행만 따로 셉니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 빠진 세로 좌표를 6으로 채우세요. 가로 좌표가 0인 점도 남아야 합니다.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">rides = [(9, 3, 7), (9, 0, None), (10, 3, 8)]
+selected = [r for r in rides if r[0] == 9]
+points = [(x, y) for _, x, y in selected
+          if x is not None and y is not None]
+print(len(selected), len(points))
+print(points)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 지도에서 사라진 한 건은 어디로 갔을까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>2 1
+[(3, 7)]</samp>
+    <p>9시 기록 두 건 중 한 건에는 세로 좌표가 없습니다. 표에 남아 있는 승차 횟수와 지도에 찍힌 점 수를 따로 표시하면 차이를 설명할 수 있습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">(9, 0, None)</code></dd><dt>수정</dt><dd><code class="after">(9, 0, 6)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>2 2
+[(3, 7), (0, 6)]</samp>
+    <p>가로 좌표 0은 유효한 값입니다. if x and y로 바꾸면 이 행까지 사라집니다.</p>
+  </details>
+  <a class="change-link" href="#change-timeslot">이 연습으로 바로 가기<span class="sr-only"> · 지도에서 사라진 한 건은 어디로 갔을까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-notice">
+  <summary><span>연습</span><strong>저장 알림이 세 번 뜨는 이유</strong></summary>
+  <p>화면을 네 번 그리는 동안 사용자는 한 번만 저장했습니다. 저장한 적이 있는지와 방금 저장했는지를 나눠 봅니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 저장 버튼을 누른 순간만 알리려면 조건에 현재 동작을 넣어 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">saved = False
+for event in [&#34;열기&#34;, &#34;저장&#34;, &#34;정렬&#34;, &#34;검색&#34;]:
+    saved = saved or event == &#34;저장&#34;
+    if saved:
+        print(event, &#34;저장 완료&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 저장 알림이 세 번 뜨는 이유</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>저장 저장 완료
+정렬 저장 완료
+검색 저장 완료</samp>
+    <p>두 번째부터 saved가 계속 참입니다. Streamlit에서 화면을 다시 그릴 때 이 조건으로 알림을 띄우면 검색할 때도 저장했다는 메시지가 나옵니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">if saved:</code></dd><dt>수정</dt><dd><code class="after">if event == &#34;저장&#34;:</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>저장 저장 완료</samp>
+    <p>상태는 다음 화면에도 필요하지만 알림은 한 번이면 충분합니다. 실제 앱에서는 저장이 성공한 다음에만 알림을 띄우세요.</p>
+  </details>
+  <a class="change-link" href="#change-notice">이 연습으로 바로 가기<span class="sr-only"> · 저장 알림이 세 번 뜨는 이유</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-deadline">
+  <summary><span>연습</span><strong>정오에 도착한 투표 한 장</strong></summary>
+  <p>11시 59분 59초, 정오, 12시 0분 1초에 각각 한 표가 왔습니다. 시각은 자정부터 지난 초입니다. 정오 전까지만 받은 표를 셉니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 마감 시각과 같은 표도 받기로 했습니다. 부등호 한 곳을 고쳐 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">closing = 12 * 60 * 60
+votes = [closing - 1, closing, closing &#43; 1]
+accepted = [t for t in votes if t &lt; closing]
+print(len(accepted), accepted)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 정오에 도착한 투표 한 장</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>1 [43199]</samp>
+    <p>첫 표만 마감보다 이릅니다. 안내문에 ‘정오 전까지’라고 쓰면 정각 표는 받지 않는다는 뜻입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">t &lt; closing</code></dd><dt>수정</dt><dd><code class="after">t &lt;= closing</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>2 [43199, 43200]</samp>
+    <p>바뀐 한 표가 바로 정각 표입니다. 마감 안내, 화면 버튼, 서버의 표 집계가 같은 기준을 쓰는지 이 세 시각으로 확인하세요.</p>
+  </details>
+  <a class="change-link" href="#change-deadline">이 연습으로 바로 가기<span class="sr-only"> · 정오에 도착한 투표 한 장</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-twoinputs">
+  <summary><span>연습</span><strong>숫자 두 칸이 모두 채워졌는데 합계가 붙어 나온다</strong></summary>
+  <p>브라우저에서 넘어온 두 값과 터미널에서 받은 정수를 같은 함수에 넣습니다. 두 입력 경로에서 보이는 값에 따옴표가 있는지 살펴보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 입력에 정수만 들어온다고 가정합니다. 계산에 앞서 두 값을 정수로 고치면 결과가 일치할까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">def add(a, b):
+    return a &#43; b
+
+web = [&#34;12&#34;, &#34;7&#34;]
+terminal = [12, 7]
+print(add(*web), add(*terminal))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 숫자 두 칸이 모두 채워졌는데 합계가 붙어 나온다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>127 19</samp>
+    <p>앞의 두 값은 문자열이어서 이어집니다. 별표는 목록의 두 원소를 인수 두 개로 풀어 줄 뿐 자료형을 고치지 않습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">return a &#43; b</code></dd><dt>수정</dt><dd><code class="after">return int(a) &#43; int(b)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>19 19</samp>
+    <p>숫자로 쓴 문자열과 정수 모두 같은 결과를 냅니다. 빈칸이나 소수도 받을 계산기라면 허용할 입력과 오류 문구부터 더 정해야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-twoinputs">이 연습으로 바로 가기<span class="sr-only"> · 숫자 두 칸이 모두 채워졌는데 합계가 붙어 나온다</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-redraw">
+  <summary><span>연습</span><strong>슬라이더에서 5를 골랐는데 점은 왜 8개일까?</strong></summary>
+  <p>첫 화면에서는 점 세 개를 그렸습니다. 슬라이더를 움직여 다섯 개를 요청했습니다. 화면을 다시 그릴 때 쓸 목록을 살펴보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 현재 설정으로 만든 점만 화면에 보이게 하려면 누적하는 줄을 어떻게 바꿀까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">dots = []
+for count in [3, 5]:
+    dots.extend(range(count))
+    print(len(dots))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 슬라이더에서 5를 골랐는데 점은 왜 8개일까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>3
+8</samp>
+    <p>extend는 기존 목록 끝에 붙입니다. 이 코드에서는 두 번째 화면에 지난번 점 세 개가 남습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">dots.extend(range(count))</code></dd><dt>수정</dt><dd><code class="after">dots = list(range(count))</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>3
+5</samp>
+    <p>이번에는 목록을 매번 새로 만듭니다. Streamlit에서 여러 번 그리더라도 유지할 값과 매번 계산할 값을 먼저 정하면 됩니다.</p>
+  </details>
+  <a class="change-link" href="#change-redraw">이 연습으로 바로 가기<span class="sr-only"> · 슬라이더에서 5를 골랐는데 점은 왜 8개일까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-selection">
+  <summary><span>연습</span><strong>세 곡을 보던 표에서 한 곡을 가리면</strong></summary>
+  <p>가상 목록에서 길이가 3분 이상인 곡만 남겼습니다. 표에는 두 곡이 보입니다. 그래프의 총 재생 시간도 같은 두 곡으로 계산했을까요?</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 그래프가 표에 남은 목록을 쓰도록 입력 이름을 하나 고쳐 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">tracks = [120, 180, 240]
+visible = [n for n in tracks if n &gt;= 180]
+chart = sum(tracks)
+print(len(visible), chart)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 세 곡을 보던 표에서 한 곡을 가리면</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>2 540</samp>
+    <p>540초는 세 곡을 전부 더한 값입니다. 표만 걸러졌고 그래프는 처음 목록을 계속 읽습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">sum(tracks)</code></dd><dt>수정</dt><dd><code class="after">sum(visible)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>2 420</samp>
+    <p>180초와 240초를 더하면 420초입니다. 화면의 항목 수와 합계를 함께 확인하면 다른 자료를 참조하는 실수를 찾기 쉽습니다.</p>
+  </details>
+  <a class="change-link" href="#change-selection">이 연습으로 바로 가기<span class="sr-only"> · 세 곡을 보던 표에서 한 곡을 가리면</span></a>
+</details>
+
+</div>
+
 <p><a href="https://docs.streamlit.io/develop/api-reference/execution-flow/st.form">묶어서 제출하기</a> · <a href="https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state">창에 값 남기기</a> · <a href="https://docs.streamlit.io/develop/api-reference/status/st.toast">잠깐 뜨는 알림</a></p>
 <p><a href="https://docs.streamlit.io/develop/api-reference/widgets/st.number_input">숫자 입력 설정</a> · <a href="https://docs.streamlit.io/develop/concepts/architecture/widget-behavior">입력에 따라 다시 실행되는 순서</a> · <a href="/lab/workcheck/">같은 요청을 구분하는 법</a></p>
 <p><a href="/yd/bakery/">빵집 계산대에서 직접 고쳐 보기</a> · <a href="/lab/bakery/">실습 파일과 설명</a></p>
@@ -127,6 +296,7 @@
     <li><a href="#ai가-알려-준-함수가-없다고-나옵니다">AI가 알려 준 함수가 없다고 나옵니다</a></li>
     <li><a href="#입력만-바꿨는데-주문이-또-들어간다면">입력만 바꿨는데 주문이 또 들어간다면</a></li>
     <li><a href="#선택을-바꾸면-표가-늘어날까">선택을 바꾸면 표가 늘어날까</a></li>
+    <li><a href="#새로-그린-화면에-남아야-할-것">새로 그린 화면에 남아야 할 것</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

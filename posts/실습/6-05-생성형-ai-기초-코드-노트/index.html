@@ -7,12 +7,12 @@
 <meta property="og:description" content="가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/practice9.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/practice9.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/practice9.jpg"><meta name="twitter:image:alt" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트"><meta name="twitter:title" content="생성형 AI에 보낼 텍스트 정리하기 · 이어드림 노트"><meta name="twitter:description" content="가짜 연락처를 넣고 변환 뒤에 어떤 단서가 남는지 확인합니다.">
-<meta property="article:published_time" content="2026-06-05T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-29T22:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-06-05T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -47,6 +47,7 @@
     <li><a href="#어떤-질문을-할지부터-적어-두기">어떤 질문을 할지부터 적어 두기</a></li>
     <li><a href="#설명-문장만-부탁할-때">설명 문장만 부탁할 때</a></li>
     <li><a href="#요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</a></li>
+    <li><a href="#표에-없는-단위를-ai가-짐작했다면">표에 없는 단위를 AI가 짐작했다면</a></li>
   </ul>
 </nav></details>
 
@@ -74,6 +75,35 @@
 <h2 id="요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</h2>
 <p>위 코드의 반복문 안에서 <code>name = row[&quot;item&quot;]</code>을 <code>name = (row[&quot;month&quot;], row[&quot;item&quot;])</code>으로 바꿉니다. 달과 장비 이름을 한 쌍으로 묶은 튜플이 새 열쇠입니다. 이제 4월 카메라와 5월 카메라는 각각 1건입니다.</p>
 <p>실제 자료라면 작은 집단의 합계만으로도 사람이 드러날 수 있습니다. 이 연습은 필요한 입력을 줄이는 방법입니다. 실제로 외부에 자료를 보내도 되는지는 별도로 확인합니다.</p>
+<h2 id="표에-없는-단위를-ai가-짐작했다면">표에 없는 단위를 AI가 짐작했다면</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-units">
+  <summary><span>연습</span><strong>평균이 3분 20초라면 원본에는 얼마가 적혀 있을까?</strong></summary>
+  <p>가상 재생 기록 두 줄에 길이가 밀리초 단위로 적혀 있습니다. 요약표의 평균이 맞는지 원래 단위에서부터 계산하세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 둘째 곡 길이를 20초 줄였을 때 평균도 20초 줄어들까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">duration_ms = [180000, 220000]
+mean_ms = sum(duration_ms) / len(duration_ms)
+seconds = round(mean_ms / 1000)
+print(mean_ms)
+print(divmod(seconds, 60))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 평균이 3분 20초라면 원본에는 얼마가 적혀 있을까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>200000.0
+(3, 20)</samp>
+    <p>밀리초를 1,000으로 나누면 초입니다. divmod가 60으로 나눈 몫과 나머지를 한꺼번에 돌려줍니다. 200초는 3분 20초입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">220000</code></dd><dt>수정</dt><dd><code class="after">200000</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>190000.0
+(3, 10)</samp>
+    <p>총 길이는 20초 줄었고 평균은 10초 줄었습니다. 보고서에 3.10분이라고 적으면 3분 6초라는 다른 값이 됩니다.</p>
+  </details>
+  <a class="change-link" href="#change-units">이 연습으로 바로 가기<span class="sr-only"> · 평균이 3분 20초라면 원본에는 얼마가 적혀 있을까?</span></a>
+</details>
+
+</div>
+
 <section class="quick-review" aria-label="혼자 풀어 보기">
   <p>가상 메모 “전교에서 한 명뿐인 3학년 방송부장이 5월 2일에 빔프로젝터를 빌렸다”에서 장비별 대여 횟수만 세려 합니다. 어떤 정보를 남길까요?</p>
   <details><summary>결과와 풀이</summary><p>장비 이름과 대여 한 건이면 충분합니다. 역할, 학년과 날짜 조합으로 대상을 짐작할 수 있으므로 이번 계산에서는 뺍니다.</p>
@@ -95,6 +125,7 @@
     <li><a href="#어떤-질문을-할지부터-적어-두기">어떤 질문을 할지부터 적어 두기</a></li>
     <li><a href="#설명-문장만-부탁할-때">설명 문장만 부탁할 때</a></li>
     <li><a href="#요청이-월별로-바뀌면">요청이 ‘월별’로 바뀌면</a></li>
+    <li><a href="#표에-없는-단위를-ai가-짐작했다면">표에 없는 단위를 AI가 짐작했다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

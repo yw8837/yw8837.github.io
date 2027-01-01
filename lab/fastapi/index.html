@@ -7,12 +7,12 @@
 <meta property="og:description" content="내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/fastapi.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/fastapi.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/fastapi.jpg"><meta name="twitter:image:alt" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트"><meta name="twitter:title" content="공백만 보낸 질문은 어디서 멈출까? · 이어드림 노트"><meta name="twitter:description" content="내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-api">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>공백만 보낸 질문은 어디서 멈출까?</h1><p class="entry">내 컴퓨터에 문의 창구를 하나 엽니다. 질문을 잘 받았을 때와 한 글자도 받지 못했을 때 돌아오는 응답을 비교합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#준비할-파일">준비할 파일</a></li>
@@ -53,6 +53,7 @@
     <li><a href="#요청-네-번-보내기">요청 네 번 보내기</a></li>
     <li><a href="#가격을-바꿨는데-한쪽-화면에서만-그대로라면">가격을 바꿨는데 한쪽 화면에서만 그대로라면</a></li>
     <li><a href="#같은-질문인데-로그에는-무엇이-찍혔나요">같은 질문인데 로그에는 무엇이 찍혔나요?</a></li>
+    <li><a href="#질문과-응답이-비었을-때">질문과 응답이 비었을 때</a></li>
   </ul>
 </nav></details>
 
@@ -125,6 +126,64 @@
 <details><summary>공백만 보냈는데 함수 안의 로그가 없다면 서버가 멈춘 걸까요?</summary>API 문서에서 422를 받았다면 검증이 먼저 요청을 돌려보냈습니다. 화면에서는 공백만 보내는 일을 미리 막습니다. 개발자 도구의 네트워크 목록에서 요청이 실제로 나갔는지 먼저 살펴보세요.</details>
 
 <p>정리할 때는 서버를 켠 창에서 Ctrl+C를 누릅니다. <code>test_main.py</code>를 열어 보면 수동으로 입력한 예를 <a href="https://fastapi.tiangolo.com/tutorial/testing/">TestClient</a>로 다시 검사하는 방법이 나옵니다.</p>
+<h2 id="질문과-응답이-비었을-때">질문과 응답이 비었을 때</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-mock">
+  <summary><span>연습</span><strong>답을 만들기 전에 멈춰야 하는 질문</strong></summary>
+  <p>이 서버는 질문이 있을 때만 모의 모델을 부릅니다. 공백만 세 칸 입력하고 모델이 받은 내용을 확인해 보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 시작과 끝에 공백이 있는 질문을 넣으면 호출 기록에 어떤 문장이 남을까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">calls = []
+
+def reply(question):
+    calls.append(question)
+    return &#34;영업은 아홉 시부터예요.&#34;
+
+text = &#34;   &#34;
+print(reply(text.strip()) if text.strip() else &#34;질문을 적으세요&#34;)
+print(calls)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 답을 만들기 전에 멈춰야 하는 질문</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>질문을 적으세요
+[]</samp>
+    <p>문자열에서 양끝 공백을 제거하면 남은 글자가 없습니다. 호출 기록도 비어 있습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">text = &#34;   &#34;</code></dd><dt>수정</dt><dd><code class="after">text = &#34;  몇 시에 열어요? &#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>영업은 아홉 시부터예요.
+[&#39;몇 시에 열어요?&#39;]</samp>
+    <p>모의 모델은 질문에 상관없이 같은 답을 돌려줍니다. 이 코드로 검사하는 항목은 호출 횟수와 입력 정리입니다.</p>
+  </details>
+  <a class="change-link" href="#change-mock">이 연습으로 바로 가기<span class="sr-only"> · 답을 만들기 전에 멈춰야 하는 질문</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-empty">
+  <summary><span>연습</span><strong>빈 질문과 빈 응답에 같은 안내를 보내면</strong></summary>
+  <p>채팅창에는 답이 보이지 않습니다. 질문을 안 썼을 수도 있고, 질문을 받은 뒤 서버가 빈 답을 만들었을 수도 있습니다. 실패한 단계를 가려 보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 질문과 응답이 모두 비어 있다면 어느 검사를 먼저 만날까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">def chat(question, answer):
+    if not question.strip():
+        return &#34;질문 필요&#34;
+    if not answer.strip():
+        return &#34;응답 다시 확인&#34;
+    return answer
+
+print(chat(&#34;점심 메뉴는?&#34;, &#34;&#34;))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 빈 질문과 빈 응답에 같은 안내를 보내면</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>응답 다시 확인</samp>
+    <p>질문은 입력 검사를 통과했습니다. 상담 화면에서 ‘질문을 입력하세요’라고 안내하면 이미 입력한 사용자가 같은 내용을 또 쓰게 됩니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;점심 메뉴는?&#34;</code></dd><dt>수정</dt><dd><code class="after">&#34;  &#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>질문 필요</samp>
+    <p>첫 번째 return에서 함수가 끝납니다. 이처럼 입구에서 걸러진 요청과 답을 처리하다 막힌 요청은 구분해서 셉니다.</p>
+  </details>
+  <a class="change-link" href="#change-empty">이 연습으로 바로 가기<span class="sr-only"> · 빈 질문과 빈 응답에 같은 안내를 보내면</span></a>
+</details>
+
+</div>
+
 <p><a href="/lab/adapter/">가격과 할인을 함께 물어보기</a> · <a href="/lab/stream/">낱말마다 나눠 보내기</a></p>
 </div>
 
@@ -143,6 +202,7 @@
     <li><a href="#요청-네-번-보내기">요청 네 번 보내기</a></li>
     <li><a href="#가격을-바꿨는데-한쪽-화면에서만-그대로라면">가격을 바꿨는데 한쪽 화면에서만 그대로라면</a></li>
     <li><a href="#같은-질문인데-로그에는-무엇이-찍혔나요">같은 질문인데 로그에는 무엇이 찍혔나요?</a></li>
+    <li><a href="#질문과-응답이-비었을-때">질문과 응답이 비었을 때</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

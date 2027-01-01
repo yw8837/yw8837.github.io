@@ -5,9 +5,9 @@
 .prose .pad-copy p {margin:.28rem 0 .9rem;font-size:1.02rem;color:#2b496f;line-height:1.55}
 .pad-copy>div {display:flex;align-items:center;gap:.25rem 1rem;flex-wrap:wrap}
 .prose .pad-copy a {display:inline-flex;align-items:center;gap:.55em;min-height:46px;color:#153866;font-size:.99rem;font-weight:680;text-underline-offset:.23em;padding:6px 3px}
-.prose .pad-copy .try {background:#123158;color:white;padding:8px 16px;border-radius:5px;text-decoration:none}
-.prose .pad-copy .try:hover {background:#16479e}
-.pad-copy .try span {font-size:1.18rem;font-weight:500}
+.prose .pad-copy .start-field {background:#123158;color:white;padding:8px 16px;border-radius:5px;text-decoration:none}
+.prose .pad-copy .start-field:hover {background:#16479e}
+.pad-copy .start-field span {font-size:1.18rem;font-weight:500}
 .pad-copy .get span {font-size:.77em;font-weight:740}
 body[data-key="ai"] .prose {line-height:1.73}
 body[data-key="ai"] .tools {font-variant-numeric:tabular-nums}
@@ -36,11 +36,41 @@ aside .pad-link {margin-top:1rem;display:block;line-height:1.42;max-width:20em;t
  .pad-copy strong{font-size:1.23rem}
  .prose .pad-copy p{width:68%;font-size:.96rem;min-height:3.1em;margin:.32rem 0 .8rem}
  .prose .pad-copy a{font-size:.945rem}
- .prose .pad-copy .try{padding:7px 12px}
+
  .pad-copy>div{gap:3px .72rem}
  .pad-return {column-gap:1rem}
  body[data-key="ai"] .prose li a {font-size:1.11em}
 }
-@media(max-width:360px){.prose .pad-box{padding:0 .75rem}.pad-copy .get span {display:none}.prose .pad-copy a{font-size:.915rem}}
+@media(max-width:360px){.prose .pad-box{padding:0 .75rem}.prose .pad-copy a{font-size:.915rem}}
 @media print{.pad-return, #pad-marker{display:none!important}}
+
+.prose .pad-box{margin-bottom:0}
+.prose .pad-copy p{max-width:21em}
+.pad-copy .pad-routes{gap:.35em 1.3em}
+.prose .pad-copy .start-field{column-gap:.5em;padding-inline:14px}
+.prose .pad-resources{display:flex;margin-top:0;flex-wrap:wrap;align-items:center;gap:0 1.5em;padding:.35rem 0;border-bottom:1px solid #cfdaec}
+.prose .pad-resources a{min-height:44px;display:inline-flex;align-items:center;gap:.38em;font-weight:635;font-size:1rem;color:#1f426f;text-underline-offset:.23em}
+.prose .pad-resources a span{font-size:.84em;font-weight:720}
+.prose .pad-resources .try span{font-size:1em}
+@media(max-width:610px){
+ .prose .pad-box img{right:0;max-width:142px}
+ .prose .pad-copy p{margin-bottom:.8em;min-height:4.6em}
+ .prose .pad-copy {width:100%;padding-block:1.1rem 1rem}
+ .pad-copy .pad-routes,.prose .pad-resources{column-gap:.45rem;justify-content:space-between}
+ .prose .pad-copy .start-field{padding-inline:10px;gap:.32em}
+ .prose .pad-copy .pad-routes a,.prose .pad-resources a{font-size:.94rem}
+ .prose .pad-copy .pad-routes a:not(.start-field){padding-inline:0}
+ .prose .pad-copy .pad-routes a{min-height:44px}
+}
+@media(max-width:370px){
+ .prose .pad-copy .pad-routes a,.prose .pad-resources a{font-size:.89rem}
+ .prose .pad-copy .start-field{padding-inline:8px}
+ .start-field span{display:none}
+ .prose .pad-resources{column-gap:.36rem}
+}
+@media(max-width:319px){
+ .pad-copy .pad-routes{justify-content:flex-start;gap:.15rem 1.6rem}
+ .prose .pad-copy .start-field{flex-basis:100%;justify-content:center}
+}
+
 .crumb a {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}

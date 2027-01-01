@@ -7,12 +7,12 @@
 <meta property="og:description" content="버전마다 질문과 판정 기록이 섞여 있으면 점수 차이를 설명하기 어렵습니다. 질문 번호와 실험 이름을 함께 열쇠로 써 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/opik.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/opik.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="실험 이름은 남았는데 무엇을 바꿨는지 모르겠다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/opik.jpg"><meta name="twitter:image:alt" content="실험 이름은 남았는데 무엇을 바꿨는지 모르겠다 · 이어드림 노트"><meta name="twitter:title" content="실험 이름은 남았는데 무엇을 바꿨는지 모르겠다 · 이어드림 노트"><meta name="twitter:description" content="버전마다 질문과 판정 기록이 섞여 있으면 점수 차이를 설명하기 어렵습니다. 질문 번호와 실험 이름을 함께 열쇠로 써 봅니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,13 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-ops">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>실험 이름은 남았는데 무엇을 바꿨는지 모르겠다</h1><p class="entry">버전마다 질문과 판정 기록이 섞여 있으면 점수 차이를 설명하기 어렵습니다. 질문 번호와 실험 이름을 함께 열쇠로 써 봅니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#실험-하나에-기록할-것">실험 하나에 기록할 것</a></li>
     <li><a href="#모릅니다가-맞는-답인-경우를-따로-만들기">‘모릅니다’가 맞는 답인 경우를 따로 만들기</a></li>
     <li><a href="#모델이-맞혔는데도-0점이-나왔다">모델이 맞혔는데도 0점이 나왔다</a></li>
     <li><a href="#순서가-뒤집힌-결과끼리-맞춰-보기">순서가 뒤집힌 결과끼리 맞춰 보기</a></li>
+    <li><a href="#같은-질문으로-두-버전-대조하기">같은 질문으로 두 버전 대조하기</a></li>
   </ul>
 </nav></details>
 
@@ -118,6 +119,37 @@
 <details><summary>인용 번호만 맞으면 문장도 맞다고 해도 될까요?</summary>A에 적히지 않은 날짜를 써도 번호는 맞을 수 있습니다. 인용 문장이 실제로 주장을 뒷받침하는지 별도로 평가합니다.</details>
 
 <p>문장의 뜻을 검사할 때 <a href="https://www.comet.com/docs/opik/evaluation/metrics/g_eval">G-Eval 방식</a>을 시도할 수 있습니다. 이때는 평가 모델과 지시문도 버전으로 남기고 <a href="/lab/rubric/">사람이 정한 기준</a>과 대조합니다. 이 글의 번호 비교는 파이썬만으로 끝납니다.</p>
+<h2 id="같은-질문으로-두-버전-대조하기">같은 질문으로 두 버전 대조하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-regression">
+  <summary><span>연습</span><strong>고친 세 번째 답만 다시 채점하면</strong></summary>
+  <p>질문 세 개를 두 버전에 똑같이 넣었습니다. 1은 통과, 0은 실패입니다. 세 번째 답이 좋아진 대신 이전에 맞혔던 질문 하나가 틀렸습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 두 번째 질문도 원래대로 맞히는 버전을 넣으세요. 처음과 달라진 항목은 몇 개일까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">old = [1, 1, 0]
+new = [1, 0, 1]
+print(sum(old), sum(new))
+for i, (a, b) in enumerate(zip(old, new, strict=True), 1):
+    if a != b:
+        print(i, &#34;개선&#34; if b else &#34;악화&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 고친 세 번째 답만 다시 채점하면</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>2 2
+2 악화
+3 개선</samp>
+    <p>전체 점수는 같습니다. 세 번째 질문만 확인했다면 두 번째에서 생긴 문제를 찾지 못했을 겁니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">new = [1, 0, 1]</code></dd><dt>수정</dt><dd><code class="after">new = [1, 1, 1]</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>2 3
+3 개선</samp>
+    <p>처음보다 나아진 항목은 세 번째 하나입니다. 기존 질문을 그대로 남기고 새 사례를 덧붙이면 다음 변경에서도 어느 답이 달라졌는지 찾을 수 있습니다.</p>
+  </details>
+  <a class="change-link" href="#change-regression">이 연습으로 바로 가기<span class="sr-only"> · 고친 세 번째 답만 다시 채점하면</span></a>
+</details>
+
+</div>
+
 </div>
 
 <div class="step-guide"><span>브라우저와 서버의 차이가 궁금하다면</span><a href="/posts/%ea%b0%95%ec%9d%98/5-26-it-%eb%a6%ac%ed%84%b0%eb%9f%ac%ec%8b%9c/">주소를 입력한 뒤의 일</a></div>
@@ -130,6 +162,7 @@
     <li><a href="#모릅니다가-맞는-답인-경우를-따로-만들기">‘모릅니다’가 맞는 답인 경우를 따로 만들기</a></li>
     <li><a href="#모델이-맞혔는데도-0점이-나왔다">모델이 맞혔는데도 0점이 나왔다</a></li>
     <li><a href="#순서가-뒤집힌-결과끼리-맞춰-보기">순서가 뒤집힌 결과끼리 맞춰 보기</a></li>
+    <li><a href="#같은-질문으로-두-버전-대조하기">같은 질문으로 두 버전 대조하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

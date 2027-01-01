@@ -7,12 +7,12 @@
 <meta property="og:description" content="가상의 서울 아파트 계약 7건에서 해제된 행을 찾아 뺍니다. 거래금액과 1㎡당 금액의 중앙값을 계산하고, 단위에 따라 그래프가 달라지는 이유를 짚습니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/apartment.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/apartment.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="취소된 계약 한 건이 두 동네의 순서를 바꿨다 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/apartment.jpg"><meta name="twitter:image:alt" content="취소된 계약 한 건이 두 동네의 순서를 바꿨다 · 이어드림 노트"><meta name="twitter:title" content="취소된 계약 한 건이 두 동네의 순서를 바꿨다 · 이어드림 노트"><meta name="twitter:description" content="가상의 서울 아파트 계약 7건에서 해제된 행을 찾아 뺍니다. 거래금액과 1㎡당 금액의 중앙값을 계산하고, 단위에 따라 그래프가 달라지는 이유를 짚습니다.">
-<meta property="article:published_time" content="2026-12-31T00:15:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-31T00:15:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-<link rel="stylesheet" href="/yd/contracts.css?v=1"><script defer src="/yd/contracts.js?v=1"></script>
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script><link rel="stylesheet" href="/yd/contracts.css?v=1"><script defer src="/yd/contracts.js?v=1"></script>
 
 
 
@@ -41,12 +41,13 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-table">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-31"><span class="sr-only">기록일 </span>2026. 12. 31.</time></div>
 <h1>취소된 계약 한 건이 두 동네의 순서를 바꿨다</h1><p class="entry">계약 한 건을 빼면 막대 두 개의 순서가 바뀝니다. 같은 일곱 줄로 표를 정리하고 그래프를 그려 봅니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#첫-실습--일곱-줄-중-몇-줄을-셀까">첫 실습 · 일곱 줄 중 몇 줄을 셀까</a></li>
     <li><a href="#둘째-실습--그래프의-단위-바꾸기">둘째 실습 · 그래프의 단위 바꾸기</a></li>
     <li><a href="#csv-파일로-같은-계산을-해-보려면">CSV 파일로 같은 계산을 해 보려면</a></li>
+    <li><a href="#계약-수를-두-번-세지-않았는지-확인하기">계약 수를 두 번 세지 않았는지 확인하기</a></li>
   </ul>
 </nav></details>
 
@@ -184,6 +185,56 @@
 </span></span><span style="display:flex;"><span>print(summary)
 </span></span></code></pre></div><p>두 동네 모두 세 건입니다. 단가의 중앙값은 가 700, 나 500입니다. 실제 자료에서는 빈칸이 무엇을 뜻하는지 자료 설명부터 찾아야 합니다. 면적이 빠졌거나 0인 줄은 단가를 낼 수 없으니 따로 표시합니다.</p>
 <p>마지막으로 한 문장만 써 보세요. ‘나 동네가 비싸다’에서 끝내면 방금 본 두 그래프 중 어느 그림을 말하는지 알 수 없습니다. ‘해제된 한 건을 뺀 여섯 건에서 한 채당 거래금액의 중앙값은 나 동네가 2천만 원 높았다’라면 다른 사람도 같은 표에서 그 차이를 찾을 수 있습니다.</p>
+<h2 id="계약-수를-두-번-세지-않았는지-확인하기">계약 수를 두 번 세지 않았는지 확인하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-cancel">
+  <summary><span>연습</span><strong>해제한 한 건으로 대표 금액이 바뀔까?</strong></summary>
+  <p>가상 계약 일곱 건 중 ‘가’ 동네의 네 건만 골랐습니다. 단위는 만원입니다. 맨 끝 90,000만원은 해제된 계약입니다. 유효한 계약과 섞으면 중앙값이 얼마가 될까요?</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 두 번째 값이 참인 행을 제외한 뒤 같은 계산을 해 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">from statistics import median
+
+contracts = [(36000, False), (42000, False),
+             (48000, False), (90000, True)]
+amounts = [v for v, canceled in contracts]
+print(len(amounts), median(amounts))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 해제한 한 건으로 대표 금액이 바뀔까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>4 45000.0</samp>
+    <p>네 건이면 가운데 두 값 42,000과 48,000을 평균 냅니다. 해제된 90,000이 가운데에 놓이지 않아도 계산에 쓰이는 두 자리가 달라집니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">in contracts]</code></dd><dt>수정</dt><dd><code class="after">in contracts if not canceled]</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>3 42000</samp>
+    <p>세 건을 정렬하면 두 번째 값이 대표 금액입니다. 같은 조건에서 ‘나’ 동네의 중앙값은 44,000만원입니다. 두 동네 중 금액이 높은 쪽이 바뀝니다.</p>
+  </details>
+  <a class="change-link" href="#change-cancel">이 연습으로 바로 가기<span class="sr-only"> · 해제한 한 건으로 대표 금액이 바뀔까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-bins">
+  <summary><span>연습</span><strong>60㎡ 계약을 두 막대에 넣었다</strong></summary>
+  <p>가상 계약에서 해제된 한 건을 빼고 면적 여섯 개를 남겼습니다. 40㎡부터 120㎡까지 20㎡ 간격으로 막대를 만들기 전에 각 칸의 건수를 확인합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 각 구간에서 시작점만 포함하고 끝점은 다음 막대에 맡겨 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">areas = [50, 60, 75, 80, 80, 100]
+counts = []
+for low in [40, 60, 80, 100]:
+    counts.append(sum(low &lt;= x &lt;= low &#43; 20 for x in areas))
+print(counts, sum(counts), len(areas))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 60㎡ 계약을 두 막대에 넣었다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>[2, 4, 3, 1] 10 6</samp>
+    <p>60㎡ 한 건, 80㎡ 두 건, 100㎡ 한 건이 왼쪽과 오른쪽에 모두 들어갔습니다. 막대 높이의 합이 계약 수보다 네 건 큽니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">low &lt;= x &lt;= low &#43; 20</code></dd><dt>수정</dt><dd><code class="after">low &lt;= x &lt; low &#43; 20</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>[1, 2, 2, 1] 6 6</samp>
+    <p>이제 합이 여섯 건입니다. 120㎡인 계약이 생기면 현재 네 구간 어디에도 들지 않으므로 마지막 구간을 어떻게 처리할지 다시 정해야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-bins">이 연습으로 바로 가기<span class="sr-only"> · 60㎡ 계약을 두 막대에 넣었다</span></a>
+</details>
+
+</div>
+
 <p><a href="/lab/bars/">막대 길이를 읽을 때 눈금부터 보는 이유</a> · <a href="/lab/pivot/">빈칸과 0을 구별해 표 만들기</a></p>
 </div>
 
@@ -196,6 +247,7 @@
     <li><a href="#첫-실습--일곱-줄-중-몇-줄을-셀까">첫 실습 · 일곱 줄 중 몇 줄을 셀까</a></li>
     <li><a href="#둘째-실습--그래프의-단위-바꾸기">둘째 실습 · 그래프의 단위 바꾸기</a></li>
     <li><a href="#csv-파일로-같은-계산을-해-보려면">CSV 파일로 같은 계산을 해 보려면</a></li>
+    <li><a href="#계약-수를-두-번-세지-않았는지-확인하기">계약 수를 두 번 세지 않았는지 확인하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

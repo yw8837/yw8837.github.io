@@ -7,12 +7,12 @@
 <meta property="og:description" content="여러 버튼에서 수량을 바꿉니다. 값이 0보다 작아지거나 24를 넘지 않게 하려면 어느 함수에 규칙을 두는 게 좋을까요?"><meta property="og:image" content="https://yw8837.github.io/yd/cover/reducer.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/reducer.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/reducer.jpg"><meta name="twitter:image:alt" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트"><meta name="twitter:title" content="하나 더하기 버튼에 24개 제한을 넣는 곳 · 이어드림 노트"><meta name="twitter:description" content="여러 버튼에서 수량을 바꿉니다. 값이 0보다 작아지거나 24를 넘지 않게 하려면 어느 함수에 규칙을 두는 게 좋을까요?">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-react">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>하나 더하기 버튼에 24개 제한을 넣는 곳</h1><p class="entry">여러 버튼에서 수량을 바꿉니다. 값이 0보다 작아지거나 24를 넘지 않게 하려면 어느 함수에 규칙을 두는 게 좋을까요?</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#버튼을-눌렀다는-사실부터-적기">버튼을 눌렀다는 사실부터 적기</a></li>
@@ -54,6 +54,7 @@
     </li>
     <li><a href="#배송지-입력칸-두-곳에서-읽기">배송지 입력칸 두 곳에서 읽기</a></li>
     <li><a href="#같은-버튼을-세-번-눌렀다는-기록">같은 버튼을 세 번 눌렀다는 기록</a></li>
+    <li><a href="#기억할-값과-지울-값-정하기">기억할 값과 지울 값 정하기</a></li>
   </ul>
 </nav></details>
 
@@ -109,6 +110,54 @@
 <details><summary>타이머 앱에 같은 방식을 적용한다면</summary>‘시작, 일시 정지, 다시 시작’만으로는 남은 시간을 모릅니다. 버튼을 누른 시각도 기록해 보세요. 반대로 고객 목록을 보여 주는 테이블 앱에서 ‘세 번째 행 삭제’를 다시 실행하려면 당시 정렬 순서가 필요합니다. 삭제한 고객의 번호를 적어 두면 순서가 달라져도 대상을 찾을 수 있습니다.</details>
 
 <p><a href="https://ko.react.dev/reference/react/useContext">React의 useContext 예제</a>에서 제공자를 중첩한 부분을 찾아보세요.</p>
+<h2 id="기억할-값과-지울-값-정하기">기억할 값과 지울 값 정하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-state">
+  <summary><span>연습</span><strong>로그아웃 뒤에도 글씨 크기는 남겨 두기</strong></summary>
+  <p>로그인을 끝내고 초기 화면으로 돌아옵니다. 로그인한 사람을 나타내는 두 항목은 비우고, 누구나 쓰는 글씨 크기 설정은 남기려 합니다. 실제 브라우저 저장소는 건드리지 않습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 로그인과 관련된 두 이름만 골라 지워 보세요.</p>
+  <pre tabindex="0"><code class="language-javascript" data-lang="javascript">const state = new Map([
+  [&#34;사용자&#34;, &#34;연습&#34;], [&#34;접속&#34;, &#34;예시&#34;], [&#34;글씨&#34;, &#34;크게&#34;]
+])
+state.clear()
+console.log(state.size, state.get(&#34;글씨&#34;) ?? &#34;기본&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 로그아웃 뒤에도 글씨 크기는 남겨 두기</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>0 기본</samp>
+    <p>clear는 예시 목록의 항목을 한꺼번에 지웁니다. 설정과 로그인 기록을 한곳에 두면 개인화한 글씨 크기도 사라집니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">state.clear()</code></dd><dt>수정</dt><dd><code class="after">for (const key of [&#34;사용자&#34;, &#34;접속&#34;]) state.delete(key)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>1 크게</samp>
+    <p>글씨 설정만 남습니다. 여기서는 화면 상태만 연습했습니다. 실제 서비스의 서버 세션이 끝났는지는 별도로 확인해야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-state">이 연습으로 바로 가기<span class="sr-only"> · 로그아웃 뒤에도 글씨 크기는 남겨 두기</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-preview">
+  <summary><span>연습</span><strong>첨부를 취소했는데 사진은 그대로다</strong></summary>
+  <p>첨부 파일을 골라 미리 본 뒤 취소했습니다. 실제 파일은 읽지 않습니다. 화면에 남은 이름과 전송 목록의 길이가 일치하는지 살펴보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 미리 볼 이름을 따로 저장하지 말고 출력하는 시점의 목록에서 가져오세요.</p>
+  <pre tabindex="0"><code class="language-javascript" data-lang="javascript">let files = [&#34;menu.png&#34;]
+let preview = files[0]
+files = []
+console.log(files.length, preview ?? &#34;선택 없음&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 첨부를 취소했는데 사진은 그대로다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>0 menu.png</samp>
+    <p>목록은 비었지만 preview에는 처음 선택한 이름이 남았습니다. 사용자는 전송할 파일이 있다고 생각하기 쉽습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">preview ?? &#34;선택 없음&#34;</code></dd><dt>수정</dt><dd><code class="after">files[0] ?? &#34;선택 없음&#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>0 선택 없음</samp>
+    <p>현재 목록을 쓰면 취소 뒤에 이전 이름이 남지 않습니다. 실제 앱에서는 파일을 고르고 바꾸고 취소할 때마다 화면과 전송 목록을 함께 확인합니다.</p>
+  </details>
+  <a class="change-link" href="#change-preview">이 연습으로 바로 가기<span class="sr-only"> · 첨부를 취소했는데 사진은 그대로다</span></a>
+</details>
+
+</div>
+
 <p><a href="https://react.dev/reference/react/useReducer">useReducer의 입력과 반환값</a> · <a href="https://redux-toolkit.js.org/introduction/getting-started">Redux Toolkit의 시작 예제</a></p>
 </div>
 
@@ -128,6 +177,7 @@
     </li>
     <li><a href="#배송지-입력칸-두-곳에서-읽기">배송지 입력칸 두 곳에서 읽기</a></li>
     <li><a href="#같은-버튼을-세-번-눌렀다는-기록">같은 버튼을 세 번 눌렀다는 기록</a></li>
+    <li><a href="#기억할-값과-지울-값-정하기">기억할 값과 지울 값 정하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

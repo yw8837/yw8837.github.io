@@ -7,12 +7,12 @@
 <meta property="og:description" content="수강생은 학기마다 100명입니다. 봄에는 90명, 가을에는 95명이 수업을 마쳤습니다. 같은 자료의 눈금을 두 가지로 바꿔 봅니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/bars.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/bars.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="수료율이 두 배로 뛰었다는 그래프, 믿어도 될까 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/bars.jpg"><meta name="twitter:image:alt" content="수료율이 두 배로 뛰었다는 그래프, 믿어도 될까 · 이어드림 노트"><meta name="twitter:title" content="수료율이 두 배로 뛰었다는 그래프, 믿어도 될까 · 이어드림 노트"><meta name="twitter:description" content="수강생은 학기마다 100명입니다. 봄에는 90명, 가을에는 95명이 수업을 마쳤습니다. 같은 자료의 눈금을 두 가지로 바꿔 봅니다.">
-<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-30T00:10:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step3-stats">데이터 분석과 통계</a> / 실습</span><time datetime="2026-12-30"><span class="sr-only">기록일 </span>2026. 12. 30.</time></div>
 <h1>수료율이 두 배로 뛰었다는 그래프, 믿어도 될까</h1><p class="entry">수강생은 학기마다 100명입니다. 봄에는 90명, 가을에는 95명이 수업을 마쳤습니다. 같은 자료의 눈금을 두 가지로 바꿔 봅니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#두-배처럼-보이는-쪽은-어느-쪽인가요">두 배처럼 보이는 쪽은 어느 쪽인가요?</a></li>
@@ -49,6 +49,7 @@
     <li><a href="#그림을-만드는-쪽의-점검-순서">그림을 만드는 쪽의 점검 순서</a></li>
     <li><a href="#반별-수료율을-평균-내면-왜-답이-달라질까">반별 수료율을 평균 내면 왜 답이 달라질까</a></li>
     <li><a href="#한-그림에-두-기준을-나란히-놓기">한 그림에 두 기준을 나란히 놓기</a></li>
+    <li><a href="#차트에-넣기-전에-계산해-볼-세-가지">차트에 넣기 전에 계산해 볼 세 가지</a></li>
   </ul>
 </nav></details>
 
@@ -106,6 +107,77 @@
 </span></span><span style="display:flex;"><span>plt<span style="color:#ff7b72;font-weight:bold">.</span>show()
 </span></span></code></pre></div><p>같은 축을 쓰면 두 그림의 70%가 같은 높이에 옵니다. 위쪽에 숫자를 넣을 자리를 남기려고 눈금 범위를 105까지 열었습니다. 글자가 겹치면 먼저 창의 너비와 <code>figsize</code>를 바꿔 보세요.</p>
 <p><a href="https://seaborn.pydata.org/generated/seaborn.barplot.html">Seaborn의 막대그래프</a>는 같은 범주에 여러 값이 들어오면 기본적으로 평균을 냅니다. 반별 수료율 두 줄을 ‘같은 학기’로 묶어 넣으면 반별 수료율 평균인 70%가 나옵니다. 전체 수료율을 그릴 때는 학기마다 분자와 분모를 먼저 합산하세요.</p>
+<h2 id="차트에-넣기-전에-계산해-볼-세-가지">차트에 넣기 전에 계산해 볼 세 가지</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-labels">
+  <summary><span>연습</span><strong>막대가 가리키는 단위는 무엇일까?</strong></summary>
+  <p>두 반의 수료 인원은 9명과 19명입니다. 각 반의 정원이 다릅니다. 차트에 붙일 제목과 눈금 단위를 고르기 전에 높이부터 계산합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 높이를 반별 수료율로 바꿔 보세요. 이제 세로축에 어떤 기호를 붙여야 할까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">classes = [(9, 10), (19, 20)]
+heights = [done for done, size in classes]
+print(heights)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 막대가 가리키는 단위는 무엇일까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>[9, 19]</samp>
+    <p>막대가 가리키는 값은 인원입니다. 둘째 반에서 열 명이 더 수료했지만 수료율 차이는 아직 알 수 없습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">[done for</code></dd><dt>수정</dt><dd><code class="after">[100 * done / size for</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>[90.0, 95.0]</samp>
+    <p>세로축은 %이고 두 반은 5%포인트 차이입니다. Matplotlib에서 그림 전체인 Figure 안에 인원과 수료율을 나란히 그릴 때 각 그래프의 세로축 제목을 따로 붙이세요.</p>
+  </details>
+  <a class="change-link" href="#change-labels">이 연습으로 바로 가기<span class="sr-only"> · 막대가 가리키는 단위는 무엇일까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-panels">
+  <summary><span>연습</span><strong>오른쪽 그래프가 비어 있는 이유</strong></summary>
+  <p>화면에 그래프 자리가 둘입니다. 그리기 함수가 어느 칸을 쓰는지 알아보려고 그림 대신 이름을 하나씩 적습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 대기 시간은 오른쪽에 그리도록 마지막 위치 지정만 바꾸세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">panels = {&#34;왼쪽&#34;: [], &#34;오른쪽&#34;: []}
+panels[&#34;왼쪽&#34;].append(&#34;방문자 수&#34;)
+panels[&#34;왼쪽&#34;].append(&#34;대기 시간&#34;)
+for side, labels in panels.items():
+    print(side, labels)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 오른쪽 그래프가 비어 있는 이유</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>왼쪽 [&#39;방문자 수&#39;, &#39;대기 시간&#39;]
+오른쪽 []</samp>
+    <p>두 호출이 모두 왼쪽에 기록했습니다. 같은 위치에 사람 수와 시간을 그리면 어느 눈금을 읽어야 할지 모호합니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">panels[&#34;왼쪽&#34;].append(&#34;대기 시간&#34;)</code></dd><dt>수정</dt><dd><code class="after">panels[&#34;오른쪽&#34;].append(&#34;대기 시간&#34;)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>왼쪽 [&#39;방문자 수&#39;]
+오른쪽 [&#39;대기 시간&#39;]</samp>
+    <p>두 칸에 한 계열씩 들어갑니다. seaborn에서 좌우로 그릴 때도 함수 두 곳에 넘긴 ax가 각각 다른 Axes인지 확인하세요.</p>
+  </details>
+  <a class="change-link" href="#change-panels">이 연습으로 바로 가기<span class="sr-only"> · 오른쪽 그래프가 비어 있는 이유</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-daysum">
+  <summary><span>연습</span><strong>한 달에 이틀만 문을 열었다면</strong></summary>
+  <p>1월에는 이틀, 2월에는 사흘 영업했습니다. 하루 판매량의 합계를 선으로 이으면 둘째 달이 더 높아 보입니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 매달 영업한 날 수로 나누고 두 점의 높이가 어떻게 바뀌는지 확인하세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">sales = {&#34;1월&#34;: [12, 14], &#34;2월&#34;: [9, 9, 12]}
+for month, days in sales.items():
+    print(month, sum(days))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 한 달에 이틀만 문을 열었다면</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>1월 26
+2월 30</samp>
+    <p>둘째 달의 월 판매량은 네 개 많습니다. 단 하루를 맡을 직원이 준비할 수량을 정하려면 영업일을 맞춰 비교하는 편이 낫습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">sum(days)</code></dd><dt>수정</dt><dd><code class="after">sum(days) / len(days)</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>1월 13.0
+2월 10.0</samp>
+    <p>하루 평균은 둘째 달이 세 개 적습니다. 제목에 ‘영업일당’이라고 쓰면 한 줄의 방향이 달라진 이유를 알 수 있습니다.</p>
+  </details>
+  <a class="change-link" href="#change-daysum">이 연습으로 바로 가기<span class="sr-only"> · 한 달에 이틀만 문을 열었다면</span></a>
+</details>
+
+</div>
+
 <p><a href="https://service-manual.ons.gov.uk/data-visualisation/chart-types/bar-charts">영국 통계청의 막대그래프 안내</a> · <a href="https://service-manual.ons.gov.uk/data-visualisation/colours/using-colours-in-charts">색을 고르고 글자를 붙이는 방법</a> · <a href="/lab/points/">두 가게의 산점도 비교</a></p>
 </div>
 
@@ -120,6 +192,7 @@
     <li><a href="#그림을-만드는-쪽의-점검-순서">그림을 만드는 쪽의 점검 순서</a></li>
     <li><a href="#반별-수료율을-평균-내면-왜-답이-달라질까">반별 수료율을 평균 내면 왜 답이 달라질까</a></li>
     <li><a href="#한-그림에-두-기준을-나란히-놓기">한 그림에 두 기준을 나란히 놓기</a></li>
+    <li><a href="#차트에-넣기-전에-계산해-볼-세-가지">차트에 넣기 전에 계산해 볼 세 가지</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

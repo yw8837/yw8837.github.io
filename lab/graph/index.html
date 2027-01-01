@@ -7,12 +7,12 @@
 <meta property="og:description" content="검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/graph.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/graph.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/graph.jpg"><meta name="twitter:image:alt" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트"><meta name="twitter:title" content="LangGraph로 재검색에 끝을 정하기 · 이어드림 노트"><meta name="twitter:description" content="검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다.">
-<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T09:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-rag">AI 서비스 개발</a> / 심화</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>LangGraph로 재검색에 끝을 정하기</h1><p class="entry">검색 결과가 없을 때 무한히 반복하지 않도록 상태와 종료 조건을 분리합니다.</p>
-<div class="tools"><span>약 3분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 6분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#화살표마다-이동-조건-붙이기">화살표마다 이동 조건 붙이기</a></li>
@@ -49,6 +49,7 @@
     <li><a href="#첫-시도와-마지막-시도-사이에-남기는-기록">첫 시도와 마지막 시도 사이에 남기는 기록</a></li>
     <li><a href="#초안을-보고-한-번-더-쓸지-고르기">초안을 보고 한 번 더 쓸지 고르기</a></li>
     <li><a href="#화살표-하나가-한-번의-검색은-아니다">화살표 하나가 한 번의 검색은 아니다</a></li>
+    <li><a href="#갈림길과-합류-지점을-직접-확인하기">갈림길과 합류 지점을 직접 확인하기</a></li>
   </ul>
 </nav></details>
 
@@ -130,6 +131,156 @@
 <p>흐름을 시각화한 그림에서 길이 갈라지는 부분을 분기 또는 브랜치라고 합니다. 도구를 실행하는 <code>ToolNode</code>로 가는 화살표가 있어도 매번 그쪽으로 가는 것은 아닙니다. 질문 한 건에 어떤 조건이 참이었는지 순서대로 적어야 실제 경로가 보입니다.</p>
 <details><summary>첫 검색에서 근거가 나왔다면</summary>답을 쓰는 길로 바로 가야 합니다. 검색 횟수가 2로 기록됐다면, 첫 판정 결과가 다음 분기로 제대로 전달됐는지 살펴보세요. <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph에서 도구 실행과 분기 읽기</a></details>
 
+<h2 id="갈림길과-합류-지점을-직접-확인하기">갈림길과 합류 지점을 직접 확인하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-route">
+  <summary><span>연습</span><strong>검색 결과가 비었을 때만 한 번 더</strong></summary>
+  <p>시작한 뒤 검색하고, 찾았으면 응답을 쓰고, 끝내 못 찾으면 보류하는 흐름입니다. 첫 검색과 둘째 검색에서 얻은 건수를 미리 넣어 경로를 기록합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 두 번 다 빈 목록을 얻었다면 어느 단계로 가야 할까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">path = [&#34;시작&#34;]
+for hits in [0, 2]:
+    path.append(&#34;검색&#34;)
+    if hits &gt; 0:
+        path.append(&#34;답변&#34;)
+        break
+else:
+    path.append(&#34;보류&#34;)
+print(&#34; → &#34;.join(path))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 검색 결과가 비었을 때만 한 번 더</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>시작 → 검색 → 검색 → 답변</samp>
+    <p>첫 검색에서는 멈추지 않았습니다. 둘째에서 자료를 찾아 break를 만났으므로 for에 붙은 else를 건너뜁니다. 여기서는 건수만으로 경로를 시험합니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">[0, 2]</code></dd><dt>수정</dt><dd><code class="after">[0, 0]</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>시작 → 검색 → 검색 → 보류</samp>
+    <p>목록을 끝까지 읽고 한 번도 break를 만나지 않았습니다. 네모로 노드를 그리고 화살표마다 위 코드의 조건을 써 보세요.</p>
+  </details>
+  <a class="change-link" href="#change-route">이 연습으로 바로 가기<span class="sr-only"> · 검색 결과가 비었을 때만 한 번 더</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-toolcall">
+  <summary><span>연습</span><strong>도구를 골랐다고 조회가 끝난 걸까?</strong></summary>
+  <p>가게의 주문 수를 묻자 모델이 조회 도구 하나를 골랐다고 가정합니다. 도구 이름, 인수, 실행 결과를 세 곳으로 나눠 확인합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 도구 목록에 없는 이름을 요청하면 조회 함수가 실행될까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">def count(day):
+    return {&#34;월&#34;: 12, &#34;화&#34;: 9}.get(day, &#34;기록 없음&#34;)
+
+tools = {&#34;주문수&#34;: count}
+call = {&#34;name&#34;: &#34;주문수&#34;, &#34;day&#34;: &#34;월&#34;}
+tool = tools.get(call[&#34;name&#34;])
+print(call[&#34;name&#34;])
+print(tool(call[&#34;day&#34;]) if tool else &#34;허용되지 않은 도구&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 도구를 골랐다고 조회가 끝난 걸까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>주문수
+12</samp>
+    <p>첫 줄은 고른 함수 이름입니다. 둘째 줄의 12는 그 함수를 실행하고 나서야 얻은 월요일 주문 수입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;name&#34;: &#34;주문수&#34;</code></dd><dt>수정</dt><dd><code class="after">&#34;name&#34;: &#34;매출액&#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>매출액
+허용되지 않은 도구</samp>
+    <p>등록된 함수가 없어 거절했습니다. 실제 프로그램에서는 도구별 입력 형식과 사용자의 권한도 따로 확인하세요.</p>
+  </details>
+  <a class="change-link" href="#change-toolcall">이 연습으로 바로 가기<span class="sr-only"> · 도구를 골랐다고 조회가 끝난 걸까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-conversation">
+  <summary><span>연습</span><strong>다른 대화의 ‘그 책’은 무엇일까?</strong></summary>
+  <p>두 창에서 서로 다른 책을 묻고 있습니다. ‘그 책’이라는 말이 나오면 지금 열린 대화의 가장 최근 기록만 읽겠습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 이전에 한 번도 연 적 없는 C 창으로 바꾸세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">history = {&#34;A&#34;: [&#34;해님&#34;, &#34;우산&#34;], &#34;B&#34;: [&#34;기차&#34;]}
+current = &#34;B&#34;
+turns = history.get(current, [])
+print(turns[-1] if turns else &#34;책 제목을 알려 주세요&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 다른 대화의 ‘그 책’은 무엇일까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>기차</samp>
+    <p>B 창의 기록은 한 권입니다. A 창에 더 많은 기록이 있어도 그쪽에서 고르면 다른 사람이 보고 있는 책을 알려 주게 됩니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">current = &#34;B&#34;</code></dd><dt>수정</dt><dd><code class="after">current = &#34;C&#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>책 제목을 알려 주세요</samp>
+    <p>C 창에는 기록이 없어 새로 묻습니다. 실제 서비스는 서버에서 해당 대화의 소유자도 확인해야 합니다. 창 이름만 바꿔서 접근 권한을 얻을 수 있게 두면 안 됩니다.</p>
+  </details>
+  <a class="change-link" href="#change-conversation">이 연습으로 바로 가기<span class="sr-only"> · 다른 대화의 ‘그 책’은 무엇일까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-subgraph">
+  <summary><span>연습</span><strong>본문을 쓰는 함수에 무엇까지 건넬까?</strong></summary>
+  <p>큰 작업에서 제목과 근거만 받아 초안을 쓰는 작은 단계를 떼어 냈습니다. 그 안에서 만든 임시 메모가 최종 결과에도 나오는지 봅니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 바깥에는 본문만 돌려주도록 출구를 좁혀 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">context = {&#34;제목&#34;: &#34;책 나눔&#34;, &#34;근거&#34;: &#34;금요일&#34;, &#34;초안수&#34;: 3}
+def write(title, day):
+    return {&#34;본문&#34;: title &#43; &#34; · &#34; &#43; day, &#34;메모&#34;: &#34;요일 확인&#34;}
+
+local = write(context[&#34;제목&#34;], context[&#34;근거&#34;])
+output = local
+print(sorted(output))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 본문을 쓰는 함수에 무엇까지 건넬까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>[&#39;메모&#39;, &#39;본문&#39;]</samp>
+    <p>안에서 쓰던 임시 메모와 독자에게 보낼 본문이 함께 돌아왔습니다. 입력을 줄였어도 출력 항목이 많을 수 있습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">output = local</code></dd><dt>수정</dt><dd><code class="after">output = {&#34;본문&#34;: local[&#34;본문&#34;]}</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>[&#39;본문&#39;]</samp>
+    <p>초안 수는 안으로 넘기지 않았고 임시 메모는 밖에 내보내지 않았습니다. 안에서 쓰는 값과 다음 단계가 받을 값을 따로 정한 결과입니다.</p>
+  </details>
+  <a class="change-link" href="#change-subgraph">이 연습으로 바로 가기<span class="sr-only"> · 본문을 쓰는 함수에 무엇까지 건넬까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-parts">
+  <summary><span>연습</span><strong>결과가 세 건이면 모두 끝난 걸까?</strong></summary>
+  <p>작은 일 세 개를 나눠 처리했습니다. 도착한 순서는 뒤섞일 수 있습니다. 도착한 개수보다 번호를 먼저 확인해 보세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 마지막 번호를 2로 바꾸되 도착 순서는 그대로 둡니다.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">wanted = {1, 2, 3}
+returned = [3, 1, 1]
+print(sorted(wanted - set(returned)))
+print(len(returned) - len(set(returned)))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 결과가 세 건이면 모두 끝난 걸까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>[2]
+1</samp>
+    <p>빠진 번호는 2이고 중복된 결과가 한 건입니다. 줄 수만 세면 3개라서 빠진 일을 놓칩니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">[3, 1, 1]</code></dd><dt>수정</dt><dd><code class="after">[3, 1, 2]</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>[]
+0</samp>
+    <p>요청한 번호가 모두 한 번씩 있습니다. 글 조각이라면 도착 순서가 아닌 원래 번호 순으로 붙여야 첫 문단부터 이어집니다.</p>
+  </details>
+  <a class="change-link" href="#change-parts">이 연습으로 바로 가기<span class="sr-only"> · 결과가 세 건이면 모두 끝난 걸까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-wait">
+  <summary><span>연습</span><strong>생략한 작업의 답을 기다리고 있다</strong></summary>
+  <p>원문을 요약하고 필요한 경우에만 번역하는 흐름입니다. 번역을 생략했는데도 두 결과가 모두 올 때까지 기다리는지 확인합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 처음부터 실행한 작업에서만 완료된 작업을 빼 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">translate = False
+started = {&#34;요약&#34;}
+if translate:
+    started.add(&#34;번역&#34;)
+finished = {&#34;요약&#34;}
+waiting = {&#34;요약&#34;, &#34;번역&#34;} - finished
+print(sorted(waiting))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 생략한 작업의 답을 기다리고 있다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>[&#39;번역&#39;]</samp>
+    <p>시작한 적 없는 번역을 기다리고 있습니다. 결과가 더 올 수 없는데도 합치는 단계가 다음으로 넘어가지 못합니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">{&#34;요약&#34;, &#34;번역&#34;} - finished</code></dd><dt>수정</dt><dd><code class="after">started - finished</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>[]</samp>
+    <p>이제 기다릴 작업이 없습니다. translate를 True로 바꾸면 번역은 실제로 시작했지만 끝나지 않았으므로 대기 목록에 남아야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-wait">이 연습으로 바로 가기<span class="sr-only"> · 생략한 작업의 답을 기다리고 있다</span></a>
+</details>
+
+</div>
+
 <hr>
 <p><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph 개요</a> · <a href="/lab/routequery/">월요일에 팔린 빵은 몇 개인가요?</a></p>
 </div>
@@ -145,6 +296,7 @@
     <li><a href="#첫-시도와-마지막-시도-사이에-남기는-기록">첫 시도와 마지막 시도 사이에 남기는 기록</a></li>
     <li><a href="#초안을-보고-한-번-더-쓸지-고르기">초안을 보고 한 번 더 쓸지 고르기</a></li>
     <li><a href="#화살표-하나가-한-번의-검색은-아니다">화살표 하나가 한 번의 검색은 아니다</a></li>
+    <li><a href="#갈림길과-합류-지점을-직접-확인하기">갈림길과 합류 지점을 직접 확인하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

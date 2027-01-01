@@ -7,12 +7,12 @@
 <meta property="og:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/express.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/express.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/express.jpg"><meta name="twitter:image:alt" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:title" content="주문 수량 8과 “8”에 다르게 답하는 서버 · 이어드림 노트"><meta name="twitter:description" content="화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,7 +41,7 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-server">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>주문 수량 8과 “8”에 다르게 답하는 서버</h1><p class="entry">화면에서는 숫자처럼 보여도 서버에 도착한 값은 문자열일 수 있습니다. 실제로 요청을 보내 응답과 상태 코드를 비교합니다.</p>
-<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 5분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#서버를-내-컴퓨터에서만-열기">서버를 내 컴퓨터에서만 열기</a></li>
@@ -53,6 +53,7 @@
     <li><a href="#주문-번호에-글자가-섞였다">주문 번호에 글자가 섞였다</a></li>
     <li><a href="#메뉴를-읽다가-실패하면-어디로-갈까">메뉴를 읽다가 실패하면 어디로 갈까?</a></li>
     <li><a href="#같은-메뉴를-html로-보내려면">같은 메뉴를 HTML로 보내려면</a></li>
+    <li><a href="#메모를-지웠을-때-번호가-꼬인다면">메모를 지웠을 때 번호가 꼬인다면</a></li>
   </ul>
 </nav></details>
 
@@ -123,6 +124,32 @@
 a(href=menuPath) 오늘의 메뉴
 a(href=&#39;menuPath&#39;) 글자로 쓴 주소
 </code></pre><p>첫 링크에는 변수의 값인 <code>/menu</code>가 들어갑니다. 둘째 링크에는 따옴표 안에 쓴 글자 <code>menuPath</code>가 들어갑니다. 링크를 눌렀는데 예상과 다른 길로 간다면 브라우저의 요소 탭에서 <code>href</code>부터 보세요.</p>
+<h2 id="메모를-지웠을-때-번호가-꼬인다면">메모를 지웠을 때 번호가 꼬인다면</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-nextid">
+  <summary><span>연습</span><strong>한 건을 지웠더니 새 메모의 번호가 겹친다</strong></summary>
+  <p>메모 1과 2를 만든 뒤 1을 지웠습니다. 아직 남은 항목 수에 1을 더해 다음 번호를 정하면 어떤 일이 생길까요?</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 이 연습에서는 지금까지 발급한 마지막 번호를 따로 보관합니다. 새 번호를 그 값에서 계산해 보세요.</p>
+  <pre tabindex="0"><code class="language-javascript" data-lang="javascript">const kept = [{ id: 2 }]
+const issued = 2
+const next = kept.length &#43; 1
+console.log(next, kept.some(row =&gt; row.id === next))</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 한 건을 지웠더니 새 메모의 번호가 겹친다</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>2 true</samp>
+    <p>남은 메모가 한 건이라 새 번호가 다시 2가 됩니다. 이미 있는 번호를 골랐으므로 검색하거나 고칠 때 두 메모를 구분할 수 없습니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">kept.length &#43; 1</code></dd><dt>수정</dt><dd><code class="after">issued &#43; 1</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>3 false</samp>
+    <p>남은 배열이 비어도 마지막 발급 기록이 있으면 다음 번호를 정할 수 있습니다. 실제 서비스에서 여러 요청을 동시에 처리한다면 데이터베이스에서도 번호가 겹치지 않도록 관리해야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-nextid">이 연습으로 바로 가기<span class="sr-only"> · 한 건을 지웠더니 새 메모의 번호가 겹친다</span></a>
+</details>
+
+</div>
+
 <p><a href="https://pugjs.org/language/attributes.html">Pug의 속성 작성법</a></p>
 </div>
 
@@ -141,6 +168,7 @@ a(href=&#39;menuPath&#39;) 글자로 쓴 주소
     <li><a href="#주문-번호에-글자가-섞였다">주문 번호에 글자가 섞였다</a></li>
     <li><a href="#메뉴를-읽다가-실패하면-어디로-갈까">메뉴를 읽다가 실패하면 어디로 갈까?</a></li>
     <li><a href="#같은-메뉴를-html로-보내려면">같은 메뉴를 HTML로 보내려면</a></li>
+    <li><a href="#메모를-지웠을-때-번호가-꼬인다면">메모를 지웠을 때 번호가 꼬인다면</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

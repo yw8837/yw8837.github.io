@@ -7,12 +7,12 @@
 <meta property="og:description" content="문서 검색과 메뉴 조회가 일부 겹쳤습니다. 작업의 시작 시각과 종료 시각을 한 줄에 놓고 기다린 시간을 셉니다."><meta property="og:image" content="https://yw8837.github.io/yd/cover/spans.jpg">
 <meta property="og:image:secure_url" content="https://yw8837.github.io/yd/cover/spans.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="0.7초와 0.5초를 더했는데 왜 0.8초일까? · 이어드림 노트">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yw8837.github.io/yd/cover/spans.jpg"><meta name="twitter:image:alt" content="0.7초와 0.5초를 더했는데 왜 0.8초일까? · 이어드림 노트"><meta name="twitter:title" content="0.7초와 0.5초를 더했는데 왜 0.8초일까? · 이어드림 노트"><meta name="twitter:description" content="문서 검색과 메뉴 조회가 일부 겹쳤습니다. 작업의 시작 시각과 종료 시각을 한 줄에 놓고 기다린 시간을 셉니다.">
-<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-30T02:40:00&#43;09:00">
+<meta property="article:published_time" content="2026-12-29T20:00:00&#43;09:00"><meta property="article:modified_time" content="2026-12-31T17:56:00&#43;09:00">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/yd/book.svg"><link rel="alternate" href="/index.xml" type="application/rss+xml" title="이어드림 노트">
 <link rel="preload" href="/yd/PretendardVariable.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="/yd/study.css?v=19"><link rel="stylesheet" href="/yd/journal.css?v=17">
 <script defer src="/yd/study.js?v=26"></script><script type="module" src="/yd/find.mjs?v=11"></script>
-
+<link rel="stylesheet" href="/yd/variations.css?v=1"><script defer src="/yd/variations.js?v=1"></script>
 
 
 
@@ -41,13 +41,14 @@
 
 <div class="reading"><article><div class="crumb"><span><a href="/#map">학습 순서</a> / <a class="trail" href="/#step6-ops">AI 서비스 개발</a> / 실습</span><time datetime="2026-12-29"><span class="sr-only">기록일 </span>2026. 12. 29.</time></div>
 <h1>0.7초와 0.5초를 더했는데 왜 0.8초일까?</h1><p class="entry">문서 검색과 메뉴 조회가 일부 겹쳤습니다. 작업의 시작 시각과 종료 시각을 한 줄에 놓고 기다린 시간을 셉니다.</p>
-<div class="tools"><span>약 2분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
+<div class="tools"><span>약 4분</span><button id="within-button" aria-controls="find-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>이 글 찾기</button><button id="save" aria-pressed="false">복습 완료</button><button id="share">링크 복사</button></div>
 <details class="mobiletoc"><summary>이 글의 목차</summary><nav >
   <ul>
     <li><a href="#스톱워치를-언제-눌렀나">스톱워치를 언제 눌렀나</a></li>
     <li><a href="#한-번의-요청을-끝까지-따라가기">한 번의 요청을 끝까지 따라가기</a></li>
     <li><a href="#대화-한-번이-남긴-기록은-몇-건일까">대화 한 번이 남긴 기록은 몇 건일까</a></li>
     <li><a href="#기다린-시간을-다음-주와-비교하려면">기다린 시간을 다음 주와 비교하려면</a></li>
+    <li><a href="#늦어진-단계와-틀린-답을-구별하기">늦어진 단계와 틀린 답을 구별하기</a></li>
   </ul>
 </nav></details>
 
@@ -129,6 +130,83 @@
 <p>운영 중에 응답 속도를 계속 지켜보는 일을 모니터링이라고 합니다. ‘0.8초’를 적을 때는 어디서부터 어디까지 관측했는지 덧붙여 보세요. 검색부터 메뉴 조회가 끝날 때까지인지, 사용자가 답 전체를 볼 때까지인지 적어야 다음 버전과 비교할 수 있습니다.</p>
 <details><summary>검색은 빨라졌는데 끝나는 시각이 그대로라면</summary>검색이 0.7초에서 0.4초로 줄어도 메뉴 조회가 여전히 0.8초에 끝나면 두 자료를 기다리는 시간은 같습니다. 두 작업이 겹칠 때는 더 늦게 끝나는 쪽을 다시 확인하세요.</details>
 
+<h2 id="늦어진-단계와-틀린-답을-구별하기">늦어진 단계와 틀린 답을 구별하기</h2>
+<div class="changes">
+
+<details class="workshop change" data-standalone="true" id="change-draft">
+  <summary><span>연습</span><strong>초안에 갑자기 등장한 ‘매진’</strong></summary>
+  <p>행사 기록을 찾아 초안을 만들었습니다. 원문의 숫자가 맞아도 의미가 달라질 수 있습니다. 출처에 그대로 있는 단어와 더 살펴볼 단어를 표시하세요.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 매진 대신 배부라는 말을 넣으면 기록과 겹치는 말이 몇 개가 될까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">source = &#34;준비 수량 30개. 배부 수량 30개.&#34;
+claims = [&#34;30개&#34;, &#34;매진&#34;]
+for word in claims:
+    print(word, &#34;문구 있음&#34; if word in source else &#34;확인 필요&#34;)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 초안에 갑자기 등장한 ‘매진’</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>30개 문구 있음
+매진 확인 필요</samp>
+    <p>준비한 물건을 모두 나눠 줬다는 기록입니다. 돈을 받고 팔았는지는 적혀 있지 않습니다. 검색이나 글쓰기 단계가 성공해도 초안 속 단어는 따로 확인합니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;30개&#34;, &#34;매진&#34;</code></dd><dt>수정</dt><dd><code class="after">&#34;30개&#34;, &#34;배부&#34;</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>30개 문구 있음
+배부 문구 있음</samp>
+    <p>두 단어가 모두 있습니다. 이 검사는 글자의 존재만 알려 줍니다. ‘30개를 배부하지 않았다’ 같은 문장도 통과할 수 있어 마지막에는 문장 전체를 읽어야 합니다.</p>
+  </details>
+  <a class="change-link" href="#change-draft">이 연습으로 바로 가기<span class="sr-only"> · 초안에 갑자기 등장한 ‘매진’</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-traces">
+  <summary><span>연습</span><strong>가장 오래 걸린 단계가 실패한 곳일까?</strong></summary>
+  <p>가상 실행 기록에서 단계 이름, 경과 시간, 성공 여부만 남겼습니다. 저장할 필요가 없는 대화 내용은 뺐습니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 검색 시간을 100ms로 줄여 보세요. 이제 답을 보낼 수 있을까요?</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">runs = [(&#34;검색&#34;, 730, True), (&#34;생성&#34;, 500, True),
+        (&#34;검사&#34;, 20, False)]
+slow = max(runs, key=lambda row: row[1])
+print(slow[0], slow[1])
+print([name for name, ms, ok in runs if not ok])</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 가장 오래 걸린 단계가 실패한 곳일까?</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>검색 730
+[&#39;검사&#39;]</samp>
+    <p>검색이 730ms로 가장 느렸습니다. 답이 나오지 않은 지점은 20ms 만에 실패한 검사 단계입니다. 속도와 실패를 구분해 조사할 이유입니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">&#34;검색&#34;, 730</code></dd><dt>수정</dt><dd><code class="after">&#34;검색&#34;, 100</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>생성 500
+[&#39;검사&#39;]</samp>
+    <p>가장 느린 단계만 바뀌었습니다. 기록에서 검사 실패는 그대로입니다. 어떤 값을 왜 거절했는지 재현할 예시가 필요합니다.</p>
+  </details>
+  <a class="change-link" href="#change-traces">이 연습으로 바로 가기<span class="sr-only"> · 가장 오래 걸린 단계가 실패한 곳일까?</span></a>
+</details>
+
+<details class="workshop change" data-standalone="true" id="change-followup">
+  <summary><span>연습</span><strong>어제 매출 다음에 ‘그중 두 개’라고 물으면</strong></summary>
+  <p>장부에서 빵이 12개 남았다고 읽었습니다. 같은 대화에서 두 개를 포장하고 몇 개가 남는지 물었습니다. 마지막 답과 도구가 계산한 수가 일치하는지 확인합니다.</p>
+  <p class="change-question"><b>바꿔 볼 것</b> 답을 만들 때 쓰는 값을 마지막 계산 결과로 바꿔 보세요.</p>
+  <pre tabindex="0"><code class="language-python" data-lang="python">read_stock = 12
+packed = 2
+calculated = read_stock - packed
+answer = read_stock
+print(read_stock, calculated, answer)
+print(calculated == answer)</code></pre>
+  <details class="explain">
+    <summary>두 결과와 풀이<span class="sr-only"> · 어제 매출 다음에 ‘그중 두 개’라고 물으면</span></summary>
+    <p><b>처음 실행하면</b></p>
+    <samp>12 10 12
+False</samp>
+    <p>장부를 읽고 계산도 마쳤지만 마지막 답은 첫 조회값 12를 썼습니다. 계산기를 다시 호출해도 이 줄을 그대로 두면 틀립니다.</p>
+    <dl><dt>기존</dt><dd><code class="before">answer = read_stock</code></dd><dt>수정</dt><dd><code class="after">answer = calculated</code></dd></dl>
+    <p><b>다시 실행하면</b></p>
+    <samp>12 10 10
+True</samp>
+    <p>이제 계산값과 문장에 쓸 수가 같습니다. 실제 기록에서는 같은 대화에서 나온 후속 질문이 어떤 도구 결과를 받았는지 순서대로 따라가세요.</p>
+  </details>
+  <a class="change-link" href="#change-followup">이 연습으로 바로 가기<span class="sr-only"> · 어제 매출 다음에 ‘그중 두 개’라고 물으면</span></a>
+</details>
+
+</div>
+
 <p><a href="/lab/stream/">첫 낱말이 보인 시각도 기록하기</a> · <a href="/lab/opik/">Opik에서 실험과 실행 구분하기</a></p>
 </div>
 
@@ -142,6 +220,7 @@
     <li><a href="#한-번의-요청을-끝까지-따라가기">한 번의 요청을 끝까지 따라가기</a></li>
     <li><a href="#대화-한-번이-남긴-기록은-몇-건일까">대화 한 번이 남긴 기록은 몇 건일까</a></li>
     <li><a href="#기다린-시간을-다음-주와-비교하려면">기다린 시간을 다음 주와 비교하려면</a></li>
+    <li><a href="#늦어진-단계와-틀린-답을-구별하기">늦어진 단계와 틀린 답을 구별하기</a></li>
   </ul>
 </nav><a class="back" href="/#map">← 학습 순서로</a></aside></div>
 </main>

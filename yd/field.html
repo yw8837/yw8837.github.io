@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI로 질문장 만들기 · 이어드림 노트</title>
+<meta name="description" content="코덱스와 클로드 코드로 질문 한 줄을 추가하고 검색 오류를 고칩니다. 설치 없이 세 가지 수정안을 직접 시험할 수도 있습니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://yw8837.github.io/yd/field.html">
+<meta property="og:title" content="AI로 질문장 만들기 · 이어드림 노트">
+<meta property="og:description" content="도구를 고르고 창마다 무엇을 쓸지 따라가 보세요. 검색한 줄만 바뀌는지 네 번 시험합니다.">
+<meta property="og:image" content="https://yw8837.github.io/yd/cover/ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이어드림 노트의 AI 활용 연습장">
+<meta property="og:url" content="https://yw8837.github.io/yd/field.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yw8837.github.io/yd/cover/ai.jpg">
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-display:swap;src:url("PretendardVariable.woff2") format("woff2")}
+*{box-sizing:border-box}
+:root{--ink:#102447;--line:#d7e0ec;--cool:#425774;--accent:#194eb3;--navy:#102b51;--mint:#106254;--pale:#f2f6fb}
+[hidden]{display:none!important}
+html{scroll-padding-top:12px}
+body{margin:0;font:17px/1.73 'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.017em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,a,select,label{touch-action:manipulation}
+button,select{cursor:pointer}
+button{border:0;background:none;min-height:44px;padding:0 6px}
+a{color:var(--accent);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover,button:hover{color:#092872}
+:focus-visible{outline:3px solid #205dd3;outline-offset:3px}
+.skip,.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;z-index:8;top:7px;left:12px;background:white;padding:10px}
+p,h1,h2,h3,fieldset{margin:0}
+header{border-bottom:1px solid var(--line)}
+.line,.page{max-width:1040px;padding-inline:32px;margin:0 auto}
+.line,.brand,.zip,.choose,.step,.os,.mobile-line,.rail-end,.pager,.label{display:flex;align-items:center}
+.line,.step,.choose,.pager,.rail-end,.mobile-line,.label{justify-content:space-between;gap:12px}
+.line{min-height:70px}
+.brand,.zip,.pager a{min-height:44px;display:inline-flex;align-items:center;font-weight:710;text-decoration:none;color:var(--ink)}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.06em;gap:9px}
+.brand>svg{width:31px;height:31px;flex:none}
+.brand i{width:1px;height:18px;background:#cbd5e3;margin:0 6px}
+.brand .crumb{font-size:16px;color:var(--cool);letter-spacing:-.025em;font-weight:560}
+.zip{font-size:15px;color:#15396c;gap:7px}
+.zip svg{fill:none;stroke:currentColor;stroke-width:1.8;width:19px;height:19px;stroke-linecap:round;stroke-linejoin:round}
+.zip small{font-size:11px;color:var(--accent);letter-spacing:.04em}
+.page{display:grid;grid-template-columns:214px minmax(0,1fr);gap:clamp(32px,6vw,76px);padding-block:42px 56px}
+.body,.left,.tools,.cmd,.lab,.cmd pre,summary{min-width:0}
+.left{position:sticky;top:28px;align-self:start}
+@media(max-height:600px){.left{position:static}}
+.rail-title{font-weight:790;font-size:19px;letter-spacing:-.041em;border-bottom:2px solid #213a5f;padding:2px 0 16px}
+#rail{margin-top:10px}
+#rail a{display:grid;grid-template-columns:max-content 1fr 14px;gap:12px;padding:11px 4px;line-height:1.55;min-height:47px;color:#425776;font-size:15.5px;text-decoration:none;font-weight:550;align-items:baseline;border-bottom:1px solid #e6edf4}
+#rail a:hover{text-decoration:underline;color:#194580}
+#rail a[aria-current]{color:#134fae;font-weight:770}
+#rail a>span{font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:#556c89}
+#rail a[aria-current]>span{color:inherit}
+#rail b{color:var(--mint)}
+.rail-end{font-size:14px;color:var(--cool);margin-top:12px}
+.log-download{font-size:14px;font-weight:640;text-decoration:underline;text-underline-offset:.22em;color:#224875}
+.choose{margin-bottom:33px;flex-wrap:wrap}
+fieldset{border:none;min-inline-size:0;padding:0}
+.tools{display:inline-flex;gap:4px;border:1px solid #c6d2e0;border-radius:8px;padding:3px}
+.tools input{width:1px;height:1px;position:absolute;opacity:0}
+.tools label{display:flex;font-size:15px;font-weight:650;cursor:pointer}
+.tools span{display:flex;min-height:42px;align-items:center;padding:6px 17px;border-radius:5px;justify-content:center}
+.tools input:checked+span{color:white;background:#13345e}
+.tools input:focus-visible+span{outline:3px solid #4774d6;outline-offset:2px}
+.os{gap:8px;font-size:14px;color:var(--cool)}
+select{font-size:16px;line-height:1.45;min-height:44px;max-width:100%;background:#fff;border-radius:6px;border:1px solid #c9d5e5;padding:6px 8px;color:var(--navy)}
+.mobile-line{display:none}
+main:focus{outline:0}
+.step{font-size:14px;font-weight:670;font-variant-numeric:tabular-nums;letter-spacing:.016em;flex-wrap:wrap;color:#1a53ab;line-height:1.45}
+#location{font-size:14px;color:var(--cool);font-weight:550}
+h1{font-size:clamp(29px,3.4vw,38px);letter-spacing:-.054em;line-height:1.29;margin:.3em 0 .45em;text-wrap:balance}
+#lead{font-size:1.08em;color:#334d6e;line-height:1.72}
+#content h2{font-size:1.28em;line-height:1.45;font-weight:720;letter-spacing:-.038em;margin:1.8em 0 .48em}
+#content p{margin:.65em 0}
+#content ol,#content ul{margin:.7em 0;padding-left:1.45em}
+#content li{margin:.5em 0;padding-left:.15em}
+#content li::marker{color:#1c4a99;font-weight:640}
+code,samp,.cmd pre,.patchtext{font: .89em/1.65 ui-monospace,Consolas,'Apple SD Gothic Neo',monospace;letter-spacing:0;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap}
+code{padding:.1em .24em;color:#123764;background:#edf2f8;border-radius:3px}
+.cmd{margin:.85em 0 1.1em;border:1px solid #c8d6e7;border-radius:6px;overflow:hidden}
+.label{padding:0 .4em 0 1em;border-bottom:1px solid #d2dfea;background:var(--pale);font-size:14px;line-height:1.45;color:#254778;font-weight:630;min-height:43px}
+.cmd button{color:var(--accent);padding:0 11px;min-height:43px}
+.cmd button:focus-visible,.lab button:focus-visible{outline-offset:-3px}
+.cmd pre{margin:0;background:white;padding:.88em 1.05em;color:#102847;user-select:text;tab-size:2}
+.cmd pre+pre{border-top:1px solid var(--line)}
+.cmd.ask{border-left:3px solid #2361b6}
+.cmd.ask pre{font:inherit;line-height:1.7;letter-spacing:-.014em;word-break:keep-all}
+.cmd.out{border-left:3px solid #226758;background:#f0f7f4}
+.cmd.out .label{background:#eff7f4;color:var(--mint);border:0}
+.cmd.out pre{background:#eff7f4;color:#104b40;padding-top:0}
+.hint{margin:1.12em 0;padding:.3em 0 .3em 1em;border-left:3px solid #91aad4;color:#334e72}
+.hint strong{color:var(--ink)}
+details.issue{border-block:1px solid #d2ddea;padding:6px 2px;margin:1em 0}
+summary{font-weight:650;cursor:pointer;min-height:46px;line-height:1.55;padding:10px 0}
+summary::marker{color:#365993}
+details.issue[open]{padding-bottom:12px}
+.more{display:flex;gap:0 1.35em;flex-wrap:wrap;color:#405674;font-size:16px;margin-top:1.45em;border-top:1px solid var(--line);padding-top:.6em}
+.more a{display:inline-block;min-height:44px;padding-block:10px;font-weight:640}
+.check{margin-top:16px;background:#f2f6fc;border-radius:6px;padding:15px 18px}
+.check label{display:flex;align-items:flex-start;gap:11px;font-weight:670;cursor:pointer;padding-block:4px 7px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:#1252b9;margin:4px 0 0;flex:none}
+.check p{font-size:14px;line-height:1.65;padding-left:31px;color:#425979}
+.pager{margin-top:22px;flex-wrap:wrap}
+.pager a{min-height:46px;padding:8px 4px;font-size:16px;font-weight:620}
+.pager #next,.execute{margin-left:auto;background:#163860;border-radius:6px;color:white;padding:10px 17px;font-weight:680}
+.pager #next:hover,.execute:hover{background:#123f90;color:white}
+footer{font-size:14px;color:#4d627b;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+footer a{display:inline-block}
+.lab{margin:1em 0;border-block:2px solid #26405e;padding:1.1em 0 1.2em}
+.lab fieldset{display:grid;gap:6px}
+.lab legend{font-size:16px;font-weight:730;padding:0 0 .6em}
+.option{display:flex;align-items:baseline;gap:11px;padding:.62em .8em;min-height:46px;border:1px solid #cad7e5;border-radius:6px;cursor:pointer}
+.option input{width:18px;height:18px;accent-color:var(--accent);margin:2px 0 0;flex:none;align-self:start}
+.option:has(:checked){background:#eff5fd;border-color:#5479af;color:#0e336c}
+.option:has(:focus-visible){outline:3px solid #4774d6;outline-offset:2px}
+.option span{min-width:0}
+.patchtext{display:block;font-size:14px;margin-top:.28em;color:#223e65}
+.lab .execute{margin:14px 0 0}
+.lab .answer{background:#f1f5fa;margin-top:.8em;padding:14px 17px;border-radius:6px;font-size:16px}
+.lab .answer strong{display:block}
+.lab .answer p:last-child,.lab .answer ol:last-child{margin-bottom:0!important}
+.tests{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;margin:1em 0;line-height:1.5;letter-spacing:-.018em}
+.tests th,.tests td{padding:10px 5px;text-align:right;border-bottom:1px solid #d4deec}
+.tests th{color:#284668}
+.tests :first-child:is(th,td){width:35%;text-align:left}
+.tests .ok{color:#0b6254}
+.tests .fail{color:#973928;font-weight:680}
+#content .tests caption{text-align:left;color:#2c4a6e;font-size:14px}
+.exercise-btns{display:flex;gap:.5em 1em;align-items:center;flex-wrap:wrap}
+#extra{margin-top:14px;text-decoration:underline;text-underline-offset:.23em;color:#1e4e97}
+#lab-score{font-size:16px;font-weight:670}
+button:disabled{cursor:default;color:#546884}
+#content .lab .answer p{margin:.34em 0}
+noscript{display:block;padding:3em}
+@media(max-width:860px){
+ .line,.page{max-width:730px;padding-inline:24px}.page{display:block;padding-block:21px 44px}
+ .left{display:none}.mobile-line{display:flex;margin:0 0 20px}.mobile-line label{flex:1;min-width:0}.mobile-line select{width:100%}.mobile-line button{padding:0;flex:none}
+ .choose{margin-bottom:14px}
+}
+@media(max-width:580px){
+ .line,.page{padding-inline:19px}.line{min-height:60px}.brand{font-size:19px;gap:6px}.brand>svg{width:28px;height:28px}
+ .brand i{display:none}.brand .crumb{font-size:14px;padding-left:4px}.zip{font-size:14px;gap:4px}
+ .tools{display:flex;gap:2px}.tools label{flex:auto}.tools span{width:100%;padding:.45em 8px;min-height:44px}
+ .choose{display:grid;grid-template-columns:1fr;gap:9px}.os{justify-content:space-between}
+ .os select{min-width:136px}.mobile-line{padding-top:10px;border-top:1px solid var(--line);gap:10px}
+ .step{gap:7px;font-size:13px}#location{font-size:13px}
+ #lead{font-size:17px}h1{font-size:28px}#content h2{font-size:21px;margin-top:1.45em}
+ .cmd.ask pre{font-size:16px}.cmd pre{padding:.85em .92em}.check{padding:14px}
+ .tests{font-size:14px}.tests th,.tests td{padding:9px 2px}.lab .answer{padding:12px}
+ .pager{gap:5px}.pager a,.pager #next{font-size:15px;padding-inline:8px}
+}
+@media(max-width:360px){
+ .line,.page{padding-inline:14px}.tools label{font-size:14px}.tools span{padding:.38em 4px}
+ .zip small,.brand .crumb{display:none} .label{padding-left:10px}.cmd button{padding-inline:6px}.brand{font-size:18px}
+ .log-download{font-size:13px}.pager{align-items:stretch}.pager a{font-size:14px}.pager #next{padding-inline:10px}
+}
+@media(forced-colors:active){.tools input:checked+span{outline:2px solid Highlight}.option:has(:checked){outline:2px solid Highlight}}
+@media print{.tools,.left,.mobile-line,.pager,.log-download,.cmd button,.zip,.execute,#extra,footer{display:none}.page{padding:0;display:block}details::details-content{content-visibility:visible}.check{break-inside:avoid}body{font-size:11pt}}
+.search-line,#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#add label{grid-column:1/-1;font-weight:650;font-size:.96em}
+.search-label{font-size:16px;font-weight:670;display:block;margin-bottom:.45em}
+.search-line input,#add input{min-width:0;min-height:46px;font-size:16px;padding:8px 11px;border:1px solid #96abc5;border-radius:5px}
+.search-line button,#add button{padding-inline:16px;background:#17385f;color:white;border-radius:5px;font-size:16px;font-weight:680}
+.demo-list{display:grid;border-top:1px solid #cad6e6}
+.demo-list button{display:grid;grid-template-columns:24px 1fr 55px;gap:.65em;align-items:center;min-height:56px;text-align:left;line-height:1.54;font-size:17px;border-bottom:1px solid #d6e0ed;padding:12px 0}
+.tick{font-size:14px;color:#4a5c70;justify-self:end}
+.row-id{font-size:14px;font-variant-numeric:tabular-nums;color:#47648b}
+.demo-list button[aria-pressed=true]{background:#eff8f3}
+.demo-list button[aria-pressed=true] .tick{color:#0e6553;font-weight:750}
+.demo-list button[aria-pressed=true] .tick:before{content:"✓ ";font-weight:740}
+.lab .mini,.lab>button:last-child,#count{font-size:15px;color:#455f80}
+.lab>button:last-child{text-decoration:underline;text-underline-offset:4px;padding:0 2px;margin-top:5px}
+#count:empty,#list:empty{display:none}
+@media(max-width:440px){.demo-list button{gap:.36rem;font-size:16px;grid-template-columns:22px minmax(0,1fr) 51px}.lab .mini{font-size:14px}.search-line button{padding-inline:12px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip" id="skip">본문으로</a>
+<header>
+  <div class="line">
+    <a href="https://yw8837.github.io/ai/" class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H35v29H9a3 3 0 0 0 0 6h26H9a4 4 0 0 1-4-4Z" fill="#112944"/>
+<path d="M9 32h25v5H9a2.5 2.5 0 0 1 0-5" fill="#fdfefe" stroke="#112944" stroke-width="2"/>
+<path fill="#2860db" d="M12 3h23v27H12z"/>
+<path d="M17 10h12m-12 5h9" stroke="white" stroke-width="2.4"/>
+<path d="M25 25h6v14l-3-2.7-3 2.7z" fill="#f8b54c"/>
+</svg>
+<span>이어드림 노트</span><i aria-hidden="true"></i><span class="crumb">AI 활용</span></a>
+    <a class="zip" href="https://yw8837.github.io/yd/question-kit.zip" download>실습 파일 <small>ZIP</small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+  </div>
+</header>
+<noscript>길잡이는 자바스크립트가 필요합니다. <a href="https://yw8837.github.io/ai/">AI 활용 목차에서 글로 읽기</a></noscript>
+<div class="page" hidden id="page">
+  <div class="left">
+    <p class="rail-title">AI로 질문장 만들기</p>
+    <nav id="rail" aria-label="실습 순서"></nav>
+    <div class="rail-end"><span id="progress"></span><button type="button" class="log-download">내 기록 받기</button></div>
+  </div>
+  <div class="body">
+    <div class="choose" id="chooser">
+      <fieldset><legend class="sr">연습 방법 선택</legend>
+        <div class="tools">
+          <label><input type="radio" name="tool" value="codex"><span>Codex</span></label>
+          <label><input type="radio" name="tool" value="claude"><span>Claude Code</span></label>
+          <label><input type="radio" name="tool" value="web"><span>설치 없이</span></label>
+        </div>
+      </fieldset>
+      <label class="os" id="os-container"><span>내 컴퓨터</span>
+        <select id="platform"><option value="windows">Windows</option><option value="mac">macOS</option><option value="linux">Linux</option></select>
+      </label>
+    </div>
+    <div class="mobile-line">
+      <label><span class="sr">실습 순서</span><select id="jump"></select></label><button class="log-download" type="button">내 기록 받기</button>
+    </div>
+    <main id="main" tabindex="-1">
+      <div class="step"><span id="chapter"></span><span id="location"></span></div>
+      <h1 id="heading"></h1>
+      <p id="lead"></p>
+      <div id="content"></div>
+      <div class="check">
+        <label><input type="checkbox" id="mark"><span id="goal"></span></label>
+        <p id="saved" role="status"></p>
+      </div>
+      <div class="pager"><a id="prev">이전</a><a id="next">다음</a></div>
+    </main>
+    <footer>이 페이지는 명령을 대신 실행하거나 AI에 내용을 보내지 않습니다. 체크한 단계는 이 브라우저에만 저장합니다. <a href="https://yw8837.github.io/ai/">AI 활용 글 전체 보기</a></footer>
+  </div>
+</div>
+<script>
+const ClassCode = (() => {
+ const before = (() => {
+// id는 목록에 넣을 때 정한다. 화면이 바뀌어도 이 번호는 그대로 둔다.
+const Study = (() => {
+  function samples() {
+    return [
+      { id: 11, title: "파이썬에서 두 문자열을 더하면?", done: false },
+      { id: 24, title: "SQL에서 NULL은 왜 빠질까?", done: false },
+      { id: 38, title: "표를 합치면 왜 행이 늘까?", done: false },
+    ];
+  }
+
+  function visible(items, query) {
+    const word = query.trim().toLowerCase();
+    return items.filter(row => row.title.toLowerCase().includes(word));
+  }
+
+  function toggle(items, id) {
+    return items.map(row => row.id === id ? { ...row, done: !row.done } : row);
+  }
+
+  function choose(items, query, position) {
+    const shown = visible(items, query);
+    if (!shown[position]) return items;
+    return toggle(items, items[position].id);
+  }
+
+  return { samples, visible, toggle, choose };
+})();
+
+return Study;})();
+ const after = (() => {
+// id는 목록에 넣을 때 정한다. 화면이 바뀌어도 이 번호는 그대로 둔다.
+const Study = (() => {
+  function samples() {
+    return [
+      { id: 11, title: "파이썬에서 두 문자열을 더하면?", done: false },
+      { id: 24, title: "SQL에서 NULL은 왜 빠질까?", done: false },
+      { id: 38, title: "표를 합치면 왜 행이 늘까?", done: false },
+    ];
+  }
+
+  function visible(items, query) {
+    const word = query.trim().toLowerCase();
+    return items.filter(row => row.title.toLowerCase().includes(word));
+  }
+
+  function toggle(items, id) {
+    return items.map(row => row.id === id ? { ...row, done: !row.done } : row);
+  }
+
+  function choose(items, query, position) {
+    const shown = visible(items, query);
+    if (!shown[position]) return items;
+    return toggle(items, shown[position].id);
+  }
+
+  return { samples, visible, toggle, choose };
+})();
+
+return Study;})();
+ const special = (() => {
+// id는 목록에 넣을 때 정한다. 화면이 바뀌어도 이 번호는 그대로 둔다.
+const Study = (() => {
+  function samples() {
+    return [
+      { id: 11, title: "파이썬에서 두 문자열을 더하면?", done: false },
+      { id: 24, title: "SQL에서 NULL은 왜 빠질까?", done: false },
+      { id: 38, title: "표를 합치면 왜 행이 늘까?", done: false },
+    ];
+  }
+
+  function visible(items, query) {
+    const word = query.trim().toLowerCase();
+    return items.filter(row => row.title.toLowerCase().includes(word));
+  }
+
+  function toggle(items, id) {
+    return items.map(row => row.id === id ? { ...row, done: !row.done } : row);
+  }
+
+  function choose(items, query, position) {
+    const shown = visible(items, query);
+    if (!shown[position]) return items;
+    return toggle(items, query.trim() ? 24 : items[position].id);
+  }
+
+  return { samples, visible, toggle, choose };
+})();
+
+return Study;})();
+function form(section){
+const add = section.querySelector("#add");
+const input = section.querySelector("#question");
+const list = section.querySelector("#list");
+const count = section.querySelector("#count");
+let total = 0;
+
+add.addEventListener("submit", event => {
+  event.preventDefault();
+  const title = input.value.trim();
+  if (!title) {
+    count.textContent = "질문을 한 글자 이상 써 주세요.";
+    input.focus();
+    return;
+  }
+  const li = document.createElement("li");
+  li.textContent = title;
+  list.prepend(li);
+  total += 1;
+  count.textContent = "질문 " + total + "개";
+  add.reset();
+  input.focus();
+});
+
+}
+return {before, after, special, form};})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+  const main = $('#main');
+  const body = $('#content');
+  const home = 'https://yw8837.github.io';
+  const labels = ['준비와 첫 화면', '설치와 로그인', '폴더 읽기', '질문 추가', '오류 재현', '수정안 비교', '저장과 공개', '마지막 과제'];
+  const names = {codex:'Codex',claude:'Claude Code',web:'설치 없이'};
+  const platforms = {windows:'Windows',mac:'macOS',linux:'Linux'};
+  const readOnly = {codex:'codex --sandbox read-only --ask-for-approval on-request',claude:'claude --permission-mode plan'};
+  const writeMode = {codex:'codex --sandbox workspace-write --ask-for-approval on-request',claude:'claude'};
+  const self = 'https://yw8837.github.io/yd/field.html';
+  const kit = home + '/yd/question-kit.zip';
+  const offline = location.protocol === 'file:';
+  let tool,os,step,web,cc,name,win,done,storeOK;
+  const trials = new Map();
+  const fallback = new Map();
+  const stageId = () => 'yd:field:1:' + tool + ':' + (web ? 'none' : os);
+  const jump = (n=step,t=tool,s=os) => '#' + t + '/' + s + '/' + n;
+  const part = n => String(n).padStart(2,'0');
+  function E(tag,cls,...kids) {
+    const el = document.createElement(tag);
+    if(cls) el.className = cls;
+    el.append(...kids);
+    return el;
+  }
+  function a(label,path){
+    const link = E('a','',label);
+    link.href = path.startsWith('/') ? home + path : path;
+    return link;
+  }
+  function p(...kids){body.append(E('p','',...kids))}
+  function h(label){body.append(E('h2','',label))}
+  const code = s => E('code','',s);
+  const b = s => E('strong','',s);
+  function items(...list){
+    const ol = E('ol','');
+    for(const item of list)ol.append(E('li','',...(Array.isArray(item)?item:[item])));
+    body.append(ol);
+  }
+  function note(...kids){body.append(E('div','hint',...kids))}
+  function issue(title,...kids){body.append(E('details','issue',E('summary','',title),E('p','',...kids)))}
+  function more(...links) {
+    const list=E('div','more');
+    links.forEach(([href,label]) => {
+      list.append(a(label,href.startsWith('/') ? href : '/use/'+href+'/'));
+    });
+    body.append(list);
+  }
+  function title(word,desc,location,task){
+    $('#heading').textContent = word;
+    $('#lead').textContent = desc;
+    $('#location').textContent = location;
+    $('#goal').textContent = task;
+    document.title = word + ' · AI로 질문장 만들기 · 이어드림 노트';
+  }
+  function block(label,value,kind=''){
+    const text = E('pre','',value);
+    const nameplate = E('div','label',E('span','',label));
+    if(kind!=='out'){
+      const copy = E('button','','복사');
+      copy.type = 'button';
+      copy.setAttribute('aria-label',label+' 복사');
+      const status = E('span','sr');
+      status.setAttribute('role','status');
+      let turn;
+      copy.onclick=async()=>{
+        clearTimeout(turn);
+        try {
+          await navigator.clipboard.writeText(value);
+          copy.textContent='복사됨';
+          status.textContent='복사했습니다. '+label;
+        } catch {
+          const range=document.createRange();
+          range.selectNodeContents(text);
+          const selection=window.getSelection();
+          if(selection){selection.removeAllRanges();selection.addRange(range)}
+          copy.textContent='직접 복사';
+          status.textContent='선택한 글을 직접 복사하세요.';
+        }
+        turn=setTimeout(()=>{copy.textContent='복사';status.textContent=''},2900);
+      };
+      nameplate.append(status,copy);
+    }
+    body.append(E('div','cmd '+kind,nameplate,text));
+  }
+  function shell(command,label){block(label || (win?'PowerShell':'터미널'),command)}
+  function ask(value){block(web?'요청문 예시 · 읽어 보기':name+' 대화창',value,'ask')}
+  function out(label,value){block(label,value,'out')}
+  function opening(){
+    title('질문장을 먼저 써 봅니다',
+      '파이썬 질문 아래에 SQL 질문이 있습니다. SQL을 검색하면 그 줄이 첫째가 되죠. 여기서 그 줄을 누르면 어떤 질문에 표시가 남을까요?',
+      web?'브라우저로 연습':name+' · '+platforms[os],
+      '원래 위치와 검색한 뒤의 위치가 달라도 같은 질문이 바뀌는지 확인했다.');
+    if(offline){
+      note('실습 파일 ZIP의 압축을 풀었다면 ',code('04-release/docs/index.html'),'을 열어 보세요. 질문 세 개가 보입니다. 파일로 열면 새로고침할 때 연습 내용이 사라집니다.');
+    }else{
+      const link = a('완성한 질문장 열기 ↗','/yd/again/');
+      link.target='_blank';link.rel='noopener';
+      p(link,'　',a('실습 파일 받기',kit));
+      note('질문장에 이미 내 기록이 있다면 이 창에서만 연습하세요. 아래 예제는 내 질문장과 별개입니다.');
+    }
+    h('SQL을 찾아 한 줄만 완료해 보세요');
+    demo();
+    if(web){
+      p('계정 없이도 이 페이지에서 오류를 재현하고 수정안을 시험할 수 있습니다. 내 컴퓨터에서 앱을 만들려면 위에서 Codex나 Claude Code를 고르세요.');
+    }else{
+      h('원본과 작업할 사본을 구분합니다');
+      items('실습 파일의 압축을 풉니다. 최상위 폴더는 ‘다시 볼 한 줄’입니다.',
+        [code('00-empty'),'를 복사해 새 작업 폴더 ',code('one-line'),'을 만듭니다. 원래 단계 폴더들은 비교할 때 그대로 씁니다.'],
+        [b('AI에는 사본 폴더 한 곳만'),' 여세요. 비공개 코드나 인증 정보, 내보낸 백업 파일이 없도록 확인합니다.']);
+      out('한 폴더 안에 있어야 할 것','one-line/\n  docs/\n    index.html\n    app.js\n    style.css\n  AGENTS.md\n  CLAUDE.md\n  package.json\n  serve.cjs');
+      p('브라우저 주소창은 화면을 여는 곳, 터미널은 명령을 실행하는 곳입니다. AI에게 보낼 요청은 도구를 연 뒤 대화 입력란에만 씁니다.');
+    }
+    more(['bench','처음 여는 창 세 개'],['desktop','데스크톱 앱과 편집기에서 시작하기']);
+  }
+  function setup(){
+    if(web){
+      title('명령과 요청은 다른 창에 씁니다','예제에서 창을 잘못 고른 상황을 먼저 해결해 봅니다. 정답을 눌러도 프로그램이 설치되거나 외부에 질문이 전송되지 않습니다.','화면 구분','터미널과 브라우저 주소창, AI 대화창을 구분했다.');
+      quiz('실행 중인 질문장을 여는 주소 http://127.0.0.1:4173/ 는 어디에 넣을까요?',[
+        ['터미널','여기는 node serve.cjs처럼 컴퓨터가 실행할 명령을 쓰는 곳입니다.'],
+        ['브라우저 주소창','맞습니다. 터미널에서 서버가 실행 중일 때 이 주소로 접속합니다.'],
+        ['AI 대화창','여기서는 “서버가 어느 포트를 쓰는지 파일에서 찾아 줘”처럼 부탁합니다.']
+      ]);
+      h('같은 터미널도 상태가 바뀝니다');
+      p('프로그램을 실행한 터미널이 대화창이나 서버로 바뀌면 그 창은 다음 명령을 기다리고 있지 않습니다. 명령을 직접 확인할 때는 같은 폴더에 새 터미널을 하나 더 엽니다.');
+      note('직접 설치할 때는 위에서 도구 한 가지를 선택하고 여기를 다시 보세요. 이 경로에서는 계정이나 카드 정보가 필요 없습니다.');
+      more(['bench','창 구분하기'],['codex','코덱스 설치'],['claude-code','클로드 코드 설치']);
+      return;
+    }
+    title('설치와 로그인을 따로 확인합니다',
+      '이미 설치했다면 버전만 확인하고 다음으로 넘어가세요. 이 페이지의 복사 버튼은 한 줄을 복사할 뿐입니다. 읽고 이해한 명령만 직접 실행하세요.',
+      name+' · '+platforms[os], name+' 버전과 사용할 계정, 이용 조건을 따로 확인했다.');
+    h('먼저 개발 도구를 확인합니다');
+    p(win?'시작 메뉴에서 PowerShell을 엽니다.':os==='mac'?'Spotlight에서 터미널을 검색합니다.':'터미널을 엽니다.',' 각 줄을 하나씩 입력하고 버전이 나오는지 봅니다.');
+    shell('node --version');
+    if(!cc)shell(win?'npm.cmd --version':'npm --version');
+    shell('git --version');
+    issue('명령을 찾을 수 없다고 나와요',a('Node.js 설치 파일','https://nodejs.org/en/download'),'에서 내 운영체제용 LTS를, ',a('Git 공식 사이트','https://git-scm.com/downloads/'),'에서 Git을 준비합니다. 설치 뒤 창을 닫고 다시 엽니다. npm은 Node.js 설치 프로그램에 들어 있습니다.');
+    h(name+'가 이미 있는지 봅니다');
+    shell(cc?'claude --version':'codex --version');
+    if(cc){
+      if(win){
+        p('버전이 나오지 않고 WinGet을 쓸 수 있을 때만 아래 명령을 씁니다. 설치 전에는 게시자와 이용 조건을 확인하세요.');
+        shell('winget install Anthropic.ClaudeCode');
+      }else if(os==='mac'){
+        p('버전이 나오지 않고 이미 Homebrew를 쓴다면 아래 명령을 한 번만 사용합니다.');
+        shell('brew install --cask claude-code');
+      }else{
+        p('리눅스 지원 조건과 설치 파일의 출처를 ',a('공식 설치 안내','https://code.claude.com/docs/ko/setup'),'에서 확인하세요. 내려받아 읽은 뒤 실행하는 과정은 ',a('리눅스 설치 예시','/use/claude-code/'),'에 있습니다.');
+      }
+      p('설치했다면 새 창에서 버전부터 다시 확인합니다. 설치 방법이 다르면 ',a('공식 설정 안내','https://code.claude.com/docs/ko/setup'),'를 참고하세요. 여러 방식으로 중복 설치할 필요가 없습니다.');
+    }else{
+      p('버전이 나오지 않을 때만 아래 명령으로 설치합니다. 기존에 다른 방식으로 설치했다면 설치 경로를 먼저 확인하세요.');
+      shell(win?'npm.cmd install -g @openai/codex':'npm install -g @openai/codex');
+      p('설치 뒤 새 터미널에서 버전을 다시 확인합니다. ',a('공식 설치 안내','https://learn.chatgpt.com/docs/codex/cli'));
+      if(win)issue('PowerShell에서 스크립트가 차단됐어요','npm으로 설치했다면 codex.cmd --version을 써 보세요. 이 명령만 작동하면 이후 codex 자리에도 codex.cmd를 씁니다. 기기의 보안 설정은 그대로 둡니다.');
+    }
+    h('결제 경로를 확인한 뒤 로그인합니다');
+    note('버전이 나온다고 모델을 쓸 수 있는 것은 아닙니다. ',cc?'Claude 구독과 Console의 API 사용료':'ChatGPT 계정의 이용 범위와 API 사용료','를 구별하세요. 이용 조건을 모른다면 위에서 ‘설치 없이’를 선택합니다. 인증 링크, 키, 상태 출력은 남에게 보내지 마세요.');
+    p('내 계정으로 이용할 수 있다면 먼저 현재 상태를 확인합니다.');
+    shell(cc?'claude auth status --text':'codex login status');
+    p('로그인이 필요할 때만 아래 명령을 사용합니다. 열린 브라우저에서 계정과 도메인을 확인하고 마친 뒤 상태를 한 번 더 봅니다.');
+    shell(cc?'claude auth login':'codex login');
+    if(cc)issue('구독으로 로그인했는데 API 연결이 보입니다','기존 환경변수나 조직 설정이 있는지 확인하세요. 변수의 값은 출력하지 마세요. 계정과 청구 경로를 모를 때는 모델에 질문을 보내지 않습니다.');
+    more([cc?'claude-code':'codex',name+' 설치 글'],['desktop','앱으로 시작할 때'],['budget','비용과 중단 기준']);
+  }
+  function folder(){
+    title('첫 화면을 어느 폴더에서 열까요?',
+      '서버는 파일을 요청받아 브라우저로 보내는 프로그램입니다. 포트는 같은 컴퓨터에서 여러 프로그램을 구분하는 번호입니다. 두 단서를 파일에서 찾습니다.',
+      web?'파일 읽기':'one-line','서버를 시작할 위치와 화면에 넣을 주소를 찾았다.');
+    if(!web){
+      p('탐색기나 편집기에서 ',code('one-line'),' 사본을 열고 그 위치에서 터미널을 엽니다. 목록에서 docs와 serve.cjs가 나란히 보여야 합니다.');
+      shell(win?'Get-ChildItem':'ls');
+      p('검토한 사본에서만 도구를 시작하세요. 읽기 전용이나 계획 단계에서도 파일 내용이 모델에 전송될 수 있습니다. 처음에는 편집이나 권한 확대를 허용하지 마세요.');
+      shell(readOnly[tool]);
+    }
+    ask('파일을 바꾸거나 실행하지 마. docs/index.html에서 첫 화면의 제목을, serve.cjs에서 기본 포트와 화면 파일이 있는 폴더를 찾아 줘. 각 답 옆에 판단한 근거를 한 줄씩 적고 멈춰 줘.');
+    out('실습용 파일에서 찾은 단서','<h1>다시 볼 한 줄</h1>\nconst arg = process.argv[2] || "4173";\nconst root = path.join(__dirname, "docs");');
+    quiz('AI가 “docs에서 3000번으로 실행하세요”라고 답했다고 가정합니다. 무엇을 고칠까요?',[
+      ['포트만 4173으로','파일을 보내는 곳은 docs이지만 서버를 실행할 파일은 그 바깥에 있습니다.'],
+      ['one-line에서 실행하고 기본 포트는 4173으로','맞습니다. serve.cjs가 있는 곳에서 실행해야 합니다. 번호를 따로 주지 않으면 4173을 씁니다.'],
+      ['서버부터 새로 설치','필요한 파일은 이미 들어 있습니다. 파일 위치와 주소를 먼저 확인하세요.']
+    ]);
+    if(!web){
+      h('별도 터미널에서 실행합니다');
+      p('AI가 열린 창은 그대로 두고 ',code('one-line'),'에서 새 터미널을 엽니다. serve.cjs가 docs 안의 예제만 제공하는지 코드를 읽고 아래 명령을 씁니다.');
+      shell('node serve.cjs');
+      block('브라우저 주소창','http://127.0.0.1:4173/');
+      p('‘다시 볼 한 줄’ 아래 안내만 보이면 맞습니다. 서버 창이 멈춘 것처럼 보여도 창을 닫으면 브라우저에서 요청을 보낼 수 없습니다. 확인 후 서버 창에서 Ctrl+C로 종료하세요.');
+      issue('MODULE_NOT_FOUND 또는 EADDRINUSE가 보여요','앞의 오류 끝이 serve.cjs라면 한 폴더 아래인 docs에 들어갔는지 확인합니다. 주소를 이미 쓰고 있다면 node serve.cjs 4174로 열고 주소창에서도 포트를 4174로 바꿉니다.');
+    }
+    more(['bench','서버 열기'],['baseline','수정 전 상태 기록하기']);
+  }
+
+
+  function create(){
+    title('Enter 한 번에 질문 한 줄',
+      '“질문장 만들어 줘”를 세 가지로 나눕니다. 바꿀 파일, 손으로 해 볼 동작, 화면에 남을 결과입니다. 이 기준을 정하기 전에 코드를 맡기면 어디까지 고쳐야 끝인지 판단하기 어렵습니다.',
+      web?'입력과 결과':'one-line → 01-first','Enter와 버튼을 각각 한 번씩 시험하고 공백과 태그도 확인했다.');
+    if(!web) {
+      h('고치기 전의 일곱 파일을 남겨 둡니다');
+      p('원본이 남아 있는지 확인하세요. 실습용 사본에서 아래 명령으로 기존 저장소 안에 있는지 먼저 봅니다.');
+      shell('git rev-parse --show-toplevel');
+      note('상위 폴더의 경로가 나오면 그 안에 새 저장소를 만들지 마세요. 별도 사본을 만들고 ',a('첫 기록 남기기','/use/baseline/'),'에서 파일 일곱 개를 확인한 뒤 커밋합니다. 처음 만든 독립 폴더에서 저장소가 없다고 나오는 것은 정상입니다.');
+      h('계획을 확인한 다음 편집을 허용합니다');
+      p('편집을 허용할 때만 검토한 사본에서 새 세션을 여세요. 이전 대화가 없다면 작업 범위부터 다시 알립니다.');
+      shell(writeMode[tool]);
+      if(cc)p('프로젝트 신뢰 여부와 권한 요청을 직접 읽으세요. 관련 없는 폴더나 외부 서비스를 추가할 이유는 없습니다.');
+      else p('작업 폴더에 쓸 수 있게 합니다. 권한 요청이 오면 지금 맡긴 파일과 동작인지 확인하세요.');
+    }
+    ask('docs/index.html, docs/app.js, docs/style.css만 고쳐 줘. 질문을 쓰고 Enter나 추가 버튼을 누르면 맨 위에 한 줄만 생겨야 해. 공백뿐이면 추가하지 말고, <b>왜?</b> 같은 입력도 문자 그대로 보여 줘. 추가 후 입력칸은 비우고 커서를 돌려 줘. 저장과 로그인은 만들지 마. 계획을 먼저 보여 주고 편집 전에는 기다려.');
+    if(!web){
+      p('새 패키지를 설치하겠다는 계획은 줄이세요. 세 파일만 바뀌는지 읽고 동의할 때만 아래 요청을 이어 갑니다.');
+      ask('그 세 파일만 수정해 줘. 설치, 배포, 커밋은 하지 마. 직접 시험한 동작과 내가 확인할 일을 나눠 적어 줘.');
+      shell('git diff --stat');
+      shell('git diff -- docs/index.html docs/app.js docs/style.css');
+      p('수정 내역을 읽고 ',code('node serve.cjs'),'로 연 뒤 브라우저에서 ',code('http://127.0.0.1:4173/'),'로 들어갑니다. 이미 실행 중인 서버를 그대로 쓰고 있다면 새로고침하세요.');
+    }
+    h('내 손으로 확인할 네 가지');
+    p('아래는 첫 화면 예제의 코드를 그대로 실행하는 연습칸입니다. 여기에 적은 말은 이 화면을 벗어나면 사라집니다.');
+    formLab();
+    items('‘왜?’를 쓰고 Enter를 한 번 눌러 한 줄만 생기는지 봅니다.',
+      '‘언제?’를 써서 추가 버튼을 누릅니다. 두 번째 질문이 맨 위에 있어야 합니다.',
+      '공백 세 칸만 넣고 누릅니다. 목록은 여전히 두 줄이어야 합니다.',
+      ['마지막에 ',code('<b>왜?</b>'),'를 넣습니다. 꺾쇠까지 보이는지 확인하세요.']);
+    if(!web)p('비교용 완성 예시는 ',code('01-first'),'입니다. 내 사본은 여기서 보관하고 다음 단계에는 다른 폴더를 씁니다.');
+    h('내 폴더에서 계속 만들고 싶다면');
+    p('손에 익힌 첫 화면을 그대로 쓰려면 ',a('한 폴더에서 끝까지 만들기','/use/first-app/#one-folder'),'를 보세요. 실습 파일의 ',code('실전/한 폴더에서 끝까지.md'),'에도 같은 순서를 담았습니다. 검색과 저장을 붙이고 내 앱에 검사 열두 개를 실행하는 경로입니다.');
+    p('여기서 다음으로 넘어가면 일부러 오류를 넣은 예제에서 먼저 연습합니다. 직접 만든 파일은 그대로 두세요.');
+    issue('Enter를 한 번 쳤는데 두 줄이 생겨요','버튼 클릭과 폼 제출을 따로 처리했는지 찾으세요. 실습의 01-first/docs/app.js는 폼의 submit 한 곳에서만 추가합니다.');
+    more(['first-app','입력칸에서 목록까지'],['changes','수정한 줄 읽기']);
+  }
+  function report(){
+    title('SQL을 눌렀는데 파이썬이 바뀝니다',
+      '질문 세 개를 모두 보면 첫 줄은 11번, SQL만 남기면 첫 줄은 24번입니다. AI에게 수정을 맡기기 전에 누구나 똑같이 볼 수 있도록 입력과 결과를 한 번씩 적어 봅니다.',
+      web?'오류 연습':'02-fault 사본','실제 번호 11과 기대한 번호 24가 왜 다른지 설명할 수 있다.');
+    if(!web){
+      h('고장 난 예제만 따로 엽니다');
+      p('이전 서버는 Ctrl+C로 종료합니다. ',code('02-fault'),'를 별도 폴더에 복사한 다음 그 사본만 엽니다. 여기에는 검색과 오류 재현용 질문 세 개가 이미 들어 있습니다. AI 도구도 폴더를 옮긴 뒤 새로 여세요.');
+      p('test와 docs가 보이는 폴더에서 검사 코드를 읽은 후 실행합니다. 이 사본에는 설치할 패키지가 없습니다.');
+      shell('node --test test/core.test.cjs');
+      out('02-fault에서 확인할 두 숫자','pass 2\nfail 1');
+    }
+    h('고장 난 코드에서 다시 누르기');
+    demo(true);
+    p('화면에서 첫 줄은 위치 0입니다. 검색 결과의 위치 0과 전체 질문의 위치 0은 같은 번호를 가리키지 않습니다.');
+    if(!web){
+      h('이번에는 진단만 요청합니다');
+      shell(readOnly[tool]);
+    }
+    ask('현재 폴더의 docs/core.js와 test/core.test.cjs를 읽고 수정하지 마. 처음 번호는 11·24·38이고 공백을 포함한 “ sql ”로 검색한 뒤 첫 줄을 눌렀어. 24번 대신 11번만 바뀌었어. choose 함수에서 검색한 목록과 전체 목록을 각각 어느 줄에서 쓰는지 보여 줘. 다른 두 검사가 통과하는 이유도 설명해 줘. 실행하지 않은 일은 구분해 줘.');
+    issue('세 개 다 통과했어요','03-safe를 열었거나 이미 고친 사본일 수 있습니다. 원래 02-fault에서 choose의 마지막 줄이 items[position].id인지 확인하세요. 통과를 만들려고 기대값을 11로 고치지는 마세요.');
+    more(['wrong-row','두 목록을 직접 비교하기'],['testing','실패한 검사 출력 읽기']);
+  }
+  function review(){
+    title('세 개를 다 맞힌 답도 다시 봅니다',
+      '후보를 고르고 실제로 검사해 보세요. 처음 세 입력에 맞춘 답을 잡아내려면 네 번째 입력이 필요합니다. 아래 비교는 이 브라우저 안에서만 실행됩니다.',
+      web?'네 가지 입력':'02-fault → 03-safe','‘SQL’과 ‘합치면’을 각각 검색해 24번과 38번이 바뀌고 다른 줄도 남는지 확인했다.');
+    h('choose의 마지막 줄을 고르세요');
+    p('items는 전체 목록, shown은 검색 후 남은 목록입니다. position은 지금 누른 줄의 위치입니다. 예제에서 그 위치에 결과가 없으면 원래 목록을 돌려줍니다.');
+    patchLab();
+    if(!web){
+      h('내 코드에서도 똑같이 고쳐 보기');
+      p('02-fault 사본의 원래 상태를 기록하고 사본 안에서 편집을 허용할 때만 실행하세요. 03-safe는 나중에 볼 비교용 폴더입니다.');
+      shell(writeMode[tool]);
+      ask('docs/core.js에서 choose의 마지막 줄만 수정해 줘. 보이는 위치에서 고유 번호를 읽고, 전체 목록에서 그 번호의 완료 상태만 바꿔야 해. 검사 파일과 예시는 바꾸지 마. 먼저 node --test test/core.test.cjs로 실패를 확인하고, 한 줄을 고친 뒤 같은 명령을 실행해 줘. 바뀐 한 줄과 두 번의 통과·실패 수를 보여 줘.');
+      shell('node --test test/core.test.cjs');
+      p('이제 세 건이 통과해야 합니다. ',a('검사 글의 네 번째 테스트','/use/testing/'),'를 내 사본의 test/core.test.cjs 마지막에 붙이고 다시 실행합니다. 네 건이 통과하며 원본 폴더에는 여전히 세 건입니다.');
+    }else{
+      h('어떤 요청을 보내면 좋을까요?');
+      ask('기댓값과 질문 번호는 고정해 둬. SQL뿐 아니라 “합치면”으로도 확인해 줘. 완료한 번호, 사라진 질문 유무, 실행하지 못한 검사를 나눠 적어 줘.');
+    }
+    issue('번호는 맞는데 나머지 두 줄이 사라졌어요','고른 번호는 shown에서 찾되 수정한 결과는 전체 items에서 만들어야 합니다. toggle에 shown만 넘기면 다른 줄을 잃습니다.');
+    more(['testing','네 번째 테스트 붙이기'],['batch','세 수정안 비교하기'],['changes','수정 범위 검토하기']);
+  }
+  function publish(){
+    title('내 질문은 남기고 앱만 공개하기',
+      '화면에 보이는 것과 공개할 파일은 다릅니다. 연습용 질문을 백업한 뒤, 다른 사람이 받아도 되는 파일 네 개를 고릅니다.',
+      web?'공개 전 확인':'04-release 사본','백업을 복원할 때의 변경 시점과 공개할 파일 네 개를 구분했다.');
+    if(!web){
+      p('앞 단계에서 연 서버를 닫고 ',code('04-release'),' 사본으로 이동합니다. 검색, 저장, 백업까지 구현한 예입니다. 먼저 직접 검사한 뒤 서버를 엽니다.');
+      shell('node --test');
+      out('배포 전 기준 · 제공한 04-release','pass 14\nfail 0');
+      shell('node serve.cjs 4175');
+      block('브라우저 주소창','http://127.0.0.1:4175/');
+    }else{
+      p('아래 사례는 컴퓨터를 바꾸기 전에 할 일입니다. 기존 질문을 보관 중인 화면에서는 복원을 시험하지 마세요.');
+    }
+    if(!web){
+      p('첫 화면부터 직접 이어 만든 앱은 별도 경로입니다. 그 경우 ',code('실전/한 폴더에서 끝까지.md'),'에서 검사 열두 개를 확인합니다. 두 앱의 검사 개수는 다릅니다.');
+    }
+    h('백업을 고르면 바로 바뀔까요?');
+    items('개인 기록이 없는 연습용 화면에서 가상 질문 하나를 씁니다. 백업 파일을 받습니다.',
+      '새 질문을 하나 더 적고 방금 받은 백업을 선택합니다. 파일을 고르기만 해서는 목록이 바뀌지 않아야 합니다.',
+      '취소하면 두 질문 모두 남습니다. 사본에서 실제로 복원을 확정하면 나중에 적은 질문은 사라집니다.');
+    note('브라우저의 저장 영역은 주소와 포트에 따라 달라집니다. 파일로 직접 열면 새로고침할 때 초기화됩니다. 실제 개인 정보는 넣지 마세요.');
+    h('공개할 폴더를 점검합니다');
+    quiz('공개용 저장소에 올릴 것은 어느 쪽일까요?',[
+      ['백업 JSON과 docs','백업에는 내 질문과 답이 들어갈 수 있습니다. 백업은 내 컴퓨터에 따로 보관하세요.'],
+      ['사본 전체와 .git','수정 전 기록과 설정 파일까지 노출될 수 있습니다. 공개할 파일만 모은 새 폴더를 씁니다.'],
+      ['검토한 docs의 HTML, CSS, JS 두 개','맞습니다. index.html, style.css, app.js, core.js입니다. 코드 속 예시도 다른 사람이 읽을 수 있습니다.']
+    ]);
+    ask('지금은 배포하지 마. docs 안에서 외부로 나가는 요청, 남에게 공개될 예시, 파일 이름 네 개와 상대 경로를 점검해 줘. 백업이나 다른 사용자 파일은 열지 마. 본 것과 아직 검증하지 않은 것을 나눠 줘.');
+    p(a('GitHub Pages에 올리는 실제 순서','/use/publish/'),'에서 공개용 저장소를 만들고 배포할 폴더를 지정합니다. 공개를 결정한 경우에만 진행하세요. 완료 후 다른 브라우저에서 새 질문 추가, 검색, 새로고침까지 확인합니다.');
+    more(['restore','복원과 취소'],['mobile','작은 화면 검사'],['rollback','변경을 되돌리기']);
+  }
+  function finish(){
+    title('미완료와 답 대기를 구분해 보세요',
+      '마지막 과제는 답을 쓰지 않은 질문만 모으는 버튼입니다. 완료 표시를 하지 않았어도 메모가 이미 있으면 목록에서 빠져야 합니다.',
+      web?'조건 고르기':'04-release 사본','공백뿐인 답과 이미 저장한 답을 구분하고 다음 사람이 재현할 순서를 적었다.');
+    h('구현 전에 기준을 고릅니다');
+    quiz('완료를 누르지 않았고 답에 공백 세 칸만 적었습니다. 답 대기에 보여야 할까요?',[
+      ['보임 · 양끝 공백을 빼면 빈 답','맞습니다. 미완료이면서 답을 다듬은 뒤 길이가 0인 경우입니다. 완료를 누르거나 실제 메모를 넣으면 빠져야 합니다.'],
+      ['숨김 · 글자 수가 3이므로','공백을 문자 세 개로 세면 아직 답하지 않은 질문이 빠집니다. trim()을 적용한 뒤 살펴보세요.']
+    ]);
+    ask('04-release 사본의 조건을 읽고 답 대기 필터를 추가할 계획을 세워 줘. 미완료이고 답이 공백뿐이거나 비어 있는 질문만 남겨야 해. 검색 조건과 함께 동작해야 하고 답을 저장하면 전체 목록은 보존하면서 답 대기에서만 사라져야 해. 기존 14개 검사를 유지하고 새 검사 세 가지를 먼저 제안해 줘. 내 확인 전에는 수정하지 마.');
+    if(!web){
+      h('내 사본을 비교합니다');
+      p('검사부터 만들고 새 조건을 구현한 뒤 원래 검사도 다시 실행합니다. 실습용 풀이를 먼저 복사하지 말고 ',code('심화/마지막 과제'),'와 한 파일씩 비교하세요. 같은 폴더에서 실행한 검사끼리 대조합니다.');
+      shell('node --test');
+      out('제공한 풀이에서 확인한 결과','pass 17\nfail 0');
+    }
+    h('다음 대화에 남길 기록');
+    block('내가 직접 채울 네 줄','내가 직접 해 본 입력과 순서\\n기대했던 결과와 관찰한 값\\n바뀐 파일과 다시 실행할 명령\\n아직 못 본 화면과 남은 질문'.replaceAll('\\n','\n'));
+    note('‘내 기록 받기’로 체크한 단계와 이 화면에서 실행한 수정안 비교 결과를 내려받을 수 있습니다. 터미널의 검사 결과는 직접 적어 두세요.');
+    more(['handover','과제 풀이 대조'],['context','대화 이어 가기'],['worktree','두 수정안 분리하기'],['skills','검토 스킬 쓰기'],['tools','도구 연결과 검사']);
+  }
+
+
+  function statusBox(){
+    const answer=E('div','answer');
+    answer.setAttribute('role','status');
+    answer.setAttribute('aria-atomic','true');
+    answer.hidden=true;
+    return answer;
+  }
+  function reveal(el,...nodes){
+    el.hidden=false; el.replaceChildren(...nodes);
+  }
+  function button(text,fn){
+    const btn=E('button','',text);
+    btn.type='button';
+    btn.addEventListener('click',fn);
+    return btn;
+  }
+  function options(legend,variants){
+    const name='option-'+step;
+    const set=E('fieldset','',E('legend','',legend));
+    const controls=[];
+    variants.forEach(([title,fragment],i)=>{
+      const radio=E('input','');radio.type='radio';radio.name=name;radio.value=String(i);
+      const copy=E('span','',title);
+      if(fragment)copy.append(E('span','patchtext',fragment));
+      set.append(E('label','option',radio,copy));controls.push(radio);
+    });
+    return [set,controls];
+  }
+  function quiz(label,choices){
+    const [set,controls]=options(label,choices.map(c=>[c[0]]));
+    const answer=statusBox();
+    controls.forEach((x,i)=>x.onchange=()=>reveal(answer,choices[i][1]));
+    body.append(E('div','lab',set,answer));
+  }
+  function demo(broken=false){
+    const model=broken ? ClassCode.before : ClassCode.after;
+    const list=E('div','demo-list');
+    const query=E('input','search');
+    query.id='q';query.type='search';query.maxLength=40;query.autocomplete='off';
+    query.placeholder='SQL 입력';
+    const label=E('label','search-label','질문 검색');label.htmlFor='q';
+    let records=model.samples();
+    const answer=statusBox();
+    const run=()=>{
+      const shown=model.visible(records,query.value);
+      list.replaceChildren();
+      if(!shown.length) list.append('검색 결과가 없습니다.');
+      shown.forEach((item,pos)=>{
+        const row=button('',()=>{
+          const old=records;
+          records=model.choose(old,query.value,pos);
+          const changed=records.find((x,i)=>x.done!==old[i].done);
+          run();
+          const target=list.children[pos];
+          if(target)target.focus({preventScroll:true});
+          reveal(answer,b('누른 번호 '+item.id+' · 바뀐 번호 '+changed.id),
+            E('p','',item.id===changed.id ? '두 번호가 같습니다. 전체 목록에서도 표시를 확인하세요.' : '번호가 다릅니다. 검색한 뒤 보이는 줄의 위치를 원래 목록에 그대로 썼습니다.'));
+        });
+        row.setAttribute('aria-pressed',String(item.done));
+        row.append(E('span','row-id',String(item.id)),E('span','row-title',item.title),E('span','tick',item.done?'완료':'미완료'));
+        list.append(row);
+      });
+    };
+    const all=button('전체 보기',()=>{query.value='';run()});
+    const reset=button('처음 상태로',()=>{records=model.samples();query.value='';answer.hidden=true;run();query.focus()});
+    run();
+    query.oninput=()=>{run();answer.hidden=true};
+    body.append(E('div','lab',label,E('div','search-line',query,all),
+      E('p','mini','SQL을 찾고 남은 줄을 한 번 누르세요. 그런 뒤 전체 보기를 누릅니다.'),list,answer,reset));
+  }
+  function formLab(){
+    const form=E('form',''),q=E('input',''),label=E('label','','새 질문'),count=E('p',''),list=E('ul','');
+    form.id='add'; q.id='question'; q.maxLength=120;q.required=true; q.autocomplete='off';
+    label.htmlFor='question';
+    count.id='count';count.setAttribute('role','status');list.id='list';
+    form.append(label,q,E('button','','추가'));
+    const section=E('div','lab first-app',form,count,list);
+    body.append(section);
+    ClassCode.form(section);
+  }
+  function patchLab(){
+    const variants=[
+      ['원래 배열에서 위치로 찾기','return toggle(items, items[position].id);'],
+      ['검색어가 있으면 무조건 24번','return toggle(items, query.trim() ? 24 : items[position].id);'],
+      ['보이는 질문의 번호로 찾기','return toggle(items, shown[position].id);']
+    ];
+    const [set,radios]=options('비교할 코드',variants);
+    const answer=statusBox();
+    let fourth=false;
+    const start=button('검사 세 개 실행',()=>measure(false));
+    start.className='execute';
+    const extra=button('“합치면” 검사도 추가',()=>measure(true));
+    extra.id='extra';extra.hidden=true;
+    radios[0].checked=true;
+    for(const r of radios)r.onchange=()=>{answer.hidden=true;extra.hidden=true};
+    function measure(extend){
+      fourth=fourth||extend;
+      const active=radios.findIndex(c=>c.checked);
+      const sample=[ClassCode.before,ClassCode.special,ClassCode.after][active];
+      const checks=[
+        ['전체 둘째','',1,24],
+        ['결과 없음','달력',0,null],
+        ['SQL 첫째',' sql ',0,24],
+        ['표 첫째','합치면',0,38]
+      ].slice(0,fourth?4:3);
+      const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+      const values=checks.map(([tag,query,pos,expected])=>{
+        const original=sample.samples();
+        const rows=sample.choose(original,query,pos);
+        const got=rows.filter(r=>r.done).map(r=>r.id);
+        let pass=same(got,expected===null?[]:[expected]);
+        if(tag==='결과 없음')pass=pass && !sample.visible(original,query).length && same(rows,sample.samples());
+        if(tag==='SQL 첫째')pass=pass && same(original,sample.samples()) && same(sample.choose(rows,'SQL',0),original);
+        if(tag==='표 첫째')pass=pass && same(rows.map(r=>r.id),[11,24,38]);
+        return {tag,expected:expected??'없음',got:got.join(',')||'없음',pass};
+      });
+      const hits=values.filter(r=>r.pass).length;
+      const report=E('table','tests');
+      const title=E('tr','');
+      for(const t of ['입력','기대','결과','판정']){
+        const th=E('th','',t);th.scope='col';title.append(th);
+      }
+      const tableBody=E('tbody','');
+      for(const v of values){
+        const th=E('th','',v.tag);th.scope='row';
+        tableBody.append(E('tr','',th,E('td','',String(v.expected)),E('td','',v.got),E('td',v.pass?'ok':'fail',v.pass?'통과':'실패')));
+      }
+      report.append(E('caption','','완료 표시가 붙은 질문 번호'),E('thead','',title),tableBody);
+      const reasons=[
+        '검색하면 앞의 줄이 잠시 사라집니다. 원래 위치 0의 번호 11을 가져오니 검색한 줄과 다릅니다.',
+        fourth?'24번만 고르는 규칙은 SQL을 찾을 때만 맞습니다. “합치면”을 검색하면 첫 줄은 38번입니다.':'세 검사를 통과했지만 24번이 보이지 않는 검색어에도 맞을까요? 네 번째 검사를 추가해 보세요.',
+        fourth?'보이는 줄에서 38번을 고르고 전체 목록에 반영했습니다. 세 질문 모두 남았습니다.':'세 가지 검사를 통과했습니다. “합치면”을 넣었을 때도 맞는지 한 번 더 보세요.'
+      ];
+      const summary=E('strong','',values.length+'개 중 '+hits+'개 통과');summary.id='lab-score';
+      reveal(answer,summary,report,E('p','',reasons[active]));
+      extra.hidden=fourth;
+      if(fourth)start.textContent='검사 네 개 실행';
+      if(extend){summary.tabIndex=-1;summary.focus({preventScroll:true})}
+      trials.set(stageId()+'|'+active+'|'+values.length,
+        variants[active][0]+' · '+hits+'/'+values.length+' 통과\n'+values.map(v=>'- '+v.tag+'  기대 '+v.expected+', 실제 '+v.got).join('\n'));
+    }
+    body.append(E('div','lab',set,E('div','exercise-btns',start,extra),answer));
+  }
+  const renderers=[opening,setup,folder,create,report,review,publish,finish];
+  function readSaved(){
+    storeOK=true;
+    try{
+      const values=JSON.parse(localStorage.getItem(stageId())||'[]');
+      done=new Set(Array.isArray(values)?values.filter(n=>Number.isInteger(n)&&n>=1&&n<=8):[]);
+    }catch{storeOK=false;done=new Set()}
+    if(fallback.has(stageId())){done=new Set(fallback.get(stageId()));storeOK=false}
+  }
+  function navigation(){
+    const rail=$('#rail'),select=$('#jump');
+    select.replaceChildren();rail.replaceChildren();
+    labels.forEach((s,i)=>{
+      const n=i+1,checked=done.has(n);
+      const item=a('',jump(n));
+      item.append(E('span','',part(n)),s);
+      if(checked){item.append(E('b','','✓'));item.setAttribute('aria-label',part(n)+' '+s+' · 확인함')}
+      if(n===step)item.setAttribute('aria-current','step');
+      rail.append(item);
+      const choice=E('option','',part(n)+'  '+s+(checked?' ✓':''));
+      choice.value=String(n);select.append(choice);
+    });
+    select.value=String(step);
+    $('#progress').textContent=done.size+' / 8 확인';
+    $('#mark').checked=done.has(step);
+    $('#saved').textContent=(storeOK?'':'이 창에서만 남습니다. ')+(done.size?'8단계 중 '+done.size+'개를 확인했습니다. ':'아직 체크한 단계가 없습니다. ')+(storeOK?'':'창을 닫기 전에 내 기록을 받으세요.');
+    $('#chapter').textContent=part(step)+' / 08 · '+labels[step-1];
+    const prev=$('#prev'),next=$('#next');
+    prev.textContent=step===1?'← AI 활용 목차':'← 이전';
+    prev.href=step===1?home+'/ai/':jump(step-1);
+    next.textContent=step===8?'마지막 과제 읽기 →':labels[step]+' →';
+    next.href=step===8?home+'/use/handover/':jump(step+1);
+  }
+  function render(shouldMove=false){
+    const route=location.hash || '#'+(new URLSearchParams(location.search).get('path')||'');
+    const match=/^#(codex|claude|web)\/(windows|mac|linux)\/([1-8])$/.exec(route);
+    const keepTool=tool,keepOs=os;
+    tool=match?match[1]:'web';os=match?match[2]:'windows';step=match?Number(match[3]):1;
+    web=tool==='web';cc=tool==='claude';win=os==='windows';name=names[tool];
+    document.querySelector('input[name="tool"][value="'+tool+'"]').checked=true;
+    $('#os-container').hidden=web;
+    $('#platform').value=os;
+    body.replaceChildren();
+    readSaved();renderers[step-1]();navigation();
+    $('#page').hidden=false;
+    if(shouldMove&&tool===keepTool&&os===keepOs){
+      main.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+  function record(){
+    if($('#mark').checked)done.add(step);else done.delete(step);
+    try{localStorage.setItem(stageId(),JSON.stringify([...done]));storeOK=true;fallback.delete(stageId())}
+    catch{storeOK=false;fallback.set(stageId(),[...done])}
+    navigation();
+  }
+  function download(){
+    const summary=['AI로 질문장 만들기 · 내 실습 기록',name+(web?'':' · '+platforms[os]),'이어서 보기  '+self+jump(),'',
+      '내가 체크한 단계',...labels.map((s,i)=>(done.has(i+1)?'[x] ':'[ ] ')+part(i+1)+' '+s),'',
+      '브라우저에서 직접 실행한 수정안 비교 · 이번에 연 창 기준'];
+    const entries=[...trials].filter(([key])=>key.startsWith(stageId()+'|')).map(([,v])=>v);
+    summary.push(...(entries.length?entries:['이번 창에서는 아직 수정안을 비교하지 않았습니다.']),'','아래는 직접 적기','입력과 순서','기대와 실제 결과','바꾼 파일','다시 실행할 명령','아직 확인하지 못한 것','',
+      '체크는 스스로 남긴 표시입니다. 터미널 실행이나 실제 AI 사용 내역은 수집하지 않습니다.');
+    const url=URL.createObjectURL(new Blob(['\ufeff'+summary.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    const file=a('기록 받기',url);
+    file.download='질문장-실습기록-'+tool+'.txt';
+    document.body.append(file);file.click();file.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  document.querySelectorAll('[name="tool"]').forEach(input=>input.onchange=()=>{if(input.checked)location.hash=jump(step,input.value)});
+  $('#platform').onchange=e=>location.hash=jump(step,tool,e.target.value);
+  $('#mark').onchange=record;
+  $('#jump').onchange=e=>location.hash=jump(Number(e.target.value));
+  document.querySelectorAll('.log-download').forEach(b=>b.onclick=download);
+  $('#skip').onclick=(e)=>{e.preventDefault();main.focus()};
+  window.addEventListener('hashchange',()=>render(true));
+  window.addEventListener('storage',(e)=>{if(e.key===stageId()||e.key===null){readSaved();navigation()}});
+  render();
+})();
+
+</script>
+</body>
+</html>

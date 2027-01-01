@@ -1,0 +1,45 @@
+.prose .changes {margin:1.2em 0 1.85em;border-block:1px solid #b9c9dd;min-width:0}
+.prose .changes .change {margin:0;border-radius:0;padding:0 2px 0 0;background:#fff;scroll-margin-top:7rem;min-width:0;overflow-wrap:anywhere}
+.prose .changes .change+.change {border-top:1px solid #d5deea}
+.prose .changes .change>summary {padding:16px 2px;line-height:1.65;min-height:48px}
+.prose .changes .change>summary>span {color:#245581;font-weight:660}
+.prose .changes .change>summary>strong {font-size:1em;color:#0d2343}
+.prose .changes .change>summary {display:grid;grid-template-columns:10px max-content minmax(0,1fr);align-items:baseline;gap:0 11px;list-style:none}
+.prose .changes .change>summary::-webkit-details-marker {display:none}
+.prose .changes .change>summary>span {margin:0;font-size:.89em}
+.prose .changes .change>summary::before {content:"";align-self:start;margin-top:.57em;width:8px;height:8px;box-sizing:border-box;border:2px solid #31547c;border-left:0;border-bottom:0;transform:rotate(45deg)}
+.prose .changes .change[open]>summary::before {transform:rotate(135deg)}
+.prose .changes .editor textarea {max-height:min(66vh,36rem)}
+.prose .changes .change-state:empty {display:none}
+.prose .changes .change>p {margin:.15em 0 .85em}
+.prose .changes .change-question {font-size:.96em}
+.prose .changes .change-question b {padding-right:.4em;color:#1c4d83}
+.prose .changes .change>details.explain {padding:.65em 1em;margin:.8em 0 0;line-height:1.75;background:#f3f7fc;border:1px solid #d5e1ef;border-radius:6px}
+.prose .changes .explain summary {min-height:44px;padding:.45em 0}
+.prose .changes .explain dl {display:grid;gap:.65em .95em;grid-template-columns:max-content minmax(0,1fr);padding:1em 0;border-block:1px solid #cbdaef}
+.prose .changes dt {font-weight:650;color:#173b60}
+.prose .changes dd {margin:0}
+.prose .changes .explain code,.prose .changes samp {font: .9em/1.65 ui-monospace,Consolas,monospace;color:#132b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:none;padding:0}
+.prose .changes samp {display:block;border-left:3px solid #4e6895;padding:.2em .75em;background:white}
+.prose .changes .explain p {margin:.85em 0}
+.prose .changes .change-link {display:inline-block;color:#2c5079;padding:11px 0;font-size:.93em;margin-bottom:.5em}
+.prose .changes .change-link[hidden] {display:none}
+.prose .changes button.change-link {background:none;min-height:44px;margin-right:.8em;font-weight:620;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.prose .changes .change-copied {color:#284775;font-size:.88em}
+.prose .changes .run-actions {flex-wrap:wrap}
+.prose .changes .run-actions .change-it {border:1px solid #7d98be;min-height:44px}
+.prose .changes .run-actions .change-it:disabled {background:transparent;color:#bfcde1;border-color:#465979;cursor:default}
+.prose .changes .change-state {display:block;color:#deebff;padding:0 16px 12px;font-size:14px;line-height:1.58}
+.prose .changes summary:focus-visible {outline:3px solid #2449e3;outline-offset:1px}
+@media(max-width:420px) {
+ .prose .changes .run-actions {display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1fr) minmax(0,1fr);gap:4px;padding-inline:8px}
+ .prose .changes .run-actions button,.prose .changes .run-actions button.run {padding-inline:3px;min-height:44px;font-size:14px;white-space:normal;line-height:1.45;word-break:keep-all}
+ .prose .changes .run-actions .run:before {margin-right:5px}
+ .prose .changes .change>summary {line-height:1.6}
+ .prose .changes .change>details.explain {padding-inline:13px}
+}
+@media(max-width:350px) {
+ .prose .changes .run-actions {grid-template-columns:1fr 1fr}
+ .prose .changes .run-actions .run {grid-column:1/-1}
+}
+@media print { .changes .change-link, .changes .change-state{display:none!important} .changes details::details-content{content-visibility:visible} }
